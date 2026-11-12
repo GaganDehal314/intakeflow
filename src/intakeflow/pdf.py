@@ -1,0 +1,130 @@
+"""Document normalization: everything becomes a PDF, pages are inspected,
+and a cleaned PDF (relevant pages only, upright) is produced for extraction."""
+
+from __future__ import annotations
+
+import io
+import logging
+
+from PIL import Image
+from pypdf import PdfReader, PdfWriter
+
+from .models import Attachment, PageInfo
+
+log = logging.getLogger(__name__)
+
+PDF_TYPES = {"application/pdf", "application/x-pdf"}
+IMAGE_TYPES = {"image/tiff", "image/png", "image/jpeg", "image/jpg", "image/gif", "image/bmp", "image/webp"}
+EXT_TYPES = {
+    ".pdf": "application/pdf",
+    ".tif": "image/tiff",
+    ".tiff": "image/tiff",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+}
+
+TEXT_LAYER_MIN_CHARS = 40
+
+
+def guess_type(filename: str, declared: str = "") -> str:
+    declared = (declared or "").lower().split(";")[0].strip()
+    if declared in PDF_TYPES or declared in IMAGE_TYPES:
+        return declared
+    for ext, t in EXT_TYPES.items():
+        if filename.lower().endswith(ext):
+            return t
+    return declared or "application/octet-stream"
+
+
+def is_supported(att: Attachment) -> bool:
+    t = guess_type(att.filename, att.content_type)
+    return t in PDF_TYPES or t in IMAGE_TYPES
+
+
+def to_pdf(att: Attachment) -> bytes:
+    """PDF passthrough; images (incl. multi-page fax TIFFs) are converted."""
+    t = guess_type(att.filename, att.content_type)
+    if t in PDF_TYPES:
+        return att.data
+    img = Image.open(io.BytesIO(att.data))
+    frames = []
+    try:
+        i = 0
+        while True:
+            img.seek(i)
+            frames.append(img.convert("RGB").copy())
+            i += 1
+    except EOFError:
+        pass
+    out = io.BytesIO()
+    frames[0].save(out, format="PDF", save_all=True, append_images=frames[1:], resolution=200)
+    return out.getvalue()
+
+
+def _reader(pdf: bytes) -> PdfReader:
+    r = PdfReader(io.BytesIO(pdf))
+    if r.is_encrypted:
+        r.decrypt("")  # many system PDFs are "encrypted" with an empty password
+    return r
+
+
+def page_count(pdf: bytes) -> int:
+    return len(_reader(pdf).pages)
+
+
+def page_texts(pdf: bytes, max_pages: int = 60) -> list[str]:
+    texts = []
+    for page in _reader(pdf).pages[:max_pages]:
+        try:
+            texts.append(page.extract_text() or "")
+        except Exception:  # malformed content streams happen in the wild
+            texts.append("")
+    return texts
+
+
+def inspect_pages(pdf: bytes, max_pages: int = 60) -> list[PageInfo]:
+    return [
+        PageInfo(index=i, has_text_layer=len(t.strip()) >= TEXT_LAYER_MIN_CHARS)
+        for i, t in enumerate(page_texts(pdf, max_pages))
+    ]
+
+
+def render_page_png(pdf: bytes, index: int, dpi: int = 100, rotation: int = 0, max_side: int = 1600) -> bytes:
+    import pypdfium2 as pdfium
+
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        page = doc[index]
+        img = page.render(scale=dpi / 72).to_pil()
+    finally:
+        doc.close()
+    if rotation:
+        # rotation = clockwise degrees needed to make the page upright
+        img = img.rotate(-rotation, expand=True)
+    img.thumbnail((max_side, max_side))
+    out = io.BytesIO()
+    img.convert("RGB").save(out, format="PNG", optimize=True)
+    return out.getvalue()
+
+
+def clean_pdf(pdf: bytes, pages: list[PageInfo], keep_roles: set[str] | None = None) -> bytes:
+    """Subset to relevant pages and rotate each upright."""
+    keep_roles = keep_roles or {"order_content", "unknown"}
+    reader = _reader(pdf)
+    writer = PdfWriter()
+    kept = 0
+    for info in pages:
+        if info.role not in keep_roles:
+            continue
+        page = reader.pages[info.index]
+        if info.rotation:
+            page.rotate(info.rotation)
+        writer.add_page(page)
+        kept += 1
+    if kept == 0:  # never send an empty document; fall back to everything
+        for page in reader.pages:
+            writer.add_page(page)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()

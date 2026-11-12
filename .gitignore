@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+# runtime data from local runs
+data/
+demo-tenant/
+samples/
+**/inbox/
+**/inbox_done/
+**/out/

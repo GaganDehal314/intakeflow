@@ -1,0 +1,85 @@
+# IntakeFlow tenant configuration: vendor invoices -> ERP AP voucher import (3-way match ready).
+tenant: Example Manufacturing Co (AP)
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: vendor_invoice
+    description: "An invoice from a supplier billing us for goods or services. Not a statement, quote, credit memo or PO."
+    classification_hints: ["Invoice", "Invoice Number", "Remit To", "Amount Due"]
+    header_fields:
+      - {name: invoice_number, type: string, required: true, description: "Vendor invoice number", aliases: ["Invoice #", "Inv No"]}
+      - {name: invoice_date, type: date, required: true, description: "Invoice date"}
+      - {name: due_date, type: date, description: "Payment due date"}
+      - {name: vendor_name, type: string, required: true, description: "Supplier issuing the invoice"}
+      - {name: remit_to, type: address, description: "Remit-to address"}
+      - {name: po_number, type: string, description: "Our purchase order number referenced on the invoice", aliases: ["PO", "Your Order", "Cust PO"]}
+      - {name: payment_terms, type: string, description: "Terms"}
+      - {name: subtotal, type: number, description: "Subtotal"}
+      - {name: tax_amount, type: number, description: "Sales tax"}
+      - {name: freight_amount, type: number, description: "Freight / shipping charge"}
+      - {name: total_due, type: number, required: true, description: "Total amount due"}
+    line_item_fields:
+      - {name: description, type: string, description: "Line description"}
+      - {name: vendor_item_number, type: string, description: "Vendor's item number"}
+      - {name: quantity, type: number, description: "Invoiced quantity"}
+      - {name: unit_price, type: number, description: "Unit price"}
+      - {name: amount, type: number, description: "Line amount"}
+
+reference:
+  tables:
+    vendors:  {source: csv, path: reference/vendors.csv, list_columns: [alias_names, email_domains]}
+    open_pos: {source: csv, path: reference/open_pos.csv}
+  matchers:
+    - name: vendor
+      level: header
+      strategies:
+        - name: name_and_remit
+          table: vendors
+          keys:
+            - {field: header.vendor_name, columns: [name, alias_names], method: fuzzy, weight: 0.6}
+            - {field: header.remit_to, columns: [remit_line1, remit_city, remit_state, remit_postal_code], method: address, weight: 0.4}
+          set: {vendor_id: vendor_id}
+        - name: email_domain
+          table: vendors
+          keys: [{field: meta.sender_domain, columns: [email_domains], method: normalized}]
+          set: {vendor_id: vendor_id}
+    - name: po_line
+      level: line
+      on_no_match: warning
+      strategies:
+        - name: po_and_description
+          table: open_pos
+          scope: {po_number: header.po_number, vendor_id: resolved.vendor_id}
+          keys:
+            - {field: line.vendor_item_number, columns: [item_number], method: normalized, weight: 0.5}
+            - {field: line.description, columns: [description], method: fuzzy, weight: 0.5}
+          set: {po_line: po_line, item_number: item_number, po_unit_cost: unit_cost, gl_account: gl_account}
+
+rules:
+  - {id: price_variance, type: reference_compare, level: line, field: line.unit_price, reference: line.resolved.po_unit_cost, tolerance_pct: 2, severity: error}
+  - {id: total_check, type: expression, severity: error, message: "Subtotal + tax + freight does not equal total due",
+     expression: "abs((header.get('subtotal') or 0) + (header.get('tax_amount') or 0) + (header.get('freight_amount') or 0) - (header.get('total_due') or 0)) < 0.02 or not header.get('subtotal')"}
+  - {id: duplicate_invoice, type: duplicate, field: header.invoice_number, scope_field: resolved.vendor_id, severity: error}
+
+outputs:
+  vendor_invoice:
+    layout: header_detail
+    filename: "AP_{resolved.vendor_id}_{header.invoice_number}.csv"
+    columns:
+      - {name: VENDOR, source: resolved.vendor_id, record_types: [H]}
+      - {name: INVOICE_NO, source: header.invoice_number, record_types: [H]}
+      - {name: INVOICE_DATE, source: header.invoice_date, format: "%Y%m%d", record_types: [H]}
+      - {name: DUE_DATE, source: header.due_date, format: "%Y%m%d", record_types: [H]}
+      - {name: PO_NO, source: header.po_number, record_types: [H]}
+      - {name: TOTAL, source: header.total_due, format: ".2f", record_types: [H]}
+      - {name: PO_LINE, source: line.resolved.po_line, record_types: [L]}
+      - {name: ITEM, source: line.resolved.item_number, record_types: [L]}
+      - {name: GL_ACCOUNT, source: line.resolved.gl_account, record_types: [L]}
+      - {name: QTY, source: line.quantity, record_types: [L]}
+      - {name: UNIT_COST, source: line.unit_price, format: ".4f", record_types: [L]}
+      - {name: AMOUNT, source: line.amount, format: ".2f", record_types: [L]}
+    destinations:
+      - {type: folder, path: ./out/ap_import}
+
+storage: {data_dir: ./data}

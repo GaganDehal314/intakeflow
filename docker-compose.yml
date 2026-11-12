@@ -1,0 +1,13 @@
+# Single-client deployment. Copy a tenant directory (intakeflow init ./tenant) next
+# to this file, fill in .env, then: docker compose up -d
+services:
+  intakeflow:
+    build: .
+    image: intakeflow:0.1.0
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"   # put a TLS reverse proxy / VPN in front; never expose directly
+    volumes:
+      - ./tenant:/tenant                       # config.yaml, reference/, data/ (jobs db + originals)
+      - ${ERP_IMPORT_DIR:-./tenant/out}:/tenant/out   # the folder the ERP import job watches (e.g. an SMB mount)

@@ -1,0 +1,7 @@
+customer_id,ship_to_id,name,line1,line2,city,state,postal_code,country
+C10045,ST01,Midwest Industrial - Main DC,4200 W Lake St,,Chicago,IL,60624,US
+C10045,ST02,Midwest Industrial - Joliet Branch,2101 Mound Rd,Dock 4,Joliet,IL,60436,US
+C10078,ST01,Great Lakes Fabrication,1550 Commerce Pkwy,,Toledo,OH,43612,US
+C10078,ST02,Great Lakes Fab - Plant 2,3300 Airport Hwy,,Toledo,OH,43614,US
+C10112,ST01,Summit Hardware Denver,88 Ridge Rd,,Denver,CO,80205,US
+C10140,ST01,Bayou Packaging,700 Industrial Blvd,,Baton Rouge,LA,70805,US

@@ -1,0 +1,106 @@
+"""Matching, validation rules, export formatting and config validation."""
+
+from __future__ import annotations
+
+import pytest
+
+from intakeflow.config import OutputColumn, load_config
+from intakeflow.agents.export import _format_value
+from intakeflow.reference import ReferenceStore, address_score, run_matcher
+from conftest import TEMPLATE, write_config
+
+
+@pytest.fixture
+def refs():
+    cfg = load_config(TEMPLATE / "config.yaml")
+    store = ReferenceStore(cfg)
+    store.load()
+    return cfg, store
+
+
+def _m(cfg, name):
+    return next(m for m in cfg.reference.matchers if m.name == name)
+
+
+def test_customer_by_alias_and_by_email_domain(refs):
+    cfg, store = refs
+    ctx = {"header": {"customer_name": "MISCO", "bill_to": None}, "meta": {"sender_domain": ""}}
+    r = run_matcher(store, _m(cfg, "customer"), ctx)
+    assert r.status == "matched" and r.chosen.row["customer_id"] == "C10045"
+
+    ctx = {"header": {"customer_name": None}, "meta": {"sender_domain": "summithw.com"}}
+    r = run_matcher(store, _m(cfg, "customer"), ctx)
+    assert r.status == "matched" and r.chosen.row["customer_id"] == "C10112"
+
+
+def test_unknown_customer_is_not_force_matched(refs):
+    cfg, store = refs
+    ctx = {"header": {"customer_name": "Pacific Northwest Lumber"}, "meta": {"sender_domain": "pnwl.com"}}
+    r = run_matcher(store, _m(cfg, "customer"), ctx)
+    assert r.status in ("no_match", "ambiguous") and r.chosen is None
+
+
+def test_ship_to_scoped_by_customer(refs):
+    cfg, store = refs
+    # Same street exists for two customers' rows? scope keeps us inside C10078
+    ctx = {"header": {"ship_to": {"line1": "3300 Airport Hwy", "city": "Toledo", "state": "OH", "postal_code": "43614"}},
+           "resolved": {"customer_id": "C10078"}}
+    r = run_matcher(store, _m(cfg, "ship_to"), ctx)
+    assert r.chosen.row["ship_to_id"] == "ST02"
+
+
+def test_address_score_normalizes_abbreviations():
+    row = {"a": "4200 W Lake St", "c": "Chicago", "s": "IL", "z": "60624"}
+    doc = {"line1": "4200 West Lake Street", "city": "CHICAGO", "state": "Illinois", "postal_code": "60624-1234"}
+    assert address_score(doc, row, ["a", "c", "s", "z"]) > 0.95
+    doc_wrong = {**doc, "line1": "4800 W Lake St", "postal_code": "60644"}
+    assert address_score(doc_wrong, row, ["a", "c", "s", "z"]) < 0.7
+
+
+def test_item_customer_part_requires_customer_scope(refs):
+    cfg, store = refs
+    line = {"customer_part_number": "MIS-77813", "vendor_item_number": None, "description": None, "resolved": {}}
+    ok = run_matcher(store, _m(cfg, "item"), {"resolved": {"customer_id": "C10045"}}, line)
+    assert ok.chosen.row["item_number"] == "NT-1420-SS"
+    other = run_matcher(store, _m(cfg, "item"), {"resolved": {"customer_id": "C10078"}}, line)
+    assert other.chosen is None
+
+
+def test_uom_alias(refs):
+    cfg, store = refs
+    for raw, code in [("each", "EA"), ("Ctn", "CS"), ("BOXES", "BX")]:
+        r = run_matcher(store, _m(cfg, "uom"), {}, {"uom": raw})
+        assert r.chosen.row["uom_code"] == code
+    assert run_matcher(store, _m(cfg, "uom"), {}, {"uom": "pallet"}).chosen is None
+
+
+def test_format_value():
+    assert _format_value(OutputColumn(name="d", format="%m/%d/%Y"), "2026-03-04") == "03/04/2026"
+    assert _format_value(OutputColumn(name="p", format=".2f"), 3) == "3.00"
+    assert _format_value(OutputColumn(name="m", map={"collect": "COL", "*": ""}), "weird") == ""
+    assert _format_value(OutputColumn(name="t", transform=["upper", "truncate:3"]), "ups ground") == "UPS"
+    assert _format_value(OutputColumn(name="c", value="SO"), None) == "SO"
+
+
+def test_config_errors_are_caught(tenant):
+    def bad(raw):
+        raw["reference"]["matchers"][0]["strategies"][0]["table"] = "nope"
+
+    write_config(tenant / "config.yaml", bad)
+    with pytest.raises(Exception, match="unknown table"):
+        load_config(tenant / "config.yaml")
+
+
+def test_env_expansion(tenant, monkeypatch):
+    def use_env(raw):
+        raw["tenant"] = "${TENANT_NAME:-fallback}"
+
+    write_config(tenant / "config.yaml", use_env)
+    assert load_config(tenant / "config.yaml").tenant == "fallback"
+    monkeypatch.setenv("TENANT_NAME", "Acme")
+    assert load_config(tenant / "config.yaml").tenant == "Acme"
+
+
+def test_invoice_template_loads():
+    cfg = load_config(TEMPLATE.parent / "invoice" / "config.yaml")
+    assert cfg.outputs["vendor_invoice"].layout == "header_detail"

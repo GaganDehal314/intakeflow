@@ -1,0 +1,5 @@
+customer_id,name,alias_names,bill_to_line1,bill_to_city,bill_to_state,bill_to_postal_code,email_domains,payment_terms
+C10045,Midwest Industrial Supply Inc.,MISCO|Midwest Industrial|Midwest Ind. Supply,4200 W Lake St,Chicago,IL,60624,midwestindustrial.com,NET30
+C10078,Great Lakes Fabrication LLC,GLF|Great Lakes Fab,1550 Commerce Pkwy,Toledo,OH,43612,glfab.com,NET45
+C10112,Summit Hardware & Tool Co.,Summit Hardware|Summit H&T,88 Ridge Rd,Denver,CO,80205,summithw.com,NET30
+C10140,Bayou Packaging Corporation,Bayou Pack|BPC,700 Industrial Blvd,Baton Rouge,LA,70805,bayoupack.com,2%10NET30

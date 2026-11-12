@@ -1,0 +1,4 @@
+po_number,vendor_id,po_line,item_number,description,open_qty,unit_cost,gl_account
+4500012,V2001,1,RM-STL-14GA,Cold rolled steel sheet 14ga,200,48.50,1310-00
+4500012,V2001,2,RM-STL-16GA,Cold rolled steel sheet 16ga,150,41.25,1310-00
+4500019,V2002,1,SV-PWD-COAT,Powder coating service per lot,10,375.00,5120-00

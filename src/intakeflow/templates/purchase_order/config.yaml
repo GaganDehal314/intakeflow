@@ -1,0 +1,248 @@
+# IntakeFlow tenant configuration: customer purchase orders -> ERP sales-order import.
+#
+# Everything a client customizes is in this file. Secrets come from environment
+# variables: ${NAME} or ${NAME:-default}. Paths are relative to this file.
+# Validate with:  intakeflow check -c config.yaml
+
+tenant: Example Manufacturing Co
+timezone: America/Chicago
+poll_interval_seconds: 60
+
+# ---------------------------------------------------------------- where documents come from
+sources:
+  - type: folder            # drop folder: scanners, fax servers, SFTP landing zones, manual drops
+    path: ./inbox
+    processed_path: ./inbox_done
+  # - type: msgraph         # Microsoft 365 / Outlook shared mailbox
+  #   tenant_id: ${M365_TENANT_ID}
+  #   client_id: ${M365_CLIENT_ID}
+  #   client_secret: ${M365_CLIENT_SECRET}
+  #   mailbox: orders@example.com
+  #   folder: Inbox
+  #   processed_folder: Processed by IntakeFlow
+  #   review_folder: Needs Review
+  # - type: front           # Front shared inbox
+  #   api_token: ${FRONT_API_TOKEN}
+  #   inbox_id: inb_abc123
+  # - type: imap            # Gmail / Google Workspace / other IMAP
+  #   host: imap.gmail.com
+  #   username: orders@example.com
+  #   password: ${IMAP_APP_PASSWORD}
+
+# ---------------------------------------------------------------- what to extract
+document_types:
+  - name: purchase_order
+    description: >
+      A customer's purchase order to buy goods from us (also called PO, order form,
+      release, blanket order release). Not a quote request, invoice, order acknowledgement,
+      packing slip, remittance or statement.
+    classification_hints: ["Purchase Order", "P.O. Number", "PO #", "Order Form", "Ship To", "Bill To"]
+    extraction_instructions: |
+      - Our company appears on the PO as the vendor/supplier; never extract our own name or
+        address as the customer, bill-to or ship-to.
+      - vendor_item_number is OUR item number (often labelled "Vendor Part", "Supplier Item",
+        "Mfr #"); customer_part_number is the buyer's own number ("Our Part #", "Item").
+      - Freight terms: "Prepaid", "Prepaid & Add", "Collect", "Third Party" (bill to a third-party
+        carrier account). If a UPS/FedEx/carrier account number appears, capture it.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Customer purchase order number", aliases: ["PO #", "P.O. No.", "Order Number", "Purchase Order"]}
+      - {name: po_date, type: date, description: "Date the PO was issued", aliases: ["Order Date", "Date"]}
+      - {name: customer_name, type: string, required: true, description: "Buying company name (the customer, not us)"}
+      - {name: buyer_name, type: string, description: "Buyer / contact person"}
+      - {name: buyer_email, type: string, description: "Buyer email"}
+      - {name: buyer_phone, type: string, description: "Buyer phone"}
+      - {name: bill_to, type: address, description: "Bill-to / invoice-to address"}
+      - {name: ship_to, type: address, required: true, description: "Ship-to / deliver-to address"}
+      - {name: requested_ship_date, type: date, description: "Requested ship date for the whole order", aliases: ["Ship Date", "Required Date", "Need By", "Due Date"]}
+      - {name: requested_delivery_date, type: date, description: "Requested arrival/delivery date if stated separately"}
+      - {name: ship_via, type: string, description: "Carrier and service level", aliases: ["Ship Via", "Carrier", "Routing"]}
+      - {name: freight_terms, type: enum, enum_values: [prepaid, prepaid_and_add, collect, third_party, unknown], description: "Freight payment terms"}
+      - {name: carrier_account_number, type: string, description: "Customer's or third party's carrier account number for collect/third-party billing", aliases: ["UPS Acct", "FedEx Acct", "Bill To Acct"]}
+      - {name: payment_terms, type: string, description: "Payment terms as printed", aliases: ["Terms"]}
+      - {name: currency, type: string, description: "ISO currency code if stated"}
+      - {name: shipping_instructions, type: string, description: "Shipping/delivery notes: dock hours, liftgate, appointment, packing instructions"}
+      - {name: order_notes, type: string, description: "Other notes or special instructions"}
+      - {name: subtotal, type: number, description: "Merchandise subtotal before tax and freight"}
+      - {name: order_total, type: number, description: "Grand total"}
+    line_item_fields:
+      - {name: line_number, type: string, description: "Line number as printed"}
+      - {name: customer_part_number, type: string, description: "Buyer's own part number"}
+      - {name: vendor_item_number, type: string, description: "Our item number as printed on the PO"}
+      - {name: description, type: string, description: "Item description"}
+      - {name: quantity, type: number, required: true, description: "Ordered quantity"}
+      - {name: uom, type: string, required: true, description: "Unit of measure as printed"}
+      - {name: unit_price, type: number, description: "Price per unit of measure"}
+      - {name: extended_price, type: number, description: "Line total"}
+      - {name: requested_date, type: date, description: "Line-level requested date, if different from the header"}
+
+# ---------------------------------------------------------------- ERP reference data + matching
+reference:
+  refresh_minutes: 60
+  tables:
+    customers:       {source: csv, path: reference/customers.csv, key: customer_id, list_columns: [alias_names, email_domains]}
+    ship_to:         {source: csv, path: reference/ship_to.csv}
+    items:           {source: csv, path: reference/items.csv, key: item_number}
+    customer_items:  {source: csv, path: reference/customer_items.csv}
+    uom:             {source: csv, path: reference/uom.csv, list_columns: [aliases]}
+    item_uoms:       {source: csv, path: reference/item_uoms.csv}
+    contract_prices: {source: csv, path: reference/contract_prices.csv}
+    # Live alternatives:
+    # customers: {source: sql, dsn: "${ERP_READONLY_DSN}", query: "SELECT cust_no AS customer_id, ... FROM ar_customer"}
+    # items:     {source: http, url: "https://erp.example.com/api/items", headers: {Authorization: "Bearer ${ERP_TOKEN}"}}
+
+  matchers:
+    - name: customer
+      level: header
+      accept_threshold: 0.92
+      review_threshold: 0.55
+      on_no_match: error
+      strategies:
+        - name: name_and_bill_to
+          table: customers
+          keys:
+            - {field: header.customer_name, columns: [name, alias_names], method: fuzzy, weight: 0.6}
+            - {field: header.bill_to, columns: [bill_to_line1, bill_to_city, bill_to_state, bill_to_postal_code], method: address, weight: 0.4}
+          set: {customer_id: customer_id, customer_name: name, payment_terms: payment_terms}
+        - name: sender_email_domain
+          table: customers
+          keys:
+            - {field: meta.sender_domain, columns: [email_domains], method: normalized}
+          set: {customer_id: customer_id, customer_name: name, payment_terms: payment_terms}
+
+    - name: ship_to
+      level: header
+      accept_threshold: 0.90
+      review_threshold: 0.60
+      on_no_match: error           # "unrecognized address" -> rep sets up a new ship-to
+      strategies:
+        - name: address
+          table: ship_to
+          scope: {customer_id: resolved.customer_id}
+          keys:
+            - {field: header.ship_to, columns: [line1, city, state, postal_code], method: address, weight: 0.85}
+            - {field: header.ship_to.name, columns: [name], method: fuzzy, weight: 0.15}
+          set: {ship_to_id: ship_to_id}
+
+    - name: item
+      level: line
+      accept_threshold: 0.95
+      review_threshold: 0.60
+      on_no_match: error
+      when_field_missing: error
+      strategies:
+        - name: our_item_number
+          table: items
+          keys: [{field: line.vendor_item_number, columns: [item_number], method: normalized}]
+          set: {item_number: item_number}
+        - name: customer_part_number
+          table: customer_items
+          scope: {customer_id: resolved.customer_id}
+          keys: [{field: line.customer_part_number, columns: [customer_part_number], method: normalized}]
+          set: {item_number: item_number}
+        - name: legacy_number
+          table: items
+          keys:
+            - {field: line.vendor_item_number, columns: [legacy_item_number], method: normalized}
+          set: {item_number: item_number}
+        - name: legacy_number_in_customer_field
+          table: items
+          keys:
+            - {field: line.customer_part_number, columns: [legacy_item_number, item_number], method: normalized}
+          set: {item_number: item_number}
+        - name: description
+          table: items
+          keys: [{field: line.description, columns: [description], method: fuzzy}]
+          set: {item_number: item_number}
+      enrich:
+        - {table: items, where: {item_number: line.resolved.item_number}, set: {item_description: description, base_uom: base_uom}}
+
+    - name: uom
+      level: line
+      accept_threshold: 0.99
+      review_threshold: 0.99       # unit codes are exact or wrong; no fuzzy guessing
+      llm_tiebreak: false
+      on_no_match: error
+      strategies:
+        - name: code_or_alias
+          table: uom
+          keys: [{field: line.uom, columns: [uom_code, aliases], method: normalized}]
+          set: {uom_code: uom_code}
+      enrich:
+        - table: contract_prices
+          where: {customer_id: resolved.customer_id, item_number: line.resolved.item_number, uom_code: line.resolved.uom_code}
+          set: {expected_price: unit_price, price_source: "=contract"}
+        - table: item_uoms
+          where: {item_number: line.resolved.item_number, uom_code: line.resolved.uom_code}
+          set: {expected_price: list_price, uom_factor: factor}
+          required: true
+          message: "This unit of measure is not set up for the item in the ERP"
+
+# ---------------------------------------------------------------- business rules
+review:
+  min_field_confidence: 0.80
+  on_error: hold                   # hold in review queue; reps fix + approve
+  on_warning: export_with_flags    # export, with a .flags.json sidecar and REVIEW_FLAGS column
+
+rules:
+  - {id: price_mismatch, type: reference_compare, level: line, field: line.unit_price, reference: line.resolved.expected_price,
+     tolerance_pct: 1.0, severity: error, message: "Line {line}: PO price {value} vs ERP price {reference} ({diff_pct}%)"}
+  - {id: extension_mismatch, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.extended_price,
+     tolerance_pct: 0.5, severity: warning}
+  - {id: subtotal_mismatch, type: sum, field: line.extended_price, result: header.subtotal, tolerance_pct: 0.5, severity: warning}
+  - {id: quantity_positive, type: range, level: line, field: line.quantity, min: 0.0001, severity: error}
+  - {id: ship_date_in_past, type: date_not_past, field: header.requested_ship_date, grace_days: 0, severity: warning}
+  - {id: duplicate_po, type: duplicate, field: header.po_number, scope_field: resolved.customer_id, severity: error}
+  - id: third_party_needs_account
+    type: expression
+    severity: error
+    expression: "header.get('freight_terms') not in ('third_party', 'collect') or bool(header.get('carrier_account_number'))"
+    message: "Freight is collect/third-party but no carrier account number was found"
+
+# ---------------------------------------------------------------- ERP import file
+outputs:
+  purchase_order:
+    layout: line_per_row
+    filename: "SO_{resolved.customer_id}_{header.po_number}_{job_id}.csv"
+    delimiter: ","
+    include_header_row: true
+    line_terminator: crlf
+    columns:
+      - {name: ORDER_TYPE, value: SO}
+      - {name: CUSTOMER_NO, source: resolved.customer_id}
+      - {name: SHIP_TO_NO, source: resolved.ship_to_id}
+      - {name: CUSTOMER_PO, source: header.po_number, transform: [strip, "truncate:25"]}
+      - {name: PO_DATE, source: header.po_date, format: "%m/%d/%Y"}
+      - {name: REQ_SHIP_DATE, source: header.requested_ship_date, format: "%m/%d/%Y"}
+      - {name: LINE_NO, source: line.line_no}
+      - {name: ITEM_NO, source: line.resolved.item_number}
+      - {name: CUST_ITEM_NO, source: line.customer_part_number}
+      - {name: DESCRIPTION, source: line.resolved.item_description, transform: ["truncate:60"]}
+      - {name: QTY, source: line.quantity}
+      - {name: UOM, source: line.resolved.uom_code}
+      - {name: UNIT_PRICE, source: line.unit_price, format: ".4f"}
+      - {name: LINE_REQ_DATE, source: line.requested_date, format: "%m/%d/%Y"}
+      - {name: SHIP_VIA, source: header.ship_via, transform: [upper, "truncate:30"]}
+      - {name: FREIGHT_TERMS, source: header.freight_terms, map: {prepaid: PP, prepaid_and_add: PPA, collect: COL, third_party: 3RD, "*": ""}}
+      - {name: CARRIER_ACCT, source: header.carrier_account_number}
+      - {name: SHIP_INSTR, source: header.shipping_instructions, transform: [oneline, "truncate:250"]}
+      - {name: BUYER, source: header.buyer_name}
+      - {name: REVIEW_FLAGS, source: flags.codes}
+    destinations:
+      - {type: folder, path: ./out/erp_import}      # the folder the ERP import job watches
+      # - {type: sftp, host: erp.example.com, username: intake, private_key_path: /run/secrets/sftp_key, path: /imports/so}
+      # - {type: webhook, url: "https://erp.example.com/api/salesorders/import", headers: {Authorization: "Bearer ${ERP_TOKEN}"}}
+
+# ---------------------------------------------------------------- models
+agents:
+  provider: anthropic            # anthropic | bedrock | vertex | replay
+  refusal_fallbacks: true
+  triage_mode: auto              # triage scans/faxes/multi-page files; skip for clean 1-2 page PDFs
+  classifier: {model: claude-opus-5-5, effort: low, max_tokens: 4000}
+  triage:     {model: claude-opus-5-5, effort: low, max_tokens: 4000}
+  extractor:  {model: claude-opus-5-5, effort: high, max_tokens: 64000}
+  matcher:    {model: claude-opus-5-5, effort: medium, max_tokens: 8000}
+
+storage:
+  data_dir: ./data
+
+plugins: []   # e.g. ["acme_rules"] -> module with after_extraction(job, cfg), after_validation(job, cfg), before_export(rows, job, cfg)

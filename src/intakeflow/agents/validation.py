@@ -1,0 +1,180 @@
+"""Validation agent: deterministic checks that turn uncertainty into flags.
+
+Built-in checks come from the field definitions (required fields, date
+validity, low extraction confidence, empty orders). Tenant rules add business
+logic: price tolerance vs. ERP price lists, qty x price = extension, totals,
+requested dates in the past, duplicate PO numbers, regex formats, and
+free-form expressions.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from datetime import date, timedelta
+from typing import Any
+
+from ..config import DocumentType, Rule
+from ..models import ExtractedDocument, Flag, get_path, is_empty
+from .base import AgentContext
+
+
+def _num(v: Any) -> float | None:
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = re.sub(r"[^0-9.\-]", "", str(v))
+    try:
+        return float(s) if s not in ("", "-", ".") else None
+    except ValueError:
+        return None
+
+
+def _date(v: Any) -> date | None:
+    if isinstance(v, date):
+        return v
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def _close(a: float, b: float, tol_pct: float) -> bool:
+    return abs(a - b) <= max(abs(b) * tol_pct / 100.0, 0.005)
+
+
+_SAFE_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "round": round,
+                  "float": float, "int": int, "str": str, "bool": bool, "any": any, "all": all,
+                  "isinstance": isinstance, "list": list, "dict": dict, "set": set, "tuple": tuple}
+
+
+class _Fmt(defaultdict):
+    def __missing__(self, key: str) -> str:
+        return "{" + key + "}"
+
+
+class ValidationAgent:
+    name = "validator"
+
+    def __init__(self, ctx: AgentContext):
+        self.ctx = ctx
+
+    def run(self, dt: DocumentType, doc: ExtractedDocument, meta: dict[str, Any]) -> list[Flag]:
+        flags: list[Flag] = []
+        flags += self._builtin(dt, doc)
+        ctx = doc.to_plain()
+        ctx["meta"] = meta
+        for rule in self.ctx.cfg.rules:
+            if rule.document_types and dt.name not in rule.document_types:
+                continue
+            if rule.level == "line":
+                for i, line in enumerate(ctx["lines"]):
+                    flags += self._apply(rule, ctx, line, i)
+            else:
+                flags += self._apply(rule, ctx, None, None)
+        return flags
+
+    # ------------------------------------------------------------------ built-ins
+
+    def _builtin(self, dt: DocumentType, doc: ExtractedDocument) -> list[Flag]:
+        out: list[Flag] = []
+        min_conf = self.ctx.cfg.review.min_field_confidence
+
+        def check(fields, values, prefix):
+            for f in fields:
+                fv = values.get(f.name)
+                path = f"{prefix}.{f.name}"
+                if fv is None or is_empty(fv.value):
+                    if f.required:
+                        out.append(Flag(code=f"missing_{f.name}", severity="error", field=path, agent=self.name,
+                                        message=f"Required field '{f.name}' was not found on the document"))
+                    continue
+                if f.type == "date" and _date(fv.value) is None:
+                    out.append(Flag(code="invalid_date", severity="warning", field=path, agent=self.name,
+                                    message=f"'{fv.value}' is not a valid date"))
+                if fv.confidence < min_conf:
+                    out.append(Flag(code="low_confidence", severity="warning", field=path, agent=self.name,
+                                    message=f"Low confidence ({fv.confidence:.0%}) reading '{fv.value}'",
+                                    details={"evidence": fv.evidence, "page": fv.page}))
+
+        check(dt.header_fields, doc.header, "header")
+        for i, line in enumerate(doc.lines):
+            check(dt.line_item_fields, line, f"lines[{i}]")
+        if dt.line_item_fields and not doc.lines:
+            out.append(Flag(code="no_line_items", severity="error", agent=self.name,
+                            message="No line items were found on the document"))
+        return out
+
+    # ------------------------------------------------------------------ rules
+
+    def _apply(self, r: Rule, ctx: dict, line: dict | None, i: int | None) -> list[Flag]:
+        where = (lambda p: (f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p))
+
+        def flag(field: str | None, default_msg: str, **vals: Any) -> list[Flag]:
+            msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **vals))
+            return [Flag(code=r.id, severity=r.severity, field=where(field) if field else None,
+                         message=msg, agent=self.name, details={k: v for k, v in vals.items()})]
+
+        get = lambda p: get_path(ctx, p, line) if p else None  # noqa: E731
+
+        if r.type == "required":
+            out = []
+            for f in r.fields:
+                if is_empty(get(f)):
+                    out += flag(f, f"{f} is required", field_name=f)
+            return out
+        if r.type == "regex":
+            v = get(r.field)
+            if not is_empty(v) and not re.fullmatch(r.pattern or ".*", str(v)):
+                return flag(r.field, f"{r.field} '{v}' does not match the expected format", value=v)
+            return []
+        if r.type == "range":
+            v = _num(get(r.field))
+            if v is not None and ((r.min is not None and v < r.min) or (r.max is not None and v > r.max)):
+                return flag(r.field, f"{r.field} {v} outside [{r.min}, {r.max}]", value=v)
+            return []
+        if r.type == "date_not_past":
+            d = _date(get(r.field))
+            if d and d < date.today() - timedelta(days=r.grace_days):
+                return flag(r.field, f"{r.field} {d.isoformat()} is in the past", value=d.isoformat())
+            return []
+        if r.type == "date_order":
+            a, b = _date(get(r.field)), _date(get(r.other_field))
+            if a and b and a > b:
+                return flag(r.field, f"{r.field} {a} is after {r.other_field} {b}", value=a.isoformat(), other=b.isoformat())
+            return []
+        if r.type == "arithmetic":
+            a, b, res = _num(get(r.a)), _num(get(r.b)), _num(get(r.result))
+            if None not in (a, b, res) and not _close(a * b, res, r.tolerance_pct):
+                return flag(r.result, f"{r.a} x {r.b} = {a * b:.2f} but document shows {res:.2f}",
+                            expected=round(a * b, 2), value=res)
+            return []
+        if r.type == "sum":
+            total = _num(get(r.result))
+            vals = [_num(get_path(ctx, r.field or "", ln)) for ln in ctx["lines"]]
+            if total is not None and vals and None not in vals and not _close(sum(vals), total, r.tolerance_pct):
+                return flag(r.result, f"Line total {sum(vals):.2f} does not match {r.result} {total:.2f}",
+                            expected=round(sum(vals), 2), value=total)
+            return []
+        if r.type == "reference_compare":
+            v, ref = _num(get(r.field)), _num(get(r.reference))
+            if v is not None and ref is not None and not _close(v, ref, r.tolerance_pct):
+                diff = (v - ref) / ref * 100 if ref else 0.0
+                return flag(r.field, f"{r.field} {v:.4g} differs from ERP {ref:.4g} ({diff:+.1f}%)",
+                            value=v, reference=ref, diff_pct=round(diff, 2))
+            return []
+        if r.type == "duplicate":
+            v = get(r.field)
+            scope_v = get(r.scope_field) if r.scope_field else None
+            if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v):
+                return flag(r.field, f"{r.field} '{v}' was already processed (possible duplicate)", value=v)
+            return []
+        if r.type == "expression":
+            env = {"header": ctx["header"], "lines": ctx["lines"], "resolved": ctx["resolved"], "line": line, "meta": ctx.get("meta", {})}
+            try:
+                ok = bool(eval(r.expression or "True", {"__builtins__": _SAFE_BUILTINS}, env))  # noqa: S307 - operator-authored config
+            except Exception as e:  # missing values etc. -> don't fail the document, report the rule
+                return [Flag(code=r.id, severity="info", message=f"rule could not be evaluated: {e}", agent=self.name)]
+            return [] if ok else flag(None, f"Rule {r.id} failed")
+        return []
