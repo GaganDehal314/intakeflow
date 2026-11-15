@@ -82,10 +82,11 @@ class Usage:
         self.calls += 1
         if u is None:
             return
-        self.input_tokens += getattr(u, "input_tokens", 0) or 0
-        self.output_tokens += getattr(u, "output_tokens", 0) or 0
-        self.cache_read_tokens += getattr(u, "cache_read_input_tokens", 0) or 0
-        self.by_task[task] = self.by_task.get(task, 0) + (getattr(u, "output_tokens", 0) or 0)
+        g = (lambda k: u.get(k, 0) or 0) if isinstance(u, dict) else (lambda k: getattr(u, k, 0) or 0)
+        self.input_tokens += g("input_tokens") + g("cache_creation_input_tokens")
+        self.output_tokens += g("output_tokens")
+        self.cache_read_tokens += g("cache_read_input_tokens")
+        self.by_task[task] = self.by_task.get(task, 0) + g("output_tokens")
 
     def as_dict(self) -> dict:
         return {
@@ -189,6 +190,69 @@ class AnthropicLLM:
         return data
 
 
+# ----------------------------------------------------------------- Claude Code (development)
+
+
+class ClaudeCodeLLM:
+    """Development backend: runs each agent request through the local `claude`
+    CLI (Claude Code, signed in with a subscription) in headless mode.
+
+    The request is identical to the API path - same system prompt, same content
+    blocks (PDFs and images as base64), same JSON schema - so results carry over
+    when switching `agents.provider` to `anthropic`. Not for production: a
+    product serving clients must use an API key (or Bedrock/Vertex).
+    """
+
+    def __init__(self, cfg: AgentsConfig, record_dir: Path | None = None, binary: str = "claude", timeout: int = 900):
+        import shutil
+
+        self.cfg = cfg
+        self.usage = Usage()
+        self.record_dir = record_dir
+        self.binary = shutil.which(binary) or binary
+        self.timeout = timeout
+
+    def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
+        import os
+        import subprocess
+
+        line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+        cmd = [
+            self.binary, "-p",
+            "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+            "--model", agent.model, "--effort", agent.effort,
+            "--tools", "",  # pure model call: no file, shell or web tools
+            "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
+            "--system-prompt", system,
+            "--json-schema", json.dumps(schema),
+        ]
+        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # use the signed-in subscription
+        try:
+            proc = subprocess.run(cmd, input=line, capture_output=True, text=True, timeout=self.timeout, env=env)
+        except subprocess.TimeoutExpired as e:
+            raise LLMError(f"{task}: claude CLI timed out after {self.timeout}s") from e
+        except FileNotFoundError as e:
+            raise LLMError(f"{task}: claude CLI not found; install Claude Code or use provider: anthropic") from e
+        result = None
+        for raw in proc.stdout.splitlines():
+            try:
+                ev = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "result":
+                result = ev
+        if result is None:
+            raise LLMError(f"{task}: claude CLI returned no result (exit {proc.returncode}): {proc.stderr.strip()[-400:]}")
+        self.usage.add(task, result.get("usage"))
+        if result.get("is_error") or result.get("structured_output") is None:
+            raise LLMError(f"{task}: claude CLI error: {str(result.get('result') or result.get('subtype'))[:400]}")
+        data = result["structured_output"]
+        if self.record_dir:
+            self.record_dir.mkdir(parents=True, exist_ok=True)
+            (self.record_dir / f"{task}-{_cache_key(task, system, content, schema)}.json").write_text(json.dumps(data, indent=2))
+        return data
+
+
 # ----------------------------------------------------------------- test doubles
 
 
@@ -221,4 +285,6 @@ class FakeLLM:
 def build_llm(cfg: AgentsConfig, data_dir: Path, record: bool = False) -> LLM:
     if cfg.provider == "replay":
         return ReplayLLM(data_dir / "recordings")
+    if cfg.provider == "claude_code":
+        return ClaudeCodeLLM(cfg, record_dir=(data_dir / "recordings") if record else None)
     return AnthropicLLM(cfg, record_dir=(data_dir / "recordings") if record else None)

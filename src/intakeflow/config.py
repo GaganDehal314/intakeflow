@@ -308,7 +308,8 @@ class AgentModel(_Base):
 
 
 class AgentsConfig(_Base):
-    provider: Literal["anthropic", "bedrock", "vertex", "replay"] = "anthropic"
+    # claude_code = local Claude Code CLI on a subscription (development only)
+    provider: Literal["anthropic", "bedrock", "vertex", "claude_code", "replay"] = "anthropic"
     aws_region: str | None = None
     gcp_project_id: str | None = None
     gcp_region: str | None = "global"

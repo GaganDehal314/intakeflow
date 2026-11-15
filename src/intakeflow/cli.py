@@ -178,6 +178,96 @@ def discover(
 
 
 @app.command()
+def extract(
+    files: list[Path],
+    fields: Path | None = typer.Option(None, "-f", "--fields",
+                                       help="Tenant config or a file with only document_types (default: built-in PO fields)"),
+    doc_type: str | None = typer.Option(None, "--type", help="Skip classification and use this document type"),
+    provider: str | None = typer.Option(None, help="anthropic | claude_code | bedrock | vertex"),
+    sender: str = "",
+    subject: str = "",
+    body: str = typer.Option("", help="Covering email text (may hold the PO number)"),
+    out: Path | None = typer.Option(None, "-o", help="Write JSON results here instead of stdout"),
+    csv_out: Path | None = typer.Option(None, "--csv", help="Also write raw values as CSV (one row per line item)"),
+) -> None:
+    """Extraction only (no ERP matching or export): documents in, structured JSON out."""
+    from .standalone import extract_file, load_fields, write_extraction_csv
+
+    _setup_logging(False)
+    logging.getLogger().setLevel(logging.WARNING)
+    types, agents = load_fields(fields)
+    if provider:
+        agents.provider = provider  # type: ignore[assignment]
+    from .llm import build_llm
+
+    llm = build_llm(agents, Path("."))
+    results = []
+    for f in files:
+        r = extract_file(f, types, agents, llm=llm, doc_type=doc_type, sender=sender, subject=subject, body=body)
+        results.append(r)
+        typer.echo(f"{f.name}: {r.get('document_type') or 'not a configured document type'}"
+                   f"  ({len(r.get('lines', []))} lines, {len(r.get('ambiguities', []))} notes)", err=True)
+    text = json.dumps(results if len(results) > 1 else results[0], indent=2, default=str)
+    if out:
+        out.write_text(text)
+    elif not csv_out:
+        typer.echo(text)
+    if csv_out:
+        write_extraction_csv(results, csv_out)
+        typer.echo(f"wrote {csv_out}", err=True)
+
+
+@app.command()
+def inbox(
+    sources: Path = typer.Option(..., "-s", "--sources", help="Tenant config or a file with only a `sources:` list"),
+    limit: int = 10,
+    download: Path | None = typer.Option(None, help="Save attachments + message.json per message here"),
+    mark: str | None = typer.Option(None, help="Also mark fetched messages: processed | review | ignored"),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Inbox only: test mailbox access and list what would be processed. Read-only unless --mark."""
+    from .standalone import inbox_check, load_sources
+
+    _setup_logging(False)
+    srcs, base = load_sources(sources)
+    if not srcs:
+        raise typer.BadParameter("no sources in file")
+    report = inbox_check(srcs, base, limit=limit, download=download, mark=mark)
+    if as_json:
+        typer.echo(json.dumps(report, indent=2))
+        return
+    for entry in report:
+        if not entry["ok"]:
+            typer.secho(f"[{entry['source']}] FAILED: {entry['error']}", fg="red")
+            continue
+        typer.secho(f"[{entry['source']}] connected, {len(entry['messages'])} message(s)", fg="green")
+        for m in entry["messages"]:
+            typer.echo(f"  {m['received_at'][:16]}  {m['sender'][:40]:40}  {m['subject'][:50]}")
+            for a in m["attachments"]:
+                tag = "PROCESSABLE" if a["supported"] and "error" not in a else (
+                    a.get("error") or "skipped (not a document)")
+                extra = f", {a['pages']}p, {'text' if a.get('text_layer') else 'scanned'}" if "pages" in a else ""
+                typer.echo(f"      - {a['filename']} ({a['bytes']:,} bytes{extra}) {tag}")
+
+
+@app.command("eval")
+def eval_cmd(
+    config: Path = typer.Option(..., "-c", "--config"),
+    cases: Path = typer.Option(..., "--cases", help="YAML file of documents + expected values"),
+    out: Path = typer.Option(Path("eval/runs"), "-o", help="Where run reports are written"),
+    provider: str | None = typer.Option(None, help="Override agents.provider (anthropic | claude_code | replay ...)"),
+    verbose: bool = False,
+) -> None:
+    """Score the pipeline against a labeled document set."""
+    from .evaluate import run_eval
+
+    _setup_logging(verbose)
+    if not verbose:
+        logging.getLogger().setLevel(logging.WARNING)
+    run_eval(config, cases, out, provider)
+
+
+@app.command()
 def jobs(config: Path = typer.Option(..., "-c", "--config"), status: str | None = None, as_json: bool = False) -> None:
     """List recent jobs."""
     from .store import JobStore

@@ -42,6 +42,8 @@ document_types:
         address as the customer, bill-to or ship-to.
       - vendor_item_number is OUR item number (often labelled "Vendor Part", "Supplier Item",
         "Mfr #"); customer_part_number is the buyer's own number ("Our Part #", "Item").
+        When a single unlabelled item column could be either, put it in customer_part_number and
+        do not lower confidence or add a note for that reason alone: the ERP lookup checks both.
       - Freight terms: "Prepaid", "Prepaid & Add", "Collect", "Third Party" (bill to a third-party
         carrier account). If a UPS/FedEx/carrier account number appears, capture it.
     header_fields:

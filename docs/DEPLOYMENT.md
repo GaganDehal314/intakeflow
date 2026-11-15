@@ -79,7 +79,7 @@ Same image for all three. Multi-tenant SaaS (many clients per process) is a late
 | Week | Activities | Exit criteria |
 |---|---|---|
 | 0 – Discovery (1–2 calls) | Collect items 4–7 above; run `intakeflow discover` on samples; agree success metrics | Signed pilot agreement, samples + exports received |
-| 1 – Configure offline | Build config; `intakeflow process --record` on the sample set; tune fields, matchers, rules; compare output to the real ERP orders | ≥ 95% field-level accuracy on header fields, correct item/UOM resolution on known items, every error case flagged |
+| 1 – Configure offline | Build config; write a cases file from the samples and their ERP orders; `intakeflow eval` after every change; tune fields, matchers, rules; compare output to the real ERP orders | ≥ 95% field-level accuracy on header fields, correct item/UOM resolution on known items, every error case flagged |
 | 2 – Shadow mode | Connect the mailbox (or drop folder); `on_error: hold`, `on_warning: hold`; output to a *staging* folder; reps keep keying orders and compare | Reps agree flags are useful; no silent errors found |
 | 3–4 – Assisted live | Output to the real import folder; reps approve from the review queue | Measured time per order, % orders exported without edits |
 | 5 – Steady state | Relax `on_warning: export_with_flags` where proven; add more document types/senders | Go/no-go for subscription |

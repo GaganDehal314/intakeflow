@@ -103,7 +103,7 @@ class ExportAgent:
         c["flags"] = {
             "count": len(job.flags),
             "errors": sum(f.severity == "error" for f in job.flags),
-            "codes": ";".join(sorted({f.code for f in job.flags})),
+            "codes": ";".join(sorted({f.code for f in job.flags if f.severity != "info"})),
         }
         c["job"] = {"id": job.id, "created": job.created_at.strftime("%Y%m%d%H%M%S")}
         c["document_type"] = job.document_type

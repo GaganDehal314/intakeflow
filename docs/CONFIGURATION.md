@@ -193,6 +193,25 @@ agents:
 `replay` answers from responses recorded with `intakeflow process --record`, for
 regression-testing config changes against a client's sample set at zero model cost.
 
+`claude_code` sends every agent request through the locally installed Claude Code CLI
+(headless `claude -p`, signed in with a Claude subscription) with the same system prompt,
+content blocks and JSON schema as the API path. It is for development and evaluation
+before an API key exists. Production deployments that serve clients must use `anthropic`
+(API key), `bedrock` or `vertex`.
+
+### Measuring accuracy: `intakeflow eval`
+
+```bash
+intakeflow eval -c config.yaml --cases eval/cases.yaml [--provider claude_code]
+```
+
+A cases file lists documents with the email they came with and the values the ERP order
+should contain (header fields, resolved ERP keys, every line's item / qty / UOM / price,
+flags that must or must not appear). Each run uses a fresh job store and export folder and
+writes `report.md` + `report.json` under `eval/runs/<timestamp>/`. In a pilot, build this
+file from the client's samples and the orders their reps keyed, and re-run it after every
+config change. `eval/cases.yaml` is the built-in 8-document PO set.
+
 ### `plugins`: escape hatch
 
 A plugin is a Python module on the path listed in `plugins:`. Optional functions:

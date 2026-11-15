@@ -54,10 +54,27 @@ export ANTHROPIC_API_KEY=...
 .venv/bin/intakeflow serve -c ./acme/config.yaml --poll        # review UI + inbox polling
 ```
 
+Each stage also runs on its own:
+
+```bash
+# Extraction only (document-AI MVP): no inbox, no ERP data. JSON with evidence, optional flat CSV
+.venv/bin/intakeflow extract some_po.pdf --csv out.csv
+# Inbox only: test mailbox access, list/download what would be processed (read-only)
+.venv/bin/intakeflow inbox -s inbox.yaml --download ./pulled
+```
+
 Onboard a new client from their own samples and ERP import template:
 
 ```bash
 .venv/bin/intakeflow discover -s ./acme_samples -t ./acme_import_template.csv -r ./acme_exports -o ./acme/config.yaml
+```
+
+Measure accuracy on the labeled 8-document PO set (scans, faxes, handwriting, multi-page,
+non-PO attachments). `--provider claude_code` uses a signed-in Claude Code CLI instead of an
+API key, for development only:
+
+```bash
+.venv/bin/intakeflow eval -c src/intakeflow/templates/purchase_order/config.yaml --cases eval/cases.yaml --provider claude_code
 ```
 
 Run the tests:
@@ -81,9 +98,12 @@ src/intakeflow/
   cli.py             command line
 docs/
   ERP_PRIMER.md      what ERP is, what it covers, how data gets back into one
+  MARKET_AND_ERP_INTEGRATION.md  competitors, and how order data is matched/entered (NetSuite)
+  CONNECTIONS.md     the connections into a client's environment, compared with competitors
   ARCHITECTURE.md    agent pipeline and design decisions
   CONFIGURATION.md   the customisation guide
   DEPLOYMENT.md      hosting options, client requirements, pilot plan
+eval/                labeled 8-document PO set (make_po_set.py, cases.yaml) for `intakeflow eval`
 tests/               end-to-end and unit tests (scripted model, no API calls)
 ```
 

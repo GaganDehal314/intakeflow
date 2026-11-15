@@ -37,9 +37,21 @@ def guess_type(filename: str, declared: str = "") -> str:
     return declared or "application/octet-stream"
 
 
+MIN_IMAGE_SIDE_PX = 600  # logos, signature images and icons are smaller than any scanned page
+
+
 def is_supported(att: Attachment) -> bool:
+    """PDFs, and images that could plausibly be a scanned page (not logos or broken inline images)."""
     t = guess_type(att.filename, att.content_type)
-    return t in PDF_TYPES or t in IMAGE_TYPES
+    if t in PDF_TYPES:
+        return True
+    if t not in IMAGE_TYPES:
+        return False
+    try:
+        with Image.open(io.BytesIO(att.data)) as img:
+            return max(img.size) >= MIN_IMAGE_SIDE_PX
+    except Exception:
+        return False
 
 
 def to_pdf(att: Attachment) -> bytes:
@@ -108,9 +120,18 @@ def render_page_png(pdf: bytes, index: int, dpi: int = 100, rotation: int = 0, m
     return out.getvalue()
 
 
+KEEP_ROLES = {"order_content", "unknown"}
+
+
+def kept_pages(pages: list[PageInfo]) -> list[PageInfo]:
+    """Pages clean_pdf keeps, in order (all pages if none qualify)."""
+    kept = [p for p in pages if p.role in KEEP_ROLES]
+    return kept or list(pages)
+
+
 def clean_pdf(pdf: bytes, pages: list[PageInfo], keep_roles: set[str] | None = None) -> bytes:
     """Subset to relevant pages and rotate each upright."""
-    keep_roles = keep_roles or {"order_content", "unknown"}
+    keep_roles = keep_roles or KEEP_ROLES
     reader = _reader(pdf)
     writer = PdfWriter()
     kept = 0

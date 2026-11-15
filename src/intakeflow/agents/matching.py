@@ -162,6 +162,7 @@ class MatchingAgent:
         where = m.name if i is None else f"lines[{i}].{m.name}"
         detail = {
             "status": r.status,
+            "strategy": r.chosen.strategy if r.chosen else None,
             "method": r.method,
             "reason": r.reason,
             "candidates": [{"score": c.score, "strategy": c.strategy, "record": self._trim(c.row)} for c in r.candidates[:5]],

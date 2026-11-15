@@ -77,9 +77,50 @@ class ValidationAgent:
 
     # ------------------------------------------------------------------ built-ins
 
+    def confirmed_by_erp(self, doc: ExtractedDocument) -> set[str]:
+        """Field paths whose value matched an ERP record deterministically (not via AI tie-break)."""
+        out: set[str] = set()
+        strategies = {(m.name, s.name): s for m in self.ctx.cfg.reference.matchers for s in m.strategies}
+        for where, d in doc.match_details.items():
+            if d.get("status") != "matched" or d.get("method") != "deterministic" or not d.get("strategy"):
+                continue
+            prefix, _, name = where.rpartition(".")
+            s = strategies.get((name, d["strategy"]))
+            if not s:
+                continue
+            for k in s.keys:
+                if k.field.startswith("line.") and prefix:
+                    out.add(f"{prefix}.{k.field[5:]}")
+                elif k.field.startswith("header."):
+                    out.add(".".join(k.field.split(".")[:2]))
+        return out
+
+    def important_fields(self, dt: DocumentType) -> set[str]:
+        """Fields whose value reaches the ERP or drives a decision: exported columns,
+        matcher keys and scopes, enrichment lookups and rules. Low confidence elsewhere is
+        informational only, which keeps reviewers from drowning in flags."""
+        paths: list[str] = []
+        out = self.ctx.cfg.outputs.get(dt.name)
+        if out:
+            paths += [c.source for c in out.columns if c.source]
+        for m in self.ctx.cfg.reference.matchers:
+            for s in m.strategies:
+                paths += [k.field for k in s.keys] + list(s.scope.values())
+            for e in m.enrich:
+                paths += list(e.where.values())
+        for r in self.ctx.cfg.rules:
+            paths += [p for p in (r.field, r.other_field, r.a, r.b, r.result, r.reference, r.scope_field) if p]
+            paths += list(r.fields)
+            if r.expression:
+                paths += [f"header.{n}" for n in re.findall(r"header\.get\('([a-z0-9_]+)'", r.expression)]
+                paths += [f"line.{n}" for n in re.findall(r"line\.get\('([a-z0-9_]+)'", r.expression)]
+        return {".".join(p.split(".")[:2]) for p in paths if p.split(".")[0] in ("header", "line")}
+
     def _builtin(self, dt: DocumentType, doc: ExtractedDocument) -> list[Flag]:
         out: list[Flag] = []
         min_conf = self.ctx.cfg.review.min_field_confidence
+        important = self.important_fields(dt)
+        confirmed = self.confirmed_by_erp(doc)
 
         def check(fields, values, prefix):
             for f in fields:
@@ -94,8 +135,13 @@ class ValidationAgent:
                     out.append(Flag(code="invalid_date", severity="warning", field=path, agent=self.name,
                                     message=f"'{fv.value}' is not a valid date"))
                 if fv.confidence < min_conf:
-                    out.append(Flag(code="low_confidence", severity="warning", field=path, agent=self.name,
-                                    message=f"Low confidence ({fv.confidence:.0%}) reading '{fv.value}'",
+                    level = "header" if prefix == "header" else "line"
+                    sev = "warning" if f.required or f"{level}.{f.name}" in important else "info"
+                    note = ""
+                    if path in confirmed:  # an exact ERP match on this value settles the doubt
+                        sev, note = "info", " (confirmed by exact ERP match)"
+                    out.append(Flag(code="low_confidence", severity=sev, field=path, agent=self.name,
+                                    message=f"Low confidence ({fv.confidence:.0%}) reading '{fv.value}'{note}",
                                     details={"evidence": fv.evidence, "page": fv.page}))
 
         check(dt.header_fields, doc.header, "header")

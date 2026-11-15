@@ -52,7 +52,11 @@ RULES
 - Ignore boilerplate terms and conditions.
 - Report anything a human should double-check in `ambiguities` (conflicting values,
   illegible text, changed quantities, cross-outs, "see attached", price discrepancies
-  printed on the document, multiple ship-to addresses, etc.).
+  printed on the document, multiple ship-to addresses, etc.). Set impact to
+  "affects_order" only when getting it wrong could put a wrong customer, address, item,
+  quantity, unit, price, date or shipping instruction on the order; everything else
+  (observations, assumptions about optional fields, contact details) is "minor".
+  Do not repeat what low confidence scores already say.
 {extra}"""
 
 
@@ -105,7 +109,8 @@ def build_schema(dt: DocumentType) -> dict[str, Any]:
         }
     props["ambiguities"] = {
         "type": "array",
-        "items": strict_object({"field": {"type": "string"}, "issue": {"type": "string"}}),
+        "items": strict_object({"field": {"type": "string"}, "issue": {"type": "string"},
+                                "impact": {"type": "string", "enum": ["affects_order", "minor"]}}),
     }
     props["document_notes"] = {"type": "string"}
     return strict_object(props)
@@ -135,9 +140,20 @@ class ExtractionAgent:
         self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo]
     ) -> tuple[ExtractedDocument, list[Flag]]:
         system, schema = self._prompt(dt)
+        from .. import pdf as pdfu
+
         page_notes = ""
         if any(p.handwritten for p in pages):
             page_notes += "\nNote: parts of this document are handwritten."
+        kept = pdfu.kept_pages(pages)
+        removed = [p for p in pages if p not in kept]
+        if removed:
+            # Tell the model why page counts printed on the document won't match what it sees.
+            page_notes += (
+                f"\nNote: the original file had {len(pages)} pages; only the {len(kept)} relevant ones are attached. "
+                "Removed before extraction: " + ", ".join(f"page {p.index + 1} ({p.role.replace('_', ' ')})" for p in removed)
+                + ". Do not report the removed pages as missing. Page numbers in your answer refer to the attached pages in order."
+            )
         content = [
             text_block(
                 "Covering email (may contain the PO number, ship date or other instructions):\n"
@@ -155,8 +171,14 @@ class ExtractionAgent:
         for item in out.get("line_items", []) or []:
             doc.lines.append({f.name: FieldValue(**(item.get(f.name) or {})) for f in dt.line_item_fields})
         doc.line_resolved = [{} for _ in doc.lines]
+        # Map page numbers from the cleaned PDF back to the original file, so reviewers land on the right page.
+        orig = [p.index + 1 for p in kept]
+        for fv in [*doc.header.values(), *(v for ln in doc.lines for v in ln.values())]:
+            if fv.page and 1 <= fv.page <= len(orig):
+                fv.page = orig[fv.page - 1]
         flags = [
-            Flag(code="extractor_note", severity="warning", message=a["issue"], field=a["field"], agent=self.name)
+            Flag(code="extractor_note", severity="warning" if a.get("impact", "affects_order") == "affects_order" else "info",
+                 message=a["issue"], field=a["field"], agent=self.name)
             for a in out.get("ambiguities", []) or []
         ]
         return doc, flags

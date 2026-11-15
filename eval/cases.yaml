@@ -1,0 +1,146 @@
+# Expected results for the PO evaluation set (eval/docs/, built by eval/make_po_set.py),
+# scored against the purchase_order template's sample ERP data.
+#
+#   intakeflow eval -c src/intakeflow/templates/purchase_order/config.yaml --cases eval/cases.yaml
+#
+# Paths: header.*, resolved.*; per line: field names and resolved.*.
+# A null expectation means "should be empty". `status` may be a list of acceptable values.
+# For a client pilot, write the same file from their samples + the ERP orders they became.
+
+cases:
+  - id: A-clean-system-pdf
+    file: docs/po_midwest_clean.pdf
+    sender: "Dana Ruiz <dana@midwestindustrial.com>"
+    subject: "PO 4500-7781"
+    body: "Please see attached PO. Thanks, Dana"
+    expect:
+      status: needs_review
+      fields:
+        header.po_number: "4500-7781"
+        header.po_date: "2026-11-10"
+        header.requested_ship_date: "2026-12-01"
+        header.freight_terms: third_party
+        header.carrier_account_number: "8X4V22"
+        resolved.customer_id: C10045
+        resolved.ship_to_id: ST02
+      lines:
+        - {resolved.item_number: HX-1420-ZP, quantity: 500, resolved.uom_code: EA, unit_price: 0.38}
+        - {resolved.item_number: NT-1420-SS, quantity: 2, resolved.uom_code: BX, unit_price: 16.50}
+        - {resolved.item_number: GL-NIT-L, quantity: 10, resolved.uom_code: BX, unit_price: 12.95}
+        - {resolved.item_number: null, quantity: 12, unit_price: 3.10}
+      flags_include: [price_mismatch, item_not_found]
+
+  - id: B-fax-cover-sheet-upside-down
+    file: docs/po_greatlakes_fax.pdf
+    sender: "Fax Server <fax@glfab.com>"
+    subject: "Fax from 4195550101 (2 pages)"
+    body: ""
+    expect:
+      status: exported
+      fields:
+        header.po_number: GL-20931
+        header.po_date: "2026-11-09"
+        header.freight_terms: prepaid_and_add
+        resolved.customer_id: C10078
+        resolved.ship_to_id: ST02
+      lines:
+        - {resolved.item_number: HX-1420-ZP, quantity: 3, resolved.uom_code: BX, unit_price: 34.00}
+      flags_exclude: [price_mismatch, customer_not_found, ship_to_not_found, item_not_found]
+
+  - id: C-fax-tiff
+    file: docs/po_summit_fax.tiff
+    sender: "fax@summithw.com"
+    subject: "Incoming fax"
+    body: ""
+    expect:
+      status: exported
+      fields:
+        header.po_number: S-55102
+        header.carrier_account_number: "8X4V22"
+        resolved.customer_id: C10112
+        resolved.ship_to_id: ST01
+      lines:
+        - {resolved.item_number: TP-DUCT-48, quantity: 2, resolved.uom_code: CS, unit_price: 159.00}
+
+  - id: D-multipage-other-layout
+    file: docs/po_bayou_multipage.pdf
+    sender: "Renee Thibodeaux <purchasing@bayoupack.com>"
+    subject: "PO BPC-PO-118274"
+    body: "Attached PO, please confirm. -Renee"
+    expect:
+      status: needs_review
+      fields:
+        header.po_number: BPC-PO-118274
+        header.po_date: "2026-11-12"
+        header.freight_terms: collect
+        header.carrier_account_number: "7731-0042-9"
+        resolved.customer_id: C10140
+        resolved.ship_to_id: ST01
+      lines:
+        - {resolved.item_number: HX-1420-ZP, quantity: 1000, resolved.uom_code: EA, unit_price: 0.42}
+        - {resolved.item_number: HX-3816-ZP, quantity: 500, resolved.uom_code: EA, unit_price: 0.88}
+        - {resolved.item_number: NT-1420-SS, quantity: 20, resolved.uom_code: BX, unit_price: 16.50}
+        - {resolved.item_number: WS-0250-FL, quantity: 2000, resolved.uom_code: EA, unit_price: 0.05}
+        - {resolved.item_number: GL-NIT-L, quantity: 5, resolved.uom_code: CS, unit_price: 119.00}
+        - {resolved.item_number: TP-DUCT-48, quantity: 24, resolved.uom_code: RL, unit_price: 7.25}
+        - {resolved.item_number: TP-DUCT-48, quantity: 2, resolved.uom_code: CS, unit_price: 159.00}
+        - {resolved.item_number: HX-1420-ZP, quantity: 10, resolved.uom_code: BX, unit_price: 38.00}
+        - {resolved.item_number: GL-NIT-L, quantity: 12, resolved.uom_code: BX, unit_price: 13.95}
+      flags_include: [price_mismatch]
+      flags_exclude: [third_party_needs_account, item_not_found]
+
+  - id: E-handwritten-form
+    file: docs/po_summit_handwritten.pdf
+    sender: "Jake <jake@summithw.com>"
+    subject: "order"
+    body: "see attached"
+    expect:
+      status: [exported, needs_review]
+      fields:
+        header.po_number: S-55180
+        header.po_date: "2026-11-13"
+        header.requested_ship_date: "2026-12-10"
+        resolved.customer_id: C10112
+        resolved.ship_to_id: ST01
+      lines:
+        - {resolved.item_number: HX-3816-ZP, quantity: 300, resolved.uom_code: EA, unit_price: 0.88}
+        - {resolved.item_number: NT-1420-SS, quantity: 5, resolved.uom_code: BX, unit_price: 16.50}
+      flags_exclude: [item_not_found, price_mismatch]
+
+  - id: F-po-number-only-in-email
+    file: docs/po_greatlakes_nopo.pdf
+    sender: "Marta Kowalski <marta@glfab.com>"
+    subject: "Order - please ship"
+    body: "Hi, please process the attached. Our PO# GL-21007. Need it by 12/05. Thanks, Marta"
+    expect:
+      status: exported
+      fields:
+        header.po_number: GL-21007
+        resolved.customer_id: C10078
+        resolved.ship_to_id: ST01
+      lines:
+        - {resolved.item_number: WS-0250-FL, quantity: 5000, resolved.uom_code: EA, unit_price: 0.05}
+      flags_exclude: [missing_po_number]
+
+  - id: G-invoice-is-not-a-po
+    file: docs/invoice_not_a_po.pdf
+    sender: "ar@alliedsteel.com"
+    subject: "Invoice 88231"
+    body: "Please find invoice attached."
+    expect:
+      status: ignored
+
+  - id: H-new-customer-sideways-scan
+    file: docs/po_pnw_rotated.pdf
+    sender: "Sam Okafor <sam@pnwlumber.com>"
+    subject: "New order PNW-30017"
+    body: "First order with you - account setup in progress."
+    expect:
+      status: needs_review
+      fields:
+        header.po_number: PNW-30017
+        resolved.customer_id: null
+      lines:
+        - {resolved.item_number: HX-3816-ZP, quantity: 250, resolved.uom_code: EA}
+        - {resolved.item_number: TP-DUCT-48, quantity: 48, resolved.uom_code: RL}
+      flags_include: [customer_not_found]
