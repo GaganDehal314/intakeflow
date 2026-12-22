@@ -191,7 +191,7 @@ def extract(
     csv_out: Path | None = typer.Option(None, "--csv", help="Also write raw values as CSV (one row per line item)"),
 ) -> None:
     """Extraction only (no ERP matching or export): documents in, structured JSON out."""
-    from .standalone import extract_file, load_fields, write_extraction_csv
+    from .standalone import extract_documents, load_fields, write_extraction_csv
 
     _setup_logging(False)
     logging.getLogger().setLevel(logging.WARNING)
@@ -203,10 +203,10 @@ def extract(
     llm = build_llm(agents, Path("."))
     results = []
     for f in files:
-        r = extract_file(f, types, agents, llm=llm, doc_type=doc_type, sender=sender, subject=subject, body=body)
-        results.append(r)
-        typer.echo(f"{f.name}: {r.get('document_type') or 'not a configured document type'}"
-                   f"  ({len(r.get('lines', []))} lines, {len(r.get('ambiguities', []))} notes)", err=True)
+        for r in extract_documents(f, types, agents, llm=llm, doc_type=doc_type, sender=sender, subject=subject, body=body):
+            results.append(r)
+            typer.echo(f"{f.name}: {r.get('document_type') or 'not a configured document type'}"
+                       f"  ({len(r.get('lines', []))} lines, {len(r.get('ambiguities', []))} notes)", err=True)
     text = json.dumps(results if len(results) > 1 else results[0], indent=2, default=str)
     if out:
         out.write_text(text)

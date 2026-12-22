@@ -93,7 +93,8 @@ class Handler:
                                      "confidence": 0.95, "reason": "PO"} for i in range(n)], "email_summary": ""}
         if task == "triage":
             n = sum(1 for b in content if b["type"] == "image")
-            pages = [{"page": i + 1, "role": "order_content", "rotation_cw": 180, "handwritten": False, "legible": True}
+            pages = [{"page": i + 1, "role": "order_content", "rotation_cw": 180, "handwritten": False, "legible": True,
+                      "document_type": "purchase_order", "starts_document": False}
                      for i in range(n)]
             if n > 1:
                 pages[0].update(role="cover_sheet", rotation_cw=0)

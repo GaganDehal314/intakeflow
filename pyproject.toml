@@ -1,11 +1,14 @@
 [project]
 name = "intakeflow"
-version = "0.1.0"
+version = "1.0.0"
 description = "Multi-agent AI pipeline that turns emailed PDF business documents (purchase orders, invoices, ...) into validated, ERP-ready import files."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }
 dependencies = [
+  "sqlalchemy>=2.0",
+  "openpyxl>=3.1",
+  "pyjwt[crypto]>=2.8",
   "anthropic>=2.8.0",
   "pydantic>=2.7",
   "pyyaml>=6.0",
@@ -24,9 +27,8 @@ dependencies = [
 [project.optional-dependencies]
 m365 = ["msal>=1.28"]
 sftp = ["paramiko>=3.4"]
-sql = ["sqlalchemy>=2.0"]
-excel = ["openpyxl>=3.1"]
-all = ["msal>=1.28", "paramiko>=3.4", "sqlalchemy>=2.0", "openpyxl>=3.1"]
+postgres = ["psycopg[binary]>=3.1"]
+all = ["msal>=1.28", "paramiko>=3.4", "psycopg[binary]>=3.1"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]

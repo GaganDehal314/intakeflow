@@ -72,7 +72,7 @@ def test_fax_with_cover_sheet_and_upside_down_scan(pipeline, handler, samples, t
     handler.extracts.append(copy.deepcopy(GREATLAKES_EXTRACT))
     [job] = pipeline.process_file(samples / "po_greatlakes_fax.pdf", sender="purchasing@glfab.com")
 
-    assert [t for t, _ in handler.seen][:3] == ["classify", "triage", "extract"]
+    assert [t for t, _ in handler.seen][:2] == ["triage", "extract"]  # triage also settles the type
     assert [p.role for p in job.pages] == ["cover_sheet", "order_content"]
     assert job.pages[1].rotation == 180
     # extraction received only the PO page, rotated upright

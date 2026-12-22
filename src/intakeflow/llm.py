@@ -13,10 +13,13 @@ rest of the pipeline never parses free text. Three backends:
 from __future__ import annotations
 
 import base64
+import contextvars
 import hashlib
 import json
 import logging
-from dataclasses import dataclass, field
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
@@ -26,7 +29,9 @@ log = logging.getLogger(__name__)
 
 
 class LLMError(RuntimeError):
-    pass
+    def __init__(self, message: str, retryable: bool = False):
+        super().__init__(message)
+        self.retryable = retryable  # a temporary problem: the document is tried again automatically
 
 
 # ----------------------------------------------------------------- content
@@ -70,31 +75,71 @@ def nullable(schema: dict) -> dict:
 # ----------------------------------------------------------------- usage
 
 
-@dataclass
 class Usage:
-    calls: int = 0
-    input_tokens: int = 0
-    output_tokens: int = 0
-    cache_read_tokens: int = 0
-    by_task: dict[str, int] = field(default_factory=dict)
+    """Token counts, per model. Thread-safe: documents are processed in parallel."""
 
-    def add(self, task: str, u: Any) -> None:
-        self.calls += 1
-        if u is None:
-            return
-        g = (lambda k: u.get(k, 0) or 0) if isinstance(u, dict) else (lambda k: getattr(u, k, 0) or 0)
-        self.input_tokens += g("input_tokens") + g("cache_creation_input_tokens")
-        self.output_tokens += g("output_tokens")
-        self.cache_read_tokens += g("cache_read_input_tokens")
-        self.by_task[task] = self.by_task.get(task, 0) + g("output_tokens")
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.calls = 0
+        self.by_model: dict[str, list[int]] = {}  # [input, output, cache read, cache write]
 
-    def as_dict(self) -> dict:
-        return {
-            "calls": self.calls,
-            "input_tokens": self.input_tokens,
-            "output_tokens": self.output_tokens,
-            "cache_read_tokens": self.cache_read_tokens,
-        }
+    def add(self, task: str, u: Any, model: str = "") -> None:
+        g = (lambda k: (u.get(k, 0) if isinstance(u, dict) else getattr(u, k, 0)) or 0) if u is not None else (lambda k: 0)
+        counts = [g("input_tokens"), g("output_tokens"), g("cache_read_input_tokens"), g("cache_creation_input_tokens")]
+        for target in {id(x): x for x in (self, _current.get()) if x is not None}.values():
+            with target._lock:
+                target.calls += 1
+                row = target.by_model.setdefault(model, [0, 0, 0, 0])
+                for i, n in enumerate(counts):
+                    row[i] += n
+
+    def _sum(self, i: int) -> int:
+        return sum(r[i] for r in self.by_model.values())
+
+    @property
+    def input_tokens(self) -> int:
+        return self._sum(0) + self._sum(3)
+
+    @property
+    def output_tokens(self) -> int:
+        return self._sum(1)
+
+    @property
+    def cache_read_tokens(self) -> int:
+        return self._sum(2)
+
+    def cost(self, pricing: dict[str, list[float]]) -> float | None:
+        """USD at the configured prices; None when a model has no price."""
+        total = 0.0
+        for model, counts in self.by_model.items():
+            if not any(counts):
+                continue
+            price = pricing.get(model.removeprefix("anthropic."))
+            if price is None:
+                return None
+            total += sum(n * p for n, p in zip(counts, price)) / 1e6
+        return round(total, 6)
+
+    def as_dict(self, pricing: dict[str, list[float]] | None = None) -> dict:
+        d = {"calls": self.calls, "input_tokens": self.input_tokens, "output_tokens": self.output_tokens,
+             "cache_read_tokens": self.cache_read_tokens}
+        if pricing is not None:
+            d["cost_usd"] = self.cost(pricing)
+        return d
+
+
+_current: contextvars.ContextVar[Usage | None] = contextvars.ContextVar("intakeflow_usage", default=None)
+
+
+@contextmanager
+def track_usage() -> Iterator[Usage]:
+    """Collect the usage of every model call made inside the block (in this thread)."""
+    u = Usage()
+    token = _current.set(u)
+    try:
+        yield u
+    finally:
+        _current.reset(token)
 
 
 class LLM(Protocol):
@@ -159,13 +204,13 @@ class AnthropicLLM:
                 with self.client.messages.stream(**params) as stream:
                     msg = stream.get_final_message()
         except anthropic.RateLimitError as e:
-            raise LLMError(f"{task}: rate limited after retries ({e.message})") from e
+            raise LLMError(f"{task}: rate limited after retries ({e.message})", retryable=True) from e
         except anthropic.BadRequestError as e:
             raise LLMError(f"{task}: request rejected ({e.message})") from e
         except anthropic.APIStatusError as e:
-            raise LLMError(f"{task}: API error {e.status_code} ({e.message})") from e
+            raise LLMError(f"{task}: API error {e.status_code} ({e.message})", retryable=e.status_code >= 500) from e
         except anthropic.APIConnectionError as e:
-            raise LLMError(f"{task}: cannot reach the model API ({e})") from e
+            raise LLMError(f"{task}: cannot reach the model API ({e})", retryable=True) from e
         except TypeError as e:
             if "authentication" in str(e):
                 raise LLMError(
@@ -174,9 +219,11 @@ class AnthropicLLM:
                 ) from e
             raise
 
-        self.usage.add(task, getattr(msg, "usage", None))
+        self.usage.add(task, getattr(msg, "usage", None), agent.model)
         if msg.stop_reason == "refusal":
             raise LLMError(f"{task}: model declined the request")
+        if msg.stop_reason == "schema_enforcement_failed":
+            raise LLMError(f"{task}: the answer did not match the expected structure", retryable=True)
         if msg.stop_reason == "max_tokens":
             raise LLMError(f"{task}: output hit max_tokens ({agent.max_tokens}); raise it in agents config")
         text = next((b.text for b in msg.content if b.type == "text"), None)
@@ -230,7 +277,7 @@ class ClaudeCodeLLM:
         try:
             proc = subprocess.run(cmd, input=line, capture_output=True, text=True, timeout=self.timeout, env=env)
         except subprocess.TimeoutExpired as e:
-            raise LLMError(f"{task}: claude CLI timed out after {self.timeout}s") from e
+            raise LLMError(f"{task}: claude CLI timed out after {self.timeout}s", retryable=True) from e
         except FileNotFoundError as e:
             raise LLMError(f"{task}: claude CLI not found; install Claude Code or use provider: anthropic") from e
         result = None
@@ -243,7 +290,7 @@ class ClaudeCodeLLM:
                 result = ev
         if result is None:
             raise LLMError(f"{task}: claude CLI returned no result (exit {proc.returncode}): {proc.stderr.strip()[-400:]}")
-        self.usage.add(task, result.get("usage"))
+        self.usage.add(task, result.get("usage"), agent.model)
         if result.get("is_error") or result.get("structured_output") is None:
             raise LLMError(f"{task}: claude CLI error: {str(result.get('result') or result.get('subtype'))[:400]}")
         data = result["structured_output"]
@@ -266,7 +313,7 @@ class ReplayLLM:
         path = self.record_dir / f"{task}-{key}.json"
         if not path.exists():
             raise LLMError(f"{task}: no recorded response {path.name}")
-        self.usage.add(task, None)
+        self.usage.add(task, None, agent.model)
         return json.loads(path.read_text())
 
 
@@ -278,7 +325,7 @@ class FakeLLM:
 
     def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
         self.calls.append(task)
-        self.usage.add(task, None)
+        self.usage.add(task, None, agent.model)
         return self.handler(task, system, content, schema)
 
 

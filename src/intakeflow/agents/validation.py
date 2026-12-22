@@ -16,6 +16,8 @@ from typing import Any
 
 from ..config import DocumentType, Rule
 from ..models import ExtractedDocument, Flag, get_path, is_empty
+from ..safe_eval import safe_eval
+from ..reference import norm_code
 from .base import AgentContext
 
 
@@ -44,11 +46,6 @@ def _close(a: float, b: float, tol_pct: float) -> bool:
     return abs(a - b) <= max(abs(b) * tol_pct / 100.0, 0.005)
 
 
-_SAFE_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "round": round,
-                  "float": float, "int": int, "str": str, "bool": bool, "any": any, "all": all,
-                  "isinstance": isinstance, "list": list, "dict": dict, "set": set, "tuple": tuple}
-
-
 class _Fmt(defaultdict):
     def __missing__(self, key: str) -> str:
         return "{" + key + "}"
@@ -60,11 +57,13 @@ class ValidationAgent:
     def __init__(self, ctx: AgentContext):
         self.ctx = ctx
 
-    def run(self, dt: DocumentType, doc: ExtractedDocument, meta: dict[str, Any]) -> list[Flag]:
+    def run(self, dt: DocumentType, doc: ExtractedDocument, meta: dict[str, Any],
+            packet: dict[str, list[dict[str, Any]]] | None = None) -> list[Flag]:
         flags: list[Flag] = []
         flags += self._builtin(dt, doc)
         ctx = doc.to_plain()
         ctx["meta"] = meta
+        ctx["packet"] = packet or {}  # the other documents that arrived with this one, by type
         for rule in self.ctx.cfg.rules:
             if rule.document_types and dt.name not in rule.document_types:
                 continue
@@ -82,7 +81,7 @@ class ValidationAgent:
         out: set[str] = set()
         strategies = {(m.name, s.name): s for m in self.ctx.cfg.reference.matchers for s in m.strategies}
         for where, d in doc.match_details.items():
-            if d.get("status") != "matched" or d.get("method") != "deterministic" or not d.get("strategy"):
+            if d.get("status") != "matched" or d.get("method") == "llm" or not d.get("strategy"):
                 continue
             prefix, _, name = where.rpartition(".")
             s = strategies.get((name, d["strategy"]))
@@ -213,14 +212,53 @@ class ValidationAgent:
         if r.type == "duplicate":
             v = get(r.field)
             scope_v = get(r.scope_field) if r.scope_field else None
-            if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v):
+            if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v,
+                                                                 ctx.get("meta", {}).get("job_id", "")):
                 return flag(r.field, f"{r.field} '{v}' was already processed (possible duplicate)", value=v)
             return []
+        if r.type == "packet_compare":
+            return self._packet_compare(r, ctx, flag)
         if r.type == "expression":
             env = {"header": ctx["header"], "lines": ctx["lines"], "resolved": ctx["resolved"], "line": line, "meta": ctx.get("meta", {})}
             try:
-                ok = bool(eval(r.expression or "True", {"__builtins__": _SAFE_BUILTINS}, env))  # noqa: S307 - operator-authored config
+                ok = bool(safe_eval(r.expression or "True", env))
             except Exception as e:  # missing values etc. -> don't fail the document, report the rule
                 return [Flag(code=r.id, severity="info", message=f"rule could not be evaluated: {e}", agent=self.name)]
-            return [] if ok else flag(None, f"Rule {r.id} failed")
+            return [] if ok else flag(r.field, f"Rule {r.id} failed")
         return []
+
+    @staticmethod
+    def _packet_compare(r: Rule, ctx: dict, flag: Any) -> list[Flag]:
+        def read(doc: dict, path: str | None) -> Any:
+            if path and path.startswith("line."):
+                vals = [_num(get_path(doc, path, ln)) for ln in doc["lines"]]
+                return round(sum(v for v in vals if v is not None), 6) if vals and None not in vals else None
+            return get_path(doc, path or "")
+
+        label = (r.other_document or "").replace("_", " ")
+        others = ctx["packet"].get(r.other_document or "", [])
+        if not others:
+            if r.if_absent == "ignore":
+                return []
+            out = flag(None, f"No {label} arrived with this document")
+            for f in out:
+                f.severity = r.if_absent  # type: ignore[assignment]
+                f.message = f"No {label} arrived with this document"
+            return out
+        mine = read(ctx, r.field)
+        theirs = [v for v in (read(o, r.other_field or r.field) for o in others) if not is_empty(v)]
+        if is_empty(mine) or not theirs:
+            return []
+        nums = [_num(v) for v in theirs]
+        a = _num(mine)
+        if r.aggregate == "sum" and None not in nums:
+            theirs, nums = [sum(nums)], [sum(nums)]  # type: ignore[arg-type]
+        numeric = a is not None and None not in nums and not isinstance(mine, str)
+        ok = any(_close(a, n, r.tolerance_pct) for n in nums) if numeric else any(  # type: ignore[arg-type]
+            norm_code(mine) == norm_code(v) for v in theirs)
+        if ok:
+            return []
+        shown = ", ".join(f"{v:g}" if isinstance(v, float) else str(v) for v in theirs)
+        me = f"{mine:g}" if isinstance(mine, float) else mine
+        return flag(r.field, f"{(r.field or '').split('.')[-1].replace('_', ' ')} is {me} here but {shown} on the {label}",
+                    value=mine, other=shown)

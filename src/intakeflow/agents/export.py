@@ -6,6 +6,10 @@ Layouts:
 - header_detail: an H record followed by L records (record type in column 1).
 - header_only:   one row per document (e.g. invoice headers, AP vouchers).
 
+The file can be CSV, Excel or JSON. Destinations are folders, SFTP and webhooks
+(which receive the file) or an ERP API (which receives a record built from the
+destination's `body` template and answers with the new record's number).
+
 Files are written atomically (temp name then rename) so an ERP folder watcher
 never picks up a half-written file. A `.flags.json` sidecar carries the review
 flags for audit or for ERPs that can attach notes on import.
@@ -13,6 +17,7 @@ flags for audit or for ERPs that can attach notes on import.
 
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import json
@@ -24,7 +29,8 @@ from pathlib import Path
 from typing import Any
 
 from ..config import Destination, OutputColumn, OutputConfig
-from ..models import Job, get_path, is_empty
+from ..erp import DeliveryError, render_body
+from ..models import Delivery, Job, get_path, is_empty, utcnow
 from .base import AgentContext
 
 
@@ -131,8 +137,15 @@ class ExportAgent:
                 rows.append([out.line_record_type] + render(l_cols, ln))
         return rows
 
-    def render_csv(self, job: Job, out: OutputConfig) -> str:
+    def table(self, job: Job, out: OutputConfig) -> tuple[list[str] | None, list[list[str]]]:
         rows = self.ctx.transform("before_export", self.rows(job, out), job, self.ctx.cfg)
+        if out.escape_formulas:
+            rows = [[_escape_formula(v) for v in r] for r in rows]
+        head = [c.name for c in out.columns] if out.include_header_row and out.layout != "header_detail" else None
+        return head, rows
+
+    def render_csv(self, job: Job, out: OutputConfig) -> str:
+        head, rows = self.table(job, out)
         buf = io.StringIO()
         w = csv.writer(
             buf,
@@ -140,72 +153,181 @@ class ExportAgent:
             lineterminator="\r\n" if out.line_terminator == "crlf" else "\n",
             quoting=csv.QUOTE_ALL if out.quote_all else csv.QUOTE_MINIMAL,
         )
-        if out.include_header_row and out.layout != "header_detail":
-            w.writerow([c.name for c in out.columns])
+        if head:
+            w.writerow(head)
         w.writerows(rows)
         return buf.getvalue()
+
+    def render_json(self, job: Job, out: OutputConfig) -> str:
+        if out.columns:
+            names = [c.name for c in out.columns]
+            data: Any = [dict(zip(names, r)) for r in self.table(job, out.model_copy(update={"layout": "line_per_row"}))[1]]
+        else:
+            c = self.context(job)
+            data = {"job_id": job.id, "document_type": job.document_type, "header": c["header"], "lines": c["lines"],
+                    "resolved": c["resolved"], "source": {"file": job.attachment_name, "sender": job.sender, "subject": job.subject}}
+        return json.dumps(data, indent=2, default=str, ensure_ascii=False)
+
+    def render_xlsx(self, job: Job, out: OutputConfig) -> bytes:
+        import openpyxl
+
+        head, rows = self.table(job, out)
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = (job.document_type or "document")[:31]
+        for r in ([head] if head else []) + rows:
+            ws.append([None] * len(r))
+            for cell, v in zip(ws[ws.max_row], r):
+                v = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)
+                if re.fullmatch(r"-?(0|[1-9]\d{0,14})(\.\d+)?", v):
+                    cell.value = float(v) if "." in v else int(v)
+                else:
+                    cell.value = v
+                    cell.data_type = "s"  # text stays text: never a formula
+        if head:
+            ws.freeze_panes = "A2"
+            for cell in ws[1]:
+                cell.font = openpyxl.styles.Font(bold=True)
+        buf = io.BytesIO()
+        wb.save(buf)
+        return buf.getvalue()
+
+    def render(self, job: Job) -> tuple[bytes, str]:
+        """The finished file and its media type."""
+        out = self.ctx.cfg.outputs[job.document_type or ""]
+        if out.format == "xlsx":
+            return self.render_xlsx(job, out), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        if out.format == "json":
+            return self.render_json(job, out).encode(), "application/json"
+        return self.render_csv(job, out).encode(out.encoding, errors="replace"), "text/csv"
 
     def filename(self, job: Job, out: OutputConfig) -> str:
         name = _PathFormatter(self.context(job)).format(out.filename)
         stem, ext = os.path.splitext(name)
-        return _safe_filename(stem) + (ext or ".csv")
+        if out.format != "csv":  # the template's .csv default should not mislabel other formats
+            ext = f".{out.format}"
+        return _safe_filename(stem)[:180] + (ext or ".csv")
 
-    def run(self, job: Job) -> list[str]:
+    def label(self, d: Destination) -> str:
+        if d.name:
+            return d.name
+        if d.type in ("netsuite", "quickbooks"):
+            return f"{'NetSuite' if d.type == 'netsuite' else 'QuickBooks'} {d.record_type}"
+        return {"folder": "Import folder", "sftp": f"SFTP {d.host}", "webhook": "Webhook", "rest": d.connection or "API"}[d.type]
+
+    def run(self, job: Job) -> list[Delivery]:
+        """Send the document everywhere it has not been delivered yet."""
         out = self.ctx.cfg.outputs[job.document_type or ""]
-        text = self.render_csv(job, out)
-        fname = self.filename(job, out)
-        flags_json = json.dumps(
-            {"job_id": job.id, "status": job.status, "source_file": job.attachment_name,
-             "flags": [f.model_dump() for f in job.flags]},
-            indent=2, default=str,
-        )
-        written = []
-        for d in out.destinations:
-            written.append(self._deliver(d, out, fname, text, flags_json, job))
-        return written
+        before = job.deliveries if len(job.deliveries) == len(out.destinations) else []
+        result: list[Delivery] = []
+        for i, d in enumerate(out.destinations):
+            rec = before[i].model_copy() if before else Delivery(destination=self.label(d), type=d.type)
+            if rec.status == "delivered":
+                result.append(rec)
+                continue
+            rec.attempts += 1
+            rec.at = utcnow()
+            rec.message, rec.retryable = None, False
+            try:
+                self._deliver(d, out, job, rec)
+                rec.status = "delivered"
+            except DeliveryError as e:
+                rec.status, rec.message, rec.retryable = "failed", str(e), e.retryable
+            except OSError as e:  # share offline, SFTP refused, disk full: worth another try
+                rec.status, rec.message, rec.retryable = "failed", f"{type(e).__name__}: {e}", True
+            except Exception as e:
+                rec.status, rec.message = "failed", f"{type(e).__name__}: {e}"
+            result.append(rec)
+        return result
 
     # ------------------------------------------------------------------ delivery
 
-    def _deliver(self, d: Destination, out: OutputConfig, fname: str, text: str, flags_json: str, job: Job) -> str:
-        data = text.encode(out.encoding)
+    def _deliver(self, d: Destination, out: OutputConfig, job: Job, rec: Delivery) -> None:
+        if d.type in ("rest", "netsuite", "quickbooks"):
+            self._create_record(d, job, rec)
+            return
+        fname = self.filename(job, out)
+        data, media_type = self.render(job)
+        flags = json.dumps({"job_id": job.id, "status": job.status, "source_file": job.attachment_name,
+                            "flags": [f.model_dump() for f in job.flags]}, indent=2, default=str).encode()
         sidecar = fname.rsplit(".", 1)[0] + ".flags.json"
+        with_flags = out.write_flags_sidecar and bool(job.flags)
         if d.type == "folder":
             root = self.ctx.cfg.resolve_path(d.path or "out")
             root.mkdir(parents=True, exist_ok=True)
+            if with_flags:  # first, so the flags are there when the ERP picks the file up
+                self._atomic_write(root, sidecar, flags, out.atomic_writes)
             self._atomic_write(root, fname, data, out.atomic_writes)
-            if out.write_flags_sidecar and job.flags:
-                self._atomic_write(root, sidecar, flags_json.encode(), out.atomic_writes)
-            return str(root / fname)
-        if d.type == "sftp":
-            import paramiko
-
-            transport = paramiko.Transport((d.host, d.port))
-            pkey = paramiko.RSAKey.from_private_key_file(d.private_key_path) if d.private_key_path else None
-            transport.connect(username=d.username, password=d.password, pkey=pkey)
-            try:
-                sftp = paramiko.SFTPClient.from_transport(transport)
-                remote_dir = d.path or "."
-                tmp = f"{remote_dir}/.{fname}.part"
-                sftp.putfo(io.BytesIO(data), tmp)
-                sftp.posix_rename(tmp, f"{remote_dir}/{fname}")
-                if out.write_flags_sidecar and job.flags:
-                    sftp.putfo(io.BytesIO(flags_json.encode()), f"{remote_dir}/{sidecar}")
-            finally:
-                transport.close()
-            return f"sftp://{d.host}/{d.path}/{fname}"
-        if d.type == "webhook":
+            rec.location = str(root / fname)
+        elif d.type == "sftp":
+            self._sftp(d, [(sidecar, flags)] * with_flags + [(fname, data)])
+            rec.location = f"sftp://{d.host}/{(d.path or '').strip('/')}/{fname}"
+        else:
             import httpx
 
-            r = httpx.post(
-                d.url or "",
-                headers=d.headers,
-                json={"job_id": job.id, "filename": fname, "document_type": job.document_type,
-                      "csv": text, "document": self.context(job), "flags": json.loads(flags_json)["flags"]},
-                timeout=60,
-            )
-            r.raise_for_status()
-            return f"{d.url}#{fname}"
-        raise ValueError(d.type)
+            body = {"job_id": job.id, "filename": fname, "document_type": job.document_type, "media_type": media_type,
+                    "document": self.context(job), "flags": json.loads(flags)["flags"]}
+            body["csv" if out.format == "csv" else "content_base64"] = (
+                data.decode(out.encoding) if out.format == "csv" else base64.b64encode(data).decode())
+            if d.include_file:
+                original = self.ctx.load_file(job.sha256)
+                body["original_pdf_base64"] = base64.b64encode(original).decode() if original else None
+            try:
+                r = httpx.post(
+                    d.url or "", timeout=60, content=json.dumps(body, default=str).encode(),
+                    headers={"Content-Type": "application/json",
+                             "Idempotency-Key": d.idempotency_key.format(job_id=job.id), **d.headers})
+            except httpx.HTTPError as e:
+                raise DeliveryError(f"cannot reach the webhook: {e or type(e).__name__}", retryable=True) from e
+            if r.status_code >= 400:
+                raise DeliveryError(f"the webhook answered {r.status_code}: {r.text[:300]}",
+                                    retryable=r.status_code in (408, 429) or r.status_code >= 500)
+            rec.location = f"{d.url}#{fname}"
+
+    def _create_record(self, d: Destination, job: Job, rec: Delivery) -> None:
+        client = self.ctx.connections.get(d.connection)
+        ctx = self.context(job)
+        body = render_body(d.body, ctx) or {}
+        body = self.ctx.transform("before_create", body, job, self.ctx.cfg)
+        key = d.idempotency_key.format(job_id=job.id)
+        if d.type == "rest":
+            answer = client.send(d.method, d.url or "", body, key)
+            dig = lambda p: get_path(answer, p) if p and isinstance(answer, dict) else None  # noqa: E731
+            text = lambda v: None if v is None else str(v)  # noqa: E731
+            rec.external_id, rec.external_number = text(dig(d.result_id)), text(dig(d.result_number))
+            rec.url = text(dig(d.result_url))
+        else:
+            made = client.create(d.record_type, body, key)
+            rec.external_id, rec.external_number, rec.url = made.id, made.number, made.url
+        rec.location = d.connection
+
+    @staticmethod
+    def _sftp(d: Destination, files: list[tuple[str, bytes]]) -> None:
+        import paramiko
+
+        client = paramiko.SSHClient()
+        if d.host_key:  # pin the server when the client gave us its key
+            kind, _, b64 = d.host_key.strip().partition(" ")
+            client.get_host_keys().add(d.host if d.port == 22 else f"[{d.host}]:{d.port}", kind,  # type: ignore[arg-type]
+                                       paramiko.PKey.from_type_string(kind, base64.b64decode(b64.split()[0])))
+        else:
+            client.load_system_host_keys()
+            client.set_missing_host_key_policy(paramiko.WarningPolicy())
+        try:
+            client.connect(d.host or "", port=d.port, username=d.username, password=d.password,
+                           key_filename=d.private_key_path, timeout=30, allow_agent=False, look_for_keys=False)
+            sftp = client.open_sftp()
+            root = d.path or "."
+            for name, data in files:
+                tmp = f"{root}/.{name}.part"
+                sftp.putfo(io.BytesIO(data), tmp)
+                sftp.posix_rename(tmp, f"{root}/{name}")
+        except paramiko.AuthenticationException as e:
+            raise DeliveryError(f"SFTP sign-in failed: {e}") from e
+        except paramiko.SSHException as e:
+            raise DeliveryError(f"SFTP problem: {e}", retryable=True) from e
+        finally:
+            client.close()
 
     @staticmethod
     def _atomic_write(root: Path, fname: str, data: bytes, atomic: bool) -> None:
@@ -217,3 +339,8 @@ class ExportAgent:
         tmp = tmp_dir / fname
         tmp.write_bytes(data)
         os.replace(tmp, root / fname)
+
+
+def _escape_formula(v: str) -> str:
+    risky = v[:1] in ("=", "+", "-", "@", "\t", "\r") and not re.fullmatch(r"[-+]?[\d.,]+%?", v)
+    return "'" + v if risky else v

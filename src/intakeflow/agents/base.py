@@ -18,7 +18,11 @@ class AgentContext:
     llm: LLM
     refs: ReferenceStore
     # Returns True if a document with this value was already exported (duplicate check).
-    already_exported: Callable[[str, str, Any, str | None, Any], bool] = lambda *a: False
+    already_exported: Callable[..., bool] = lambda *a: False
+    # Finds a match a reviewer taught us: (matcher, field, value, scope) -> {"id", "table", "row", ...}
+    find_learned: Callable[[str, str, str, str], dict[str, Any] | None] = lambda *a: None
+    connections: Any = None
+    load_file: Callable[[str], bytes | None] = lambda sha: None
     plugins: list[Any] = field(default_factory=list)
 
     def load_plugins(self) -> None:

@@ -12,8 +12,11 @@ from __future__ import annotations
 import csv
 import logging
 import re
+import threading
 import time
+from collections.abc import Hashable
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any
 
 from rapidfuzz import fuzz
@@ -30,14 +33,31 @@ Row = dict[str, Any]
 
 
 class ReferenceStore:
-    def __init__(self, cfg: TenantConfig):
+    def __init__(self, cfg: TenantConfig, connections: Any = None):
         self.cfg = cfg
+        self.connections = connections  # erp.Connections, for netsuite / quickbooks tables
         self.tables: dict[str, list[Row]] = {}
+        self._index: dict[tuple[str, str], dict[str, list[Row]]] = {}
+        self._lock = threading.Lock()
         self.loaded_at = 0.0
+        self.error: str | None = None  # why the last refresh failed, if it did
 
     def ensure_fresh(self) -> None:
-        if not self.tables or time.time() - self.loaded_at > self.cfg.reference.refresh_minutes * 60:
-            self.load()
+        stale = lambda: time.time() - self.loaded_at > self.cfg.reference.refresh_minutes * 60  # noqa: E731
+        if self.loaded_at and not stale():
+            return
+        with self._lock:
+            if self.loaded_at and not stale():
+                return
+            try:
+                self.load()
+            except Exception as e:
+                if not self.tables:  # nothing to match against: fail the document rather than guess
+                    raise
+                # Keep working with the last good copy and try again in a few minutes.
+                self.error = f"{type(e).__name__}: {e}"
+                self.loaded_at = time.time() - self.cfg.reference.refresh_minutes * 60 + 300
+                log.error("reference refresh failed, keeping the previous data: %s", self.error)
 
     def load(self) -> None:
         tables = {}
@@ -50,8 +70,10 @@ class ReferenceStore:
                         r[col] = [x.strip() for x in v.split(src.list_separator) if x.strip()]
             tables[name] = rows
             log.info("reference table %s: %d rows", name, len(rows))
+        self._index = {}
         self.tables = tables
         self.loaded_at = time.time()
+        self.error = None
 
     def _load_table(self, src: TableSource) -> list[Row]:
         if src.source == "csv":
@@ -78,10 +100,40 @@ class ReferenceStore:
             resp = httpx.get(src.url or "", headers=src.headers, timeout=60)
             resp.raise_for_status()
             return [{k: ("" if v is None else v) for k, v in r.items()} for r in resp.json()]
+        if src.source in ("netsuite", "quickbooks"):
+            rows = self.connections.get(src.connection).query(src.query or "")
+            return [{k: ("" if v is None else str(v)) for k, v in r.items()} for r in rows]
         raise ValueError(src.source)
 
     def table(self, name: str) -> list[Row]:
         return self.tables.get(name, [])
+
+    def lookup(self, name: str, col: str, value: Any) -> list[Row]:
+        """Rows whose column equals the value (ignoring case and punctuation), without a scan."""
+        idx = self._index.get((name, col))
+        if idx is None:
+            idx = {}
+            for r in self.table(name):
+                for v in _values(r, col):
+                    code = norm_code(v)
+                    if code:
+                        idx.setdefault(code, []).append(r)
+            self._index[(name, col)] = idx
+        return idx.get(norm_code(value), [])
+
+    def search(self, name: str, text: str, scope: dict[str, Any] | None = None, limit: int = 20) -> list[Row]:
+        """Free-text search over a table, for reviewers choosing a record by hand."""
+        words = norm_text(text).split()
+        out = []
+        for r in self.table(name):
+            if scope and any(norm_code(r.get(c)) != norm_code(v) for c, v in scope.items()):
+                continue
+            hay = norm_text(" ".join(str(x) for v in r.values() for x in (v if isinstance(v, list) else [v])))
+            if all(w in hay for w in words):
+                out.append(r)
+                if len(out) >= limit:
+                    break
+        return out
 
     def stats(self) -> dict[str, int]:
         return {k: len(v) for k, v in self.tables.items()}
@@ -99,20 +151,30 @@ _STREET_WORDS = {
 }
 
 
+def _cached(fn: Any) -> Any:
+    """Catalogs hold the same strings for every document: normalise each one once."""
+    cached = lru_cache(maxsize=400_000)(fn)
+    return lambda s: cached(s) if isinstance(s, Hashable) else fn(s)
+
+
+@_cached
 def norm_text(s: Any) -> str:
     s = str(s or "").lower()
     s = re.sub(r"[^a-z0-9& ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
+@_cached
 def norm_name(s: Any) -> str:
     return re.sub(r"\s+", " ", _SUFFIXES.sub(" ", norm_text(s))).strip()
 
 
+@_cached
 def norm_code(s: Any) -> str:
     return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
 
 
+@_cached
 def norm_street(s: Any) -> str:
     return " ".join(_STREET_WORDS.get(w, w) for w in norm_text(s).split())
 
@@ -194,12 +256,21 @@ class MatchResult:
     status: str  # matched | ambiguous | no_match | missing_input
     chosen: Candidate | None = None
     candidates: list[Candidate] = field(default_factory=list)
-    method: str = "deterministic"  # deterministic | llm
+    method: str = "deterministic"  # deterministic | llm | learned | reviewer
     reason: str = ""
+    learned_id: str | None = None
 
 
 def _scoped_rows(store: ReferenceStore, strat: MatchStrategy, ctx: dict, line: dict | None) -> list[Row]:
     rows = store.table(strat.table)
+    codes = [k for k in strat.keys if k.method in ("exact", "normalized")]
+    if len(strat.keys) == 1 and codes:  # a single exact key: only equal rows can score
+        v = get_path(ctx, codes[0].field, line)
+        hits: dict[int, Row] = {}
+        for col in codes[0].columns:
+            for r in store.lookup(strat.table, col, v):
+                hits[id(r)] = r
+        rows = list(hits.values())
     for col, path in strat.scope.items():
         want = get_path(ctx, path, line)
         if is_empty(want):
@@ -265,8 +336,10 @@ def enrich(store: ReferenceStore, m: Matcher, ctx: dict, line: dict | None, targ
         want = {col: get_path(ctx, path, line) for col, path in e.where.items()}
         if any(is_empty(v) for v in want.values()):
             continue  # an upstream value is unresolved and already flagged; don't pile on
+        first = next(iter(want))
         hit = next(
-            (r for r in store.table(e.table) if all(norm_code(r.get(c)) == norm_code(v) for c, v in want.items())),
+            (r for r in store.lookup(e.table, first, want[first])
+             if all(norm_code(r.get(c)) == norm_code(v) for c, v in want.items())),
             None,
         )
         if hit is None:

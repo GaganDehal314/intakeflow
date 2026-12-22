@@ -5,6 +5,7 @@ from .extraction import ExtractionAgent
 from .matching import MatchingAgent
 from .triage import TriageAgent
 from .validation import ValidationAgent
+from .verifier import VerifierAgent
 
 __all__ = [
     "AgentContext",
@@ -14,4 +15,5 @@ __all__ = [
     "MatchingAgent",
     "TriageAgent",
     "ValidationAgent",
+    "VerifierAgent",
 ]

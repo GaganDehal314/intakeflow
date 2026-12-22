@@ -28,7 +28,7 @@ from pydantic import TypeAdapter
 
 from . import pdf as pdfu
 from .config import AgentsConfig, DocumentType, SourceConfig, TenantConfig, _expand, load_config
-from .llm import LLM, build_llm
+from .llm import LLM, build_llm, track_usage
 from .models import Attachment, InboundMessage
 
 DEFAULT_TEMPLATE = Path(__file__).parent / "templates" / "purchase_order" / "config.yaml"
@@ -57,8 +57,24 @@ def extract_file(
     body: str = "",
     data_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Run classify (when several types and none given) -> triage -> extraction."""
+    """The first (usually only) document in a file. See `extract_documents`."""
+    return extract_documents(path, types, agents, llm, doc_type, sender, subject, body, data_dir)[0]
+
+
+def extract_documents(
+    path: Path,
+    types: list[DocumentType],
+    agents: AgentsConfig,
+    llm: LLM | None = None,
+    doc_type: str | None = None,
+    sender: str = "",
+    subject: str = "",
+    body: str = "",
+    data_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Every document found in a file: triage (scans, several pages) or classification, then extraction."""
     from .agents import AgentContext, ClassifierAgent, ExtractionAgent, TriageAgent
+    from .agents.triage import split_pages
     from .reference import ReferenceStore
 
     cfg = TenantConfig(
@@ -73,34 +89,44 @@ def extract_file(
     msg = InboundMessage(source="file", message_id=path.name, sender=sender, subject=subject, body=body,
                          attachments=[att])
     data = pdfu.to_pdf(att)
-
-    classification = None
-    if doc_type is None:
-        if len(types) == 1:
-            doc_type = types[0].name
-        else:
-            classification = ClassifierAgent(ctx).run(msg, [att], [data])[0]
-            doc_type = classification["document_type"]
-            if doc_type == "none":
-                return {"file": path.name, "document_type": None, "classification": classification}
-    dt = cfg.doc_type(doc_type)
-
     pages = pdfu.inspect_pages(data, agents.max_pages)
     triage = TriageAgent(ctx)
+    groups: list[tuple[str | None, list[Any]]] = []
+    classification = None
     if triage.needed(pages):
-        pages = triage.run(data, pages)
-    doc, flags = ExtractionAgent(ctx).run(dt, pdfu.clean_pdf(data, pages), msg, pages)
-    return {
-        "file": path.name,
-        "document_type": dt.name,
-        "classification": classification,
-        "pages": [p.model_dump() for p in pages],
-        "header": {k: v.model_dump() for k, v in doc.header.items()},
-        "lines": [{k: v.model_dump() for k, v in ln.items()} for ln in doc.lines],
-        "notes": doc.notes,
-        "ambiguities": [{"field": f.field, "issue": f.message} for f in flags],
-        "usage": llm.usage.as_dict(),
-    }
+        pages = triage.run(data, pages, msg)
+        if agents.split_documents and doc_type is None:
+            groups = [(t, g) for t, g in split_pages(pages) if t is not None]
+            if not groups and all(p.document_type for p in pages):
+                return [{"file": path.name, "document_type": None, "classification": None}]
+    if not groups:
+        if doc_type is None:
+            if len(types) == 1:
+                doc_type = types[0].name
+            else:
+                classification = ClassifierAgent(ctx).run(msg, [att], [data])[0]
+                doc_type = classification["document_type"]
+                if doc_type == "none":
+                    return [{"file": path.name, "document_type": None, "classification": classification}]
+        groups = [(doc_type, pages)]
+
+    out = []
+    for name, group in groups:
+        dt = cfg.doc_type(name or "")
+        with track_usage() as usage:
+            doc, flags = ExtractionAgent(ctx).run(dt, pdfu.clean_pdf(data, group), msg, group)
+        out.append({
+            "file": path.name,
+            "document_type": dt.name,
+            "classification": classification,
+            "pages": [p.model_dump() for p in group],
+            "header": {k: v.model_dump() for k, v in doc.header.items()},
+            "lines": [{k: v.model_dump() for k, v in ln.items()} for ln in doc.lines],
+            "notes": doc.notes,
+            "ambiguities": [{"field": f.field, "issue": f.message} for f in flags],
+            "usage": usage.as_dict(agents.pricing),
+        })
+    return out
 
 
 def _flat(v: Any) -> Any:

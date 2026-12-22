@@ -87,6 +87,59 @@ SourceConfig = Annotated[ImapSource | GraphSource | FrontSource | FolderSource, 
 FieldType = Literal["string", "number", "integer", "date", "boolean", "address", "enum"]
 
 
+class NetSuiteConnection(_Base):
+    """NetSuite REST web services, OAuth 2.0 client credentials (certificate) flow."""
+
+    type: Literal["netsuite"]
+    account_id: str  # e.g. 1234567 or 1234567_SB1 for a sandbox
+    client_id: str
+    certificate_id: str
+    private_key_path: str | None = None
+    private_key: str | None = None  # PEM text, e.g. ${NETSUITE_PRIVATE_KEY}
+    algorithm: Literal["PS256", "PS384", "PS512", "ES256", "ES384", "ES512"] = "PS256"
+    base_url: str | None = None  # override for tests or a proxy
+
+    @model_validator(mode="after")
+    def _key(self) -> "NetSuiteConnection":
+        if not self.private_key and not self.private_key_path:
+            raise ValueError("netsuite connection needs private_key or private_key_path")
+        return self
+
+
+class QuickBooksConnection(_Base):
+    """QuickBooks Online accounting API, OAuth 2.0 with a rotating refresh token."""
+
+    type: Literal["quickbooks"]
+    realm_id: str
+    client_id: str
+    client_secret: str
+    refresh_token: str  # the first one; newer tokens are kept in the data directory
+    sandbox: bool = False
+    minor_version: int = 75
+    base_url: str | None = None
+    token_url: str = "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer"
+
+
+class RestConnection(_Base):
+    """Any JSON API: middleware (Celigo, Boomi, Workato, n8n) or an ERP with a plain REST interface."""
+
+    type: Literal["rest"]
+    base_url: str
+    headers: dict[str, str] = Field(default_factory=dict)
+    username: str | None = None
+    password: str | None = None
+    # OAuth client credentials, when token_url is set
+    token_url: str | None = None
+    client_id: str | None = None
+    client_secret: str | None = None
+    scope: str | None = None
+
+
+ConnectionConfig = Annotated[
+    NetSuiteConnection | QuickBooksConnection | RestConnection, Field(discriminator="type")
+]
+
+
 class FieldDef(_Base):
     name: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     type: FieldType = "string"
@@ -120,13 +173,15 @@ class DocumentType(_Base):
 
 class TableSource(_Base):
     """A reference table. `csv`/`xlsx` are files the ERP exports on a schedule;
-    `sql` reads directly from a read-only replica; `http` pulls JSON."""
+    `sql` reads directly from a read-only replica; `http` pulls JSON;
+    `netsuite` runs a SuiteQL query and `quickbooks` a query over a named connection."""
 
-    source: Literal["csv", "xlsx", "sql", "http"] = "csv"
+    source: Literal["csv", "xlsx", "sql", "http", "netsuite", "quickbooks"] = "csv"
+    connection: str | None = None  # name under `connections:` (netsuite / quickbooks)
     path: str | None = None  # csv / xlsx
     sheet: str | None = None  # xlsx
     dsn: str | None = None  # sql (SQLAlchemy URL)
-    query: str | None = None  # sql
+    query: str | None = None  # sql, netsuite (SuiteQL), quickbooks
     url: str | None = None  # http (returns a JSON list of objects)
     headers: dict[str, str] = Field(default_factory=dict)
     key: str | None = None
@@ -181,6 +236,33 @@ class Matcher(_Base):
     on_no_match: Literal["error", "warning", "ignore"] = "error"
     when_field_missing: Literal["error", "warning", "ignore"] = "warning"
     enrich: list[Enrichment] = Field(default_factory=list)
+    # Learning from reviewers. When a reviewer picks a record and ticks "remember",
+    # the first of these fields that has a value is remembered as an alias for it.
+    # Default: the strategies' own keys, exact/normalized ones first.
+    learn: bool = True
+    learn_from: list[str] = Field(default_factory=list)
+
+    def pick_strategy(self) -> MatchStrategy:
+        """The strategy whose table a reviewer searches when choosing a record by hand."""
+        return self.strategies[-1]
+
+    def alias_fields(self) -> list[str]:
+        if self.learn_from:
+            return self.learn_from
+        keys = [k for s in self.strategies for k in s.keys if not k.field.startswith("meta.")]
+        ordered = [k for k in keys if k.method in ("exact", "normalized")] + [
+            k for k in keys if k.method not in ("exact", "normalized")]
+        out: list[str] = []
+        for k in ordered:
+            if k.field not in out:
+                out.append(k.field)
+        return out
+
+    def alias_scope(self) -> dict[str, str]:
+        scope: dict[str, str] = {}
+        for s in self.strategies:
+            scope.update({c: p for c, p in s.scope.items() if not p.startswith("=")})
+        return scope
 
 
 class ReferenceConfig(_Base):
@@ -208,7 +290,9 @@ class Rule(_Base):
     - sum:               sum of line `field` ~= header `result`
     - reference_compare: document `field` vs looked-up `reference` path, within `tolerance_pct`
     - duplicate:         `field` value has not been exported before (per `scope_field`)
-    - expression:        Python expression over `header`, `lines`, `resolved` (sandboxed)
+    - expression:        expression over `header`, `lines`, `resolved` (safe subset of Python)
+    - packet_compare:    `field` equals `other_field` on the `other_document` that arrived in the
+                         same email or file (within `tolerance_pct`); `aggregate` sums line values
     """
 
     id: str
@@ -223,6 +307,7 @@ class Rule(_Base):
         "reference_compare",
         "duplicate",
         "expression",
+        "packet_compare",
     ]
     severity: Severity = "warning"
     message: str | None = None
@@ -242,6 +327,10 @@ class Rule(_Base):
     scope_field: str | None = None
     expression: str | None = None
     document_types: list[str] | None = None
+    other_document: str | None = None
+    aggregate: Literal["first", "sum"] = "first"
+    # packet_compare: what to do when the other document did not arrive
+    if_absent: Severity | Literal["ignore"] = "ignore"
 
 
 class ReviewPolicy(_Base):
@@ -268,18 +357,42 @@ class OutputColumn(_Base):
 
 
 class Destination(_Base):
-    type: Literal["folder", "sftp", "webhook"]
+    """Where a finished document goes.
+
+    folder / sftp / webhook receive the rendered file. rest / netsuite / quickbooks
+    create a record from `body`, a template whose strings starting with `$` are
+    document paths (see docs/CONNECTIONS.md), and report the new record back.
+    """
+
+    type: Literal["folder", "sftp", "webhook", "rest", "netsuite", "quickbooks"]
+    name: str | None = None  # label shown to reviewers
+    connection: str | None = None
+    record_type: str | None = None  # netsuite: salesOrder, vendorBill ...; quickbooks: Bill ...
+    method: Literal["POST", "PUT", "PATCH"] = "POST"  # rest
+    body: dict[str, Any] | None = None
+    # Makes retries safe: the same document never creates two records.
+    idempotency_key: str = "intakeflow-{job_id}"
+    # rest: where the new record's id / number / link sit in the JSON response
+    result_id: str | None = None
+    result_number: str | None = None
+    result_url: str | None = None
+    include_file: bool = False  # webhook: send the original PDF (base64) too
     path: str | None = None
     host: str | None = None
     port: int = 22
     username: str | None = None
     password: str | None = None
     private_key_path: str | None = None
-    url: str | None = None
+    host_key: str | None = None  # sftp: "ssh-ed25519 AAAA..." to accept only this server
+    url: str | None = None  # webhook address, or the path on a rest connection
     headers: dict[str, str] = Field(default_factory=dict)
 
 
 class OutputConfig(_Base):
+    format: Literal["csv", "xlsx", "json"] = "csv"
+    # Prefix text that a spreadsheet would run as a formula. Off by default because
+    # an ERP import would see the extra quote; turn on when people open the CSV in Excel.
+    escape_formulas: bool = False
     layout: Literal["line_per_row", "header_detail", "header_only"] = "line_per_row"
     filename: str = "{document_type}_{header.po_number}_{job_id}.csv"
     delimiter: str = ","
@@ -289,11 +402,17 @@ class OutputConfig(_Base):
     quote_all: bool = False
     header_record_type: str = "H"
     line_record_type: str = "L"
-    columns: list[OutputColumn]
+    columns: list[OutputColumn] = Field(default_factory=list)  # json: leave empty for the whole document
     destinations: list[Destination]
     write_flags_sidecar: bool = True
     # Write files to `<path>/.tmp` then rename, so ERP watchers never read a partial file.
     atomic_writes: bool = True
+
+    @model_validator(mode="after")
+    def _columns(self) -> "OutputConfig":
+        if self.format != "json" and not self.columns:
+            raise ValueError(f"{self.format} output needs columns")
+        return self
 
 
 # --------------------------------------------------------------------------
@@ -319,14 +438,58 @@ class AgentsConfig(_Base):
     triage: AgentModel = Field(default_factory=lambda: AgentModel(effort="low", max_tokens=4000))
     extractor: AgentModel = Field(default_factory=lambda: AgentModel(effort="high"))
     matcher: AgentModel = Field(default_factory=lambda: AgentModel(effort="medium", max_tokens=8000))
+    # Second, independent reading of the values that reach the ERP; disagreements are flagged.
+    verifier: AgentModel = Field(default_factory=lambda: AgentModel(effort="medium", max_tokens=16000))
+    verify: Literal["never", "scans", "always"] = "never"
     triage_mode: Literal["auto", "always", "never"] = "auto"
-    max_pages: int = 60
+    # Look for several documents inside one multi-page file (invoice batches, import packets).
+    split_documents: bool = True
+    max_pages: int = 100
+    # USD per million tokens [input, output, cache read, cache write], to estimate cost per document.
+    pricing: dict[str, list[float]] = Field(default_factory=lambda: {
+        "claude-opus-5-5": [4.0, 20.0, 0.20, 5.0],
+        "claude-opus-5-6": [4.0, 20.0, 0.20, 5.0],
+        "claude-sonnet-5-6": [2.0, 10.0, 0.10, 2.5],
+        "claude-haiku-5-5": [0.10, 0.50, 0.01, 0.125],
+    })
     render_dpi: int = 150
 
 
 class StorageConfig(_Base):
     data_dir: str = "./data"
-    keep_documents_days: int = 90
+    # Originals, covering emails and uploads are deleted after this many days. null keeps them.
+    # Documents still waiting for a person are never deleted.
+    keep_documents_days: int | None = 90
+    # Extracted values and audit history. null keeps them.
+    keep_data_days: int | None = None
+    # Default: SQLite in data_dir. For Postgres: postgresql+psycopg://user:pass@host/db
+    database_url: str | None = None
+
+
+class OIDCConfig(_Base):
+    """Single sign-on with any OpenID Connect provider (Entra ID, Okta, Google Workspace ...)."""
+
+    issuer: str
+    client_id: str
+    client_secret: str
+    button_label: str = "Sign in with SSO"
+    # People outside these email domains are refused. Empty: anyone the provider lets in.
+    allowed_domains: list[str] = Field(default_factory=list)
+    admin_emails: list[str] = Field(default_factory=list)
+    default_role: Literal["viewer", "reviewer", "admin"] = "reviewer"
+
+
+class AuthConfig(_Base):
+    oidc: OIDCConfig | None = None
+    password_login: bool = True
+    session_hours: int = 12
+    # Address people use to reach the app, e.g. https://intake.example.com. Needed for SSO.
+    public_url: str | None = None
+
+
+class DashboardConfig(_Base):
+    # Used for the "time saved" estimate; measure it with the client.
+    minutes_per_document: float = 6.0
 
 
 class TenantConfig(_Base):
@@ -334,6 +497,10 @@ class TenantConfig(_Base):
     timezone: str = "America/Chicago"
     sources: list[SourceConfig] = Field(default_factory=list)
     poll_interval_seconds: int = 60
+    workers: int = Field(default=4, ge=1, le=32)  # documents processed at the same time
+    # Treat an email with no usable attachment as a document itself (orders typed into the email).
+    email_body_documents: bool = False
+    connections: dict[str, ConnectionConfig] = Field(default_factory=dict)
     document_types: list[DocumentType]
     reference: ReferenceConfig = Field(default_factory=ReferenceConfig)
     rules: list[Rule] = Field(default_factory=list)
@@ -341,6 +508,8 @@ class TenantConfig(_Base):
     outputs: dict[str, OutputConfig]  # keyed by document type name
     agents: AgentsConfig = Field(default_factory=AgentsConfig)
     storage: StorageConfig = Field(default_factory=StorageConfig)
+    auth: AuthConfig = Field(default_factory=AuthConfig)
+    dashboard: DashboardConfig = Field(default_factory=DashboardConfig)
     # Dotted paths to plugin functions for anything the YAML cannot express.
     plugins: list[str] = Field(default_factory=list)
     base_dir: str = "."
@@ -361,7 +530,35 @@ class TenantConfig(_Base):
             for e in m.enrich:
                 if e.table not in self.reference.tables:
                     raise ValueError(f"matcher {m.name}: enrich uses unknown table {e.table!r}")
+        for name, t in self.reference.tables.items():
+            if t.source in ("netsuite", "quickbooks"):
+                self._need_connection(f"reference table {name}", t.connection, t.source)
+        for name, out in self.outputs.items():
+            for d in out.destinations:
+                if d.type in ("rest", "netsuite", "quickbooks"):
+                    self._need_connection(f"outputs.{name}", d.connection, d.type)
+                    if d.body is None:
+                        raise ValueError(f"outputs.{name}: a {d.type} destination needs a body")
+                    if d.type != "rest" and not d.record_type:
+                        raise ValueError(f"outputs.{name}: a {d.type} destination needs record_type")
+        for r in self.rules:
+            if r.type == "packet_compare" and r.other_document not in names:
+                raise ValueError(f"rule {r.id}: unknown other_document {r.other_document!r}")
+            if r.type == "expression":
+                from .safe_eval import check_expression
+
+                try:
+                    check_expression(r.expression or "True")
+                except ValueError as e:
+                    raise ValueError(f"rule {r.id}: {e}") from e
         return self
+
+    def _need_connection(self, what: str, name: str | None, kind: str) -> None:
+        conn = self.connections.get(name or "")
+        if conn is None:
+            raise ValueError(f"{what}: no connection named {name!r}")
+        if conn.type != kind:
+            raise ValueError(f"{what}: connection {name!r} is {conn.type}, expected {kind}")
 
     def doc_type(self, name: str) -> DocumentType:
         for d in self.document_types:
