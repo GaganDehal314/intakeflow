@@ -1,0 +1,721 @@
+{
+ "confirms-as-ordered": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "order_acknowledgement",
+      "index": 0,
+      "is_target": true,
+      "reason": "Allied Steel 'Sales Order Confirmation' S.O. 551207 confirming customer PO P-70122 with items, pricing, and est. ship date."
+     }
+    ],
+    "email_summary": "Allied Steel Distributors sent sales order confirmation S.O. 551207 for our PO P-70122 (CR sheet, total $15,887.50, est. ship 01/22/2027)."
+   },
+   "key": "0bd188b274d105ca2d0b",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    235,
+    943,
+    1172
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items.supplier_item_number",
+      "impact": "minor",
+      "issue": "The 'Item' column has no label saying whose part number it is. I treated CR14-4896 and CR16-4896 as the supplier's item numbers. Check whether they match our part numbers on PO P-70122."
+     },
+     {
+      "field": "line_items.po_line_number",
+      "impact": "minor",
+      "issue": "No PO line numbers are printed. The lines need to be matched to the PO by item and description."
+     }
+    ],
+    "document_notes": "A clean, system-generated sales order confirmation from Allied Steel Distributors Inc (S.O. 551207) for Customer PO P-70122. It has one estimated ship date for the whole order, which is in the header, and 2 lines. Each line's extended price equals quantity × price, and the lines add up to the printed total of 15,887.50. The document doesn't mention any changes, substitutions, backorders or surcharges. The covering email adds no further instructions.",
+    "header": {
+     "acknowledgement_date": {
+      "confidence": 0.92,
+      "evidence": "12/10/2026",
+      "page": 1,
+      "value": "2026-12-10"
+     },
+     "acknowledgement_number": {
+      "confidence": 0.97,
+      "evidence": "S.O. 551207",
+      "page": 1,
+      "value": "551207"
+     },
+     "freight_terms": {
+      "confidence": 0.9,
+      "evidence": "Prepaid",
+      "page": 1,
+      "value": "Prepaid"
+     },
+     "notes": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.98,
+      "evidence": "Total 15,887.50",
+      "page": 1,
+      "value": 15887.5
+     },
+     "payment_terms": {
+      "confidence": 0.97,
+      "evidence": "Terms Net 30",
+      "page": 1,
+      "value": "Net 30"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "Customer PO P-70122",
+      "page": 1,
+      "value": "P-70122"
+     },
+     "promised_date": {
+      "confidence": 0.95,
+      "evidence": "Est. ship date 01/22/2027",
+      "page": 1,
+      "value": "2027-01-22"
+     },
+     "supplier_name": {
+      "confidence": 0.98,
+      "evidence": "Allied Steel Distributors Inc",
+      "page": 1,
+      "value": "Allied Steel Distributors Inc"
+     }
+    },
+    "line_items": [
+     {
+      "buyer_item_number": {
+       "confidence": 0.75,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "CR sheet 14ga 48 x 96",
+       "page": 1,
+       "value": "CR sheet 14ga 48 x 96"
+      },
+      "extended_price": {
+       "confidence": 0.97,
+       "evidence": "9,700.00",
+       "page": 1,
+       "value": 9700
+      },
+      "po_line_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "promised_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "200",
+       "page": 1,
+       "value": 200
+      },
+      "supplier_item_number": {
+       "confidence": 0.85,
+       "evidence": "CR14-4896",
+       "page": 1,
+       "value": "CR14-4896"
+      },
+      "unit_price": {
+       "confidence": 0.97,
+       "evidence": "48.50",
+       "page": 1,
+       "value": 48.5
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "SHT",
+       "page": 1,
+       "value": "SHT"
+      }
+     },
+     {
+      "buyer_item_number": {
+       "confidence": 0.75,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "CR sheet 16ga 48 x 96",
+       "page": 1,
+       "value": "CR sheet 16ga 48 x 96"
+      },
+      "extended_price": {
+       "confidence": 0.97,
+       "evidence": "6,187.50",
+       "page": 1,
+       "value": 6187.5
+      },
+      "po_line_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "promised_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "150",
+       "page": 1,
+       "value": 150
+      },
+      "supplier_item_number": {
+       "confidence": 0.85,
+       "evidence": "CR16-4896",
+       "page": 1,
+       "value": "CR16-4896"
+      },
+      "unit_price": {
+       "confidence": 0.97,
+       "evidence": "41.25",
+       "page": 1,
+       "value": 41.25
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "SHT",
+       "page": 1,
+       "value": "SHT"
+      }
+     }
+    ]
+   },
+   "key": "66f72e75fcf27631cdbf",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1770,
+    7354,
+    600
+   ]
+  }
+ ],
+ "price-and-date-changed": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.95,
+      "document_type": "order_acknowledgement",
+      "index": 0,
+      "is_target": true,
+      "reason": "Kestrel Bearings order acknowledgement KSO-90412 confirming our PO P-70115, with lines, prices and ship dates."
+     }
+    ],
+    "email_summary": "Kestrel Bearings & Drives sent an order acknowledgement (KSO-90412) for PO P-70115, total USD 3,573.00. A bearing steel surcharge applies to line 10, and line 30 is on allocation from the mill."
+   },
+   "key": "a459573cc1f4a9408129",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    246,
+    943,
+    1299
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].unit_price",
+      "impact": "affects_order",
+      "issue": "Supplier says a bearing steel surcharge was added to line 10 (4.05 net each). Check this price against the PO price before accepting it."
+     },
+     {
+      "field": "line_items[2].promised_date",
+      "impact": "affects_order",
+      "issue": "Line 30 is 'on allocation from the mill', so the 26-Feb-27 ship date may slip or the full 60 may not be supplied."
+     },
+     {
+      "field": "freight_terms",
+      "impact": "affects_order",
+      "issue": "Freight terms are FOB origin, freight collect. Check these match the PO. The document gives no carrier or collect account number."
+     },
+     {
+      "field": "header.promised_date",
+      "impact": "minor",
+      "issue": "Lines have different ship dates (05-Feb-27 and 26-Feb-27), so no single order-level date is given."
+     },
+     {
+      "field": "line_items[].uom",
+      "impact": "minor",
+      "issue": "No unit of measure is printed on any line."
+     },
+     {
+      "field": "document",
+      "impact": "minor",
+      "issue": "The attachment is named 'kestrel_changes.pdf', which suggests the supplier changed things from the PO. Compare all lines with P-70115."
+     }
+    ],
+    "document_notes": "Single-page order acknowledgement from Kestrel Bearings & Drives for PO P-70115, order KSO-90412, sent from orders@kestrelbearings.com. Line extensions check out (400×4.05=1620, 120×11.40=1368, 60×9.75=585), and they add up to the stated total of 3,573.00 USD. Dates are in DD-Mon-YY format, read as 20YY.",
+    "header": {
+     "acknowledgement_date": {
+      "confidence": 0.93,
+      "evidence": "Acknowledged: 14-Dec-26",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "acknowledgement_number": {
+      "confidence": 0.98,
+      "evidence": "Our order: KSO-90412",
+      "page": 1,
+      "value": "KSO-90412"
+     },
+     "freight_terms": {
+      "confidence": 0.96,
+      "evidence": "FOB origin, freight collect",
+      "page": 1,
+      "value": "FOB origin, freight collect"
+     },
+     "notes": {
+      "confidence": 0.95,
+      "evidence": "Please note: bearing steel surcharge applied to line 10. Line 30 is on allocation from the mill.",
+      "page": 1,
+      "value": "Bearing steel surcharge applied to line 10. Line 30 is on allocation from the mill."
+     },
+     "order_total": {
+      "confidence": 0.97,
+      "evidence": "Order total USD 3,573.00",
+      "page": 1,
+      "value": 3573
+     },
+     "payment_terms": {
+      "confidence": 0.97,
+      "evidence": "Terms: Net 30",
+      "page": 1,
+      "value": "Net 30"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "Your PO: P-70115",
+      "page": 1,
+      "value": "P-70115"
+     },
+     "promised_date": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "supplier_name": {
+      "confidence": 0.98,
+      "evidence": "Kestrel Bearings & Drives",
+      "page": 1,
+      "value": "Kestrel Bearings & Drives"
+     }
+    },
+    "line_items": [
+     {
+      "buyer_item_number": {
+       "confidence": 0.97,
+       "evidence": "BRG-6205-2RS",
+       "page": 1,
+       "value": "BRG-6205-2RS"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Ball brg 6205-2RS",
+       "page": 1,
+       "value": "Ball brg 6205-2RS"
+      },
+      "extended_price": {
+       "confidence": 0.97,
+       "evidence": "1,620.00",
+       "page": 1,
+       "value": 1620
+      },
+      "po_line_number": {
+       "confidence": 0.95,
+       "evidence": "10",
+       "page": 1,
+       "value": "10"
+      },
+      "promised_date": {
+       "confidence": 0.93,
+       "evidence": "05-Feb-27",
+       "page": 1,
+       "value": "2027-02-05"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "400",
+       "page": 1,
+       "value": 400
+      },
+      "supplier_item_number": {
+       "confidence": 0.97,
+       "evidence": "KB6205RS",
+       "page": 1,
+       "value": "KB6205RS"
+      },
+      "unit_price": {
+       "confidence": 0.96,
+       "evidence": "4.05",
+       "page": 1,
+       "value": 4.05
+      },
+      "uom": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "buyer_item_number": {
+       "confidence": 0.97,
+       "evidence": "BRG-6308-ZZ",
+       "page": 1,
+       "value": "BRG-6308-ZZ"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Ball brg 6308-ZZ",
+       "page": 1,
+       "value": "Ball brg 6308-ZZ"
+      },
+      "extended_price": {
+       "confidence": 0.97,
+       "evidence": "1,368.00",
+       "page": 1,
+       "value": 1368
+      },
+      "po_line_number": {
+       "confidence": 0.95,
+       "evidence": "20",
+       "page": 1,
+       "value": "20"
+      },
+      "promised_date": {
+       "confidence": 0.93,
+       "evidence": "05-Feb-27",
+       "page": 1,
+       "value": "2027-02-05"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "120",
+       "page": 1,
+       "value": 120
+      },
+      "supplier_item_number": {
+       "confidence": 0.97,
+       "evidence": "KB6308ZZ",
+       "page": 1,
+       "value": "KB6308ZZ"
+      },
+      "unit_price": {
+       "confidence": 0.96,
+       "evidence": "11.40",
+       "page": 1,
+       "value": 11.4
+      },
+      "uom": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "buyer_item_number": {
+       "confidence": 0.97,
+       "evidence": "BLT-B68",
+       "page": 1,
+       "value": "BLT-B68"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "V-belt B68",
+       "page": 1,
+       "value": "V-belt B68"
+      },
+      "extended_price": {
+       "confidence": 0.97,
+       "evidence": "585.00",
+       "page": 1,
+       "value": 585
+      },
+      "po_line_number": {
+       "confidence": 0.95,
+       "evidence": "30",
+       "page": 1,
+       "value": "30"
+      },
+      "promised_date": {
+       "confidence": 0.88,
+       "evidence": "26-Feb-27",
+       "page": 1,
+       "value": "2027-02-26"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "supplier_item_number": {
+       "confidence": 0.97,
+       "evidence": "KVB68",
+       "page": 1,
+       "value": "KVB68"
+      },
+      "unit_price": {
+       "confidence": 0.96,
+       "evidence": "9.75",
+       "page": 1,
+       "value": 9.75
+      },
+      "uom": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "74c37a9b7839c1d59c83",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2476,
+    7480,
+    600
+   ]
+  }
+ ],
+ "quote-is-not-a-confirmation": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "none",
+      "index": 0,
+      "is_target": false,
+      "reason": "Supplier quotation Q-22871, explicitly 'quotation only' requesting a PO; not an order acknowledgement."
+     }
+    ],
+    "email_summary": "Kestrel Bearings sent quotation Q-22871 for 200 KB6206RS bearings at 4.60 each, valid 30 days; asks for a PO to proceed."
+   },
+   "key": "78ac966c1d8050852a04",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    212,
+    943,
+    1058
+   ]
+  }
+ ],
+ "scan-short-and-missing-line": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "order_acknowledgement",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "0064ad931b4451ae16fd",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    112,
+    1975,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].quantity",
+      "impact": "affects_order",
+      "issue": "Says 'Two cylinders short due to seal kit supply.' It's unclear if the 10 EA is already reduced (e.g. 12 ordered, 10 confirmed) or if only 8 of the 10 will ship. Check against PO P-70131."
+     },
+     {
+      "field": "line_items",
+      "impact": "affects_order",
+      "issue": "Hose OH-38-R2 was removed from the order because it is out of stock. The PO line for this hose needs cancelling or re-sourcing. It was not extracted as a confirmed line."
+     },
+     {
+      "field": "header.promised_date",
+      "impact": "affects_order",
+      "issue": "The document gives both 'Delivery week of February 15, 2027' and 'ship date February 15, 2027'. It's unclear if Feb 15 is the ship date or the delivery date."
+     },
+     {
+      "field": "header.acknowledgement_date",
+      "impact": "minor",
+      "issue": "'Dated December 11, 2026' may be the date of our PO, not the date of this confirmation."
+     }
+    ],
+    "document_notes": "Short, one-page scanned confirmation from Orion Fluid Power Corp. for PO P-70131. It has one confirmed line: OC-2008-TR hydraulic cylinder, 10 EA at 186.00, totalling 1,860.00. The hose OH-38-R2 was removed because it is out of stock, and two cylinders are short because of seal kit supply. No payment terms, freight terms or buyer part numbers are printed.",
+    "header": {
+     "acknowledgement_date": {
+      "confidence": 0.65,
+      "evidence": "Dated December 11, 2026 / Orion ref. 26-11873",
+      "page": 1,
+      "value": "2026-12-11"
+     },
+     "acknowledgement_number": {
+      "confidence": 0.9,
+      "evidence": "Orion ref. 26-11873",
+      "page": 1,
+      "value": "26-11873"
+     },
+     "freight_terms": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "notes": {
+      "confidence": 0.92,
+      "evidence": "Hose OH-38-R2 is out of stock and has been removed from this order. Two cylinders short due to seal kit supply.",
+      "page": 1,
+      "value": "Hose OH-38-R2 is out of stock and has been removed from this order. Two cylinders short due to seal kit supply."
+     },
+     "order_total": {
+      "confidence": 0.93,
+      "evidence": "Total $1,860.00",
+      "page": 1,
+      "value": 1860
+     },
+     "payment_terms": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_number": {
+      "confidence": 0.95,
+      "evidence": "Confirmation of your purchase order no. P-70131",
+      "page": 1,
+      "value": "P-70131"
+     },
+     "promised_date": {
+      "confidence": 0.85,
+      "evidence": "Delivery week of February 15, 2027 (ship date February 15, 2027).",
+      "page": 1,
+      "value": "2027-02-15"
+     },
+     "supplier_name": {
+      "confidence": 0.95,
+      "evidence": "ORION FLUID POWER CORP.",
+      "page": 1,
+      "value": "Orion Fluid Power Corp."
+     }
+    },
+    "line_items": [
+     {
+      "buyer_item_number": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "description": {
+       "confidence": 0.88,
+       "evidence": "OC-2008-TR hydraulic cylinder, 2 in bore, 8 in stroke",
+       "page": 1,
+       "value": "hydraulic cylinder, 2 in bore, 8 in stroke"
+      },
+      "extended_price": {
+       "confidence": 0.92,
+       "evidence": "1,860.00",
+       "page": 1,
+       "value": 1860
+      },
+      "po_line_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "promised_date": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.75,
+       "evidence": "10 EA",
+       "page": 1,
+       "value": 10
+      },
+      "supplier_item_number": {
+       "confidence": 0.88,
+       "evidence": "OC-2008-TR hydraulic cylinder, 2 in bore, 8 in stroke",
+       "page": 1,
+       "value": "OC-2008-TR"
+      },
+      "unit_price": {
+       "confidence": 0.92,
+       "evidence": "186.00",
+       "page": 1,
+       "value": 186
+      },
+      "uom": {
+       "confidence": 0.92,
+       "evidence": "10 EA",
+       "page": 1,
+       "value": "EA"
+      }
+     }
+    ]
+   },
+   "key": "dd336713e74ae7711f68",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1853,
+    7153,
+    600
+   ]
+  }
+ ]
+}

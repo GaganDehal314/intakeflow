@@ -1,0 +1,51 @@
+cases:
+- id: packlistly-commercial-invoice
+  file: docs/ci1_packlistly.pdf
+  expect:
+    fields:
+      header.invoice_number: INV-2026-0412
+      header.invoice_date: '2026-12-22'
+      header.seller_name: Cascade Ridge Outfitters
+      header.buyer_name: Bergwerk Outdoor GmbH
+      header.po_number: BW-4471
+      header.incoterm: FCA
+      header.currency: USD
+      header.total_amount: 21892.5
+    lines:
+    - quantity: 120
+      unit_value: 68.5
+      line_value: 8220
+    - quantity: 190
+      unit_value: 54
+      line_value: 10260
+    - quantity: 150
+      unit_value: 22.75
+      line_value: 3412.5
+    - quantity: 5
+      line_value: 0
+- id: packlistly-packing-list
+  file: docs/pl1_packlistly.pdf
+  expect:
+    fields:
+      header.invoice_number: INV-2026-0412
+      header.shipper_name: Cascade Ridge Outfitters
+      header.total_packages: 36
+      header.net_weight: 436.5
+      header.gross_weight: 509.3
+    lines:
+    - quantity: 120
+      packages: 10
+      net_weight: 180
+      gross_weight: 205
+    - quantity: 190
+      packages: 19
+      net_weight: 171
+      gross_weight: 209
+    - quantity: 150
+      packages: 6
+      net_weight: 82.5
+      gross_weight: 91.5
+    - quantity: 5
+      packages: 1
+      net_weight: 3
+      gross_weight: 3.8

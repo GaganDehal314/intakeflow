@@ -1,0 +1,139 @@
+cases:
+- id: parseur-scan-18-lines
+  file: docs/inv1_parseur_scan.pdf
+  expect:
+    fields:
+      header.invoice_number: LP-2026-3012
+      header.invoice_date: '2026-09-21'
+      header.due_date: '2026-10-05'
+      header.vendor_name: Lindqvist Packaging AB
+      header.po_number: '4525768868'
+      header.subtotal: 45078.62
+      header.total_due: 45078.62
+    lines:
+    - quantity: 10400
+      unit_price: 0.4929
+      amount: 5126.16
+    - quantity: 8200
+      unit_price: 0.4886
+      amount: 4006.52
+    - quantity: 6400
+      unit_price: 0.0589
+      amount: 376.96
+    - quantity: 18
+      unit_price: 282.2
+      amount: 5079.6
+    - quantity: 7900
+      unit_price: 0.5004
+      amount: 3953.16
+    - quantity: 1420
+      unit_price: 0.4873
+      amount: 691.97
+    - quantity: 30
+      unit_price: 7.14
+      amount: 214.2
+    - quantity: 11
+      unit_price: 257.53
+      amount: 2832.83
+    - quantity: 4200
+      unit_price: 0.484
+      amount: 2032.8
+    - quantity: 32
+      unit_price: 12.05
+      amount: 385.6
+    - quantity: 67
+      unit_price: 10.94
+      amount: 732.98
+    - quantity: 12600
+      unit_price: 0.0616
+      amount: 776.16
+    - quantity: 33
+      unit_price: 303.73
+      amount: 10023.09
+    - quantity: 37500
+      unit_price: 0.0633
+      amount: 2373.75
+    - quantity: 14000
+      unit_price: 0.0606
+      amount: 848.4
+    - quantity: 270
+      unit_price: 6.86
+      amount: 1852.2
+    - quantity: 46
+      unit_price: 11.38
+      amount: 523.48
+    - quantity: 12
+      unit_price: 270.73
+      amount: 3248.76
+- id: contoso
+  file: docs/inv2_contoso.pdf
+  expect:
+    fields:
+      header.invoice_number: INV-100
+      header.invoice_date: '2019-11-15'
+      header.due_date: '2019-12-15'
+      header.vendor_name: Contoso Ltd.
+      header.po_number: PO-3333
+      header.subtotal: 100
+      header.tax_amount: 10
+      header.total_due: 610
+    lines:
+    - quantity: 1
+      unit_price: 1
+      amount: 100
+- id: azure-interior
+  file: docs/inv3_azure_interior.pdf
+  expect:
+    fields:
+      header.invoice_number: INV/2023/03/0008
+      header.invoice_date: '2023-03-20'
+      header.due_date: '2023-04-04'
+      header.vendor_name: Azure Interior
+      header.payment_terms: 15 Days
+      header.subtotal: 262.9
+      header.tax_amount: 16.94
+      header.total_due: 279.84
+    lines:
+    - quantity: 1
+      unit_price: 42
+      amount: 42
+    - quantity: 1
+      unit_price: 70
+      amount: 70
+    - quantity: 1
+      unit_price: 1
+      amount: 0.9
+    - quantity: 15
+      unit_price: 10
+      amount: 150
+- id: sliced-invoices
+  file: docs/inv4_sliced.pdf
+  expect:
+    fields:
+      header.invoice_number: INV-3337
+      header.invoice_date: '2016-01-25'
+      header.due_date: '2016-01-31'
+      header.vendor_name: DEMO - Sliced Invoices
+      header.po_number: '12345'
+      header.subtotal: 85
+      header.tax_amount: 8.5
+      header.total_due: 93.5
+    lines:
+    - quantity: 1
+      unit_price: 85
+      amount: 85
+- id: slurry-supplies-uk
+  file: docs/inv5_slurry.pdf
+  expect:
+    fields:
+      header.invoice_number: '159793'
+      header.invoice_date: '2022-08-13'
+      header.vendor_name: Slurry Supplies Limited
+      header.po_number: '234561'
+      header.subtotal: 480
+      header.tax_amount: 96
+      header.total_due: 576
+    lines:
+    - quantity: 24
+      unit_price: 20
+      amount: 480

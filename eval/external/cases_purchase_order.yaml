@@ -1,0 +1,64 @@
+cases:
+- id: montana-grocery-po
+  file: docs/po1_montana.pdf
+  expect:
+    fields:
+      header.po_number: '1234567'
+      header.po_date: '2013-11-12'
+      header.customer_name: Montana Grocer
+      header.payment_terms: 2% 10, Net 30
+      header.subtotal: 1524.48
+      header.order_total: 1524.48
+    lines:
+    - quantity: 12
+      unit_price: 27.5
+      extended_price: 330
+    - quantity: 28
+      unit_price: 14.22
+      extended_price: 398.16
+    - quantity: 28
+      unit_price: 14.22
+      extended_price: 398.16
+    - quantity: 28
+      unit_price: 14.22
+      extended_price: 398.16
+- id: oracle-drop-ship-po
+  file: docs/po2_oracle_dropship.pdf
+  expect:
+    fields:
+      header.po_number: '103'
+      header.po_date: '2018-06-13'
+      header.order_total: 500
+    lines:
+    - quantity: 10
+      unit_price: 50
+      extended_price: 500
+- id: sage100-po
+  file: docs/po3_sage100.pdf
+  expect:
+    fields:
+      header.po_number: '0010003'
+      header.po_date: '2010-05-15'
+      header.customer_name: ABC Distribution and Service Corp.
+      header.payment_terms: NET END OF MONTH
+      header.subtotal: 23809.7
+      header.order_total: 23809.7
+    lines:
+    - quantity: 300
+      unit_price: 28.25
+      extended_price: 8475
+    - quantity: 86
+      unit_price: 28.2
+      extended_price: 2425.2
+    - quantity: 100
+      unit_price: 26.75
+      extended_price: 2675
+    - quantity: 66
+      unit_price: 26.75
+      extended_price: 1765.5
+    - quantity: 46
+      unit_price: 26.75
+      extended_price: 1230.5
+    - quantity: 50
+      unit_price: 144.77
+      extended_price: 7238.5

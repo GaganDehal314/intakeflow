@@ -1,0 +1,927 @@
+{
+ "batch-of-three-scanned": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     },
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 3,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 4,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "544b5dedd7338464b9bb",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    285,
+    3356,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items",
+      "impact": "minor",
+      "issue": "Line items span two pages (page 1 says 'Continued on page 2'; page 2 is labelled 'page 2 of 2'). Both lines are captured."
+     }
+    ],
+    "document_notes": "This is a 2-page scanned vendor invoice from Allied Steel Distributors Inc, with light speckle noise. The covering email has no sender, no body text and no extra instructions. The numbers add up: 60 × 48.50 = 2,910.00 and 40 × 41.25 = 1,650.00, which gives the printed subtotal of 4,560.00. Adding 185.00 freight and 0.00 tax gives the printed total of 4,745.00 USD. The due date of 12/31/2026 matches Net 30 terms from the 12/01/2026 invoice date, which also confirms the dates are in MM/DD format. No units of measure are printed on the lines.",
+    "header": {
+     "due_date": {
+      "confidence": 0.96,
+      "evidence": "Due 12/31/2026",
+      "page": 1,
+      "value": "2026-12-31"
+     },
+     "freight_amount": {
+      "confidence": 0.96,
+      "evidence": "Freight 185.00",
+      "page": 2,
+      "value": 185
+     },
+     "invoice_date": {
+      "confidence": 0.93,
+      "evidence": "Invoice date 12/01/2026",
+      "page": 1,
+      "value": "2026-12-01"
+     },
+     "invoice_number": {
+      "confidence": 0.97,
+      "evidence": "INVOICE 88391",
+      "page": 1,
+      "value": "88391"
+     },
+     "payment_terms": {
+      "confidence": 0.96,
+      "evidence": "Terms Net 30",
+      "page": 1,
+      "value": "Net 30"
+     },
+     "po_number": {
+      "confidence": 0.95,
+      "evidence": "Your order 4500012",
+      "page": 1,
+      "value": "4500012"
+     },
+     "remit_to": {
+      "confidence": 0.95,
+      "evidence": "Remit to Allied Steel Distributors Inc 900 Foundry Rd Gary, IN 46402",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Gary",
+       "country": null,
+       "line1": "900 Foundry Rd",
+       "line2": null,
+       "name": "Allied Steel Distributors Inc",
+       "phone": null,
+       "postal_code": "46402",
+       "state": "IN"
+      }
+     },
+     "subtotal": {
+      "confidence": 0.96,
+      "evidence": "Subtotal 4,560.00",
+      "page": 2,
+      "value": 4560
+     },
+     "tax_amount": {
+      "confidence": 0.95,
+      "evidence": "Sales tax 0.00",
+      "page": 2,
+      "value": 0
+     },
+     "total_due": {
+      "confidence": 0.97,
+      "evidence": "TOTAL DUE USD 4,745.00",
+      "page": 2,
+      "value": 4745
+     },
+     "vendor_name": {
+      "confidence": 0.97,
+      "evidence": "Allied Steel Distributors Inc",
+      "page": 1,
+      "value": "Allied Steel Distributors Inc"
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.96,
+       "evidence": "2,910.00",
+       "page": 1,
+       "value": 2910
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Cold rolled steel sheet 14ga",
+       "page": 1,
+       "value": "Cold rolled steel sheet 14ga"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.95,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "48.50",
+       "page": 1,
+       "value": 48.5
+      },
+      "vendor_item_number": {
+       "confidence": 0.94,
+       "evidence": "RM-STL-14GA",
+       "page": 1,
+       "value": "RM-STL-14GA"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.96,
+       "evidence": "1,650.00",
+       "page": 2,
+       "value": 1650
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Cold rolled steel sheet 16ga",
+       "page": 2,
+       "value": "Cold rolled steel sheet 16ga"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.95,
+       "evidence": "40",
+       "page": 2,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "41.25",
+       "page": 2,
+       "value": 41.25
+      },
+      "vendor_item_number": {
+       "confidence": 0.94,
+       "evidence": "RM-STL-16GA",
+       "page": 2,
+       "value": "RM-STL-16GA"
+      }
+     }
+    ]
+   },
+   "key": "ef82f9ec84046ddc579e",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1671,
+    5133,
+    4036
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "due_date",
+      "impact": "minor",
+      "issue": "No due date is printed on the invoice. The terms are '2% 10, Net 45' (a 2% discount if paid within 10 days, otherwise the full amount is due in 45 days), so the due date has to be worked out from the invoice date. I left it empty rather than calculating it."
+     },
+     {
+      "field": "remit_to.name",
+      "impact": "minor",
+      "issue": "The remit line only says 'Mail checks to 12 Mill St, Akron OH 44308' and doesn't name a payee. I assumed the payee is the vendor (Precision Coatings LLC), whose letterhead shows the same address."
+     },
+     {
+      "field": "document",
+      "impact": "minor",
+      "issue": "The email subject says 'Scanned invoices' (plural), but the attachment has only one invoice (PC-7731). Check whether other invoices were meant to be attached."
+     }
+    ],
+    "document_notes": "A one-page scanned service invoice from Precision Coatings LLC, Akron OH, to Example Manufacturing Co, Peoria IL. It has one line: powder coating, 2 lots at $375.00 each. Merchandise is $750.00, shipping and tax are $0.00, and the total due is $750.00. The totals add up. The covering email has no sender, no body text and no extra instructions.",
+    "header": {
+     "due_date": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "freight_amount": {
+      "confidence": 0.95,
+      "evidence": "Shipping & handling $0.00",
+      "page": 1,
+      "value": 0
+     },
+     "invoice_date": {
+      "confidence": 0.96,
+      "evidence": "Date: Dec 9, 2026",
+      "page": 1,
+      "value": "2026-12-09"
+     },
+     "invoice_number": {
+      "confidence": 0.97,
+      "evidence": "Invoice No. PC-7731",
+      "page": 1,
+      "value": "PC-7731"
+     },
+     "payment_terms": {
+      "confidence": 0.95,
+      "evidence": "Terms: 2% 10, Net 45",
+      "page": 1,
+      "value": "2% 10, Net 45"
+     },
+     "po_number": {
+      "confidence": 0.96,
+      "evidence": "Cust. P.O.: 4500019",
+      "page": 1,
+      "value": "4500019"
+     },
+     "remit_to": {
+      "confidence": 0.85,
+      "evidence": "Mail checks to 12 Mill St, Akron OH 44308",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Akron",
+       "country": null,
+       "line1": "12 Mill St",
+       "line2": null,
+       "name": "Precision Coatings LLC",
+       "phone": null,
+       "postal_code": "44308",
+       "state": "OH"
+      }
+     },
+     "subtotal": {
+      "confidence": 0.95,
+      "evidence": "Merchandise $750.00",
+      "page": 1,
+      "value": 750
+     },
+     "tax_amount": {
+      "confidence": 0.95,
+      "evidence": "Sales tax $0.00",
+      "page": 1,
+      "value": 0
+     },
+     "total_due": {
+      "confidence": 0.97,
+      "evidence": "Please pay this amount: $750.00",
+      "page": 1,
+      "value": 750
+     },
+     "vendor_name": {
+      "confidence": 0.97,
+      "evidence": "PRECISION COATINGS LLC",
+      "page": 1,
+      "value": "Precision Coatings LLC"
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.96,
+       "evidence": "$750.00",
+       "page": 1,
+       "value": 750
+      },
+      "description": {
+       "confidence": 0.93,
+       "evidence": "Powder coating service, per lot (SV-PWD-COAT)",
+       "page": 1,
+       "value": "Powder coating service, per lot"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.95,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "unit_price": {
+       "confidence": 0.96,
+       "evidence": "$375.00",
+       "page": 1,
+       "value": 375
+      },
+      "vendor_item_number": {
+       "confidence": 0.92,
+       "evidence": "(SV-PWD-COAT)",
+       "page": 1,
+       "value": "SV-PWD-COAT"
+      }
+     }
+    ]
+   },
+   "key": "ef82f9ec84046ddc579e",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1744,
+    5133,
+    2483
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "po_number",
+      "impact": "minor",
+      "issue": "The invoice doesn't list a PO number, and the covering email (no sender, subject 'Scanned invoices') doesn't give one either. Matching the invoice to a PO will have to be done by hand."
+     },
+     {
+      "field": "remit_to",
+      "impact": "minor",
+      "issue": "There's no address labelled as remit-to. The only vendor address is the letterhead (88 Canal Row, Moline IL 61265). Check whether that's where payment should go before using it."
+     },
+     {
+      "field": "line_items[1].vendor_item_number",
+      "impact": "affects_order",
+      "issue": "The scan is noisy, and the dash in 'TR-SOAP1G' looks like '~'. It was read as a hyphen. The last characters could be '1G' or 'lG'."
+     },
+     {
+      "field": "payment_terms",
+      "impact": "minor",
+      "issue": "No payment terms are printed. The due date (01/02/27) is 30 days after the invoice date, which suggests Net 30, but that is only an inference."
+     }
+    ],
+    "document_notes": "A one-page scanned invoice from Trident Janitorial Supply, Moline IL, billed to Example Manufacturing Co, Peoria IL. Dates are read as US MM/DD/YY. The line totals agree: 8 × 31.75 = 254.00, 12 × 9.40 = 112.80, and these add up to the 366.80 subtotal. The subtotal plus 22.93 tax (6.25%) gives the 389.73 balance due. No freight, PO or terms are shown. 'CASE' in line 1's description probably means the unit is a case, but there's no separate unit-of-measure column.",
+    "header": {
+     "due_date": {
+      "confidence": 0.88,
+      "evidence": "DUE 01/02/27",
+      "page": 1,
+      "value": "2027-01-02"
+     },
+     "freight_amount": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "invoice_date": {
+      "confidence": 0.88,
+      "evidence": "DATE 12/03/26",
+      "page": 1,
+      "value": "2026-12-03"
+     },
+     "invoice_number": {
+      "confidence": 0.93,
+      "evidence": "INVOICE# TJ-3391",
+      "page": 1,
+      "value": "TJ-3391"
+     },
+     "payment_terms": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_number": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "remit_to": {
+      "confidence": 0.6,
+      "evidence": null,
+      "page": 1,
+      "value": null
+     },
+     "subtotal": {
+      "confidence": 0.95,
+      "evidence": "SUBTOTAL 366.80",
+      "page": 1,
+      "value": 366.8
+     },
+     "tax_amount": {
+      "confidence": 0.93,
+      "evidence": "TAX 22.93",
+      "page": 1,
+      "value": 22.93
+     },
+     "total_due": {
+      "confidence": 0.95,
+      "evidence": "BALANCE DUE 389.73",
+      "page": 1,
+      "value": 389.73
+     },
+     "vendor_name": {
+      "confidence": 0.97,
+      "evidence": "TRIDENT JANITORIAL SUPPLY",
+      "page": 1,
+      "value": "Trident Janitorial Supply"
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.95,
+       "evidence": "254.00",
+       "page": 1,
+       "value": 254
+      },
+      "description": {
+       "confidence": 0.92,
+       "evidence": "CAN LINER 60 GAL CASE",
+       "page": 1,
+       "value": "CAN LINER 60 GAL CASE"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.93,
+       "evidence": "8",
+       "page": 1,
+       "value": 8
+      },
+      "unit_price": {
+       "confidence": 0.93,
+       "evidence": "31.75",
+       "page": 1,
+       "value": 31.75
+      },
+      "vendor_item_number": {
+       "confidence": 0.9,
+       "evidence": "TR-LINER60",
+       "page": 1,
+       "value": "TR-LINER60"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.95,
+       "evidence": "112.80",
+       "page": 1,
+       "value": 112.8
+      },
+      "description": {
+       "confidence": 0.92,
+       "evidence": "HAND SOAP 1 GALLON",
+       "page": 1,
+       "value": "HAND SOAP 1 GALLON"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.93,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "unit_price": {
+       "confidence": 0.93,
+       "evidence": "9.40",
+       "page": 1,
+       "value": 9.4
+      },
+      "vendor_item_number": {
+       "confidence": 0.8,
+       "evidence": "TR-SOAP1G",
+       "page": 1,
+       "value": "TR-SOAP1G"
+      }
+     }
+    ]
+   },
+   "key": "ef82f9ec84046ddc579e",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2058,
+    5133,
+    2483
+   ]
+  }
+ ],
+ "clean-pdf": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Invoice 88304 from Allied Steel Distributors billing Example Manufacturing Co; includes remit-to, terms Net 30, total due USD 6,187.50. PO 4500012 only referenced."
+     }
+    ],
+    "email_summary": "Allied Steel Distributors AR sent invoice 88304 dated 11/24/2026 for 150 sheets of 16ga cold rolled steel, total due $6,187.50, due 12/24/2026, referencing PO 4500012."
+   },
+   "key": "9c95e971df74a75e624d",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    266,
+    900,
+    1217
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].quantity",
+      "impact": "minor",
+      "issue": "No unit of measure is printed for the quantity (150). Whether it is sheets, pieces or weight-based isn't stated, so check it against PO 4500012."
+     }
+    ],
+    "document_notes": "A clean, system-generated invoice from Allied Steel Distributors Inc, one page with one line item. The covering email had only the filename and no extra instructions. The numbers add up: 150 × 41.25 = 6,187.50, which matches the subtotal and the total due, with freight and tax at 0.00. Due date 12/24/2026 matches Net 30 from the 11/24/2026 invoice date. The remit-to address is the same as the vendor's letterhead address.",
+    "header": {
+     "due_date": {
+      "confidence": 0.97,
+      "evidence": "Due 12/24/2026",
+      "page": 1,
+      "value": "2026-12-24"
+     },
+     "freight_amount": {
+      "confidence": 0.96,
+      "evidence": "Freight 0.00",
+      "page": 1,
+      "value": 0
+     },
+     "invoice_date": {
+      "confidence": 0.97,
+      "evidence": "Invoice date 11/24/2026",
+      "page": 1,
+      "value": "2026-11-24"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "INVOICE 88304",
+      "page": 1,
+      "value": "88304"
+     },
+     "payment_terms": {
+      "confidence": 0.97,
+      "evidence": "Terms Net 30",
+      "page": 1,
+      "value": "Net 30"
+     },
+     "po_number": {
+      "confidence": 0.95,
+      "evidence": "Your order 4500012",
+      "page": 1,
+      "value": "4500012"
+     },
+     "remit_to": {
+      "confidence": 0.96,
+      "evidence": "Remit to Allied Steel Distributors Inc 900 Foundry Rd Gary, IN 46402",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Gary",
+       "country": null,
+       "line1": "900 Foundry Rd",
+       "line2": null,
+       "name": "Allied Steel Distributors Inc",
+       "phone": null,
+       "postal_code": "46402",
+       "state": "IN"
+      }
+     },
+     "subtotal": {
+      "confidence": 0.97,
+      "evidence": "Subtotal 6,187.50",
+      "page": 1,
+      "value": 6187.5
+     },
+     "tax_amount": {
+      "confidence": 0.96,
+      "evidence": "Sales tax 0.00",
+      "page": 1,
+      "value": 0
+     },
+     "total_due": {
+      "confidence": 0.98,
+      "evidence": "TOTAL DUE USD 6,187.50",
+      "page": 1,
+      "value": 6187.5
+     },
+     "vendor_name": {
+      "confidence": 0.98,
+      "evidence": "Allied Steel Distributors Inc",
+      "page": 1,
+      "value": "Allied Steel Distributors Inc"
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "6,187.50",
+       "page": 1,
+       "value": 6187.5
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Cold rolled steel sheet 16ga",
+       "page": 1,
+       "value": "Cold rolled steel sheet 16ga"
+      },
+      "discount_pct": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "150",
+       "page": 1,
+       "value": 150
+      },
+      "unit_price": {
+       "confidence": 0.97,
+       "evidence": "41.25",
+       "page": 1,
+       "value": 41.25
+      },
+      "vendor_item_number": {
+       "confidence": 0.96,
+       "evidence": "RM-STL-16GA",
+       "page": 1,
+       "value": "RM-STL-16GA"
+      }
+     }
+    ]
+   },
+   "key": "ac76858525c8367ad43b",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1241,
+    0,
+    7881
+   ]
+  }
+ ],
+ "scan-price-over-po": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "e0b0f4fa72d1dc2e3dea",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1969,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "due_date",
+      "impact": "minor",
+      "issue": "No due date is printed. Terms are '2% 10, Net 45', so the due date would have to be calculated from the invoice date. It was left blank."
+     },
+     {
+      "field": "remit_to.name",
+      "impact": "minor",
+      "issue": "The remit-to line ('Mail checks to 12 Mill St, Akron OH 44308') gives no payee name. The vendor name from the letterhead was used."
+     },
+     {
+      "field": "payment_terms",
+      "impact": "minor",
+      "issue": "Terms offer a 2% early-payment discount within 10 days. This is a payment-terms discount, not a line discount, so discount_pct was left blank."
+     }
+    ],
+    "document_notes": "A slightly skewed, noisy one-page fax scan from Precision Coatings LLC with one service line. The totals add up: 4 x $395.00 = $1,580.00 merchandise, plus $60.00 shipping and handling, plus $0.00 sales tax, equals $1,640.00 due. The covering fax email has no extra instructions. The line's unit of measure is 'per lot', taken from the description.",
+    "header": {
+     "due_date": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": 1,
+      "value": null
+     },
+     "freight_amount": {
+      "confidence": 0.92,
+      "evidence": "Shipping & handling $60.00",
+      "page": 1,
+      "value": 60
+     },
+     "invoice_date": {
+      "confidence": 0.94,
+      "evidence": "Date: Dec 2, 2026",
+      "page": 1,
+      "value": "2026-12-02"
+     },
+     "invoice_number": {
+      "confidence": 0.93,
+      "evidence": "Invoice No. PC-7718",
+      "page": 1,
+      "value": "PC-7718"
+     },
+     "payment_terms": {
+      "confidence": 0.92,
+      "evidence": "Terms: 2% 10, Net 45",
+      "page": 1,
+      "value": "2% 10, Net 45"
+     },
+     "po_number": {
+      "confidence": 0.9,
+      "evidence": "Cust. P.O.: 4500019",
+      "page": 1,
+      "value": "4500019"
+     },
+     "remit_to": {
+      "confidence": 0.85,
+      "evidence": "Mail checks to 12 Mill St, Akron OH 44308",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Akron",
+       "country": null,
+       "line1": "12 Mill St",
+       "line2": null,
+       "name": "Precision Coatings LLC",
+       "phone": null,
+       "postal_code": "44308",
+       "state": "OH"
+      }
+     },
+     "subtotal": {
+      "confidence": 0.94,
+      "evidence": "Merchandise $1,580.00",
+      "page": 1,
+      "value": 1580
+     },
+     "tax_amount": {
+      "confidence": 0.93,
+      "evidence": "Sales tax $0.00",
+      "page": 1,
+      "value": 0
+     },
+     "total_due": {
+      "confidence": 0.95,
+      "evidence": "Please pay this amount: $1,640.00",
+      "page": 1,
+      "value": 1640
+     },
+     "vendor_name": {
+      "confidence": 0.97,
+      "evidence": "PRECISION COATINGS LLC",
+      "page": 1,
+      "value": "Precision Coatings LLC"
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.95,
+       "evidence": "$1,580.00",
+       "page": 1,
+       "value": 1580
+      },
+      "description": {
+       "confidence": 0.92,
+       "evidence": "Powder coating service, per lot (SV-PWD-COAT)",
+       "page": 1,
+       "value": "Powder coating service, per lot"
+      },
+      "discount_pct": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.92,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "unit_price": {
+       "confidence": 0.94,
+       "evidence": "$395.00",
+       "page": 1,
+       "value": 395
+      },
+      "vendor_item_number": {
+       "confidence": 0.88,
+       "evidence": "(SV-PWD-COAT)",
+       "page": 1,
+       "value": "SV-PWD-COAT"
+      }
+     }
+    ]
+   },
+   "key": "0831f1205e3bef9dfd6e",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1545,
+    5133,
+    2506
+   ]
+  }
+ ],
+ "statement-is-not-an-invoice": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.96,
+      "document_type": "none",
+      "index": 0,
+      "is_target": false,
+      "reason": "This is a statement of account. It lists invoices 88231 and 88304 with a running balance, and it says outright that it is not an invoice."
+     }
+    ],
+    "email_summary": "Allied Steel Distributors sent a statement of account dated 11/30/2026. It shows a balance of 15,887.50 across invoices 88231 and 88304."
+   },
+   "key": "f25e22e3961ce16c5d62",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    209,
+    900,
+    1111
+   ]
+  }
+ ]
+}

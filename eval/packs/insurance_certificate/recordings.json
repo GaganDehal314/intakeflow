@@ -1,0 +1,784 @@
+{
+ "expired-and-no-workers-comp": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "insurance_certificate",
+      "index": 0,
+      "is_target": true,
+      "reason": "ACORD-style Certificate of Liability Insurance for Clearview Window Cleaning Co with producer, insurer, CGL limits, and Example Construction Group as certificate holder. Note: the policy expired on 11/01/2026."
+     }
+    ],
+    "email_summary": "Email with no body that has one attachment: a certificate of liability insurance for Clearview Window Cleaning Co, with Example Construction Group as certificate holder. The general liability policy GMC-3300871 expired on 11/01/2026, so the coverage has lapsed."
+   },
+   "key": "430d3f3bd0dabf916c69",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    284,
+    904,
+    1517
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].expiration_date",
+      "impact": "affects_order",
+      "issue": "The general liability policy GMC-3300871 expired on 11/01/2026. The certificate is dated 12/01/2026, a month after that, and today is 2026-12-23. This certificate shows no current coverage. A renewal certificate should be requested before the vendor is treated as insured."
+     },
+     {
+      "field": "header.certificate_number",
+      "impact": "affects_order",
+      "issue": "The certificate number \"26-27 Master\" suggests a 2026-2027 policy term, but the only policy listed runs 2025-2026. The wrong policy period may have been printed, or a renewal policy may be missing from the certificate."
+     },
+     {
+      "field": "line_items",
+      "impact": "minor",
+      "issue": "Only general liability is listed. There are no auto, umbrella or workers compensation sections, so check whether the contract requires them."
+     }
+    ],
+    "document_notes": "Single-page ACORD 25-style certificate. It has one coverage line (commercial general liability, occurrence form), with the ADDL INSD box marked and the SUBR WVD box blank. The certificate holder is Example Construction Group, 500 Builder Way, Charlotte, NC 28202. The authorized representative is M. Delacroix. The covering email had no sender and no instructions.",
+    "header": {
+     "certificate_date": {
+      "confidence": 0.95,
+      "evidence": "DATE (MM/DD/YYYY) 12/01/2026",
+      "page": 1,
+      "value": "2026-12-01"
+     },
+     "certificate_holder": {
+      "confidence": 0.98,
+      "evidence": "CERTIFICATE HOLDER Example Construction Group 500 Builder Way Charlotte, NC 28202",
+      "page": 1,
+      "value": "Example Construction Group"
+     },
+     "certificate_number": {
+      "confidence": 0.93,
+      "evidence": "CERTIFICATE NUMBER: 26-27 Master",
+      "page": 1,
+      "value": "26-27 Master"
+     },
+     "description_of_operations": {
+      "confidence": 0.97,
+      "evidence": "Quarterly window cleaning.",
+      "page": 1,
+      "value": "Quarterly window cleaning."
+     },
+     "insured_address": {
+      "confidence": 0.95,
+      "evidence": "77 Glass Ln, Charlotte NC 28205",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Charlotte",
+       "country": null,
+       "line1": "77 Glass Ln",
+       "line2": null,
+       "name": "Clearview Window Cleaning Co",
+       "phone": null,
+       "postal_code": "28205",
+       "state": "NC"
+      }
+     },
+     "insured_name": {
+      "confidence": 0.98,
+      "evidence": "INSURED Clearview Window Cleaning Co",
+      "page": 1,
+      "value": "Clearview Window Cleaning Co"
+     },
+     "producer_email": {
+      "confidence": 0.97,
+      "evidence": "certs@harborpointins.com",
+      "page": 1,
+      "value": "certs@harborpointins.com"
+     },
+     "producer_name": {
+      "confidence": 0.98,
+      "evidence": "PRODUCER Harbor Point Insurance Agency",
+      "page": 1,
+      "value": "Harbor Point Insurance Agency"
+     }
+    },
+    "line_items": [
+     {
+      "additional_insured": {
+       "confidence": 0.92,
+       "evidence": "ADDL INSD: X",
+       "page": 1,
+       "value": true
+      },
+      "aggregate_limit": {
+       "confidence": 0.97,
+       "evidence": "GENERAL AGGREGATE $ 2,000,000",
+       "page": 1,
+       "value": 2000000
+      },
+      "coverage": {
+       "confidence": 0.98,
+       "evidence": "COMMERCIAL GENERAL LIABILITY [ ] CLAIMS-MADE [X] OCCUR",
+       "page": 1,
+       "value": "general_liability"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.97,
+       "evidence": "EACH OCCURRENCE $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.96,
+       "evidence": "11/01/2025",
+       "page": 1,
+       "value": "2025-11-01"
+      },
+      "expiration_date": {
+       "confidence": 0.96,
+       "evidence": "11/01/2026",
+       "page": 1,
+       "value": "2026-11-01"
+      },
+      "insurer": {
+       "confidence": 0.96,
+       "evidence": "INSURER A: Granite Mutual Insurance Co",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.97,
+       "evidence": "GMC-3300871",
+       "page": 1,
+       "value": "GMC-3300871"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.88,
+       "evidence": "SUBR WVD column blank",
+       "page": 1,
+       "value": false
+      }
+     }
+    ]
+   },
+   "key": "b3f693a8fcc602a46b00",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1722,
+    7960,
+    600
+   ]
+  }
+ ],
+ "meets-requirements": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "insurance_certificate",
+      "index": 0,
+      "is_target": true,
+      "reason": "Certificate of Liability Insurance (ACORD-style) with producer, insured Ridgeway Electrical, GL/auto/WC policies and limits, and Example Construction Group as certificate holder."
+     }
+    ],
+    "email_summary": "Email with no body or sender. It carries a certificate of liability insurance for Ridgeway Electrical Contractors, LLC, issued by Harbor Point Insurance Agency on 12/08/2026 for the Elm Street Medical Office project. Example Construction Group is the certificate holder and an additional insured on the general liability policy."
+   },
+   "key": "94019f9a89838bf2deed",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    293,
+    904,
+    1746
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [],
+    "document_notes": "ACORD-25-style certificate, single page, system-generated and clean. Three coverage sections (GL and Auto with Insurer A Granite Mutual, WC with Insurer B Tidewater Casualty). No umbrella section shown. Description of operations references project Elm Street Medical Office and confirms holder is additional insured on GL only. Covering email contained no additional instructions.",
+    "header": {
+     "certificate_date": {
+      "confidence": 0.96,
+      "evidence": "DATE (MM/DD/YYYY) 12/08/2026",
+      "page": 1,
+      "value": "2026-12-08"
+     },
+     "certificate_holder": {
+      "confidence": 0.98,
+      "evidence": "CERTIFICATE HOLDER Example Construction Group 500 Builder Way Charlotte, NC 28202",
+      "page": 1,
+      "value": "Example Construction Group"
+     },
+     "certificate_number": {
+      "confidence": 0.93,
+      "evidence": "CERTIFICATE NUMBER: 26-27 Master",
+      "page": 1,
+      "value": "26-27 Master"
+     },
+     "description_of_operations": {
+      "confidence": 0.97,
+      "evidence": "Project: Elm Street Medical Office. Certificate holder is additional insured on GL as required by written contract.",
+      "page": 1,
+      "value": "Project: Elm Street Medical Office. Certificate holder is additional insured on GL as required by written contract."
+     },
+     "insured_address": {
+      "confidence": 0.97,
+      "evidence": "18 Substation Rd, Gastonia, NC 28054",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Gastonia",
+       "country": null,
+       "line1": "18 Substation Rd",
+       "line2": null,
+       "name": "Ridgeway Electrical Contractors, LLC",
+       "phone": null,
+       "postal_code": "28054",
+       "state": "NC"
+      }
+     },
+     "insured_name": {
+      "confidence": 0.98,
+      "evidence": "INSURED Ridgeway Electrical Contractors, LLC",
+      "page": 1,
+      "value": "Ridgeway Electrical Contractors, LLC"
+     },
+     "producer_email": {
+      "confidence": 0.97,
+      "evidence": "certs@harborpointins.com",
+      "page": 1,
+      "value": "certs@harborpointins.com"
+     },
+     "producer_name": {
+      "confidence": 0.98,
+      "evidence": "PRODUCER Harbor Point Insurance Agency",
+      "page": 1,
+      "value": "Harbor Point Insurance Agency"
+     }
+    },
+    "line_items": [
+     {
+      "additional_insured": {
+       "confidence": 0.96,
+       "evidence": "ADDL INSD X; Certificate holder is additional insured on GL",
+       "page": 1,
+       "value": true
+      },
+      "aggregate_limit": {
+       "confidence": 0.97,
+       "evidence": "GENERAL AGGREGATE $ 2,000,000",
+       "page": 1,
+       "value": 2000000
+      },
+      "coverage": {
+       "confidence": 0.98,
+       "evidence": "COMMERCIAL GENERAL LIABILITY [ ] CLAIMS-MADE [X] OCCUR",
+       "page": 1,
+       "value": "general_liability"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.97,
+       "evidence": "EACH OCCURRENCE $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2026",
+       "page": 1,
+       "value": "2026-07-01"
+      },
+      "expiration_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2027",
+       "page": 1,
+       "value": "2027-07-01"
+      },
+      "insurer": {
+       "confidence": 0.96,
+       "evidence": "INSR LTR A; INSURER A: Granite Mutual Insurance Co",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.97,
+       "evidence": "GMC-7741920",
+       "page": 1,
+       "value": "GMC-7741920"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.94,
+       "evidence": "SUBR WVD X",
+       "page": 1,
+       "value": true
+      }
+     },
+     {
+      "additional_insured": {
+       "confidence": 0.92,
+       "evidence": "ADDL INSD box blank for auto",
+       "page": 1,
+       "value": false
+      },
+      "aggregate_limit": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "coverage": {
+       "confidence": 0.98,
+       "evidence": "AUTOMOBILE LIABILITY [X] ANY AUTO",
+       "page": 1,
+       "value": "auto_liability"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.97,
+       "evidence": "COMBINED SINGLE LIMIT $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2026",
+       "page": 1,
+       "value": "2026-07-01"
+      },
+      "expiration_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2027",
+       "page": 1,
+       "value": "2027-07-01"
+      },
+      "insurer": {
+       "confidence": 0.96,
+       "evidence": "INSR LTR A; INSURER A: Granite Mutual Insurance Co",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.97,
+       "evidence": "GMA-5520187",
+       "page": 1,
+       "value": "GMA-5520187"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.92,
+       "evidence": "SUBR WVD box blank for auto",
+       "page": 1,
+       "value": false
+      }
+     },
+     {
+      "additional_insured": {
+       "confidence": 0.93,
+       "evidence": "ADDL INSD N/A",
+       "page": 1,
+       "value": false
+      },
+      "aggregate_limit": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "coverage": {
+       "confidence": 0.98,
+       "evidence": "WORKERS COMPENSATION AND EMPLOYERS' LIABILITY",
+       "page": 1,
+       "value": "workers_compensation"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.97,
+       "evidence": "E.L. EACH ACCIDENT $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2026",
+       "page": 1,
+       "value": "2026-07-01"
+      },
+      "expiration_date": {
+       "confidence": 0.97,
+       "evidence": "07/01/2027",
+       "page": 1,
+       "value": "2027-07-01"
+      },
+      "insurer": {
+       "confidence": 0.96,
+       "evidence": "INSR LTR B; INSURER B: Tidewater Casualty Co",
+       "page": 1,
+       "value": "Tidewater Casualty Co"
+      },
+      "policy_number": {
+       "confidence": 0.97,
+       "evidence": "TWC-901144",
+       "page": 1,
+       "value": "TWC-901144"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.94,
+       "evidence": "SUBR WVD X",
+       "page": 1,
+       "value": true
+      }
+     }
+    ]
+   },
+   "key": "bd835dcfc74b7f1876df",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2550,
+    8187,
+    600
+   ]
+  }
+ ],
+ "scan-low-umbrella-no-waiver": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "insurance_certificate",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "2dc01f2fa1fb9b7da1d3",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1959,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items.waiver_of_subrogation",
+      "impact": "minor",
+      "issue": "The waiver of subrogation box is marked only for general liability. It is blank for auto, umbrella and workers compensation. If the subcontract requires a waiver on those policies, the certificate may not meet the requirement."
+     },
+     {
+      "field": "header.certificate_number",
+      "impact": "minor",
+      "issue": "The certificate number reads '26-27 Master', which looks like a generic master certificate rather than one issued for this project."
+     }
+    ],
+    "document_notes": "Single-page scanned ACORD-25-style certificate. The scan is slightly skewed and noisy but readable. Four coverages: GL, auto and umbrella with Insurer A (Granite Mutual Insurance Co), and workers comp/EL with Insurer B (Tidewater Casualty Co). All policies run 03/15/2026 to 03/15/2027. The authorized representative is M. Delacroix. The covering email had no extra instructions.",
+    "header": {
+     "certificate_date": {
+      "confidence": 0.92,
+      "evidence": "DATE (MM/DD/YYYY) 12/09/2026",
+      "page": 1,
+      "value": "2026-12-09"
+     },
+     "certificate_holder": {
+      "confidence": 0.95,
+      "evidence": "CERTIFICATE HOLDER Example Construction Group 500 Builder Way Charlotte, NC 28202",
+      "page": 1,
+      "value": "Example Construction Group"
+     },
+     "certificate_number": {
+      "confidence": 0.88,
+      "evidence": "CERTIFICATE NUMBER: 26-27 Master",
+      "page": 1,
+      "value": "26-27 Master"
+     },
+     "description_of_operations": {
+      "confidence": 0.9,
+      "evidence": "Roof replacement, Building C.",
+      "page": 1,
+      "value": "Roof replacement, Building C."
+     },
+     "insured_address": {
+      "confidence": 0.9,
+      "evidence": "9 Shingle Ct, Concord, NC 28025",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Concord",
+       "country": null,
+       "line1": "9 Shingle Ct",
+       "line2": null,
+       "name": "Tri County Roofing & Sheet Metal, Inc.",
+       "phone": null,
+       "postal_code": "28025",
+       "state": "NC"
+      }
+     },
+     "insured_name": {
+      "confidence": 0.93,
+      "evidence": "INSURED Tri County Roofing & Sheet Metal, Inc.",
+      "page": 1,
+      "value": "Tri County Roofing & Sheet Metal, Inc."
+     },
+     "producer_email": {
+      "confidence": 0.88,
+      "evidence": "certs@harborpointins.com",
+      "page": 1,
+      "value": "certs@harborpointins.com"
+     },
+     "producer_name": {
+      "confidence": 0.94,
+      "evidence": "PRODUCER Harbor Point Insurance Agency",
+      "page": 1,
+      "value": "Harbor Point Insurance Agency"
+     }
+    },
+    "line_items": [
+     {
+      "additional_insured": {
+       "confidence": 0.88,
+       "evidence": "ADDL INSD: X",
+       "page": 1,
+       "value": true
+      },
+      "aggregate_limit": {
+       "confidence": 0.92,
+       "evidence": "GENERAL AGGREGATE $ 2,000,000",
+       "page": 1,
+       "value": 2000000
+      },
+      "coverage": {
+       "confidence": 0.96,
+       "evidence": "COMMERCIAL GENERAL LIABILITY [ ] CLAIMS-MADE [X] OCCUR",
+       "page": 1,
+       "value": "general_liability"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.92,
+       "evidence": "EACH OCCURRENCE $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2026",
+       "page": 1,
+       "value": "2026-03-15"
+      },
+      "expiration_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2027",
+       "page": 1,
+       "value": "2027-03-15"
+      },
+      "insurer": {
+       "confidence": 0.9,
+       "evidence": "INSURER A: Granite Mutual Insurance Co",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.88,
+       "evidence": "GMC-6610045",
+       "page": 1,
+       "value": "GMC-6610045"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.88,
+       "evidence": "SUBR WVD: X",
+       "page": 1,
+       "value": true
+      }
+     },
+     {
+      "additional_insured": {
+       "confidence": 0.87,
+       "evidence": "ADDL INSD: X",
+       "page": 1,
+       "value": true
+      },
+      "aggregate_limit": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "coverage": {
+       "confidence": 0.96,
+       "evidence": "AUTOMOBILE LIABILITY [X] ANY AUTO",
+       "page": 1,
+       "value": "auto_liability"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.92,
+       "evidence": "COMBINED SINGLE LIMIT $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2026",
+       "page": 1,
+       "value": "2026-03-15"
+      },
+      "expiration_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2027",
+       "page": 1,
+       "value": "2027-03-15"
+      },
+      "insurer": {
+       "confidence": 0.9,
+       "evidence": "INSR LTR A",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.88,
+       "evidence": "GMA-6610046",
+       "page": 1,
+       "value": "GMA-6610046"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.85,
+       "evidence": "SUBR WVD column blank",
+       "page": 1,
+       "value": false
+      }
+     },
+     {
+      "additional_insured": {
+       "confidence": 0.86,
+       "evidence": "ADDL INSD: X",
+       "page": 1,
+       "value": true
+      },
+      "aggregate_limit": {
+       "confidence": 0.9,
+       "evidence": "AGGREGATE $ 2,000,000",
+       "page": 1,
+       "value": 2000000
+      },
+      "coverage": {
+       "confidence": 0.95,
+       "evidence": "[X] UMBRELLA LIAB [X] OCCUR",
+       "page": 1,
+       "value": "umbrella"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.91,
+       "evidence": "EACH OCCURRENCE $ 2,000,000",
+       "page": 1,
+       "value": 2000000
+      },
+      "effective_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2026",
+       "page": 1,
+       "value": "2026-03-15"
+      },
+      "expiration_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2027",
+       "page": 1,
+       "value": "2027-03-15"
+      },
+      "insurer": {
+       "confidence": 0.9,
+       "evidence": "INSR LTR A",
+       "page": 1,
+       "value": "Granite Mutual Insurance Co"
+      },
+      "policy_number": {
+       "confidence": 0.86,
+       "evidence": "GMU-6610047",
+       "page": 1,
+       "value": "GMU-6610047"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.85,
+       "evidence": "SUBR WVD column blank",
+       "page": 1,
+       "value": false
+      }
+     },
+     {
+      "additional_insured": {
+       "confidence": 0.88,
+       "evidence": "ADDL INSD: N/A",
+       "page": 1,
+       "value": false
+      },
+      "aggregate_limit": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": 1,
+       "value": null
+      },
+      "coverage": {
+       "confidence": 0.96,
+       "evidence": "WORKERS COMPENSATION AND EMPLOYERS' LIABILITY",
+       "page": 1,
+       "value": "workers_compensation"
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.91,
+       "evidence": "E.L. EACH ACCIDENT $ 1,000,000",
+       "page": 1,
+       "value": 1000000
+      },
+      "effective_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2026",
+       "page": 1,
+       "value": "2026-03-15"
+      },
+      "expiration_date": {
+       "confidence": 0.92,
+       "evidence": "03/15/2027",
+       "page": 1,
+       "value": "2027-03-15"
+      },
+      "insurer": {
+       "confidence": 0.9,
+       "evidence": "INSURER B: Tidewater Casualty Co",
+       "page": 1,
+       "value": "Tidewater Casualty Co"
+      },
+      "policy_number": {
+       "confidence": 0.88,
+       "evidence": "TWC-774310",
+       "page": 1,
+       "value": "TWC-774310"
+      },
+      "waiver_of_subrogation": {
+       "confidence": 0.85,
+       "evidence": "SUBR WVD column blank",
+       "page": 1,
+       "value": false
+      }
+     }
+    ]
+   },
+   "key": "2376f6202223711a1ab3",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    3339,
+    7410,
+    600
+   ]
+  }
+ ]
+}

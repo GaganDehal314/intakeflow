@@ -1,0 +1,466 @@
+{
+ "matches-quote": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "freight_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Blue Ridge Motor Freight freight bill with PRO 338-104477, B/L BOL-448120, linehaul charge with discount, fuel surcharge, liftgate fee, and total charges of $612.40."
+     }
+    ],
+    "email_summary": "The email has no sender or body text. It carries one attachment: a freight bill from Blue Ridge Motor Freight (PRO 338-104477) for a shipment from Example Manufacturing Co to Great Lakes Fabrication. The total is $612.40, due 01/08/2027."
+   },
+   "key": "17cb5fca4e5d4a7723c7",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    282,
+    911,
+    1249
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "invoice_number",
+      "impact": "minor",
+      "issue": "No separate invoice number is printed; the freight bill appears to be identified only by PRO 338-104477."
+     }
+    ],
+    "document_notes": "A clean, system-generated freight bill from Blue Ridge Motor Freight, one page. The math checks out: 2,150 lb × $33.88/cwt = $728.42 linehaul; the 32% discount is −$233.09; adding fuel ($82.07) and liftgate ($35.00) gives $612.40, which matches TOTAL CHARGES. Commodity: 3 PLT Hardware, steel, NOI, class 60. The covering email had no extra instructions.",
+    "header": {
+     "bol_number": {
+      "confidence": 0.97,
+      "evidence": "B/L BOL-448120",
+      "page": 1,
+      "value": "BOL-448120"
+     },
+     "carrier_name": {
+      "confidence": 0.97,
+      "evidence": "BLUE RIDGE MOTOR FREIGHT, INC.",
+      "page": 1,
+      "value": "Blue Ridge Motor Freight, Inc."
+     },
+     "destination": {
+      "confidence": 0.96,
+      "evidence": "CONSIGNEE Great Lakes Fabrication LLC 1550 Commerce Pkwy Toledo OH 43612",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Toledo",
+       "country": null,
+       "line1": "1550 Commerce Pkwy",
+       "line2": null,
+       "name": "Great Lakes Fabrication LLC",
+       "phone": null,
+       "postal_code": "43612",
+       "state": "OH"
+      }
+     },
+     "due_date": {
+      "confidence": 0.96,
+      "evidence": "Due 01/08/2027",
+      "page": 1,
+      "value": "2027-01-08"
+     },
+     "freight_class": {
+      "confidence": 0.95,
+      "evidence": "Class 60",
+      "page": 1,
+      "value": "60"
+     },
+     "invoice_date": {
+      "confidence": 0.96,
+      "evidence": "Date 12/09/2026",
+      "page": 1,
+      "value": "2026-12-09"
+     },
+     "invoice_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "origin": {
+      "confidence": 0.96,
+      "evidence": "SHIPPER Example Manufacturing Co 100 Factory Way Peoria IL 61602",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Peoria",
+       "country": null,
+       "line1": "100 Factory Way",
+       "line2": null,
+       "name": "Example Manufacturing Co",
+       "phone": null,
+       "postal_code": "61602",
+       "state": "IL"
+      }
+     },
+     "pro_number": {
+      "confidence": 0.98,
+      "evidence": "PRO 338-104477",
+      "page": 1,
+      "value": "338-104477"
+     },
+     "ship_date": {
+      "confidence": 0.96,
+      "evidence": "Pickup 12/07/2026",
+      "page": 1,
+      "value": "2026-12-07"
+     },
+     "total_due": {
+      "confidence": 0.98,
+      "evidence": "TOTAL CHARGES $612.40",
+      "page": 1,
+      "value": 612.4
+     },
+     "weight_lb": {
+      "confidence": 0.95,
+      "evidence": "2,150",
+      "page": 1,
+      "value": 2150
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "728.42",
+       "page": 1,
+       "value": 728.42
+      },
+      "charge_type": {
+       "confidence": 0.95,
+       "evidence": "3 PLT Hardware, steel, NOI 60 2,150 33.88 cwt 728.42",
+       "page": 1,
+       "value": "linehaul"
+      },
+      "description": {
+       "confidence": 0.9,
+       "evidence": "Hardware, steel, NOI",
+       "page": 1,
+       "value": "Hardware, steel, NOI"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "-233.09",
+       "page": 1,
+       "value": -233.09
+      },
+      "charge_type": {
+       "confidence": 0.97,
+       "evidence": "Discount 32%",
+       "page": 1,
+       "value": "discount"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Discount 32%",
+       "page": 1,
+       "value": "Discount 32%"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "82.07",
+       "page": 1,
+       "value": 82.07
+      },
+      "charge_type": {
+       "confidence": 0.97,
+       "evidence": "Fuel surcharge",
+       "page": 1,
+       "value": "fuel"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Fuel surcharge",
+       "page": 1,
+       "value": "Fuel surcharge"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "35.00",
+       "page": 1,
+       "value": 35
+      },
+      "charge_type": {
+       "confidence": 0.97,
+       "evidence": "Liftgate delivery",
+       "page": 1,
+       "value": "liftgate"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Liftgate delivery",
+       "page": 1,
+       "value": "Liftgate delivery"
+      }
+     }
+    ]
+   },
+   "key": "ba0bde2dfc306e29b71d",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1765,
+    7436,
+    600
+   ]
+  }
+ ],
+ "scan-over-quote-with-delivery-receipt": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "freight_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "none",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "other_document",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "3bf191f2a01186345740",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    218,
+    2417,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "invoice_date",
+      "impact": "minor",
+      "issue": "The date is printed as '12-11-26'. I read it as month-day-year (US style), which gives 2026-12-11. If it is day-month-year, it would be 2026-11-12."
+     },
+     {
+      "field": "invoice_number",
+      "impact": "minor",
+      "issue": "The invoice number is the same as the PRO number (7719-0025831). The schema only asks for an invoice number when it differs from the PRO."
+     },
+     {
+      "field": "line_items",
+      "impact": "minor",
+      "issue": "The invoice bills a reweigh/inspection charge (28.00) and 1 hour of detention (75.00). It does not say what the reweigh found or why detention was charged. Check these against the BOL and the agreed rates before approving."
+     }
+    ],
+    "document_notes": "Single-page scanned Plainsway LTL freight bill with speckle noise, but all text is readable. The four charges (262.10 + 56.35 + 28.00 + 75.00) add up to the printed total of 421.45. The fuel surcharge of 21.5% × 262.10 = 56.35 matches. No pickup date or due date is printed. The origin shows only the company name and city/state.",
+    "header": {
+     "bol_number": {
+      "confidence": 0.9,
+      "evidence": "CUSTOMER BOL BOL-448133",
+      "page": 1,
+      "value": "BOL-448133"
+     },
+     "carrier_name": {
+      "confidence": 0.97,
+      "evidence": "PLAINSWAY LTL",
+      "page": 1,
+      "value": "Plainsway LTL"
+     },
+     "destination": {
+      "confidence": 0.92,
+      "evidence": "TO SUMMIT HARDWARE, 88 RIDGE RD, DENVER CO 80205",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Denver",
+       "country": null,
+       "line1": "88 Ridge Rd",
+       "line2": null,
+       "name": "Summit Hardware",
+       "phone": null,
+       "postal_code": "80205",
+       "state": "CO"
+      }
+     },
+     "due_date": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "freight_class": {
+      "confidence": 0.92,
+      "evidence": "LINEHAUL CL 70",
+      "page": 1,
+      "value": "70"
+     },
+     "invoice_date": {
+      "confidence": 0.8,
+      "evidence": "INVOICE DATE 12-11-26",
+      "page": 1,
+      "value": "2026-12-11"
+     },
+     "invoice_number": {
+      "confidence": 0.85,
+      "evidence": "INVOICE 7719-0025831",
+      "page": 1,
+      "value": "7719-0025831"
+     },
+     "origin": {
+      "confidence": 0.9,
+      "evidence": "FROM EXAMPLE MANUFACTURING, PEORIA IL",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Peoria",
+       "country": null,
+       "line1": null,
+       "line2": null,
+       "name": "Example Manufacturing",
+       "phone": null,
+       "postal_code": null,
+       "state": "IL"
+      }
+     },
+     "pro_number": {
+      "confidence": 0.95,
+      "evidence": "PRO NUMBER 7719-0025831",
+      "page": 1,
+      "value": "7719-0025831"
+     },
+     "ship_date": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "total_due": {
+      "confidence": 0.95,
+      "evidence": "PAY THIS AMOUNT USD 421.45",
+      "page": 1,
+      "value": 421.45
+     },
+     "weight_lb": {
+      "confidence": 0.93,
+      "evidence": "1,240 LB",
+      "page": 1,
+      "value": 1240
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.93,
+       "evidence": "262.10",
+       "page": 1,
+       "value": 262.1
+      },
+      "charge_type": {
+       "confidence": 0.95,
+       "evidence": "LINEHAUL CL 70",
+       "page": 1,
+       "value": "linehaul"
+      },
+      "description": {
+       "confidence": 0.93,
+       "evidence": "LINEHAUL CL 70",
+       "page": 1,
+       "value": "LINEHAUL CL 70"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.9,
+       "evidence": "56.35",
+       "page": 1,
+       "value": 56.35
+      },
+      "charge_type": {
+       "confidence": 0.96,
+       "evidence": "FUEL 21.5%",
+       "page": 1,
+       "value": "fuel"
+      },
+      "description": {
+       "confidence": 0.92,
+       "evidence": "FUEL 21.5%",
+       "page": 1,
+       "value": "FUEL 21.5%"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.93,
+       "evidence": "28.00",
+       "page": 1,
+       "value": 28
+      },
+      "charge_type": {
+       "confidence": 0.88,
+       "evidence": "REWEIGH/INSPECTION",
+       "page": 1,
+       "value": "reweigh"
+      },
+      "description": {
+       "confidence": 0.93,
+       "evidence": "REWEIGH/INSPECTION",
+       "page": 1,
+       "value": "REWEIGH/INSPECTION"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.93,
+       "evidence": "75.00",
+       "page": 1,
+       "value": 75
+      },
+      "charge_type": {
+       "confidence": 0.96,
+       "evidence": "DETENTION 1 HR",
+       "page": 1,
+       "value": "detention"
+      },
+      "description": {
+       "confidence": 0.93,
+       "evidence": "DETENTION 1 HR",
+       "page": 1,
+       "value": "DETENTION 1 HR"
+      }
+     }
+    ]
+   },
+   "key": "c241554519cdf857edb9",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2193,
+    7157,
+    600
+   ]
+  }
+ ]
+}

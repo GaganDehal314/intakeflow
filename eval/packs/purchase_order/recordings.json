@@ -1,0 +1,829 @@
+{
+ "excel-order": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.95,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Customer order from Summit Hardware with PO Number S-55231, PO date, ship-to, need-by date, shipping method and line items with quantities and prices."
+     }
+    ],
+    "email_summary": "Jake at Summit Hardware & Tool Co. sent purchase order S-55231 (dated 2026-12-14) for hex bolts and duct tape. The order is needed by 2027-01-15 and ships UPS Ground, prepaid."
+   },
+   "key": "a7d4a062e4a5f9f614ee",
+   "model": "claude-opus-5-5",
+   "task": "classify",
+   "tokens": [
+    2,
+    248,
+    933,
+    1154
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "requested_ship_date",
+      "impact": "affects_order",
+      "issue": "The only date given is 'Needed by 2027-01-15', which could mean the ship date or the arrival date. I treated it as the requested ship date. If the customer means delivery, the order would need to ship earlier."
+     },
+     {
+      "field": "bill_to",
+      "impact": "minor",
+      "issue": "No address is labelled bill-to. The company address at the top (88 Ridge Rd, Denver CO 80205) is the same as the ship-to, but I did not use it as the bill-to because the document never says to bill there. Confirm the billing address from the customer master."
+     },
+     {
+      "field": "ship_to.name",
+      "impact": "minor",
+      "issue": "The ship-to line has only a street address. I took the company name from the document header."
+     },
+     {
+      "field": "buyer_name",
+      "impact": "minor",
+      "issue": "The buyer name and email come from the covering email sender, 'Jake'. No surname is given."
+     },
+     {
+      "field": "unit_price",
+      "impact": "minor",
+      "issue": "The price column has no unit or currency label. I assumed the price is per UM (per BX and per RL), with no extended prices or totals given."
+     }
+    ],
+    "document_notes": "Simple spreadsheet order (summit_order.xlsx) from Summit Hardware & Tool Co., delivered as a PDF render. It has two lines with no line numbers. A single unlabelled 'Item' column is captured as the customer part number. Terms, totals, currency and carrier account are not given. Freight is prepaid by UPS Ground.",
+    "header": {
+     "bill_to": {
+      "confidence": 0.7,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "buyer_email": {
+      "confidence": 0.9,
+      "evidence": "From: Jake <jake@summithw.com>",
+      "page": null,
+      "value": "jake@summithw.com"
+     },
+     "buyer_name": {
+      "confidence": 0.8,
+      "evidence": "From: Jake <jake@summithw.com>",
+      "page": null,
+      "value": "Jake"
+     },
+     "buyer_phone": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "carrier_account_number": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "customer_name": {
+      "confidence": 0.96,
+      "evidence": "Summit Hardware & Tool Co.",
+      "page": 1,
+      "value": "Summit Hardware & Tool Co."
+     },
+     "freight_terms": {
+      "confidence": 0.93,
+      "evidence": "UPS Ground, prepaid",
+      "page": 1,
+      "value": "prepaid"
+     },
+     "order_notes": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "payment_terms": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.97,
+      "evidence": "PO Date 2026-12-14",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "PO Number S-55231",
+      "page": 1,
+      "value": "S-55231"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.7,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "requested_ship_date": {
+      "confidence": 0.75,
+      "evidence": "Needed by 2027-01-15",
+      "page": 1,
+      "value": "2027-01-15"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Ship to 88 Ridge Rd, Denver CO 80205",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Denver",
+       "country": null,
+       "line1": "88 Ridge Rd",
+       "line2": null,
+       "name": "Summit Hardware & Tool Co.",
+       "phone": null,
+       "postal_code": "80205",
+       "state": "CO"
+      }
+     },
+     "ship_via": {
+      "confidence": 0.95,
+      "evidence": "Ship via UPS Ground, prepaid",
+      "page": 1,
+      "value": "UPS Ground"
+     },
+     "shipping_instructions": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "subtotal": {
+      "confidence": 0.95,
+      "evidence": null,
+      "page": null,
+      "value": null
+     }
+    },
+    "line_items": [
+     {
+      "customer_part_number": {
+       "confidence": 0.95,
+       "evidence": "HX-1420-ZP",
+       "page": 1,
+       "value": "HX-1420-ZP"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Hex bolt 1/4-20 x 2 zinc",
+       "page": 1,
+       "value": "Hex bolt 1/4-20 x 2 zinc"
+      },
+      "extended_price": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "line_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "requested_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "unit_price": {
+       "confidence": 0.93,
+       "evidence": "38",
+       "page": 1,
+       "value": 38
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "BX",
+       "page": 1,
+       "value": "BX"
+      },
+      "vendor_item_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "customer_part_number": {
+       "confidence": 0.95,
+       "evidence": "TP-DUCT-48",
+       "page": 1,
+       "value": "TP-DUCT-48"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Duct tape 48mm silver",
+       "page": 1,
+       "value": "Duct tape 48mm silver"
+      },
+      "extended_price": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "line_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "36",
+       "page": 1,
+       "value": 36
+      },
+      "requested_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "7.25",
+       "page": 1,
+       "value": 7.25
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "RL",
+       "page": 1,
+       "value": "RL"
+      },
+      "vendor_item_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "7baf96e6e307ec82104d",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2572,
+    10176,
+    600
+   ]
+  }
+ ],
+ "two-orders-in-one-pdf": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "4a18afda426e51118450",
+   "model": "claude-opus-5-5",
+   "task": "triage",
+   "tokens": [
+    2,
+    165,
+    2826,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "po_number",
+      "impact": "affects_order",
+      "issue": "The email subject and attachment name are 'greatlakes_two_pos.pdf', which suggests two POs. The document has only one page with one PO (GL-21190). A second PO may be missing. Check with the sender."
+     },
+     {
+      "field": "bill_to",
+      "impact": "minor",
+      "issue": "No bill-to address is labelled. The letterhead address (1550 Commerce Pkwy, Toledo, OH 43612) matches the ship-to, but it was not used as bill-to."
+     },
+     {
+      "field": "buyer_name",
+      "impact": "minor",
+      "issue": "The buyer contact comes from the covering email's sender. The PO itself names no buyer."
+     }
+    ],
+    "document_notes": "One-page purchase order from Great Lakes Fabrication LLC with one line item. No extended price, subtotal, total, payment terms or carrier is printed. The filename says it holds two POs, but only one is present.",
+    "header": {
+     "bill_to": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "buyer_email": {
+      "confidence": 0.75,
+      "evidence": "From: Marta Kowalski <marta@glfab.com>",
+      "page": null,
+      "value": "marta@glfab.com"
+     },
+     "buyer_name": {
+      "confidence": 0.7,
+      "evidence": "From: Marta Kowalski <marta@glfab.com>",
+      "page": null,
+      "value": "Marta Kowalski"
+     },
+     "buyer_phone": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "carrier_account_number": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "customer_name": {
+      "confidence": 0.96,
+      "evidence": "GREAT LAKES FABRICATION LLC",
+      "page": 1,
+      "value": "Great Lakes Fabrication LLC"
+     },
+     "freight_terms": {
+      "confidence": 0.95,
+      "evidence": "Freight prepaid & add",
+      "page": 1,
+      "value": "prepaid_and_add"
+     },
+     "order_notes": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "payment_terms": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.95,
+      "evidence": "Date 12/15/2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Purchase Order GL-21190",
+      "page": 1,
+      "value": "GL-21190"
+     },
+     "requested_delivery_date": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "requested_ship_date": {
+      "confidence": 0.95,
+      "evidence": "Required ship date: 01/20/2027",
+      "page": 1,
+      "value": "2027-01-20"
+     },
+     "ship_to": {
+      "confidence": 0.95,
+      "evidence": "Ship to: Great Lakes Fabrication, 1550 Commerce Pkwy, Toledo OH 43612",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Toledo",
+       "country": null,
+       "line1": "1550 Commerce Pkwy",
+       "line2": null,
+       "name": "Great Lakes Fabrication",
+       "phone": null,
+       "postal_code": "43612",
+       "state": "OH"
+      }
+     },
+     "ship_via": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "shipping_instructions": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "subtotal": {
+      "confidence": 0,
+      "evidence": null,
+      "page": null,
+      "value": null
+     }
+    },
+    "line_items": [
+     {
+      "customer_part_number": {
+       "confidence": 0.95,
+       "evidence": "GLF-B-14-2",
+       "page": 1,
+       "value": "GLF-B-14-2"
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Hex bolt 1/4-20x2 ZP",
+       "page": 1,
+       "value": "Hex bolt 1/4-20x2 ZP"
+      },
+      "extended_price": {
+       "confidence": 0,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "line_number": {
+       "confidence": 0.97,
+       "evidence": "1",
+       "page": 1,
+       "value": "1"
+      },
+      "quantity": {
+       "confidence": 0.96,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "requested_date": {
+       "confidence": 0,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "34.00",
+       "page": 1,
+       "value": 34
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "BX",
+       "page": 1,
+       "value": "BX"
+      },
+      "vendor_item_number": {
+       "confidence": 0,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "3ffc7ab517df9e4fc01c",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    1905,
+    10180,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "document",
+      "impact": "affects_order",
+      "issue": "The attachment is named 'greatlakes_two_pos.pdf', but the document has only one page and one PO (GL-21191). A second PO or a page may be missing. Ask the sender to confirm before assuming the order is complete."
+     },
+     {
+      "field": "bill_to",
+      "impact": "minor",
+      "issue": "No bill-to address is labelled. The letterhead address (1550 Commerce Pkwy, Toledo, OH 43612) is probably the billing address, but the PO doesn't say so, so bill-to was left blank."
+     },
+     {
+      "field": "buyer_name",
+      "impact": "minor",
+      "issue": "No buyer name, email or phone is printed on the PO. The buyer contact came from the sender of the covering email."
+     }
+    ],
+    "document_notes": "One-page PO from Great Lakes Fabrication LLC shipping to its Plant 2 in Toledo, with 2 lines. Freight is prepaid & add. No carrier, payment terms, line totals or order total are printed. The covering email has no body text.",
+    "header": {
+     "bill_to": {
+      "confidence": 0.7,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "buyer_email": {
+      "confidence": 0.8,
+      "evidence": "From: Marta Kowalski <marta@glfab.com>",
+      "page": null,
+      "value": "marta@glfab.com"
+     },
+     "buyer_name": {
+      "confidence": 0.75,
+      "evidence": "From: Marta Kowalski <marta@glfab.com>",
+      "page": null,
+      "value": "Marta Kowalski"
+     },
+     "buyer_phone": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "carrier_account_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "customer_name": {
+      "confidence": 0.97,
+      "evidence": "GREAT LAKES FABRICATION LLC",
+      "page": 1,
+      "value": "Great Lakes Fabrication LLC"
+     },
+     "freight_terms": {
+      "confidence": 0.95,
+      "evidence": "Freight prepaid & add",
+      "page": 1,
+      "value": "prepaid_and_add"
+     },
+     "order_notes": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "payment_terms": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.95,
+      "evidence": "Date 12/15/2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Purchase Order GL-21191",
+      "page": 1,
+      "value": "GL-21191"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "requested_ship_date": {
+      "confidence": 0.95,
+      "evidence": "Required ship date: 01/20/2027",
+      "page": 1,
+      "value": "2027-01-20"
+     },
+     "ship_to": {
+      "confidence": 0.95,
+      "evidence": "Ship to: Great Lakes Fab Plant 2, 3300 Airport Hwy, Toledo OH 43614",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Toledo",
+       "country": null,
+       "line1": "3300 Airport Hwy",
+       "line2": null,
+       "name": "Great Lakes Fab Plant 2",
+       "phone": null,
+       "postal_code": "43614",
+       "state": "OH"
+      }
+     },
+     "ship_via": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "shipping_instructions": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "subtotal": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     }
+    },
+    "line_items": [
+     {
+      "customer_part_number": {
+       "confidence": 0.95,
+       "evidence": "NT-1420-SS",
+       "page": 1,
+       "value": "NT-1420-SS"
+      },
+      "description": {
+       "confidence": 0.96,
+       "evidence": "Hex nut 1/4-20 SS",
+       "page": 1,
+       "value": "Hex nut 1/4-20 SS"
+      },
+      "extended_price": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "line_number": {
+       "confidence": 0.97,
+       "evidence": "1",
+       "page": 1,
+       "value": "1"
+      },
+      "quantity": {
+       "confidence": 0.96,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "requested_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "16.50",
+       "page": 1,
+       "value": 16.5
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "BX",
+       "page": 1,
+       "value": "BX"
+      },
+      "vendor_item_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "customer_part_number": {
+       "confidence": 0.95,
+       "evidence": "HX-3816-ZP",
+       "page": 1,
+       "value": "HX-3816-ZP"
+      },
+      "description": {
+       "confidence": 0.96,
+       "evidence": "Hex bolt 3/8-16x3 ZP",
+       "page": 1,
+       "value": "Hex bolt 3/8-16x3 ZP"
+      },
+      "extended_price": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "line_number": {
+       "confidence": 0.97,
+       "evidence": "2",
+       "page": 1,
+       "value": "2"
+      },
+      "quantity": {
+       "confidence": 0.96,
+       "evidence": "800",
+       "page": 1,
+       "value": 800
+      },
+      "requested_date": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "unit_price": {
+       "confidence": 0.95,
+       "evidence": "0.88",
+       "page": 1,
+       "value": 0.88
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "EA",
+       "page": 1,
+       "value": "EA"
+      },
+      "vendor_item_number": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "3ffc7ab517df9e4fc01c",
+   "model": "claude-opus-5-5",
+   "task": "extract",
+   "tokens": [
+    2,
+    2493,
+    10214,
+    600
+   ]
+  }
+ ]
+}
