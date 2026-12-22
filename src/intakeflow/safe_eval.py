@@ -15,7 +15,7 @@ from typing import Any
 
 FUNCTIONS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "round": round, "float": float,
              "int": int, "str": str, "bool": bool, "any": any, "all": all, "sorted": sorted, "list": list,
-             "set": set}
+             "set": set, "digits": lambda v: "".join(c for c in str(v or "") if c.isdigit())}
 METHODS = {
     dict: {"get", "values", "keys", "items"},
     str: {"strip", "lower", "upper", "startswith", "endswith", "split", "isdigit"},
@@ -27,7 +27,7 @@ _CMP = {ast.Eq: operator.eq, ast.NotEq: operator.ne, ast.Lt: operator.lt, ast.Lt
         ast.In: lambda a, b: a in b, ast.NotIn: lambda a, b: a not in b}
 _UNARY = {ast.Not: operator.not_, ast.USub: operator.neg, ast.UAdd: operator.pos}
 _ALLOWED = (ast.Expression, ast.Constant, ast.Name, ast.Load, ast.Store, ast.BoolOp, ast.And, ast.Or, ast.BinOp,
-            ast.UnaryOp, ast.Compare, ast.IfExp, ast.Call, ast.Attribute, ast.Subscript, ast.List, ast.Tuple,
+            ast.UnaryOp, ast.Compare, ast.IfExp, ast.Call, ast.Attribute, ast.Subscript, ast.Slice, ast.List, ast.Tuple,
             ast.Set, ast.Dict, ast.GeneratorExp, ast.ListComp, ast.SetComp, ast.comprehension,
             *_BIN, *_CMP, *_UNARY)
 
@@ -93,6 +93,8 @@ def _ev(n: ast.AST, env: dict[str, Any]) -> Any:  # noqa: C901 - one branch per 
         return _ev(n.body if _ev(n.test, env) else n.orelse, env)
     if isinstance(n, ast.Subscript):
         return _ev(n.value, env)[_ev(n.slice, env)]
+    if isinstance(n, ast.Slice):
+        return slice(*(None if x is None else _ev(x, env) for x in (n.lower, n.upper, n.step)))
     if isinstance(n, (ast.List, ast.Tuple, ast.Set)):
         vals = [_ev(e, env) for e in n.elts]
         return vals if isinstance(n, ast.List) else tuple(vals) if isinstance(n, ast.Tuple) else set(vals)

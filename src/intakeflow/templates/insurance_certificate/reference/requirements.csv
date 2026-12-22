@@ -1,0 +1,10 @@
+requirement_class,coverage,min_each_occurrence,min_aggregate,additional_insured,waiver_of_subrogation
+trade,general_liability,1000000,2000000,yes,yes
+trade,auto_liability,1000000,,no,no
+trade,workers_compensation,500000,,no,yes
+high_risk,general_liability,1000000,2000000,yes,yes
+high_risk,auto_liability,1000000,,yes,no
+high_risk,umbrella,5000000,5000000,yes,no
+high_risk,workers_compensation,1000000,,no,yes
+service,general_liability,1000000,2000000,yes,no
+service,workers_compensation,500000,,no,no

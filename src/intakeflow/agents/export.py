@@ -105,6 +105,8 @@ class ExportAgent:
         c = job.document.to_plain()
         for i, ln in enumerate(c["lines"]):
             ln["line_no"] = i + 1
+            here = [f for f in job.flags if (f.field or "").startswith(f"lines[{i}].") and f.severity != "info"]
+            ln["flags"] = {"codes": ";".join(sorted({f.code for f in here})), "messages": "; ".join(f.message for f in here)}
         c["meta"] = job_meta(job)
         c["flags"] = {
             "count": len(job.flags),

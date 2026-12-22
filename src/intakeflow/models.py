@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -22,6 +23,12 @@ class Attachment(BaseModel):
     filename: str
     content_type: str
     data: bytes = Field(repr=False)
+
+    @classmethod
+    def from_path(cls, path: Path) -> "Attachment":
+        from .pdf import guess_type
+
+        return cls(filename=path.name, content_type=guess_type(path.name), data=path.read_bytes())
 
     @property
     def sha256(self) -> str:

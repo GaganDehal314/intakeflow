@@ -1,0 +1,65 @@
+# intakeflow eval -c src/intakeflow/templates/import_entry/config.yaml --cases eval/packs/import_entry/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: one-pdf-weight-disagrees
+    file: docs/harborline_packet.pdf
+    subject: "Docs for BW-26-1187"
+    expect:
+      documents:
+        - document_type: commercial_invoice
+          status: exported
+          fields: {header.invoice_number: BW-26-1187, header.invoice_date: "2026-11-20", header.incoterm: FOB, header.currency: USD, header.po_number: HL-PO-5521, header.total_amount: 15750, resolved.importer_id: IMP-101}
+          lines: &harborline
+            - {part_number: HL-LMP-220, hts_code: "9405.21", resolved.country_code: CN, quantity: 600, unit_value: 12.40, line_value: 7440}
+            - {part_number: HL-MUG-330, hts_code: "6912.00", resolved.country_code: CN, quantity: 4800, unit_value: 0.85, line_value: 4080}
+            - {part_number: HL-LMP-221, hts_code: "9405.21", resolved.country_code: CN, quantity: 300, unit_value: 14.10, line_value: 4230}
+        - document_type: packing_list
+          status: needs_review
+          fields: {header.invoice_number: BW-26-1187, header.total_packages: 350, header.net_weight: 3060, header.gross_weight: 3510}
+          lines:
+            - {part_number: HL-LMP-220, quantity: 600, packages: 100, gross_weight: 1050}
+            - {part_number: HL-MUG-330, quantity: 4800, packages: 200, gross_weight: 1900}
+            - {part_number: HL-LMP-221, quantity: 300, packages: 50, gross_weight: 560}
+          flags_include: [weight_vs_bill_of_lading]
+          flags_exclude: [packages_vs_bill_of_lading]
+        - document_type: bill_of_lading
+          status: exported
+          fields: {header.bl_number: MPLU2611NGB0457, header.vessel: PACIFIC HERON, header.voyage: 048E, header.shipped_on_board_date: "2026-11-26", header.total_packages: 350, header.gross_weight: 3810}
+          lines:
+            - {seal_number: CN8841207}
+  - id: scanned-packet-code-differs
+    file: docs/cascade_packet_scan.pdf
+    expect:
+      documents:
+        - document_type: commercial_invoice
+          status: needs_review
+          fields: {header.invoice_number: STG/2026/0931, header.invoice_date: "2026-12-02", header.incoterm: CIF, header.freight_amount: 1240, header.insurance_amount: 60, header.total_amount: 19400, resolved.importer_id: IMP-117}
+          lines:
+            - {part_number: CO-TENT-4P, hts_code: 6306.22.9030, resolved.country_code: VN, quantity: 250, unit_value: 38, line_value: 9500}
+            - {part_number: CO-BAG-65L, hts_code: 4202.92.1500, resolved.country_code: VN, quantity: 400, unit_value: 21.50, line_value: 8600}
+          flags_include: [hts_differs_from_library]
+        - document_type: packing_list
+          status: exported
+          fields: {header.invoice_number: STG/2026/0931, header.total_packages: 205, header.net_weight: 1765, header.gross_weight: 1990}
+          lines:
+            - {part_number: CO-TENT-4P, quantity: 250, packages: 125, gross_weight: 1250}
+            - {part_number: CO-BAG-65L, quantity: 400, packages: 80, gross_weight: 740}
+  - id: three-attachments-that-agree
+    files: [docs/harborline_invoice.pdf, docs/harborline_packing.pdf, docs/harborline_bl.pdf]
+    subject: "Shipment BW-26-1187"
+    expect:
+      documents:
+        # Same invoice number as the first case, which was exported: caught as a duplicate.
+        - document_type: commercial_invoice
+          status: needs_review
+          fields: {header.invoice_number: BW-26-1187, header.total_amount: 15750}
+          lines: *harborline
+          flags_include: [duplicate_invoice]
+          flags_exclude: [quantity_vs_packing_list]
+        - document_type: packing_list
+          status: exported
+          fields: {header.total_packages: 350, header.gross_weight: 3510}
+          flags_exclude: [weight_vs_bill_of_lading]
+        - document_type: bill_of_lading
+          status: exported
+          fields: {header.bl_number: MPLU2611NGB0457, header.gross_weight: 3510}

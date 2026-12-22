@@ -256,6 +256,7 @@ def eval_cmd(
     cases: Path = typer.Option(..., "--cases", help="YAML file of documents + expected values"),
     out: Path = typer.Option(Path("eval/runs"), "-o", help="Where run reports are written"),
     provider: str | None = typer.Option(None, help="Override agents.provider (anthropic | claude_code | replay ...)"),
+    only: str | None = typer.Option(None, help="Run only the cases whose id contains this text"),
     verbose: bool = False,
 ) -> None:
     """Score the pipeline against a labeled document set."""
@@ -264,7 +265,7 @@ def eval_cmd(
     _setup_logging(verbose)
     if not verbose:
         logging.getLogger().setLevel(logging.WARNING)
-    run_eval(config, cases, out, provider)
+    run_eval(config, cases, out, provider, only)
 
 
 @app.command()

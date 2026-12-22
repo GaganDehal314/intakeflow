@@ -267,8 +267,8 @@ class Pipeline:
             if not found:
                 j = new_job(att)
                 j.pages = pages
-                self._ignore(j, {"is_target": False, "document_type": "none", "reason": "No page belongs to a configured document type"})
                 self._add_usage(j, u)
+                self._ignore(j, {"is_target": False, "document_type": "none", "reason": "No page belongs to a configured document type"})
                 continue
             used = {p.index for _, g in found for p in g}
             skipped = [p.index + 1 for p in pages if p.index not in used]
@@ -328,9 +328,8 @@ class Pipeline:
         return ready
 
     def process_file(self, path: Path, sender: str = "", subject: str = "", body: str = "") -> list[Job]:
-        att = Attachment(filename=path.name, content_type=pdfu.guess_type(path.name), data=path.read_bytes())
         msg = InboundMessage(source="upload", message_id=path.name, sender=sender, subject=subject or path.name,
-                             body=body, attachments=[att])
+                             body=body, attachments=[Attachment.from_path(path)])
         return self.process_message(msg)
 
     def _new_job(self, msg: InboundMessage, att: Attachment, packet_id: str) -> Job:

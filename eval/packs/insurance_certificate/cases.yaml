@@ -1,0 +1,32 @@
+# intakeflow eval -c src/intakeflow/templates/insurance_certificate/config.yaml --cases eval/packs/insurance_certificate/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: meets-requirements
+    file: docs/ridgeway_ok.pdf
+    expect:
+      status: exported
+      fields: {header.certificate_date: "2026-12-08", header.producer_email: certs@harborpointins.com, resolved.vendor_id: SUB-204}
+      lines:
+        - {coverage: general_liability, insurer: Granite Mutual Insurance Co, policy_number: GMC-7741920, effective_date: "2026-07-01", expiration_date: "2027-07-01", each_occurrence_limit: 1000000, aggregate_limit: 2000000, additional_insured: true, waiver_of_subrogation: true}
+        - {coverage: auto_liability, insurer: Granite Mutual Insurance Co, policy_number: GMA-5520187, expiration_date: "2027-07-01", each_occurrence_limit: 1000000, additional_insured: false}
+        - {coverage: workers_compensation, insurer: Tidewater Casualty Co, policy_number: TWC-901144, expiration_date: "2027-07-01", each_occurrence_limit: 1000000, waiver_of_subrogation: true}
+  - id: scan-low-umbrella-no-waiver
+    file: docs/tricounty_scan.pdf
+    expect:
+      status: needs_review
+      fields: {header.certificate_date: "2026-12-09", resolved.vendor_id: SUB-219}
+      lines:
+        - {coverage: general_liability, policy_number: GMC-6610045, each_occurrence_limit: 1000000, aggregate_limit: 2000000, additional_insured: true, waiver_of_subrogation: true}
+        - {coverage: auto_liability, policy_number: GMA-6610046, each_occurrence_limit: 1000000, additional_insured: true}
+        - {coverage: umbrella, policy_number: GMU-6610047, each_occurrence_limit: 2000000, aggregate_limit: 2000000}
+        - {coverage: workers_compensation, insurer: Tidewater Casualty Co, policy_number: TWC-774310, each_occurrence_limit: 1000000, waiver_of_subrogation: false}
+      flags_include: [limit_too_low, aggregate_too_low, waiver_missing]
+      flags_exclude: [additional_insured_missing, coverage_missing, policy_expired]
+  - id: expired-and-no-workers-comp
+    file: docs/clearview_expired.pdf
+    expect:
+      status: needs_review
+      fields: {header.certificate_date: "2026-12-01", resolved.vendor_id: SUB-233}
+      lines:
+        - {coverage: general_liability, policy_number: GMC-3300871, effective_date: "2025-11-01", expiration_date: "2026-11-01", each_occurrence_limit: 1000000, additional_insured: true, waiver_of_subrogation: false}
+      flags_include: [policy_expired, coverage_missing]

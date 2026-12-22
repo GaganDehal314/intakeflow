@@ -3,7 +3,9 @@ from __future__ import annotations
 import importlib
 import logging
 from dataclasses import dataclass, field
+from datetime import date, datetime
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 from ..config import TenantConfig
 from ..llm import LLM
@@ -24,6 +26,10 @@ class AgentContext:
     connections: Any = None
     load_file: Callable[[str], bytes | None] = lambda sha: None
     plugins: list[Any] = field(default_factory=list)
+    as_of: date | None = None  # evaluations run "as of" the day their documents were current
+
+    def today(self) -> date:
+        return self.as_of or datetime.now(ZoneInfo(self.cfg.timezone)).date()
 
     def load_plugins(self) -> None:
         self.plugins = [importlib.import_module(p) for p in self.cfg.plugins]

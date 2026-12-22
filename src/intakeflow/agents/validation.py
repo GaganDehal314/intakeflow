@@ -181,7 +181,7 @@ class ValidationAgent:
             return []
         if r.type == "date_not_past":
             d = _date(get(r.field))
-            if d and d < date.today() - timedelta(days=r.grace_days):
+            if d and d < self.ctx.today() - timedelta(days=r.grace_days):
                 return flag(r.field, f"{r.field} {d.isoformat()} is in the past", value=d.isoformat())
             return []
         if r.type == "date_order":
@@ -216,6 +216,16 @@ class ValidationAgent:
                                                                  ctx.get("meta", {}).get("job_id", "")):
                 return flag(r.field, f"{r.field} '{v}' was already processed (possible duplicate)", value=v)
             return []
+        if r.type == "coverage":
+            want = {c: get(p) for c, p in r.where.items()}
+            if any(is_empty(v) for v in want.values()):
+                return []
+            have = {norm_code(get_path(ctx, r.field or "", ln)) for ln in ctx["lines"]}
+            out = []
+            for row in self.ctx.refs.table(r.table or ""):
+                if all(norm_code(row.get(c)) == norm_code(v) for c, v in want.items()) and norm_code(row.get(r.column)) not in have:
+                    out += flag(None, f"{row.get(r.column)} is missing from this document", **{"missing": row.get(r.column), "row": row})
+            return out
         if r.type == "packet_compare":
             return self._packet_compare(r, ctx, flag)
         if r.type == "expression":

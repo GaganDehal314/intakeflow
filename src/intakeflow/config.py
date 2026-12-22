@@ -293,6 +293,8 @@ class Rule(_Base):
     - expression:        expression over `header`, `lines`, `resolved` (safe subset of Python)
     - packet_compare:    `field` equals `other_field` on the `other_document` that arrived in the
                          same email or file (within `tolerance_pct`); `aggregate` sums line values
+    - coverage:          every row of reference `table` matching `where` appears on some line
+                         (`column` equals the line's `field`), e.g. all lines of the PO are confirmed
     """
 
     id: str
@@ -308,6 +310,7 @@ class Rule(_Base):
         "duplicate",
         "expression",
         "packet_compare",
+        "coverage",
     ]
     severity: Severity = "warning"
     message: str | None = None
@@ -328,6 +331,9 @@ class Rule(_Base):
     expression: str | None = None
     document_types: list[str] | None = None
     other_document: str | None = None
+    table: str | None = None
+    where: dict[str, str] = Field(default_factory=dict)
+    column: str | None = None
     aggregate: Literal["first", "sum"] = "first"
     # packet_compare: what to do when the other document did not arrive
     if_absent: Severity | Literal["ignore"] = "ignore"
@@ -544,6 +550,8 @@ class TenantConfig(_Base):
         for r in self.rules:
             if r.type == "packet_compare" and r.other_document not in names:
                 raise ValueError(f"rule {r.id}: unknown other_document {r.other_document!r}")
+            if r.type == "coverage" and (r.table not in self.reference.tables or not r.column or not r.field):
+                raise ValueError(f"rule {r.id}: coverage needs field, column and a known table")
             if r.type == "expression":
                 from .safe_eval import check_expression
 

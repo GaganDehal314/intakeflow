@@ -308,7 +308,9 @@ def run_matcher(store: ReferenceStore, m: Matcher, ctx: dict, line: dict | None 
         any_input = True
         if cands:
             best = cands[0]
-            runner_up = cands[1].score if len(cands) > 1 else 0.0
+            # Rows that would resolve to the same values (e.g. two lines of one PO) are not rivals.
+            same = lambda c: all(c.row.get(v) == best.row.get(v) for v in strat.set.values())  # noqa: E731, B023
+            runner_up = max((c.score for c in cands[1:] if not same(c)), default=0.0)
             if best.score >= m.accept_threshold and best.score - runner_up >= 0.03:
                 return MatchResult(m.name, "matched", best, cands, reason=f"strategy {strat.name}")
         pool.extend(cands)

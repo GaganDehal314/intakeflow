@@ -1,0 +1,104 @@
+# Certificates of insurance checked against what each vendor or subcontractor must carry.
+# For general contractors, property managers and anyone who tracks third-party insurance.
+tenant: Example Construction Group
+timezone: America/New_York
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: insurance_certificate
+    description: "A certificate of liability insurance (for example an ACORD 25) listing an insured company's policies and limits."
+    classification_hints: ["Certificate of Liability Insurance", "ACORD", "Certificate Holder", "Insured", "Producer"]
+    extraction_instructions: |
+      - One line item per coverage section that shows a policy number. Leave out blank sections.
+      - each_occurrence_limit: general liability "each occurrence"; auto "combined single limit"; umbrella
+        "each occurrence"; workers compensation "E.L. each accident".
+      - aggregate_limit: general liability "general aggregate"; umbrella "aggregate"; otherwise empty.
+      - additional_insured / waiver_of_subrogation are true when their box (ADDL INSD / SUBR WVD) is marked
+        for that coverage, or the description of operations clearly grants them for it; otherwise false.
+    header_fields:
+      - {name: insured_name, type: string, required: true, description: "Insured company"}
+      - {name: insured_address, type: address, description: "Insured's address"}
+      - {name: producer_name, type: string, description: "Insurance agency or broker"}
+      - {name: producer_email, type: string, description: "Producer contact email"}
+      - {name: certificate_date, type: date, required: true, description: "Date the certificate was issued"}
+      - {name: certificate_number, type: string, description: "Certificate number"}
+      - {name: certificate_holder, type: string, required: true, description: "Certificate holder name"}
+      - {name: description_of_operations, type: string, description: "Description of operations box"}
+    line_item_fields:
+      - {name: coverage, type: enum, enum_values: [general_liability, auto_liability, umbrella, workers_compensation, professional_liability, pollution_liability, cyber, other], required: true, description: "Type of coverage"}
+      - {name: insurer, type: string, description: "Insurer company name (look up the INSR letter)"}
+      - {name: policy_number, type: string, required: true, description: "Policy number"}
+      - {name: effective_date, type: date, required: true, description: "Policy effective date"}
+      - {name: expiration_date, type: date, required: true, description: "Policy expiration date"}
+      - {name: each_occurrence_limit, type: number, description: "Per-occurrence limit in dollars"}
+      - {name: aggregate_limit, type: number, description: "Aggregate limit in dollars"}
+      - {name: additional_insured, type: boolean, description: "Certificate holder is additional insured on this policy"}
+      - {name: waiver_of_subrogation, type: boolean, description: "Subrogation is waived on this policy"}
+
+reference:
+  tables:
+    vendors: {source: csv, path: reference/vendors.csv, list_columns: [alias_names]}
+    requirements: {source: csv, path: reference/requirements.csv}
+  matchers:
+    - name: vendor
+      strategies:
+        - name: name
+          table: vendors
+          keys: [{field: header.insured_name, columns: [name, alias_names], method: fuzzy}]
+          set: {vendor_id: vendor_id, vendor_name: name, requirement_class: requirement_class}
+    - name: requirement
+      level: line
+      llm_tiebreak: false
+      learn: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      on_no_match: ignore          # coverage we did not ask for
+      strategies:
+        - name: coverage
+          table: requirements
+          scope: {requirement_class: resolved.requirement_class}
+          keys: [{field: line.coverage, columns: [coverage], method: normalized}]
+          set: {min_occurrence: min_each_occurrence, min_aggregate: min_aggregate, needs_ai: additional_insured, needs_waiver: waiver_of_subrogation}
+
+review:
+  on_error: hold
+  on_warning: hold
+
+rules:
+  - {id: policy_expired, type: date_not_past, level: line, field: line.expiration_date, severity: error, message: "Line {line}: this policy expired on {value}"}
+  - {id: limit_too_low, type: expression, level: line, severity: error, field: line.each_occurrence_limit,
+     expression: "not line.get('resolved').get('min_occurrence') or (line.get('each_occurrence_limit') or 0) >= float(line.get('resolved').get('min_occurrence'))",
+     message: "Line {line}: the per-occurrence limit is below what this vendor must carry"}
+  - {id: aggregate_too_low, type: expression, level: line, severity: error, field: line.aggregate_limit,
+     expression: "not line.get('resolved').get('min_aggregate') or (line.get('aggregate_limit') or 0) >= float(line.get('resolved').get('min_aggregate'))",
+     message: "Line {line}: the aggregate limit is below what this vendor must carry"}
+  - {id: additional_insured_missing, type: expression, level: line, severity: error, field: line.additional_insured,
+     expression: "line.get('resolved').get('needs_ai') != 'yes' or bool(line.get('additional_insured'))",
+     message: "Line {line}: we must be named as additional insured on this policy"}
+  - {id: waiver_missing, type: expression, level: line, severity: error, field: line.waiver_of_subrogation,
+     expression: "line.get('resolved').get('needs_waiver') != 'yes' or bool(line.get('waiver_of_subrogation'))",
+     message: "Line {line}: a waiver of subrogation is required on this policy"}
+  - {id: coverage_missing, type: coverage, table: requirements, where: {requirement_class: resolved.requirement_class}, column: coverage, field: line.coverage, severity: error,
+     message: "Required coverage is missing: {missing}"}
+
+outputs:
+  insurance_certificate:
+    filename: "COI_{resolved.vendor_id}_{job_id}.csv"
+    columns:
+      - {name: VENDOR_ID, source: resolved.vendor_id}
+      - {name: INSURED, source: header.insured_name}
+      - {name: CERT_DATE, source: header.certificate_date, format: "%Y-%m-%d"}
+      - {name: COVERAGE, source: line.coverage}
+      - {name: INSURER, source: line.insurer}
+      - {name: POLICY_NO, source: line.policy_number}
+      - {name: EFFECTIVE, source: line.effective_date, format: "%Y-%m-%d"}
+      - {name: EXPIRES, source: line.expiration_date, format: "%Y-%m-%d"}
+      - {name: EACH_OCCURRENCE, source: line.each_occurrence_limit, format: ".0f"}
+      - {name: AGGREGATE, source: line.aggregate_limit, format: ".0f"}
+      - {name: ADDL_INSURED, source: line.additional_insured}
+      - {name: WAIVER, source: line.waiver_of_subrogation}
+      - {name: PROBLEMS, source: line.flags.codes}
+    destinations: [{type: folder, path: ./out/compliance}]
+
+storage: {data_dir: ./data}

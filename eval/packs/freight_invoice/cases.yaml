@@ -1,0 +1,25 @@
+# intakeflow eval -c src/intakeflow/templates/freight_invoice/config.yaml --cases eval/packs/freight_invoice/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: matches-quote
+    file: docs/blueridge_ok.pdf
+    expect:
+      status: exported
+      fields: {header.pro_number: 338-104477, header.bol_number: BOL-448120, header.invoice_date: "2026-12-09", header.due_date: "2027-01-08", header.weight_lb: 2150, header.total_due: 612.40, resolved.carrier_id: C-BLR}
+      lines:
+        - {charge_type: linehaul, amount: 728.42}
+        - {charge_type: discount, amount: -233.09}
+        - {charge_type: fuel, amount: 82.07}
+        - {charge_type: liftgate, amount: 35}
+  - id: scan-over-quote-with-delivery-receipt
+    file: docs/plainsway_over_scan.pdf
+    expect:
+      documents:
+        - status: needs_review
+          fields: {header.pro_number: 7719-0025831, header.bol_number: BOL-448133, header.invoice_date: "2026-12-11", header.weight_lb: 1240, header.total_due: 421.45, resolved.carrier_id: C-PLN}
+          lines:
+            - {charge_type: linehaul, amount: 262.10}
+            - {charge_type: fuel, amount: 56.35}
+            - {charge_type: reweigh, amount: 28}
+            - {charge_type: detention, amount: 75}
+          flags_include: [over_quote, weight_changed, accessorial_not_approved]

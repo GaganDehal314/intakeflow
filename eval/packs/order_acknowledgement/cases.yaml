@@ -1,0 +1,37 @@
+# intakeflow eval -c src/intakeflow/templates/order_acknowledgement/config.yaml --cases eval/packs/order_acknowledgement/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: price-and-date-changed
+    file: docs/kestrel_changes.pdf
+    sender: "orders@kestrelbearings.com"
+    expect:
+      status: needs_review
+      fields: {header.po_number: P-70115, header.acknowledgement_number: KSO-90412, header.acknowledgement_date: "2026-12-14", header.order_total: 3573, resolved.supplier_id: V2010}
+      lines:
+        - {resolved.item_number: BRG-6205-2RS, resolved.po_line: "1", quantity: 400, unit_price: 4.05, promised_date: "2027-02-05"}
+        - {resolved.item_number: BRG-6308-ZZ, resolved.po_line: "2", quantity: 120, unit_price: 11.40, promised_date: "2027-02-05"}
+        - {resolved.item_number: BLT-B68, resolved.po_line: "3", quantity: 60, unit_price: 9.75, promised_date: "2027-02-26"}
+      flags_include: [price_changed, line_date_late]
+      flags_exclude: [quantity_changed, po_line_missing, po_line_not_found]
+  - id: confirms-as-ordered
+    file: docs/allied_clean.pdf
+    sender: "sales@alliedsteel.com"
+    expect:
+      status: exported
+      fields: {header.po_number: P-70122, header.acknowledgement_number: "551207", header.acknowledgement_date: "2026-12-10", header.promised_date: "2027-01-22", resolved.supplier_id: V2001}
+      lines:
+        - {resolved.item_number: RM-STL-14GA, resolved.po_line: "1", quantity: 200, unit_price: 48.50}
+        - {resolved.item_number: RM-STL-16GA, resolved.po_line: "2", quantity: 150, unit_price: 41.25}
+  - id: scan-short-and-missing-line
+    file: docs/orion_short_scan.pdf
+    sender: "fax@example.com"
+    expect:
+      status: needs_review
+      fields: {header.po_number: P-70131, header.acknowledgement_number: "26-11873", header.acknowledgement_date: "2026-12-11", header.promised_date: "2027-02-15", resolved.supplier_id: V2033}
+      lines:
+        - {resolved.item_number: HYD-CYL-2X8, resolved.po_line: "1", quantity: 10, unit_price: 186}
+      flags_include: [quantity_changed, po_line_missing]
+  - id: quote-is-not-a-confirmation
+    file: docs/kestrel_quote.pdf
+    sender: "orders@kestrelbearings.com"
+    expect: {status: ignored}
