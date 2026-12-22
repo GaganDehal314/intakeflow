@@ -134,3 +134,12 @@ def test_dashboard_figures(p, script):
     assert s["corrected_fields"] == [{"document_type": "purchase_order", "field": "unit_price", "count": 1}]
     assert sum(sum(v for k, v in d.items() if k != "date") for d in s["by_day"]) == 3 and len(s["by_day"]) == 7
     assert s["held_for"][0] == {"code": "price_mismatch", "count": 2}  # also the one that was fixed
+
+
+def test_notes_from_the_model_point_at_our_fields():
+    from intakeflow.agents.extraction import _field_path
+    from intakeflow.models import ExtractedDocument, FieldValue
+
+    doc = ExtractedDocument(document_type="x", header={"po_date": FieldValue()}, lines=[{"quantity": FieldValue()}])
+    got = [_field_path(x, doc) for x in ("line_items[0].quantity", "header.po_date", "po_date", "line_items", "line_items[7].quantity", None)]
+    assert got == ["lines[0].quantity", "header.po_date", "header.po_date", None, None, None]

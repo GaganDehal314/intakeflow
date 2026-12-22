@@ -1,114 +1,98 @@
 # IntakeFlow
 
-**Emailed PDF business documents → validated, ERP-ready import files.**
+**Business documents in, checked ERP records out.**
 
-IntakeFlow watches an order inbox (Microsoft 365/Outlook, Front, Gmail/IMAP, or a scan/fax
-drop folder), finds the emails that carry purchase orders (or invoices, or any document
-type you configure), reads the PDFs — clean system PDFs, faxes, rotated scans, multi-page
-files with cover sheets and T&Cs, handwritten forms — checks every value against the
-client's ERP master data, flags anything uncertain for a human, and writes one import file
-per document in exactly the layout the client's ERP already imports.
+Companies still retype orders, invoices, confirmations and certificates that arrive as email attachments.
+IntakeFlow reads them, checks every value against the company's own ERP data, and creates the record or import file.
+What it is sure about goes through. What it is not sure about waits for a person, with the problem marked on the page.
 
-No per-customer templates: extraction is layout-agnostic. No per-client code: fields,
-matching, rules and the output format are one YAML file.
+![A purchase order in review: the page on the left, what was read and what needs checking on the right](docs/images/review.png)
+
+It is a front door to the ERP a company already has, not a replacement for it. It runs in one container, on the
+company's own server if they want, and one YAML file holds everything that differs between companies.
+
+## Try it in two minutes
+
+No API key needed. The demo replays answers the model gave earlier on the sample documents.
+
+```bash
+uv venv && uv pip install -e .            # or: python3 -m venv .venv && .venv/bin/pip install -e .
+.venv/bin/intakeflow demo                 # then open http://127.0.0.1:8080
+```
+
+Six packs are ready, each with sample documents:
+
+| `intakeflow demo --pack` | For | What it catches |
+|---|---|---|
+| `purchase_order` | Manufacturers, distributors | Wrong prices, unknown items, units, duplicates, impossible dates |
+| `invoice` | Accounts payable | Price and quantity against the open PO, duplicates, arithmetic |
+| `order_acknowledgement` | Purchasing | A supplier confirming other prices, quantities or dates, or leaving a line out |
+| `import_entry` | Customs brokers, importers | Invoice, packing list and bill of lading that disagree; duty codes that differ from the parts library |
+| `insurance_certificate` | Construction, property | Expired policies, limits too low, missing endorsements |
+| `freight_invoice` | Shippers, logistics | Billed above the quote, extra charges nobody approved |
+
+A new document type needs configuration, not code: `intakeflow discover` proposes a first version from a few samples.
 
 ## How it works
 
-A pipeline of specialised agents, orchestrated by code (details in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
+1. **Receive** from Microsoft 365, Gmail or any IMAP mailbox, Front, a folder, the API, or by dropping files on the screen. PDF, scans, faxes, Excel, Word, CSV.
+2. **Sort**: which attachments matter, which pages belong together, which way is up.
+3. **Read** every field, with the page it came from and how sure the model is.
+4. **Match** customers, vendors, items and units to the ERP's records. Plain scoring first; the model only decides between close candidates.
+5. **Check** with rules in the configuration, and against the other documents of the same shipment.
+6. **Deliver**: NetSuite, QuickBooks Online, any REST API, SFTP, or a file in exactly the layout the ERP imports. The new record's number comes back.
 
-1. **Classifier** — which attachments are target documents (POs vs quotes, invoices, logos…)
-2. **Page triage** — for scans/faxes/multi-page files: drop cover sheets and T&C pages, fix rotation
-3. **Extraction** — every configured field with confidence, page and verbatim evidence
-4. **Matching** — customers, ship-tos, items (incl. customer & legacy part numbers), UOMs and
-   prices resolved against ERP reference tables; deterministic scoring first, AI tie-break
-   only for ambiguous cases
-5. **Validation** — price tolerance, qty × price, totals, dates, duplicates, freight terms, custom rules
-6. **Export** — CSV per order to the ERP's watched folder / SFTP / webhook, plus a flags sidecar
+When a person corrects a match, IntakeFlow remembers it if asked, shows it in a list, and forgets it on one click.
 
-Reps work a **review queue**: the original page next to the extracted data, flags that jump to
-the field, inline fixes that re-run matching and validation, approve to export.
+## What was measured
 
-## Quick start
+| Documents | Values read correctly | Sent with a wrong value | Model cost each |
+|---|---|---|---|
+| 31 made for this project, in six packs | 458 of 458 | 0 | $0.04 to $0.07 |
+| 10 public samples made by others | 211 of 211 | 0 | about $0.10 |
 
-```bash
-uv venv && uv pip install -e ".[dev]"     # or: pip install -e ".[dev]"
-```
+These are samples, mostly generated and mostly clean. **They are not a promise for your documents**; the first
+week of a pilot measures that. Details, limits and how to repeat it: [docs/ACCURACY.md](docs/ACCURACY.md).
 
-Offline demo (no API key: a scripted model processes two bundled sample POs):
+**Not proven yet:** the NetSuite and QuickBooks connections are tested against simulated answers only. Try them in a
+sandbox account first. See [docs/CONNECTIONS.md](docs/CONNECTIONS.md).
 
-```bash
-.venv/bin/intakeflow demo ./demo-tenant
-```
-
-Open http://127.0.0.1:8080: one PO exported, one held with a price mismatch and an unknown
-item to fix and approve. Exports land in `./demo-tenant/out/erp_import/`.
-
-Real documents with Claude:
+## Use it for a company
 
 ```bash
-export ANTHROPIC_API_KEY=...
-.venv/bin/intakeflow init ./acme                              # tenant from the PO template
-.venv/bin/intakeflow check -c ./acme/config.yaml
-.venv/bin/intakeflow process -c ./acme/config.yaml some_po.pdf
-.venv/bin/intakeflow serve -c ./acme/config.yaml --poll        # review UI + inbox polling
+export ANTHROPIC_API_KEY=...                                   # or Amazon Bedrock / Google Vertex AI
+intakeflow init ./acme --template purchase_order               # config and sample reference data
+intakeflow check -c ./acme/config.yaml
+intakeflow process -c ./acme/config.yaml order.pdf             # one document, start to finish
+intakeflow serve -c ./acme/config.yaml --poll                  # review screen, API and mailbox
 ```
 
-Each stage also runs on its own:
+For a server, use the container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Documentation
+
+| | |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) | For the people who review documents |
+| [Configuration](docs/CONFIGURATION.md) | Fields, matching, rules, outputs, sign-in |
+| [Connections](docs/CONNECTIONS.md) | Mailboxes and ERPs, and what is still open |
+| [Deployment](docs/DEPLOYMENT.md) | Hosting, what a client provides, pilot plan, operations |
+| [API](docs/API.md) | Send documents and fetch results from other systems |
+| [Architecture](docs/ARCHITECTURE.md) | How the parts fit and why |
+| [Accuracy](docs/ACCURACY.md) | What was measured |
+| [Security](SECURITY.md) | Protections, data handling, reporting a problem |
+| [Changelog](CHANGELOG.md) | What changed, and how to upgrade from 0.1 |
+
+## Development
 
 ```bash
-# Extraction only (document-AI MVP): no inbox, no ERP data. JSON with evidence, optional flat CSV
-.venv/bin/intakeflow extract some_po.pdf --csv out.csv
-# Inbox only: test mailbox access, list/download what would be processed (read-only)
-.venv/bin/intakeflow inbox -s inbox.yaml --download ./pulled
+uv pip install -e ".[dev,all]"
+.venv/bin/python -m pytest -n auto              # includes replaying every labeled document
+.venv/bin/ruff check .
+uv pip install playwright && .venv/bin/playwright install chromium && .venv/bin/python -m pytest tests/browser
 ```
 
-Onboard a new client from their own samples and ERP import template:
+To develop without an API key, `agents.provider: claude_code` uses a signed-in Claude Code. A system that serves
+clients must use `anthropic`, `bedrock` or `vertex`.
 
-```bash
-.venv/bin/intakeflow discover -s ./acme_samples -t ./acme_import_template.csv -r ./acme_exports -o ./acme/config.yaml
-```
-
-Measure accuracy on the labeled 8-document PO set (scans, faxes, handwriting, multi-page,
-non-PO attachments). `--provider claude_code` uses a signed-in Claude Code CLI instead of an
-API key, for development only:
-
-```bash
-.venv/bin/intakeflow eval -c src/intakeflow/templates/purchase_order/config.yaml --cases eval/cases.yaml --provider claude_code
-```
-
-Run the tests:
-
-```bash
-.venv/bin/python -m pytest
-```
-
-## Repository
-
-```
-src/intakeflow/
-  agents/            classifier, triage, extraction, matching, validation, export, discovery
-  connectors/        msgraph (M365/Outlook), front, imap, folder
-  templates/         purchase_order/ and invoice/ tenant templates with sample reference data
-  config.py          tenant configuration schema
-  reference.py       ERP reference data loading + matching engine
-  orchestrator.py    pipeline + review actions
-  llm.py             Claude access (structured outputs, caching, fallback, record/replay)
-  api.py             REST API + review UI
-  cli.py             command line
-docs/
-  ERP_PRIMER.md      what ERP is, what it covers, how data gets back into one
-  MARKET_AND_ERP_INTEGRATION.md  competitors, and how order data is matched/entered (NetSuite)
-  CONNECTIONS.md     the connections into a client's environment, compared with competitors
-  ARCHITECTURE.md    agent pipeline and design decisions
-  CONFIGURATION.md   the customisation guide
-  DEPLOYMENT.md      hosting options, client requirements, pilot plan
-eval/                labeled 8-document PO set (make_po_set.py, cases.yaml) for `intakeflow eval`
-tests/               end-to-end and unit tests (scripted model, no API calls)
-```
-
-## Status
-
-v0.1: the full pipeline, connectors, review UI, two templates and docs are in place and
-covered by offline tests. Not yet exercised against live mailboxes or the Claude API with
-real client documents — see the packaging checklist in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Proprietary; see [LICENSE](LICENSE).

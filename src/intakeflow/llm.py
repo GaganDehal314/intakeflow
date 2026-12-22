@@ -129,6 +129,8 @@ class Usage:
 
 
 _last = threading.local()  # .counts: tokens of this thread's latest model call, for recordings
+# Which document inside a split file is being read (1, 2 ...; 0 when the file is one document).
+reading_part: contextvars.ContextVar[int] = contextvars.ContextVar("intakeflow_part", default=0)
 _current: contextvars.ContextVar[Usage | None] = contextvars.ContextVar("intakeflow_usage", default=None)
 
 

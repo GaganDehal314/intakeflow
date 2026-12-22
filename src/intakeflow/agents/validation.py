@@ -51,6 +51,20 @@ class _Fmt(defaultdict):
         return "{" + key + "}"
 
 
+def label(path: str | None) -> str:
+    """header.po_number -> PO number, line.unit_price -> Unit price"""
+    words = (path or "").split(".")[-1].split("_")
+    text = " ".join(w.upper() if w in ("po", "bl", "hts", "gl", "uom", "id", "upc") else w for w in words)
+    return text[:1].upper() + text[1:]
+
+
+def show(v: Any) -> Any:
+    """99.0 -> 99, 0.38500 -> 0.385: numbers as a person writes them."""
+    if isinstance(v, float):
+        return f"{v:,.4f}".rstrip("0").rstrip(".")
+    return v.replace("_", " ") if isinstance(v, str) and re.fullmatch(r"[a-z]+(_[a-z]+)+", v) else v
+
+
 class ValidationAgent:
     name = "validator"
 
@@ -158,7 +172,9 @@ class ValidationAgent:
             return f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p
 
         def flag(field: str | None, default_msg: str, **vals: Any) -> list[Flag]:
-            msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **vals))
+            if i is not None:
+                default_msg = f"Line {i + 1}: {default_msg[0].lower() + default_msg[1:] if not default_msg[1:2].isupper() else default_msg}"
+            msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **{k: show(v) for k, v in vals.items()}))
             return [Flag(code=r.id, severity=r.severity, field=where(field) if field else None,
                          message=msg, agent=self.name, details={k: v for k, v in vals.items()})]
 
@@ -168,46 +184,46 @@ class ValidationAgent:
             out = []
             for f in r.fields:
                 if is_empty(get(f)):
-                    out += flag(f, f"{f} is required", field_name=f)
+                    out += flag(f, f"{label(f)} is missing", field_name=f)
             return out
         if r.type == "regex":
             v = get(r.field)
             if not is_empty(v) and not re.fullmatch(r.pattern or ".*", str(v)):
-                return flag(r.field, f"{r.field} '{v}' does not match the expected format", value=v)
+                return flag(r.field, f"{label(r.field)} '{v}' does not match the expected format", value=v)
             return []
         if r.type == "range":
             v = _num(get(r.field))
             if v is not None and ((r.min is not None and v < r.min) or (r.max is not None and v > r.max)):
-                return flag(r.field, f"{r.field} {v} outside [{r.min}, {r.max}]", value=v)
+                return flag(r.field, f"{label(r.field)} {show(v)} is outside the allowed range", value=v)
             return []
         if r.type == "date_not_past":
             d = _date(get(r.field))
             if d and d < self.ctx.today() - timedelta(days=r.grace_days):
-                return flag(r.field, f"{r.field} {d.isoformat()} is in the past", value=d.isoformat())
+                return flag(r.field, f"{label(r.field)} {d.isoformat()} is in the past", value=d.isoformat())
             return []
         if r.type == "date_order":
             a, b = _date(get(r.field)), _date(get(r.other_field))
             if a and b and a > b:
-                return flag(r.field, f"{r.field} {a} is after {r.other_field} {b}", value=a.isoformat(), other=b.isoformat())
+                return flag(r.field, f"{label(r.field)} {a} is after {label(r.other_field).lower()} {b}", value=a.isoformat(), other=b.isoformat())
             return []
         if r.type == "arithmetic":
             a, b, res = _num(get(r.a)), _num(get(r.b)), _num(get(r.result))
             if None not in (a, b, res) and not _close(a * b, res, r.tolerance_pct):
-                return flag(r.result, f"{r.a} x {r.b} = {a * b:.2f} but document shows {res:.2f}",
+                return flag(r.result, f"{label(r.a)} times {label(r.b).lower()} is {a * b:,.2f}, but the document shows {res:,.2f}",
                             expected=round(a * b, 2), value=res)
             return []
         if r.type == "sum":
             total = _num(get(r.result))
             vals = [_num(get_path(ctx, r.field or "", ln)) for ln in ctx["lines"]]
             if total is not None and vals and None not in vals and not _close(sum(vals), total, r.tolerance_pct):
-                return flag(r.result, f"Line total {sum(vals):.2f} does not match {r.result} {total:.2f}",
+                return flag(r.result, f"The lines add up to {sum(vals):,.2f}, but {label(r.result).lower()} is {total:,.2f}",
                             expected=round(sum(vals), 2), value=total)
             return []
         if r.type == "reference_compare":
             v, ref = _num(get(r.field)), _num(get(r.reference))
             if v is not None and ref is not None and not _close(v, ref, r.tolerance_pct):
                 diff = (v - ref) / ref * 100 if ref else 0.0
-                return flag(r.field, f"{r.field} {v:.4g} differs from ERP {ref:.4g} ({diff:+.1f}%)",
+                return flag(r.field, f"{label(r.field)} is {show(v)}, your records say {show(ref)} ({diff:+.1f}%)",
                             value=v, reference=ref, diff_pct=round(diff, 2))
             return []
         if r.type == "duplicate":
@@ -215,7 +231,7 @@ class ValidationAgent:
             scope_v = get(r.scope_field) if r.scope_field else None
             if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v,
                                                                  ctx.get("meta", {}).get("job_id", "")):
-                return flag(r.field, f"{r.field} '{v}' was already processed (possible duplicate)", value=v)
+                return flag(r.field, f"{label(r.field)} {v} was already sent: possible duplicate", value=v)
             return []
         if r.type == "coverage":
             want = {c: get(p) for c, p in r.where.items()}

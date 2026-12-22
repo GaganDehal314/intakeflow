@@ -15,6 +15,7 @@
    },
    "key": "a7d4a062e4a5f9f614ee",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "classify",
    "tokens": [
     2,
@@ -296,6 +297,7 @@
    },
    "key": "7baf96e6e307ec82104d",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "extract",
    "tokens": [
     2,
@@ -331,6 +333,7 @@
    },
    "key": "4a18afda426e51118450",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "triage",
    "tokens": [
     2,
@@ -546,6 +549,7 @@
    },
    "key": "3ffc7ab517df9e4fc01c",
    "model": "claude-opus-5-5",
+   "part": 1,
    "task": "extract",
    "tokens": [
     2,
@@ -817,6 +821,7 @@
    },
    "key": "3ffc7ab517df9e4fc01c",
    "model": "claude-opus-5-5",
+   "part": 2,
    "task": "extract",
    "tokens": [
     2,

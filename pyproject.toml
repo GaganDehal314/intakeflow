@@ -1,10 +1,11 @@
 [project]
 name = "intakeflow"
 version = "1.0.0"
-description = "Multi-agent AI pipeline that turns emailed PDF business documents (purchase orders, invoices, ...) into validated, ERP-ready import files."
+description = "Reads emailed business documents (purchase orders, invoices, confirmations, certificates, import packets), checks them against ERP data and creates the records."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary" }
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 dependencies = [
   "sqlalchemy>=2.0",
   "openpyxl>=3.1",
@@ -40,6 +41,13 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/intakeflow"]
+
+# The labeled sample documents and recorded readings, for `intakeflow demo`.
+[tool.hatch.build.targets.wheel.force-include]
+"eval/cases.yaml" = "intakeflow/sample_sets/cases.yaml"
+"eval/recordings.json" = "intakeflow/sample_sets/recordings.json"
+"eval/docs" = "intakeflow/sample_sets/docs"
+"eval/packs" = "intakeflow/sample_sets/packs"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

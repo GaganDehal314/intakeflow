@@ -16,3 +16,4 @@ samples/
 eval/runs/
 *.db-wal
 *.db-shm
+eval/external/docs/

@@ -41,7 +41,7 @@ from .agents.triage import split_pages
 from .config import Matcher, TenantConfig
 from .connectors import Connector, Outcome, build_connectors
 from .erp import Connections
-from .llm import LLM, LLMError, build_llm, track_usage
+from .llm import LLM, LLMError, build_llm, reading_part, track_usage
 from .models import Attachment, ExtractedDocument, Flag, InboundMessage, Job, PageInfo, get_path, is_empty, new_id, utcnow
 from .reference import ReferenceStore
 from .store import JobStore
@@ -393,8 +393,10 @@ class Pipeline:
             job.original = doc.model_copy(deep=True)
 
         t0 = utcnow()
+        part = reading_part.set((job.meta.get("part") or {}).get("number", 0))
         with track_usage() as u:
             self._guard(job, work)
+        reading_part.reset(part)
         self._add_usage(job, u)
         job.meta["seconds"] = round((utcnow() - t0).total_seconds(), 1)
         if job.status != "failed":

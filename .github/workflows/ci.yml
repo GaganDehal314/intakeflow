@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev,all]"
+      - run: ruff check .
+      - run: node --check src/intakeflow/ui/app.js
+      - run: pytest -q -n auto
+        env:
+          INTAKEFLOW_TEST_POSTGRES: postgresql+psycopg://postgres:test@localhost:5432/postgres
+
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]" "playwright==1.63.0"
+      - run: playwright install --with-deps chromium
+      - run: pytest -q tests/browser
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip wheel --no-deps -w dist .
+      - name: The installed package runs the demo without the repository
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install -q dist/*.whl
+          cd /tmp && /tmp/v/bin/python -c "
+          from pathlib import Path; from intakeflow.demo import run_demo
+          print({j.attachment_name: j.status for j in run_demo(Path('d'), 'invoice').jobs.list()})"
+      - run: docker build -t intakeflow:ci .
+      - name: The image starts and is healthy
+        run: |
+          mkdir tenant && sudo chown 10001 tenant
+          docker run --rm -v $PWD/tenant:/tenant intakeflow:ci intakeflow init /tenant
+          docker run -d --name app --read-only --tmpfs /tmp -p 8080:8080 -v $PWD/tenant:/tenant intakeflow:ci intakeflow serve -c /tenant/config.yaml --host 0.0.0.0
+          for i in $(seq 30); do curl -fs localhost:8080/health && exit 0; sleep 1; done
+          docker logs app; exit 1

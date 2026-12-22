@@ -1,13 +1,35 @@
-# Single-client deployment. Copy a tenant directory (intakeflow init ./tenant) next
-# to this file, fill in .env, then: docker compose up -d
+# One company. Prepare ./tenant with `intakeflow init ./tenant`, copy .env.example to .env and fill it in, then:
+#
+#   docker compose up -d                          # SQLite, kept in ./tenant/data
+#   docker compose --profile postgres up -d       # with Postgres; see docs/DEPLOYMENT.md
+#
+# ./tenant must be writable by user id 10001:  sudo chown -R 10001 ./tenant
 services:
   intakeflow:
     build: .
-    image: intakeflow:0.1.0
+    image: intakeflow:1.0.0
     restart: unless-stopped
     env_file: .env
     ports:
-      - "127.0.0.1:8080:8080"   # put a TLS reverse proxy / VPN in front; never expose directly
+      - "127.0.0.1:8080:8080"                        # put a TLS reverse proxy in front for other computers
     volumes:
-      - ./tenant:/tenant                       # config.yaml, reference/, data/ (jobs db + originals)
-      - ${ERP_IMPORT_DIR:-./tenant/out}:/tenant/out   # the folder the ERP import job watches (e.g. an SMB mount)
+      - ./tenant:/tenant                             # config.yaml, reference/, data/
+      - ${ERP_IMPORT_DIR:-./tenant/out}:/tenant/out  # the folder the ERP's import job watches
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  postgres:
+    image: postgres:16
+    profiles: [postgres]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: intakeflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: intakeflow
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+volumes:
+  postgres:

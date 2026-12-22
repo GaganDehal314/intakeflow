@@ -13,18 +13,17 @@ process for the first customers. Written to be shared (in part) with prospects.
 | **B. Managed single-tenant** | You run one container per client in your cloud account (isolated VM or container + volume per client) | Small clients without IT staff; fastest pilots |
 | **C. Client cloud + client model account** | Client-hosted, with inference through *their* AWS Bedrock or Google Vertex AI account | Clients that require documents never leave their cloud tenancy |
 
-Same image for all three. Multi-tenant SaaS (many clients per process) is a later step
-(needs Postgres job store, per-tenant encryption keys, tenant routing).
+Same image for all three. One install serves one company; run one container per company to host several.
 
 ## 2. Infrastructure requirements (per client)
 
 | Item | Minimum | Notes |
 |---|---|---|
-| Host | 2 vCPU, 4 GB RAM, 20 GB disk | ~1,000 documents/day comfortably; PDF rendering is the only CPU work |
+| Host | 2 vCPU, 4 GB RAM, 20 GB disk | An estimate, not a load test: the waiting is for the model, and rendering pages is the only CPU work |
 | OS / runtime | Any Linux with Docker 24+ (or Windows Server with Docker/WSL2); or Python 3.11+ directly | `docker compose up -d` |
 | Storage | Persistent volume for `tenant/data` (job DB + original files) | Back up daily; size ≈ average PDF size × documents × retention days |
 | Network egress | HTTPS to the model provider (`api.anthropic.com`, or the client's Bedrock/Vertex endpoint), `graph.microsoft.com` + `login.microsoftonline.com` (M365) or `api2.frontapp.com` (Front) or the IMAP host | No inbound access needed except for the review UI |
-| Review UI access | Internal network / VPN, or behind a TLS reverse proxy with SSO (e.g. Caddy/nginx + oauth2-proxy, Cloudflare Access, Azure App Proxy) | The container binds to localhost by default; set `INTAKEFLOW_UI_USER/PASSWORD` at minimum |
+| Review UI access | Internal network / VPN, behind a TLS reverse proxy (Caddy, nginx, Azure App Proxy) | Compose binds to localhost. Accounts or single sign-on are built in; set `auth.public_url` |
 | ERP import location | The folder the ERP import job watches, mounted into the container (SMB/NFS share), or SFTP credentials, or an HTTPS endpoint | Write access only to that location |
 | Time sync | NTP | Date rules (ship date in the past) depend on it |
 
@@ -65,14 +64,14 @@ Same image for all three. Multi-tenant SaaS (many clients per process) is a late
 ## 4. Security & compliance talking points
 
 - Single-tenant: each client's documents, config and database live only in their container/volume.
-- Least privilege: mailbox access restricted to one mailbox; write access only to the import folder; ERP read access via exports or read-only accounts. IntakeFlow never writes to ERP tables.
+- Least privilege: mailbox access restricted to one mailbox; write access only to the import folder; ERP read access via exports or read-only accounts. Records are created only through the ERP's own API or import, never by writing to its tables.
 - Secrets via environment variables / secret store, never in config files.
 - Model provider: document content is sent to the configured provider (Claude API, or the
   client's own Bedrock / Vertex account) for processing. Review the provider's data-retention
   terms with the client; enterprise agreements may offer stricter retention.
 - Full audit trail per document: who/what extracted, matched, edited, approved, exported.
-- Retention: originals and job data kept for a configurable period (default 90 days); deletion via scheduled cleanup.
-- Review UI auth: HTTP Basic or API token built in; production deployments should sit behind SSO.
+- Retention: originals and job data kept for a configurable period (default 90 days); deleted automatically twice a day. Documents waiting for a person are kept.
+- Review UI auth: accounts with three roles, OpenID Connect single sign-on, API keys. See [SECURITY.md](../SECURITY.md).
 
 ## 5. Pilot plan (first clients)
 
@@ -91,18 +90,38 @@ needing zero edits, % of errors caught before ERP import, time from email to ERP
 
 - Health: `GET /health` (Docker healthcheck included). Logs to stdout.
 - Upgrades: pull new image, `docker compose up -d`; config and data persist in the volume.
-- Config changes: edit `config.yaml`, run `intakeflow check`, restart. Regression-test with
-  `agents.provider: replay` against recorded sample responses.
-- Backups: `tenant/` directory (config, reference, data).
-- Cost per document (model): typically two model calls for a clean PDF, up to four for a
-  scanned multi-page fax with ambiguous items; per-job token usage is recorded in
-  `job.meta.llm_usage` for billing and tuning.
+- Config changes: edit `config.yaml`, run `intakeflow check`, restart. Test it first with
+  `intakeflow eval --replay` on recorded answers.
+- Backups: the `tenant/` directory (config, reference, data). With SQLite use `sqlite3 data/jobs.db ".backup copy.db"`
+  or stop the container first: copying a database in use can give a broken file. With Postgres, `pg_dump`.
+- Several servers: use Postgres and put `data/` on shared storage. With SQLite run exactly one.
+- Locked out: `intakeflow user password -c config.yaml EMAIL`.
+- Erase on request: `intakeflow cleanup` applies the retention settings at once.
+- Cost per document: shown on the dashboard, estimated from tokens at list prices. Measured figures are in
+  [ACCURACY.md](ACCURACY.md).
 
-## 7. Packaging checklist before the first paid client
+## 7. Before the first paid client
 
-- [ ] Run the sample sets of 2–3 prospects through `discover` + `process` with a real API key; record accuracy.
-- [ ] Put the review UI behind SSO (oauth2-proxy or the client's identity provider).
-- [ ] Postgres option for the job store if a client wants HA.
-- [ ] Retention cleanup job (`keep_documents_days`).
-- [ ] ERP-specific output presets for the first clients' ERPs.
-- [ ] License/terms, DPA template, support SLA, pricing (e.g. platform fee + per-document tier).
+- [ ] Switch `agents.provider` from `claude_code` to `anthropic`, `bedrock` or `vertex`. Claude Code is for development.
+- [ ] Measure accuracy on their documents (section 5, week 1). Ours are mostly generated.
+- [ ] Try the ERP preset in their sandbox account.
+- [ ] Agree terms, a data processing agreement, support hours and price.
+
+## 8. First install, step by step
+
+```bash
+docker build -t intakeflow:1.0.0 .
+mkdir tenant && sudo chown 10001 tenant
+docker run --rm -v $PWD/tenant:/tenant intakeflow:1.0.0 intakeflow init /tenant --template purchase_order
+# edit tenant/config.yaml, put your exports in tenant/reference/
+cp .env.example .env          # fill in the model key and the first administrator
+docker compose run --rm intakeflow intakeflow check -c /tenant/config.yaml
+docker compose run --rm intakeflow intakeflow test-connections -c /tenant/config.yaml
+docker compose up -d
+```
+
+Reverse proxy, for example with Caddy: `intake.example.com { reverse_proxy 127.0.0.1:8080 }`.
+
+For Postgres, set `POSTGRES_PASSWORD` in `.env`, add
+`storage: {database_url: "postgresql+psycopg://intakeflow:${POSTGRES_PASSWORD}@postgres/intakeflow"}` to the
+config, and start with `docker compose --profile postgres up -d`.

@@ -7,8 +7,9 @@ test that a change to the code did not change any outcome.
 
 An answer is looked up by the text of the request (instructions, schema, text
 of the document), not by its images, because page images differ slightly
-between machines. After a prompt was reworded the lookup falls back to the
-order of the calls within the document.
+between machines. The documents of one file are read at the same time, so each
+answer also carries which of them it belongs to. After a prompt was reworded the lookup falls back to the
+order of the calls.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import AgentModel
-from .llm import LLM, LLMError, Usage, _last
+from .llm import LLM, LLMError, Usage, _last, reading_part
 
 
 def _key(task: str, system: str, content: list[dict], schema: dict) -> str:
@@ -42,7 +43,7 @@ class Recorder:
         answer = self.llm.structured(task=task, agent=agent, system=system, content=content, schema=schema)
         with self._lock:
             self.cases.setdefault(self.case, []).append({
-                "task": task, "key": _key(task, system, content, schema), "model": agent.model,
+                "task": task, "key": _key(task, system, content, schema), "part": reading_part.get(), "model": agent.model,
                 "tokens": getattr(_last, "counts", [0, 0, 0, 0]), "answer": answer})
         return answer
 
@@ -71,7 +72,7 @@ class Replayer:
 
     def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
         key = _key(task, system, content, schema)
-        calls = [c for c in enumerate(self.cases.get(self.case, [])) if c[1]["task"] == task]
+        calls = [c for c in enumerate(self.cases.get(self.case, [])) if c[1]["task"] == task and c[1]["part"] == reading_part.get()]
         with self._lock:
             same = [c for c in calls if c[1]["key"] == key]
             fresh = [c for c in same or ([] if self.exact else calls) if (self.case, c[0]) not in self._used]

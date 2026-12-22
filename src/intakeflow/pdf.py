@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import logging
+import re
 import threading
 from typing import Any
 
@@ -163,6 +164,9 @@ def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: 
                     search = tp.search(text, match_case=False, match_whole_word=len(text) < 6)
                     hits = []
                     while len(hits) < 40 and (hit := search.get_next()):
+                        start, length = hit
+                        if text[-1].isdigit() and re.match(r"[.,]\d", tp.get_text_range(start + length, 2) if start + length + 2 <= tp.count_chars() else ""):
+                            continue  # 99 inside 99.50
                         rects = [tp.get_rect(i) for i in range(tp.count_rects(*hit))]
                         if rects:
                             hits.append([_to_view(r, page, rotations.get(index, 0)) for r in rects])

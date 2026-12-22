@@ -43,6 +43,7 @@
    },
    "key": "ee199f623818666f3770",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "triage",
    "tokens": [
     2,
@@ -159,6 +160,7 @@
    },
    "key": "7a4609d8a9024eaaa68e",
    "model": "claude-opus-5-5",
+   "part": 3,
    "task": "extract",
    "tokens": [
     2,
@@ -351,6 +353,7 @@
    },
    "key": "31de62e3ec79f4350ec7",
    "model": "claude-opus-5-5",
+   "part": 2,
    "task": "extract",
    "tokens": [
     2,
@@ -632,6 +635,7 @@
    },
    "key": "90c7c5e5a4488c804087",
    "model": "claude-opus-5-5",
+   "part": 1,
    "task": "extract",
    "tokens": [
     2,
@@ -667,6 +671,7 @@
    },
    "key": "b90ade1d18b930bbd4d3",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "triage",
    "tokens": [
     2,
@@ -826,6 +831,7 @@
    },
    "key": "e81e8dff4267573f5f52",
    "model": "claude-opus-5-5",
+   "part": 2,
    "task": "extract",
    "tokens": [
     2,
@@ -1056,6 +1062,7 @@
    },
    "key": "33a348406ec3f0b190be",
    "model": "claude-opus-5-5",
+   "part": 1,
    "task": "extract",
    "tokens": [
     2,
@@ -1091,6 +1098,7 @@
    },
    "key": "19b06da0d3d3b5f5c649",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "triage",
    "tokens": [
     2,
@@ -1121,6 +1129,7 @@
    },
    "key": "2db07b900c49c110c41a",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "classify",
    "tokens": [
     2,
@@ -1237,6 +1246,7 @@
    },
    "key": "792bddbdf05005d71ecc",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "extract",
    "tokens": [
     2,
@@ -1429,6 +1439,7 @@
    },
    "key": "b3fd1038df58ccf84a79",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "extract",
    "tokens": [
     2,
@@ -1710,6 +1721,7 @@
    },
    "key": "cc5aa210085b1852cbc6",
    "model": "claude-opus-5-5",
+   "part": 0,
    "task": "extract",
    "tokens": [
     2,

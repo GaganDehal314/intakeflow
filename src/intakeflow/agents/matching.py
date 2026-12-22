@@ -234,38 +234,45 @@ class MatchingAgent:
         }
         doc.match_details[where] = detail
         flags: list[Flag] = []
+        ctx = self._ctx(doc, meta)
+        line = self._line(doc, i) if i is not None else None
+        what = m.name.replace("_", " ").replace("po ", "PO ")
+        given = next((alias_value(v) if isinstance(v, dict) else str(v) for f in m.alias_fields()
+                      if not is_empty(v := get_path(ctx, f, line))), "")
+
+        def say(text: str) -> str:
+            return f"Line {i + 1}: {text}" if i is not None else text[0].upper() + text[1:]
+
         sev_map = {"error": "error", "warning": "warning"}
         if r.status == "matched" and r.chosen:
             self._apply(m, r.chosen, target)
             if r.method == "llm":
                 flags.append(Flag(code=f"{m.name}_ai_match", severity="warning", field=where, agent=self.name,
-                                  message=f"{m.name} matched by AI judgement, please confirm: {r.reason}",
+                                  message=say(f"please confirm the {what} the AI picked: {r.reason}"),
                                   details={"chosen": self._trim(r.chosen.row)}))
             elif r.method == "learned" and " but " in r.reason:
                 flags.append(Flag(code=f"{m.name}_learned_conflict", severity="warning", field=where, agent=self.name,
-                                  message=f"{m.name} was {r.reason}; check which is right",
+                                  message=say(f"{what} was {r.reason}; check which is right"),
                                   details={"chosen": self._trim(r.chosen.row)}))
         elif r.status == "missing_input":
             if m.when_field_missing in sev_map:
                 flags.append(Flag(code=f"{m.name}_missing", severity=sev_map[m.when_field_missing], field=where,
-                                  agent=self.name, message=f"No data on the document to identify {m.name}"))
+                                  agent=self.name, message=say(f"nothing on the document says which {what} this is")))
         elif r.status == "ambiguous":
             best = r.candidates[0]
             if not m.llm_tiebreak:
                 self._apply(m, best, target)  # tentative: best guess, flagged for confirmation
             flags.append(Flag(code=f"{m.name}_uncertain", severity="warning" if not m.llm_tiebreak else sev_map.get(m.on_no_match, "warning"),
                               field=where, agent=self.name,
-                              message=f"{m.name} uncertain ({r.reason}); best candidate scored {best.score:.2f}",
+                              message=say(f"several records could be the {what}" + (f' "{given[:80]}"' if given else "")),
                               details={"candidates": detail["candidates"]}))
         else:  # no_match
             if m.on_no_match in sev_map:
                 flags.append(Flag(code=f"{m.name}_not_found", severity=sev_map[m.on_no_match], field=where, agent=self.name,
-                                  message=f"{m.name} not found in ERP reference data" + (f": {r.reason}" if r.reason else ""),
+                                  message=say(f"no {what} in your records matches" + (f' "{given[:80]}"' if given else " this document")),
                                   details={"candidates": detail["candidates"]}))
 
         # enrichment
-        ctx = self._ctx(doc, meta)
-        line = self._line(doc, i) if i is not None else None
         failed = enrich(self.ctx.refs, m, ctx, line, target)
         for msg in failed:
             flags.append(Flag(code=f"{m.name}_lookup_failed", severity="warning", field=where, agent=self.name,

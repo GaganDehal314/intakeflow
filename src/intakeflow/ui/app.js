@@ -64,7 +64,7 @@ function human(name) {
   const words = String(name || '').replace(/\./g, ' ').split('_').join(' ').split(' ').filter(Boolean);
   return words.map((w, i) => (UPPER.has(w.toLowerCase()) ? w.toUpperCase() : i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
 }
-const STATUS = { needs_review: 'Needs review', exported: 'Exported', failed: 'Failed', delivery_failed: 'Not delivered', rejected: 'Rejected', ignored: 'Not a document we process', processing: 'Reading', received: 'Waiting' };
+const STATUS = { needs_review: 'Needs review', exported: 'Exported', failed: 'Failed', delivery_failed: 'Not delivered', rejected: 'Rejected', ignored: 'Ignored', processing: 'Reading', received: 'Waiting' };
 const chip = (st) => h('span', { class: `chip ${st}` }, STATUS[st] || st);
 function when(iso) {
   const d = new Date(iso), o = { timeZone: me.timezone };
@@ -209,14 +209,14 @@ async function documents(main) {
         any ? 'Try another search.' : view[0] === 'open' ? 'Documents that need a person show up here. Drop a PDF on this page to try one.' : ''));
       return;
     }
-    fill(list, h('table', { class: 'docs' },
+    fill(list, h('table', { class: 'docs' }, h('colgroup', {}, ['c-doc', 'c-from', 'c-status', 'c-what', 'c-when'].map((c) => h('col', { class: c }))),
       h('thead', {}, h('tr', {}, ['Document', 'From', 'Status', view[0] === 'exported' ? 'Record' : 'What needs attention', 'Received'].map((t) => h('th', {}, t)))),
       h('tbody', {}, d.items.map((j) => h('tr', { onclick: (e) => { if (!e.target.closest('a')) go(`/jobs/${j.id}`); } },
         h('td', {}, h('a', { href: `/jobs/${j.id}` }, j.number || j.attachment || j.id), h('div', { class: 'sub' }, [j.document_type && human(j.document_type), j.number && j.attachment, j.part && `part ${j.part.number} of ${j.part.of}`].filter(Boolean).join(' · '))),
         h('td', {}, j.party || j.sender || '', h('div', { class: 'sub' }, j.party ? j.sender : j.subject)),
         h('td', {}, chip(j.status)),
         h('td', {}, view[0] === 'exported' ? (j.records.length ? j.records.map((r) => h('div', {}, `${r.destination} ${r.number}`)) : 'File written')
-          : [h('div', { class: 'sub', title: j.error || j.first_flag || '' }, j.error || j.first_flag || ''), j.errors + j.warnings > 1 && h('small', {}, [j.errors && plural(j.errors, 'error'), j.warnings && plural(j.warnings, 'warning')].filter(Boolean).join(', '))]),
+          : ['needs_review', 'delivery_failed', 'failed'].includes(j.status) && [h('div', { class: 'sub', title: j.error || j.first_flag || '' }, j.error || j.first_flag || (j.status === 'needs_review' ? 'Ready to approve' : '')), j.errors + j.warnings > 1 && h('small', {}, [j.errors && plural(j.errors, 'error'), j.warnings && plural(j.warnings, 'warning')].filter(Boolean).join(', '))]),
         h('td', {}, h('span', { class: 'mut' }, when(j.created_at))))))),
     d.total > PAGE && h('div', { class: 'row card-foot' }, h('button', { class: 'plain', disabled: offset === 0, onclick: () => { offset -= PAGE; load(true); } }, 'Newer'),
       h('small', {}, `${offset + 1} to ${Math.min(offset + PAGE, d.total)} of ${d.total}`), h('button', { class: 'plain', disabled: offset + PAGE >= d.total, onclick: () => { offset += PAGE; load(true); } }, 'Older')) || '');
@@ -284,8 +284,9 @@ async function review(main) {
     }
     if (def.type === 'address') {
       const parts = ['name', 'line1', 'line2', 'city', 'state', 'postal_code', 'country'];
-      return h('div', { class: 'addrgrid' }, parts.map((k) => h('input', { ...common, 'aria-label': `${human(def.name)} ${human(k)}`, placeholder: human(k), title: null, value: (v && v[k]) || '', onchange: (e) => { e.target.classList.add('changed'); set(path, e.target.value.trim() || null, k); } })));
+      return h('div', { class: 'addrgrid' }, parts.map((k) => h('input', { ...common, 'aria-label': `${human(def.name)} ${human(k)}`, placeholder: { line1: 'Address', line2: 'Address line 2', postal_code: 'ZIP' }[k] || human(k), title: null, value: (v && v[k]) || '', onchange: (e) => { e.target.classList.add('changed'); set(path, e.target.value.trim() || null, k); } })));
     }
+    if (typeof v === 'string' && (v.includes('\n') || v.length > 60)) return h('textarea', { ...common, rows: Math.min(6, v.split('\n').length + Math.floor(v.length / 60)), value: v, onchange: change });
     return h('input', { ...common, type: def.type === 'date' ? 'date' : 'text', inputmode: def.type === 'number' || def.type === 'integer' ? 'decimal' : null, value: v ?? '', onchange: change });
   }
 
@@ -341,11 +342,14 @@ async function review(main) {
   }
 
   // ---- matches
-  function label(rec) {
+  function label(rec, matcher) {
     if (!rec) return ['', ''];
     const vals = Object.entries(rec).filter(([, v]) => v !== '' && v !== null && !Array.isArray(v));
+    const short = matcher && matcher.split('_').map((w) => w[0]).join(''); // purchase_order: po_number
+    const own = short && short.length > 1 && vals.find(([k]) => k === `${short}_number`);
+    if (own) return [String(own[1]), vals.filter((v) => v !== own).slice(0, 5).map(([k, v]) => `${human(k)} ${v}`).join(', ')];
     const name = vals.find(([k]) => ['name', 'description', 'customer_name', 'companyname', 'DisplayName'].includes(k));
-    const code = vals.find(([k]) => /(^id$|_id$|_number$|_code$|itemid|^code$)/i.test(k) && !(name && k === name[0]));
+    const code = vals.find(([k]) => matcher && k.startsWith(matcher) && /(_id|_number|_code)$/.test(k)) || vals.find(([k]) => /(^id$|_id$|_number$|_code$|itemid|^code$)/i.test(k) && !(name && k === name[0]));
     const rest = vals.filter((v) => v !== name && v !== code).slice(0, 5);
     return [[name && name[1], code && code[1]].filter(Boolean).join(' · ') || vals.slice(0, 2).map(([, v]) => v).join(' · '), rest.map(([k, v]) => `${human(k)} ${v}`).join(', ')];
   }
@@ -353,7 +357,7 @@ async function review(main) {
   function matchCell(where, compact) {
     const d = doc.match_details[where];
     const ok = d && d.status === 'matched';
-    const [name] = label(ok ? d.chosen : null);
+    const [name] = label(ok ? d.chosen : null, where.split('.').pop());
     const st = flagAt(where);
     const text = ok ? name : d && d.status === 'missing_input' ? 'Nothing on the document to match' : d && d.status === 'ambiguous' ? 'Several possible records' : 'No record found';
     const btn = editable && h('button', { class: compact ? 'plain' : 'small', 'data-match': where, onclick: () => pick(where) }, ok ? 'Change' : 'Choose');
@@ -377,14 +381,14 @@ async function review(main) {
       const r = await api(`/api/jobs/${id}/match?` + new URLSearchParams({ where, q: box.value })).catch((e) => { toast(e.message, true); return null; });
       if (!r || n !== seq) return;
       chosen = null; use.disabled = true;
-      fill(found, ...(r.rows.length ? r.rows.map((x) => { const [a, b] = label(x.record); return h('button', { class: 'opt', onclick: (e) => { found.querySelectorAll('.on').forEach((o) => o.classList.remove('on')); e.currentTarget.classList.add('on'); chosen = x; use.disabled = false; } }, h('b', {}, a), h('small', {}, b)); }) : [h('p', { class: 'empty' }, 'No records match')]));
+      fill(found, ...(r.rows.length ? r.rows.map((x) => { const [a, b] = label(x.record, m[2]); return h('button', { class: 'opt', onclick: (e) => { found.querySelectorAll('.on').forEach((o) => o.classList.remove('on')); e.currentTarget.classList.add('on'); chosen = x; use.disabled = false; } }, h('b', {}, a), h('small', {}, b)); }) : [h('p', { class: 'empty' }, 'No records match')]));
       if (r.remember && !rem.firstChild) rem.append(h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: true }), h('span', {}, `Remember this for next time: “${r.remember.value}”${r.remember.for ? ` from ${r.remember.for}` : ''}`)));
     }
     box.focus(); load();
   }
 
   // ---- the panel
-  const panel = h('div', { class: 'scroll' });
+  const panel = h('div', { class: 'scroll', oninput: () => touched() });
   const hint = h('span', { class: 'grow' });
   const saveBtn = h('button', { hidden: true, onclick: () => { dirty = false; render(); } }, 'Undo changes');
   const approveBtn = h('button', { class: 'primary', onclick: () => approve() }, job.status === 'delivery_failed' ? 'Try sending again' : 'Approve and send');
@@ -397,6 +401,8 @@ async function review(main) {
   }
   async function approve() {
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    const bad = panel.querySelector(':invalid');
+    if (bad) { bad.focus(); bad.reportValidity(); return; }
     if (dirty) { if (await save()) { toast('Saved and checked again'); render(); } return; }
     const run = (accept) => busy(approveBtn, async () => {
       const r = await api(`/api/jobs/${id}/approve`, { json: { accept_errors: accept, version: job.version } });
@@ -439,7 +445,7 @@ async function review(main) {
         d.status === 'delivered' ? [d.url && d.url.startsWith('https://') ? h('a', { href: d.url, target: '_blank', rel: 'noopener' }, `${d.external_number || d.external_id || 'Open record'}`) : h('b', {}, d.external_number || d.external_id || 'Sent'), d.location && h('small', {}, d.location)]
           : [h('b', {}, 'Not delivered'), h('small', {}, d.message, d.retryable && ' It is tried again automatically.')]), h('span', { class: `chip ${d.status}` }, d.status === 'delivered' ? 'Delivered' : 'Failed')))),
       flags.length > 0 && job.status !== 'exported' && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, `${plural(flags.length, 'thing')} to check`)), h('ul', { class: 'flags' }, [...flags].sort((a, b) => (a.severity === 'error' ? 0 : 1) - (b.severity === 'error' ? 0 : 1)).map(flagRow))),
-      doc && !flags.length && job.status === 'needs_review' && h('div', { class: 'note sect' }, 'Everything checks out now. Approve to send it.'),
+      doc && !flags.length && job.status === 'needs_review' && h('div', { class: 'note ok sect' }, 'Everything checks out now. Approve to send it.'),
       hm.length > 0 && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, 'Your records')), h('div', { class: 'card' }, hm.map((m) => h('div', { class: 'match' }, h('span', { class: 'k' }, human(m.name)), matchCell(m.name))))),
       doc && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, 'Details'), (hidden > 0 || showEmpty) && h('button', { class: 'plain', onclick: () => { showEmpty = !showEmpty; draw(); } }, showEmpty ? 'Hide empty fields' : `Show ${plural(hidden, 'empty field')}`)),
         h('div', { class: 'fields' }, headShown.map((f) => { const wrap = f.type === 'address' ? 'div' : 'label'; return h(wrap, { class: `f ${f.type === 'address' ? 'addr' : ''}` }, h('span', {}, human(f.name)), input(f, `header.${f.name}`)); }))),
@@ -489,14 +495,14 @@ async function dashboard(main) {
   fill(main, 
     h('div', { class: 'head' }, h('h1', {}, 'Dashboard'), h('div', { class: 'tabs', role: 'group', 'aria-label': 'Period' }, [7, 30, 90].map((n) => h('button', { class: n === days ? 'on' : '', 'aria-pressed': String(n === days), onclick: () => go(`/dashboard?days=${n}`) }, `${n} days`)))),
     h('div', { class: 'tiles' },
-      tile('Documents read', String(d.documents), d.ignored ? `${d.ignored} others ignored` : `last ${days} days`),
-      tile('Sent without a person', pct(d.straight_through, d.exported), `${d.straight_through} of ${d.exported} sent`),
+      tile('Documents read', String(d.documents), d.ignored ? `${plural(d.ignored, 'other')} ignored` : `last ${days} days`),
+      tile('Sent without a person', pct(d.straight_through, d.documents), `${d.straight_through} of ${plural(d.documents, 'document')}`),
       tile('Time saved', hrs, `counts untouched documents, ${d.minutes_per_document} min each`),
       tile('Waiting for a person', String(d.waiting), h('a', { href: '/' }, 'Open the list')),
       d.cost_per_document !== null && tile('Model cost per document', `$${d.cost_per_document.toFixed(3)}`, `estimate, $${d.cost_usd.toFixed(2)} in total${d.median_seconds ? `, ${d.median_seconds} s to read` : ''}`)),
     h('section', { class: 'card pad' }, h('h2', {}, 'Documents per day'), volume(d.by_day)),
     h('div', { class: 'two' },
-      h('section', { class: 'card pad' }, h('h2', {}, 'What held documents up'), bars(d.held_for.map((x) => [human(x.code), x.count]), 'Nothing was held in this period.')),
+      h('section', { class: 'card pad' }, h('h2', {}, 'What held documents up'), bars(d.held_for.map((x) => [x.code === 'extractor_note' ? 'Unclear on the page' : human(x.code), x.count]), 'Nothing was held in this period.')),
       h('section', { class: 'card pad' }, h('h2', {}, 'Fields people corrected'), bars(d.corrected_fields.map((x) => [`${human(x.field)}${me.document_types.length > 1 ? ` (${human(x.document_type).toLowerCase()})` : ''}`, x.count]), 'Nobody corrected anything in this period.'))),
     h('section', { class: 'card tablewrap sect' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Document type'), ['Documents', 'Sent', 'Without a person', 'After corrections'].map((t) => h('th', { class: 'num' }, t)))),
       h('tbody', {}, d.by_type.map((t) => h('tr', {}, h('td', {}, human(t.document_type)), [t.documents, t.exported, t.straight_through, t.edited].map((n) => h('td', { class: 'num' }, String(n)))))))));
@@ -539,7 +545,7 @@ async function learned(main) {
   const rows = await api('/api/learned');
   fill(main, h('div', { class: 'head' }, h('div', {}, h('h1', {}, 'Learned matches'), h('p', { class: 'mut' }, 'When someone picks a record and ticks “remember”, IntakeFlow uses it for the same text next time. Remove one that is wrong and it stops at once.'))),
     h('div', { class: 'card tablewrap' }, rows.length ? h('table', {}, h('thead', {}, h('tr', {}, ['On the document', 'Record', 'Taught by', 'Times used', ''].map((t) => h('th', {}, t)))),
-      h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, h('b', {}, r.input || r.value), h('div', { class: 'mut' }, [human(r.field.split('.').pop()), r.scope].filter(Boolean).join(' · '))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, h('b', {}, r.input || r.value), h('div', { class: 'mut' }, [human(r.field.split('.').pop()), r.scope && r.scope.split('=').map((x, i) => (i ? x : human(x))).join(' ')].filter(Boolean).join(' · '))),
         h('td', {}, r.shown || '', h('div', { class: 'mut' }, Object.values(r.row || {}).join(' · '))), h('td', {}, r.by, h('div', { class: 'mut' }, when(r.created_at))), h('td', {}, String(r.uses)),
         h('td', {}, can('reviewer') && h('button', { class: 'small danger', onclick: (e) => busy(e.target, async () => { await api(`/api/learned/${r.id}`, { method: 'DELETE' }); toast('Removed'); render(); }) }, 'Remove'))))))
       : h('div', { class: 'empty' }, h('b', {}, 'Nothing learned yet'), 'Choose a record while reviewing a document and tick “remember”.')));
