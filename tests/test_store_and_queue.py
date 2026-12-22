@@ -13,9 +13,12 @@ from conftest import make_pipeline, summit_order, text_pdf
 
 from intakeflow.llm import LLMError
 from intakeflow.models import Job, utcnow
-from intakeflow.store import JobStore, md
+from intakeflow.store import JobStore
 
 PG = os.environ.get("INTAKEFLOW_TEST_POSTGRES")  # postgresql+psycopg://...
+if PG:  # tests run in parallel, so each worker gets a schema of its own
+    SCHEMA = f"test_{os.environ.get('PYTEST_XDIST_WORKER', 'main')}"
+    PG = sa.make_url(PG).update_query_dict({"options": f"-csearch_path={SCHEMA}"}).render_as_string(hide_password=False)
 TEXT = "a page with enough words on it to count as a text layer"
 
 
@@ -25,10 +28,24 @@ def store(request, tmp_path) -> JobStore:
         if not PG:
             pytest.skip("INTAKEFLOW_TEST_POSTGRES is not set")
         eng = sa.create_engine(PG)
-        md.drop_all(eng)
+        with eng.begin() as c:
+            c.execute(sa.text(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE"))
+            c.execute(sa.text(f"CREATE SCHEMA {SCHEMA}"))
         eng.dispose()
         return JobStore(tmp_path, PG)
     return JobStore(tmp_path)
+
+
+def test_servers_that_start_together_share_one_setup(store, tmp_path):
+    if store.is_sqlite:
+        pytest.skip("several servers need Postgres")
+    with store.engine.begin() as c:
+        c.execute(sa.text(f"DROP SCHEMA {SCHEMA} CASCADE"))
+        c.execute(sa.text(f"CREATE SCHEMA {SCHEMA}"))
+    with ThreadPoolExecutor(6) as pool:
+        stores = list(pool.map(lambda _: JobStore(tmp_path, PG), range(6)))
+    stores[0].enqueue({"attachments": []})
+    assert stores[5].claim_packet()
 
 
 def test_jobs_search_and_counts(store):

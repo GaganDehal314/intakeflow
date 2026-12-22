@@ -107,7 +107,16 @@ class JobStore:
                 conn.execute("PRAGMA synchronous=NORMAL")
         # SQLite allows one writer; queueing here avoids lock errors under load.
         self._lock = threading.RLock()
-        self._migrate()
+        if self.is_sqlite:
+            self._migrate()
+        else:  # several servers can start at the same moment on one database: one of them sets it up, the others wait
+            with self.engine.connect() as c:
+                c.execute(sa.text("SELECT pg_advisory_lock(hashtext('intakeflow:' || current_schema()))"))
+                try:
+                    self._migrate()
+                finally:
+                    c.execute(sa.text("SELECT pg_advisory_unlock(hashtext('intakeflow:' || current_schema()))"))
+                    c.commit()
 
     def _migrate(self) -> None:
         insp = sa.inspect(self.engine)
