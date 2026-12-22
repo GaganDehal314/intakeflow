@@ -92,14 +92,13 @@ class Pipeline:
         llm: LLM | None = None,
         jobs: JobStore | None = None,
         connectors: list[Connector] | None = None,
-        record: bool = False,
         connections: Connections | None = None,
     ):
         self.cfg = cfg
         data_dir = cfg.resolve_path(cfg.storage.data_dir)
         data_dir.mkdir(parents=True, exist_ok=True)
         self.jobs = jobs or JobStore(data_dir, cfg.storage.database_url)
-        self.llm = llm or build_llm(cfg.agents, data_dir, record=record)
+        self.llm = llm or build_llm(cfg.agents)
         self.connections = connections or Connections(cfg)
         self.refs = ReferenceStore(cfg, self.connections)
         self.ctx = AgentContext(cfg=cfg, llm=self.llm, refs=self.refs, already_exported=self.jobs.already_exported,
@@ -434,6 +433,8 @@ class Pipeline:
             hold = (job.has_errors and policy.on_error == "hold") or (job.has_warnings and policy.on_warning == "hold")
             if hold and not force:
                 job.status = "needs_review"
+                # What a person had to look at, kept for the dashboard after it is fixed.
+                job.meta["held"] = sorted({*(job.meta.get("held") or []), *(f.code for f in job.flags if f.severity != "info")})
                 self.jobs.save(job)
                 self.jobs.event(job.id, actor, "held_for_review", {"flags": len(job.flags)})
                 return job
@@ -452,7 +453,7 @@ class Pipeline:
         failed = [d for d in job.deliveries if d.status == "failed"]
         job.outputs = [d.location for d in job.deliveries if d.status == "delivered" and d.location]
         job.status = "delivery_failed" if failed else "exported"
-        for where, d in (job.document.match_details if job.document else {}).items():
+        for d in (job.document.match_details if job.document else {}).values():
             if d.get("learned_id") and not failed:
                 self.jobs.used_learned(d["learned_id"])
         self.jobs.save(job)

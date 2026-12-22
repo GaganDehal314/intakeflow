@@ -42,8 +42,14 @@ class Created:
 # ------------------------------------------------------------------ record templates
 
 
-def _convert(v: Any, spec: str) -> Any:
+def _convert(v: Any, spec: str, ctx: dict[str, Any]) -> Any:
     name, _, arg = spec.partition(":")
+    if name == "lookup":  # lookup:table.column.wanted_column
+        table, column, wanted = arg.split(".")
+        rows = ctx["lookup"](table, column, v)
+        if not rows or is_empty(rows[0].get(wanted)):
+            raise ValueError(f"no {wanted} for it in the {table} table")
+        return rows[0][wanted]
     if name == "number":
         return float(v)
     if name == "int":
@@ -61,31 +67,40 @@ def render_body(template: Any, ctx: dict[str, Any], line: dict[str, Any] | None 
     """Fill a record template.
 
     "$header.po_number" is replaced by that value ("$$" for a literal dollar sign);
-    conversions follow a bar: "$header.po_date|date:%m/%d/%Y", "$line.quantity|number".
-    A list item with `$each: lines` is repeated per line item. Empty values and the
-    objects that only held them are left out, so the other system applies its defaults.
+    conversions follow a bar: "$header.po_date|date:%m/%d/%Y", "$line.quantity|number",
+    "$line.resolved.item_number|lookup:items.item_number.netsuite_id". `default:x` fills an
+    empty value, and "=x|lookup:..." converts a fixed one.
+    A list item with `$each: lines` is repeated per line item; one with `$if: path` is
+    left out when that value is empty or zero. Empty values and the objects that only
+    held them are left out, so the other system applies its defaults.
     """
     if isinstance(template, str):
         if template.startswith("$$"):
             return template[1:]
-        if not template.startswith("$"):
+        fixed = template.startswith("=") and "|" in template
+        if not template.startswith("$") and not fixed:
             return template.format(job_id=ctx.get("job_id", "")) if "{job_id}" in template else template
         path, *convs = template[1:].split("|")
-        v = get_path(ctx, path.strip(), line)
+        v = path if fixed else get_path(ctx, path.strip(), line)
+        if is_empty(v) and convs and convs[0].strip().startswith("default:"):
+            v = convs[0].strip()[8:]
+        convs = [c for c in convs if not c.strip().startswith("default:")]
         if is_empty(v):
             return None
         for c in convs:
             try:
-                v = _convert(v, c.strip())
+                v = _convert(v, c.strip(), ctx)
             except (TypeError, ValueError) as e:
                 raise DeliveryError(f"{path} value {v!r} cannot be sent: {e}") from e
         return v
     if isinstance(template, dict):
-        out = {k: render_body(v, ctx, line) for k, v in template.items() if k != "$each"}
+        out = {k: render_body(v, ctx, line) for k, v in template.items() if k not in ("$each", "$if")}
         return {k: v for k, v in out.items() if v is not None} or None
     if isinstance(template, list):
         items: list[Any] = []
         for t in template:
+            if isinstance(t, dict) and t.get("$if") and not get_path(ctx, t["$if"], line):
+                continue
             if isinstance(t, dict) and t.get("$each"):
                 items += [render_body(t, ctx, ln) for ln in get_path(ctx, t["$each"]) or []]
             else:

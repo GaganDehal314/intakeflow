@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import pytest
-
-from intakeflow.config import OutputColumn, load_config
-from intakeflow.agents.export import _format_value
-from intakeflow.reference import ReferenceStore, address_score, run_matcher
 from conftest import TEMPLATE, write_config
+
+from intakeflow.agents.export import _format_value
+from intakeflow.config import OutputColumn, load_config
+from intakeflow.reference import ReferenceStore, address_score, run_matcher
 
 
 @pytest.fixture

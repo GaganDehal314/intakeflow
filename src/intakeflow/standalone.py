@@ -27,7 +27,7 @@ import yaml
 from pydantic import TypeAdapter
 
 from . import pdf as pdfu
-from .config import AgentsConfig, DocumentType, SourceConfig, TenantConfig, _expand, load_config
+from .config import AgentsConfig, DocumentType, SourceConfig, TenantConfig, _expand
 from .llm import LLM, build_llm, track_usage
 from .models import Attachment, InboundMessage
 

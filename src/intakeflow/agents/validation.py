@@ -16,8 +16,8 @@ from typing import Any
 
 from ..config import DocumentType, Rule
 from ..models import ExtractedDocument, Flag, get_path, is_empty
-from ..safe_eval import safe_eval
 from ..reference import norm_code
+from ..safe_eval import safe_eval
 from .base import AgentContext
 
 
@@ -154,7 +154,8 @@ class ValidationAgent:
     # ------------------------------------------------------------------ rules
 
     def _apply(self, r: Rule, ctx: dict, line: dict | None, i: int | None) -> list[Flag]:
-        where = (lambda p: (f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p))
+        def where(p: str | None) -> str | None:
+            return f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p
 
         def flag(field: str | None, default_msg: str, **vals: Any) -> list[Flag]:
             msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **vals))

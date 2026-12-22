@@ -289,7 +289,7 @@ class ExportAgent:
     def _create_record(self, d: Destination, job: Job, rec: Delivery) -> None:
         client = self.ctx.connections.get(d.connection)
         ctx = self.context(job)
-        body = render_body(d.body, ctx) or {}
+        body = render_body(d.body, {**ctx, "lookup": self.ctx.refs.lookup}) or {}
         body = self.ctx.transform("before_create", body, job, self.ctx.cfg)
         key = d.idempotency_key.format(job_id=job.id)
         if d.type == "rest":

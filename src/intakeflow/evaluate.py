@@ -199,8 +199,11 @@ def summarize(results: list[CaseResult]) -> dict[str, Any]:
     return {"all": block(docs), "by_type": {t: block([d for d in docs if d.document_type == t]) for t in types}}
 
 
-def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None = None, only: str | None = None) -> dict:
+def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None = None, only: str | None = None,
+             record: Path | None = None, replay: Path | None = None) -> dict:
+    from .llm import build_llm
     from .orchestrator import Pipeline
+    from .recordings import Recorder, Replayer
 
     cfg = load_config(config)
     run_dir = out_dir / time.strftime("%Y%m%d-%H%M%S")
@@ -211,7 +214,8 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
             d.type, d.path = "folder", str((run_dir / "exports").resolve())
     if provider:
         cfg.agents.provider = provider  # type: ignore[assignment]
-    pipeline = Pipeline(cfg, connectors=[])
+    llm = Replayer.load(replay) if replay else Recorder(build_llm(cfg.agents))
+    pipeline = Pipeline(cfg, llm=llm, connectors=[])
 
     spec = yaml.safe_load(cases_file.read_text())
     if spec.get("as_of"):
@@ -220,6 +224,7 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
     for case in spec["cases"]:
         if only and only not in str(case.get("id", case.get("file"))):
             continue
+        llm.case = str(case.get("id", case.get("file")))
         r = evaluate_case(pipeline, case, cases_file.parent)
         results.append(r)
         status = ", ".join(d.status for d in r.documents)
@@ -232,11 +237,13 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
             if d.error:
                 print(f"      {d.document_type}: {d.error}", flush=True)
 
+    if record and isinstance(llm, Recorder):
+        llm.save(record)
     total = sum(len(r.checks) for r in results)
     passed = sum(r.passed for r in results)
     report = {
         "config": str(config),
-        "provider": cfg.agents.provider,
+        "provider": "replay" if replay else cfg.agents.provider,
         "model": cfg.agents.extractor.model,
         "cases": len(results),
         "cases_fully_correct": sum(r.ok for r in results),

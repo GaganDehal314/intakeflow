@@ -1,27 +1,26 @@
 """Claude access for all agents.
 
 Every agent asks for JSON that matches a schema (structured outputs), so the
-rest of the pipeline never parses free text. Three backends:
+rest of the pipeline never parses free text. Backends:
 
-- AnthropicLLM: Claude API, Amazon Bedrock, or Google Vertex AI (for clients
+- AnthropicLLM:  Claude API, Amazon Bedrock, or Google Vertex AI (for clients
   that need inference to stay inside their own cloud account).
-- ReplayLLM:    answers from responses recorded earlier (regression tests for a
-  tenant's config without spending tokens).
-- FakeLLM:      a Python callback, for unit tests.
+- ClaudeCodeLLM: development only, through a signed-in Claude Code.
+- FakeLLM:       a Python callback, for unit tests.
+
+recordings.py adds recording and replaying real answers.
 """
 
 from __future__ import annotations
 
 import base64
 import contextvars
-import hashlib
 import json
 import logging
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 from .config import AgentModel, AgentsConfig
 
@@ -86,6 +85,7 @@ class Usage:
     def add(self, task: str, u: Any, model: str = "") -> None:
         g = (lambda k: (u.get(k, 0) if isinstance(u, dict) else getattr(u, k, 0)) or 0) if u is not None else (lambda k: 0)
         counts = [g("input_tokens"), g("output_tokens"), g("cache_read_input_tokens"), g("cache_creation_input_tokens")]
+        _last.counts = counts
         for target in {id(x): x for x in (self, _current.get()) if x is not None}.values():
             with target._lock:
                 target.calls += 1
@@ -128,6 +128,7 @@ class Usage:
         return d
 
 
+_last = threading.local()  # .counts: tokens of this thread's latest model call, for recordings
 _current: contextvars.ContextVar[Usage | None] = contextvars.ContextVar("intakeflow_usage", default=None)
 
 
@@ -150,25 +151,15 @@ class LLM(Protocol):
     ) -> dict: ...
 
 
-def _cache_key(task: str, system: str, content: list[dict], schema: dict) -> str:
-    h = hashlib.sha256()
-    h.update(task.encode())
-    h.update(system.encode())
-    h.update(json.dumps(content, sort_keys=True).encode())
-    h.update(json.dumps(schema, sort_keys=True).encode())
-    return h.hexdigest()[:24]
-
-
 # ----------------------------------------------------------------- Anthropic
 
 
 class AnthropicLLM:
-    def __init__(self, cfg: AgentsConfig, record_dir: Path | None = None):
+    def __init__(self, cfg: AgentsConfig):
         import anthropic
 
         self.cfg = cfg
         self.usage = Usage()
-        self.record_dir = record_dir
         if cfg.provider == "bedrock":
             self.client = anthropic.AnthropicBedrockMantle(aws_region=cfg.aws_region)
         elif cfg.provider == "vertex":
@@ -229,12 +220,7 @@ class AnthropicLLM:
         text = next((b.text for b in msg.content if b.type == "text"), None)
         if text is None:
             raise LLMError(f"{task}: no text block in response")
-        data = json.loads(text)
-        if self.record_dir:
-            self.record_dir.mkdir(parents=True, exist_ok=True)
-            key = _cache_key(task, system, content, schema)
-            (self.record_dir / f"{task}-{key}.json").write_text(json.dumps(data, indent=2))
-        return data
+        return json.loads(text)
 
 
 # ----------------------------------------------------------------- Claude Code (development)
@@ -250,12 +236,11 @@ class ClaudeCodeLLM:
     product serving clients must use an API key (or Bedrock/Vertex).
     """
 
-    def __init__(self, cfg: AgentsConfig, record_dir: Path | None = None, binary: str = "claude", timeout: int = 900):
+    def __init__(self, cfg: AgentsConfig, binary: str = "claude", timeout: int = 900):
         import shutil
 
         self.cfg = cfg
         self.usage = Usage()
-        self.record_dir = record_dir
         self.binary = shutil.which(binary) or binary
         self.timeout = timeout
 
@@ -275,7 +260,7 @@ class ClaudeCodeLLM:
         ]
         env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # use the signed-in subscription
         try:
-            proc = subprocess.run(cmd, input=line, capture_output=True, text=True, timeout=self.timeout, env=env)
+            proc = subprocess.run(cmd, input=line, capture_output=True, text=True, timeout=self.timeout, env=env, check=False)
         except subprocess.TimeoutExpired as e:
             raise LLMError(f"{task}: claude CLI timed out after {self.timeout}s", retryable=True) from e
         except FileNotFoundError as e:
@@ -293,28 +278,10 @@ class ClaudeCodeLLM:
         self.usage.add(task, result.get("usage"), agent.model)
         if result.get("is_error") or result.get("structured_output") is None:
             raise LLMError(f"{task}: claude CLI error: {str(result.get('result') or result.get('subtype'))[:400]}")
-        data = result["structured_output"]
-        if self.record_dir:
-            self.record_dir.mkdir(parents=True, exist_ok=True)
-            (self.record_dir / f"{task}-{_cache_key(task, system, content, schema)}.json").write_text(json.dumps(data, indent=2))
-        return data
+        return result["structured_output"]
 
 
 # ----------------------------------------------------------------- test doubles
-
-
-class ReplayLLM:
-    def __init__(self, record_dir: Path):
-        self.record_dir = record_dir
-        self.usage = Usage()
-
-    def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
-        key = _cache_key(task, system, content, schema)
-        path = self.record_dir / f"{task}-{key}.json"
-        if not path.exists():
-            raise LLMError(f"{task}: no recorded response {path.name}")
-        self.usage.add(task, None, agent.model)
-        return json.loads(path.read_text())
 
 
 class FakeLLM:
@@ -329,9 +296,5 @@ class FakeLLM:
         return self.handler(task, system, content, schema)
 
 
-def build_llm(cfg: AgentsConfig, data_dir: Path, record: bool = False) -> LLM:
-    if cfg.provider == "replay":
-        return ReplayLLM(data_dir / "recordings")
-    if cfg.provider == "claude_code":
-        return ClaudeCodeLLM(cfg, record_dir=(data_dir / "recordings") if record else None)
-    return AnthropicLLM(cfg, record_dir=(data_dir / "recordings") if record else None)
+def build_llm(cfg: AgentsConfig) -> LLM:
+    return ClaudeCodeLLM(cfg) if cfg.provider == "claude_code" else AnthropicLLM(cfg)

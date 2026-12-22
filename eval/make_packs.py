@@ -13,6 +13,7 @@ import io
 import sys
 from pathlib import Path
 
+import reportlab.rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, letter
 from reportlab.lib.styles import ParagraphStyle
@@ -20,6 +21,8 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 
 sys.path.insert(0, str(Path(__file__).parent))
 from make_po_set import _images_to_pdf, _scan  # noqa: E402
+
+reportlab.rl_config.invariant = 1  # the same input always gives the same file
 
 ROOT = Path(__file__).parent / "packs"
 
@@ -90,7 +93,7 @@ def allied_invoice(no: str, date: str, due: str, po: str, rows: list, freight: f
     sub = sum(r[2] * r[3] for r in rows)
     lines = [[r[0], r[1], f"{r[2]:,}", m(r[3]), m(r[2] * r[3])] for r in rows]
     L = ALLIED
-    head = [L.side(f"<b><font size=15>Allied Steel Distributors Inc</font></b>\n900 Foundry Rd, Gary, IN 46402",
+    head = [L.side("<b><font size=15>Allied Steel Distributors Inc</font></b>\n900 Foundry Rd, Gary, IN 46402",
                    f"<b>INVOICE {no}</b>\nInvoice date {date}\nDue {due}\nYour order {po}\nTerms Net 30"), 0,
             L.side(f"<b>Bill to</b>\n{US}", "<b>Remit to</b>\nAllied Steel Distributors Inc\n900 Foundry Rd\nGary, IN 46402"), 0]
     cols = ["Item", "Description", "Qty", "Unit price", "Amount"]
@@ -193,7 +196,7 @@ def packet_home(bl_weight: str) -> list[bytes]:
                B.side("CONSIGNEE\nHarborline Home Goods Inc, Baltimore MD", "NOTIFY PARTY\nExample Customs Brokerage", box=True),
                B.side("VESSEL / VOYAGE\nPACIFIC HERON / 048E", "PORT OF LOADING\nNINGBO, CHINA", "PORT OF DISCHARGE\nBALTIMORE, MD", box=True), 0,
                B.table(["Container / Seal", "Packages", "Description", "Gross weight", "Measurement"],
-                       [["MPLU 482913-6 40HC\nSeal CN8841207", "350 CARTONS", "HOUSEWARES (LAMPS, PORCELAIN MUGS)\nFREIGHT COLLECT", f"{bl_weight} KGS", "22.800 CBM"]], [120, 80, 170, 80, 75]), 0,
+                       [["MPLU 482913-1 40HC\nSeal CN8841207", "350 CARTONS", "HOUSEWARES (LAMPS, PORCELAIN MUGS)\nFREIGHT COLLECT", f"{bl_weight} KGS", "22.800 CBM"]], [120, 80, 170, 80, 75]), 0,
                B.text("SHIPPED ON BOARD 26 NOV 2026"))
     return [ci, pl, bl]
 

@@ -204,7 +204,7 @@ class MatchingAgent:
             schema=self.schema,
         )
         decided = {d["case_id"]: d for d in out.get("decisions", [])}
-        for cid, m, i, r in cases:
+        for cid, _, _, r in cases:
             d = decided.get(cid)
             if not d:
                 continue
@@ -229,6 +229,7 @@ class MatchingAgent:
             "method": r.method,
             "reason": r.reason,
             "learned_id": r.learned_id,
+            "chosen": self._trim(r.chosen.row) if r.chosen else None,
             "candidates": [{"score": c.score, "strategy": c.strategy, "record": self._trim(c.row)} for c in r.candidates[:5]],
         }
         doc.match_details[where] = detail

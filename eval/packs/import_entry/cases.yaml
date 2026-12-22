@@ -26,7 +26,7 @@ cases:
           status: exported
           fields: {header.bl_number: MPLU2611NGB0457, header.vessel: PACIFIC HERON, header.voyage: 048E, header.shipped_on_board_date: "2026-11-26", header.total_packages: 350, header.gross_weight: 3810}
           lines:
-            - {seal_number: CN8841207}
+            - {container_number: MPLU 482913-1, seal_number: CN8841207}
   - id: scanned-packet-code-differs
     file: docs/cascade_packet_scan.pdf
     expect:

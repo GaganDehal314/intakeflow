@@ -100,7 +100,7 @@ class NetSuiteConnection(_Base):
     base_url: str | None = None  # override for tests or a proxy
 
     @model_validator(mode="after")
-    def _key(self) -> "NetSuiteConnection":
+    def _key(self) -> NetSuiteConnection:
         if not self.private_key and not self.private_key_path:
             raise ValueError("netsuite connection needs private_key or private_key_path")
         return self
@@ -151,7 +151,7 @@ class FieldDef(_Base):
     aliases: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _check_enum(self) -> "FieldDef":
+    def _check_enum(self) -> FieldDef:
         if self.type == "enum" and not self.enum_values:
             raise ValueError(f"field {self.name}: enum fields need enum_values")
         return self
@@ -189,6 +189,8 @@ class TableSource(_Base):
     # (e.g. alias names "ACME|Acme Corp|ACME Industries").
     list_columns: list[str] = Field(default_factory=list)
     list_separator: str = "|"
+    rename: dict[str, str] = Field(default_factory=dict)  # their column name -> the name matchers use
+    domain_columns: list[str] = Field(default_factory=list)  # turn "ap@acme.com" into "acme.com"
 
 
 MatchMethod = Literal["exact", "normalized", "fuzzy", "address", "numeric"]
@@ -415,7 +417,7 @@ class OutputConfig(_Base):
     atomic_writes: bool = True
 
     @model_validator(mode="after")
-    def _columns(self) -> "OutputConfig":
+    def _columns(self) -> OutputConfig:
         if self.format != "json" and not self.columns:
             raise ValueError(f"{self.format} output needs columns")
         return self
@@ -434,7 +436,7 @@ class AgentModel(_Base):
 
 class AgentsConfig(_Base):
     # claude_code = local Claude Code CLI on a subscription (development only)
-    provider: Literal["anthropic", "bedrock", "vertex", "claude_code", "replay"] = "anthropic"
+    provider: Literal["anthropic", "bedrock", "vertex", "claude_code"] = "anthropic"
     aws_region: str | None = None
     gcp_project_id: str | None = None
     gcp_region: str | None = "global"
@@ -521,7 +523,7 @@ class TenantConfig(_Base):
     base_dir: str = "."
 
     @model_validator(mode="after")
-    def _cross_checks(self) -> "TenantConfig":
+    def _cross_checks(self) -> TenantConfig:
         names = {d.name for d in self.document_types}
         for key in self.outputs:
             if key not in names:
@@ -600,9 +602,22 @@ def _expand(value: Any) -> Any:
     return value
 
 
+def _merge(base: Any, top: Any) -> Any:
+    """Mappings merge key by key; anything else in `top` replaces what was there."""
+    if isinstance(base, dict) and isinstance(top, dict):
+        return {**base, **{k: _merge(base.get(k), v) for k, v in top.items()}}
+    return top
+
+
 def load_config(path: str | Path) -> TenantConfig:
+    """Read a tenant config. `apply_presets: [netsuite_sales_order]` lays ready-made ERP settings over it."""
     path = Path(path).resolve()
     raw = yaml.safe_load(path.read_text())
+    for name in raw.pop("apply_presets", None) or []:
+        preset = Path(__file__).parent / "presets" / f"{Path(name).name}.yaml"
+        if not preset.exists():
+            raise ValueError(f"apply_presets: no preset named {name!r} (see `intakeflow preset`)")
+        raw = _merge(raw, yaml.safe_load(preset.read_text()))
     raw = _expand(raw)
     raw.setdefault("base_dir", str(path.parent))
     return TenantConfig.model_validate(raw)

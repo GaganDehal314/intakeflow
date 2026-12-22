@@ -1,0 +1,71 @@
+# NetSuite: customer purchase orders become sales orders in Pending Approval
+#
+# Use it with `apply_presets: [netsuite_sales_order]` in a purchase_order config, or paste and edit.
+# Customers, ship-to addresses and items are read live, so there is nothing to export every night.
+#
+# Before the first run:
+#   1. In NetSuite, create an integration record (client credentials) and a certificate mapping, for a
+#      role that can view customers and items and create sales orders. Try it in a sandbox account.
+#   2. Set the four NETSUITE_ variables, then run `intakeflow test-connections`.
+#   3. Add a column netsuite_unit_id to reference/uom.csv (the internal id of each unit). An order whose
+#      unit has no id is not sent: a wrong unit would change the quantity.
+connections:
+  netsuite:
+    type: netsuite
+    account_id: "${NETSUITE_ACCOUNT_ID}"
+    client_id: "${NETSUITE_CLIENT_ID}"
+    certificate_id: "${NETSUITE_CERTIFICATE_ID}"
+    private_key_path: "${NETSUITE_PRIVATE_KEY_PATH:-netsuite-key.pem}"
+
+reference:
+  tables:
+    customers:
+      source: netsuite
+      connection: netsuite
+      query: >
+        SELECT c.id AS customer_id, c.companyname AS name, '' AS alias_names, c.email AS email_domains,
+               a.addr1 AS bill_to_line1, a.city AS bill_to_city, a.state AS bill_to_state, a.zip AS bill_to_postal_code,
+               BUILTIN.DF(c.terms) AS payment_terms
+        FROM customer c
+        LEFT JOIN customerAddressbook b ON b.entity = c.id AND b.defaultbilling = 'T'
+        LEFT JOIN customerAddressbookEntityAddress a ON a.nkey = b.addressbookaddress
+        WHERE c.isinactive = 'F'
+      domain_columns: [email_domains]      # keeps only the part after the @
+    ship_to:
+      source: netsuite
+      connection: netsuite
+      query: >
+        SELECT b.entity AS customer_id, b.internalid AS ship_to_id, b.label AS name, a.addr1 AS line1, a.addr2 AS line2,
+               a.city AS city, a.state AS state, a.zip AS postal_code, a.country AS country
+        FROM customerAddressbook b
+        JOIN customerAddressbookEntityAddress a ON a.nkey = b.addressbookaddress
+    items:
+      source: netsuite
+      connection: netsuite
+      query: >
+        SELECT id AS netsuite_id, itemid AS item_number, '' AS legacy_item_number, displayname AS description,
+               upccode AS upc, '' AS base_uom
+        FROM item WHERE isinactive = 'F'
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: netsuite
+        connection: netsuite
+        record_type: salesOrder
+        body:
+          entity: {id: "$resolved.customer_id"}
+          orderStatus: {id: "A"}                       # Pending Approval: a person still releases it
+          otherRefNum: "$header.po_number"
+          tranDate: "$header.po_date|date"
+          shipDate: "$header.requested_ship_date|date"
+          shipAddressList: {id: "$resolved.ship_to_id"}
+          memo: "IntakeFlow {job_id}"
+          item:
+            items:
+              - $each: lines
+                item: {id: "$line.resolved.item_number|lookup:items.item_number.netsuite_id"}
+                quantity: "$line.quantity|number"
+                units: "$line.resolved.uom_code|lookup:uom.uom_code.netsuite_unit_id"
+                price: {id: "-1"}                      # custom price level: the price the customer wrote
+                rate: "$line.unit_price|number"

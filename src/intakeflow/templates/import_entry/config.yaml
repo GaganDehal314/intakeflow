@@ -76,7 +76,7 @@ document_types:
       - {name: total_packages, type: number, required: true, description: "Number of packages"}
       - {name: gross_weight, type: number, required: true, description: "Gross weight in kg"}
     line_item_fields:
-      - {name: container_number, type: string, required: true, description: "Container number"}
+      - {name: container_number, type: string, required: true, description: "Container number as printed"}
       - {name: seal_number, type: string, description: "Seal number"}
       - {name: container_type, type: string, description: "Size / type"}
 
@@ -141,7 +141,7 @@ rules:
     document_types: [commercial_invoice]
     severity: warning
     field: line.hts_code
-    expression: "not line.get('hts_code') or not line.get('resolved').get('library_hts') or digits(line.get('resolved').get('library_hts')).startswith(digits(line.get('hts_code'))[:6]) "
+    expression: "not line.get('hts_code') or not line.get('resolved').get('library_hts') or digits(line.get('resolved').get('library_hts')).startswith(digits(line.get('hts_code')))"
     message: "Line {line}: the printed HTS code differs from the parts library"
   - {id: origin_differs_from_library, type: expression, level: line, document_types: [commercial_invoice], severity: warning, field: line.country_of_origin,
      expression: "not line.get('resolved').get('library_origin') or not line.get('resolved').get('country_code') or line.get('resolved').get('library_origin') == line.get('resolved').get('country_code')",

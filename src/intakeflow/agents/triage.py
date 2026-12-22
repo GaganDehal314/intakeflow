@@ -5,9 +5,9 @@ sees only the upright pages of a single document."""
 
 from __future__ import annotations
 
+from .. import pdf as pdfu
 from ..llm import image_block, strict_object, text_block
 from ..models import InboundMessage, PageInfo
-from .. import pdf as pdfu
 from .base import AgentContext
 
 ROLES = ["order_content", "cover_sheet", "terms_and_conditions", "blank", "other_document", "unknown"]

@@ -21,7 +21,7 @@ from typing import Any
 
 from rapidfuzz import fuzz
 
-from .config import MatchKey, MatchStrategy, Matcher, TableSource, TenantConfig
+from .config import Matcher, MatchKey, MatchStrategy, TableSource, TenantConfig
 from .models import get_path, is_empty
 
 log = logging.getLogger(__name__)
@@ -63,15 +63,20 @@ class ReferenceStore:
         tables = {}
         for name, src in self.cfg.reference.tables.items():
             rows = self._load_table(src)
+            if src.rename:
+                rows = [{src.rename.get(k, k): v for k, v in r.items()} for r in rows]
             for r in rows:
+                for col in src.domain_columns:
+                    if "@" in str(r.get(col) or ""):
+                        r[col] = str(r[col]).rsplit("@", 1)[1].strip().lower()
                 for col in src.list_columns:
                     v = r.get(col)
                     if isinstance(v, str):
                         r[col] = [x.strip() for x in v.split(src.list_separator) if x.strip()]
             tables[name] = rows
             log.info("reference table %s: %d rows", name, len(rows))
+        self.tables = tables  # before the index: a lookup holding the new index must see the new rows
         self._index = {}
-        self.tables = tables
         self.loaded_at = time.time()
         self.error = None
 
@@ -110,7 +115,8 @@ class ReferenceStore:
 
     def lookup(self, name: str, col: str, value: Any) -> list[Row]:
         """Rows whose column equals the value (ignoring case and punctuation), without a scan."""
-        idx = self._index.get((name, col))
+        index = self._index
+        idx = index.get((name, col))
         if idx is None:
             idx = {}
             for r in self.table(name):
@@ -118,7 +124,7 @@ class ReferenceStore:
                     code = norm_code(v)
                     if code:
                         idx.setdefault(code, []).append(r)
-            self._index[(name, col)] = idx
+            index[(name, col)] = idx
         return idx.get(norm_code(value), [])
 
     def search(self, name: str, text: str, scope: dict[str, Any] | None = None, limit: int = 20) -> list[Row]:

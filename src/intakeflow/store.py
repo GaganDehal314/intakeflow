@@ -217,6 +217,16 @@ class JobStore:
             q = q.where(jobs_t.c.search.contains(search.lower(), autoescape=True))
         return [Job.model_validate_json(r[0]) for r in self._all(q)]
 
+    def total(self, status: str | None = None, search: str | None = None, document_type: str | None = None) -> int:
+        q = sa.select(sa.func.count()).select_from(jobs_t)
+        if status:
+            q = q.where(jobs_t.c.status.in_(status.split(",")))
+        if document_type:
+            q = q.where(jobs_t.c.document_type == document_type)
+        if search:
+            q = q.where(jobs_t.c.search.contains(search.lower(), autoescape=True))
+        return self._one(q)[0]
+
     def since(self, start: datetime) -> list[Job]:
         q = sa.select(jobs_t.c.body).where(jobs_t.c.created_at >= start.isoformat())
         return [Job.model_validate_json(r[0]) for r in self._all(q)]

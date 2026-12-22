@@ -7,9 +7,9 @@ import csv
 import io
 import json
 
+from conftest import GREATLAKES_EXTRACT, MIDWEST_EXTRACT
 from pypdf import PdfReader
 
-from conftest import GREATLAKES_EXTRACT, MIDWEST_EXTRACT
 from intakeflow import pdf as pdfu
 
 

@@ -6,7 +6,7 @@ message attachments, and tags conversations with the outcome.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 
@@ -69,7 +69,7 @@ class FrontConnector:
                             sender=author.get("handle", ""),
                             subject=m.get("subject") or conv.get("subject") or "",
                             body=(m.get("text") or m.get("body") or "")[:20000],
-                            received_at=datetime.fromtimestamp(m.get("created_at", 0), tz=timezone.utc),
+                            received_at=datetime.fromtimestamp(m.get("created_at", 0), tz=UTC),
                             attachments=atts,
                         )
                     )

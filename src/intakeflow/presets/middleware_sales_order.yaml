@@ -1,0 +1,37 @@
+# Middleware (Celigo, Boomi, Workato, n8n) or your own API: orders posted as JSON
+#
+# Use it with `apply_presets: [middleware_sales_order]` in a purchase_order config, or paste and edit.
+# Every order carries an Idempotency-Key header, so a repeated delivery can be recognised.
+connections:
+  middleware:
+    type: rest
+    base_url: "${MIDDLEWARE_URL}"
+    headers: {Authorization: "Bearer ${MIDDLEWARE_TOKEN}"}
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: Middleware
+        connection: middleware
+        url: "${MIDDLEWARE_PATH:-/orders}"
+        result_id: id                # where the new order's id sits in the answer, if it sends one
+        result_number: number
+        body:
+          source_id: "intakeflow-{job_id}"
+          customer_id: "$resolved.customer_id"
+          ship_to_id: "$resolved.ship_to_id"
+          po_number: "$header.po_number"
+          po_date: "$header.po_date"
+          requested_ship_date: "$header.requested_ship_date"
+          ship_via: "$header.ship_via"
+          freight_terms: "$header.freight_terms"
+          carrier_account_number: "$header.carrier_account_number"
+          instructions: "$header.shipping_instructions"
+          lines:
+            - $each: lines
+              item_number: "$line.resolved.item_number"
+              customer_part_number: "$line.customer_part_number"
+              quantity: "$line.quantity|number"
+              uom: "$line.resolved.uom_code"
+              unit_price: "$line.unit_price|number"

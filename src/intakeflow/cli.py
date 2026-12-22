@@ -5,7 +5,9 @@
     intakeflow check -c acme/config.yaml          # validate config + load reference data
     intakeflow process -c acme/config.yaml po.pdf # run one file end-to-end
     intakeflow run -c acme/config.yaml            # poll inboxes forever
-    intakeflow serve -c acme/config.yaml --poll   # review UI + API (+ poller)
+    intakeflow serve -c acme/config.yaml --poll   # review screen + API (+ inbox polling)
+    intakeflow user add you@example.com -c acme/config.yaml --role admin
+    intakeflow preset netsuite_sales_order        # ready-made ERP outputs
 """
 
 from __future__ import annotations
@@ -21,9 +23,10 @@ import yaml
 
 from .config import AgentModel, load_config
 
-app = typer.Typer(add_completion=False, help="IntakeFlow: emailed PDFs -> ERP-ready import files.")
+app = typer.Typer(add_completion=False, help="IntakeFlow: business documents in, checked ERP records out.")
 
 TEMPLATES = Path(__file__).parent / "templates"
+PRESETS = Path(__file__).parent / "presets"
 
 
 def _setup_logging(verbose: bool) -> None:
@@ -32,14 +35,14 @@ def _setup_logging(verbose: bool) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
-def _pipeline(config: Path, record: bool = False):
+def _pipeline(config: Path):
     from .orchestrator import Pipeline
 
-    return Pipeline(load_config(config), record=record)
+    return Pipeline(load_config(config))
 
 
 @app.command()
-def init(directory: Path, template: str = typer.Option("purchase_order", help="purchase_order | invoice")) -> None:
+def init(directory: Path, template: str = typer.Option("purchase_order", help="purchase_order | invoice | order_acknowledgement | import_entry | insurance_certificate | freight_invoice")) -> None:
     """Scaffold a new tenant directory from a template."""
     src = TEMPLATES / template
     if not src.exists():
@@ -82,12 +85,11 @@ def process(
     config: Path = typer.Option(..., "-c", "--config"),
     sender: str = "",
     subject: str = "",
-    record: bool = typer.Option(False, help="Save model responses for offline replay tests"),
     verbose: bool = False,
 ) -> None:
     """Run documents through the full pipeline."""
     _setup_logging(verbose)
-    p = _pipeline(config, record=record)
+    p = _pipeline(config)
     for f in files:
         for job in p.process_file(f, sender=sender, subject=subject):
             typer.secho(f"{f.name}: job {job.id} -> {job.status}", fg="green" if job.status == "exported" else "yellow")
@@ -103,18 +105,24 @@ def process(
 
 @app.command()
 def run(config: Path = typer.Option(..., "-c", "--config"), once: bool = False, verbose: bool = False) -> None:
-    """Poll the configured inboxes and process new documents."""
+    """Poll the configured inboxes and process new documents, without the review screen."""
+    from .orchestrator import Runner
+
     _setup_logging(verbose)
     p = _pipeline(config)
     if not p.connectors:
         raise typer.BadParameter("no sources configured")
-    while True:
-        jobs = p.poll_once()
-        for j in jobs:
+    if once:
+        for j in p.poll_once():
             typer.echo(f"{j.attachment_name}: {j.status} ({len(j.flags)} flags)")
-        if once:
-            break
-        time.sleep(p.cfg.poll_interval_seconds)
+        return
+    r = Runner(p, poll=True)
+    r.start()
+    try:
+        while True:
+            time.sleep(3600)
+    except KeyboardInterrupt:
+        r.shutdown()
 
 
 @app.command()
@@ -124,27 +132,127 @@ def serve(
     port: int = 8080,
     poll: bool = typer.Option(False, help="Also poll the inboxes in the background"),
 ) -> None:
-    """Start the review UI and REST API."""
+    """Start the review screen and REST API."""
+    _setup_logging(False)
+    _serve(_pipeline(config), host, port, poll)
+
+
+def _serve(pipeline, host: str, port: int, poll: bool = False) -> None:
     import uvicorn
 
     from .api import create_app
+    from .auth import LOOPBACK
 
-    _setup_logging(False)
-    uvicorn.run(create_app(_pipeline(config), poll=poll), host=host, port=port)
+    uvicorn.run(create_app(pipeline, poll=poll, local_only=host in LOOPBACK), host=host, port=port)
 
 
 @app.command()
-def demo(directory: Path = typer.Argument(Path("./demo-tenant")), port: int = 8080, host: str = "127.0.0.1") -> None:
-    """Offline demo (no API key): process bundled sample POs and open the review UI."""
-    import uvicorn
-
-    from .api import create_app
+def demo(
+    directory: Path = typer.Argument(Path("./demo-tenant")),
+    pack: str = typer.Option("purchase_order", help="purchase_order | invoice | order_acknowledgement | import_entry | insurance_certificate | freight_invoice"),
+    port: int = 8080,
+    host: str = "127.0.0.1",
+) -> None:
+    """Offline demo (no API key): sample documents with readings the model made earlier, in the review screen."""
     from .demo import run_demo
 
     _setup_logging(False)
-    p = run_demo(directory)
-    typer.echo(f"Demo tenant in {directory}. Review UI: http://{host}:{port}/  (exports in {directory}/out/erp_import)")
-    uvicorn.run(create_app(p), host=host, port=port)
+    p = run_demo(directory, pack)
+    typer.echo(f"Demo in {directory}. Open http://{host}:{port}/")
+    _serve(p, host, port)
+
+
+user_app = typer.Typer(help="People who can sign in.")
+app.add_typer(user_app, name="user")
+
+
+def _auth(config: Path):
+    from .auth import Auth
+    from .store import JobStore
+
+    cfg = load_config(config)
+    return Auth(JobStore(cfg.resolve_path(cfg.storage.data_dir), cfg.storage.database_url), cfg.auth)
+
+
+@user_app.command("add")
+def user_add(
+    email: str,
+    config: Path = typer.Option(..., "-c", "--config"),
+    name: str = "",
+    role: str = typer.Option("reviewer", help="viewer | reviewer | admin"),
+    password: str = typer.Option(..., prompt=True, confirmation_prompt=True, hide_input=True),
+) -> None:
+    """Add a person. The password is asked for, so it stays out of the shell history."""
+    from .auth import AuthError
+
+    try:
+        _auth(config).create_user(email, name, role, password)
+    except AuthError as e:
+        raise typer.BadParameter(str(e)) from e
+    typer.echo(f"{email} can sign in as {role}")
+
+
+@user_app.command("password")
+def user_password(
+    email: str,
+    config: Path = typer.Option(..., "-c", "--config"),
+    password: str = typer.Option(..., prompt=True, confirmation_prompt=True, hide_input=True),
+) -> None:
+    """Set a new password, for example when the only administrator is locked out."""
+    from .auth import AuthError
+
+    a = _auth(config)
+    u = a.store.user_by_email(email)
+    if not u:
+        raise typer.BadParameter("no such account")
+    try:
+        a.update_user(u["id"], active=True, password=password)
+    except AuthError as e:
+        raise typer.BadParameter(str(e)) from e
+    typer.echo("Password changed")
+
+
+@user_app.command("list")
+def user_list(config: Path = typer.Option(..., "-c", "--config")) -> None:
+    """List accounts."""
+    for u in _auth(config).store.users():
+        typer.echo(f"{u['email']:40} {u['role']:9} {'' if u['active'] else 'off':4} last signed in: {u['last_login'] or 'never'}")
+
+
+@app.command()
+def cleanup(config: Path = typer.Option(..., "-c", "--config")) -> None:
+    """Apply the retention policy now (a running server does this twice a day)."""
+    _setup_logging(False)
+    typer.echo(json.dumps(_pipeline(config).cleanup()))
+
+
+@app.command("test-connections")
+def test_connections(config: Path = typer.Option(..., "-c", "--config")) -> None:
+    """Sign in to every configured ERP connection."""
+    from .erp import Connections, DeliveryError
+
+    cfg = load_config(config)
+    conns, bad = Connections(cfg), 0
+    if not cfg.connections:
+        typer.echo("no connections configured")
+    for name in cfg.connections:
+        try:
+            typer.secho(f"{name}: {conns.get(name).test()}", fg="green")
+        except (DeliveryError, OSError, ValueError) as e:
+            bad += 1
+            typer.secho(f"{name}: {e}", fg="red")
+    raise typer.Exit(1 if bad else 0)
+
+
+@app.command()
+def preset(name: str = typer.Argument("", help="Leave empty to list them")) -> None:
+    """Print a ready-made ERP output to paste into config.yaml."""
+    names = sorted(p.stem for p in PRESETS.glob("*.yaml"))
+    if name not in names:
+        for n in names:
+            typer.echo(f"{n:28} {(PRESETS / f'{n}.yaml').read_text().splitlines()[0].lstrip('# ')}")
+        raise typer.Exit(2 if name else 0)
+    typer.echo((PRESETS / f"{name}.yaml").read_text())
 
 
 @app.command()
@@ -154,13 +262,14 @@ def discover(
     reference: Path | None = typer.Option(None, "-r", help="Folder of reference CSV exports (only headers are read)"),
     tenant: str = typer.Option("new-client", help="Tenant name"),
     hint: str = typer.Option("", help="Anything the client told you about their process"),
+    provider: str | None = typer.Option(None, help="anthropic | claude_code | bedrock | vertex"),
     out: Path = typer.Option(Path("config.proposed.yaml"), "-o"),
 ) -> None:
     """Propose a tenant config from sample documents + the ERP import template."""
     from .agents.discovery import discover as run_discover
     from .agents.discovery import to_config
     from .config import AgentsConfig
-    from .llm import AnthropicLLM
+    from .llm import build_llm
 
     _setup_logging(False)
     docs = [(p.name, p.read_bytes()) for p in sorted(samples.glob("*.pdf"))]
@@ -171,7 +280,10 @@ def discover(
     if reference:
         for f in sorted(reference.glob("*.csv")):
             ref_cols[f.stem] = f.read_text(encoding="utf-8-sig").splitlines()[0].split(",")
-    llm = AnthropicLLM(AgentsConfig())
+    agents = AgentsConfig()
+    if provider:
+        agents.provider = provider  # type: ignore[assignment]
+    llm = build_llm(agents, Path("."))
     proposal = run_discover(llm, AgentModel(effort="high"), docs, tmpl, ref_cols, hint)
     out.write_text(yaml.safe_dump(to_config(proposal, tenant), sort_keys=False, width=110))
     typer.echo(f"Wrote {out}. Review it, add reference tables + matchers, then run `intakeflow check`.")
@@ -255,8 +367,10 @@ def eval_cmd(
     config: Path = typer.Option(..., "-c", "--config"),
     cases: Path = typer.Option(..., "--cases", help="YAML file of documents + expected values"),
     out: Path = typer.Option(Path("eval/runs"), "-o", help="Where run reports are written"),
-    provider: str | None = typer.Option(None, help="Override agents.provider (anthropic | claude_code | replay ...)"),
+    provider: str | None = typer.Option(None, help="Override agents.provider (anthropic | bedrock | vertex | claude_code)"),
     only: str | None = typer.Option(None, help="Run only the cases whose id contains this text"),
+    record: Path | None = typer.Option(None, help="Keep the model's answers in this JSON file"),
+    replay: Path | None = typer.Option(None, help="Use the answers in this JSON file instead of a model"),
     verbose: bool = False,
 ) -> None:
     """Score the pipeline against a labeled document set."""
@@ -265,7 +379,7 @@ def eval_cmd(
     _setup_logging(verbose)
     if not verbose:
         logging.getLogger().setLevel(logging.WARNING)
-    run_eval(config, cases, out, provider, only)
+    run_eval(config, cases, out, provider, only, record, replay)
 
 
 @app.command()
@@ -274,7 +388,7 @@ def jobs(config: Path = typer.Option(..., "-c", "--config"), status: str | None 
     from .store import JobStore
 
     cfg = load_config(config)
-    store = JobStore(cfg.resolve_path(cfg.storage.data_dir))
+    store = JobStore(cfg.resolve_path(cfg.storage.data_dir), cfg.storage.database_url)
     rows = store.list(status, 100)
     if as_json:
         typer.echo(json.dumps([j.model_dump(mode="json") for j in rows], indent=2))

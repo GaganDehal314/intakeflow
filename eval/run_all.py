@@ -1,6 +1,7 @@
 """Run every labeled set (eval/cases.yaml and eval/packs/*) and print one table.
 
-    python eval/run_all.py --provider claude_code
+    python eval/run_all.py --provider claude_code --record   # real model, and keep its answers
+    python eval/run_all.py --replay                          # no model: replay the kept answers
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import json
 import logging
 from pathlib import Path
 
+from intakeflow.demo import TEMPLATES, sample_sets
 from intakeflow.evaluate import run_eval
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,18 +21,20 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--provider", default=None)
     ap.add_argument("--sets", nargs="*", help="only these sets, e.g. invoice import_entry po_core")
+    ap.add_argument("--record", action="store_true", help="keep the model's answers next to each set's cases")
+    ap.add_argument("--replay", action="store_true", help="use the kept answers instead of a model")
     ap.add_argument("--out", type=Path, default=ROOT / "eval" / "runs")
     a = ap.parse_args()
     logging.basicConfig(level=logging.WARNING)
 
-    sets = {"po_core": ("purchase_order", ROOT / "eval" / "cases.yaml")}
-    sets |= {p.parent.name: (p.parent.name, p) for p in sorted((ROOT / "eval" / "packs").glob("*/cases.yaml"))}
     reports = {}
-    for name, (template, cases) in sets.items():
+    for name, (template, cases) in sample_sets().items():
         if a.sets and name not in a.sets:
             continue
         print(f"\n=== {name}", flush=True)
-        reports[name] = run_eval(ROOT / "src" / "intakeflow" / "templates" / template / "config.yaml", cases, a.out / name, a.provider)
+        kept = cases.with_name("recordings.json")
+        reports[name] = run_eval(TEMPLATES / template / "config.yaml", cases, a.out / name, a.provider,
+                                 record=kept if a.record else None, replay=kept if a.replay else None)
 
     rows = ["| Set | Checks | Values right | No edits needed | Straight through | Silent errors | Seconds | Est. cost | Cost / document |",
             "|---|---|---|---|---|---|---|---|---|"]

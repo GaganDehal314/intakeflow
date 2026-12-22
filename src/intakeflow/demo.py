@@ -1,134 +1,56 @@
-"""Offline demo: a scripted stand-in for the model plus canned extractions for
-the bundled sample documents. Lets prospects see the whole flow - ingestion,
-triage, extraction, ERP matching, flags, review UI, CSV export - with no API key.
+"""Offline demo: the sample documents of a pack with readings a real model made
+earlier (see recordings.py), so the whole flow can be shown without a model:
+splitting, matching, checks, review, exports and the dashboard.
 """
 
 from __future__ import annotations
 
-import copy
-import re
 import shutil
+from datetime import date
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-def fv(value, confidence=0.97, page=1, evidence=None):
-    return {"value": value, "confidence": confidence, "page": page, "evidence": evidence or (str(value) if value is not None else None)}
+import yaml
 
-
-def addr(name, line1, city, state, postal, line2=None):
-    return {"name": name, "attention": None, "line1": line1, "line2": line2, "city": city, "state": state,
-            "postal_code": postal, "country": None, "phone": None}
-
-
-HEADER_NULLS = ["buyer_email", "buyer_phone", "requested_delivery_date", "currency", "order_notes", "order_total"]
-
-
-def header(**kw):
-    h = {k: fv(None, 0.0, None) for k in HEADER_NULLS}
-    h.update(kw)
-    return h
-
-
-def line(cpn, vin, desc, qty, uom, price, conf=0.97):
-    return {
-        "line_number": fv(None, 0.0, None),
-        "customer_part_number": fv(cpn or None),
-        "vendor_item_number": fv(vin or None),
-        "description": fv(desc),
-        "quantity": fv(qty, conf),
-        "uom": fv(uom),
-        "unit_price": fv(price),
-        "extended_price": fv(round(qty * price, 2)),
-        "requested_date": fv(None, 0.0, None),
-    }
-
-
-MIDWEST_EXTRACT = {
-    "header": header(
-        po_number=fv("4500-7781"), po_date=fv("2026-11-10"), customer_name=fv("Midwest Industrial Supply, Inc."),
-        buyer_name=fv("Dana Ruiz"),
-        bill_to=fv(addr("Midwest Industrial Supply", "4200 West Lake Street", "Chicago", "IL", "60624")),
-        ship_to=fv(addr("Midwest Industrial - Joliet", "2101 Mound Road", "Joliet", "IL", "60436", "Dock 4")),
-        requested_ship_date=fv("2099-12-01"), ship_via=fv("UPS Ground"), freight_terms=fv("third_party"),
-        carrier_account_number=fv("8X4V22"), payment_terms=fv("Net 30"),
-        shipping_instructions=fv("Deliver Mon-Fri 7am-3pm.\nLiftgate required."), subtotal=fv(389.70),
-    ),
-    "line_items": [
-        line("MIS-77812", "HX-1420-ZP", "1/4-20 x 2 hex bolt ZP", 500, "EACH", 0.38),
-        line("MIS-77813", None, "1/4-20 hex nut SS", 2, "Box", 16.50),
-        line(None, "77-200L", "Nitrile gloves L 100ct", 10, "BX", 12.95),
-        line(None, "ZZ-999", "Safety glasses clear", 12, "EA", 3.10),
-    ],
-    "ambiguities": [],
-    "document_notes": "",
-}
-
-GREATLAKES_EXTRACT = {
-    "header": header(
-        po_number=fv("GL-20931"), po_date=fv("2026-11-09"), customer_name=fv("GREAT LAKES FAB"),
-        buyer_name=fv("M. Kowalski", 0.7),
-        bill_to=fv(addr("Great Lakes Fabrication", "1550 Commerce Parkway", "Toledo", "OH", "43612")),
-        ship_to=fv(addr("GLF Plant 2", "3300 Airport Highway", "Toledo", "OH", "43614")),
-        requested_ship_date=fv(None, 0.0, None), ship_via=fv("Best Way"), freight_terms=fv("prepaid_and_add"),
-        carrier_account_number=fv(None, 0.0, None), payment_terms=fv("Net 45"),
-        shipping_instructions=fv(None, 0.0, None), subtotal=fv(102.00),
-    ),
-    "line_items": [line("GLF-B-14-2", None, "Bolt 1/4-20x2 zinc", 3, "BOX", 34.00)],
-    "ambiguities": [{"field": "header.requested_ship_date", "issue": "Required date says 'ASAP'"}],
-    "document_notes": "faxed",
-}
-
-
-class Handler:
-    """Scripted model: returns canned answers per task, records what it saw."""
-
-    def __init__(self):
-        self.extracts: list[dict] = []
-        self.seen: list[tuple[str, list[dict]]] = []
-
-    def __call__(self, task, system, content, schema):
-        self.seen.append((task, content))
-        if task == "classify":
-            n = sum(1 for b in content if b["type"] == "text" and b["text"].lstrip().startswith("--- Attachment"))
-            return {"attachments": [{"index": i, "is_target": True, "document_type": "purchase_order",
-                                     "confidence": 0.95, "reason": "PO"} for i in range(n)], "email_summary": ""}
-        if task == "triage":
-            n = sum(1 for b in content if b["type"] == "image")
-            pages = [{"page": i + 1, "role": "order_content", "rotation_cw": 180, "handwritten": False, "legible": True,
-                      "document_type": "purchase_order", "starts_document": False}
-                     for i in range(n)]
-            if n > 1:
-                pages[0].update(role="cover_sheet", rotation_cw=0)
-            return {"pages": pages}
-        if task == "extract":
-            return self.extracts.pop(0)
-        if task == "match":
-            ids = re.findall(r"CASE (c\d+)", content[0]["text"])
-            return {"decisions": [{"case_id": c, "choice": 0, "confidence": 0.9, "reason": "closest record"} for c in ids]}
-        raise AssertionError(task)
-
-
-SAMPLE_EXTRACTS = {
-    "po_midwest_clean.pdf": (MIDWEST_EXTRACT, "Dana Ruiz <dana@midwestindustrial.com>", "PO 4500-7781"),
-    "po_greatlakes_fax.pdf": (GREATLAKES_EXTRACT, "Fax Server <fax@glfab.com>", "Fax from 4195550101"),
-}
-
-
-def run_demo(directory: Path) -> "Pipeline":
-    from .config import load_config
-    from .llm import FakeLLM
+if TYPE_CHECKING:
     from .orchestrator import Pipeline
-    from . import samples
 
-    template = Path(__file__).parent / "templates" / "purchase_order"
+HERE = Path(__file__).resolve().parent
+TEMPLATES = HERE / "templates"
+
+
+def sample_sets() -> dict[str, tuple[str, Path]]:
+    """Labeled document sets: name -> (template, cases.yaml)."""
+    root = HERE / "sample_sets"  # inside an installed package; in a checkout they are in eval/
+    if not root.exists():
+        root = HERE.parents[1] / "eval"
+    return {"po_core": ("purchase_order", root / "cases.yaml")} | {
+        p.parent.name: (p.parent.name, p) for p in sorted((root / "packs").glob("*/cases.yaml"))}
+
+
+def run_demo(directory: Path, pack: str = "purchase_order") -> Pipeline:
+    from .config import load_config
+    from .models import Attachment, InboundMessage
+    from .orchestrator import Pipeline
+    from .recordings import Replayer
+
+    sets = [cases for template, cases in sample_sets().values() if template == pack]
+    if not sets:
+        raise ValueError(f"no pack named {pack!r}")
     if not (directory / "config.yaml").exists():
-        shutil.copytree(template, directory, dirs_exist_ok=True)
-    samples.main(directory / "samples")
-    handler = Handler()
-    p = Pipeline(load_config(directory / "config.yaml"), llm=FakeLLM(handler))
-    for name, (extract, sender, subject) in SAMPLE_EXTRACTS.items():
-        path = directory / "samples" / name
-        if p.jobs.seen(__import__("hashlib").sha256(path.read_bytes()).hexdigest()):
-            continue
-        handler.extracts.append(copy.deepcopy(extract))
-        p.process_file(path, sender=sender, subject=subject)
+        shutil.copytree(TEMPLATES / pack, directory, dirs_exist_ok=True)
+    llm = Replayer.load(*(c.with_name("recordings.json") for c in sets))
+    p = Pipeline(load_config(directory / "config.yaml"), llm=llm)
+    specs = [(c.parent, yaml.safe_load(c.read_text(encoding="utf-8"))) for c in sets]
+    # The samples carry fixed dates: judge them as of the day they were written.
+    p.ctx.as_of = min(date.fromisoformat(str(s["as_of"])) for _, s in specs)
+    for base, spec in specs:
+        for case in spec["cases"]:
+            llm.case = str(case["id"])
+            files = case.get("files") or [case["file"]]
+            p.process_message(InboundMessage(  # does nothing for files handled on an earlier start
+                source="upload", message_id=f"demo-{case['id']}", sender=case.get("sender", ""),
+                subject=case.get("subject", "") or Path(files[0]).stem.replace("_", " "), body=case.get("body", ""),
+                attachments=[Attachment.from_path(base / f) for f in files]))
+    llm.case = ""  # files added in the screen have no recording
     return p
