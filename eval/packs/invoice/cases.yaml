@@ -1,0 +1,44 @@
+# intakeflow eval -c src/intakeflow/templates/invoice/config.yaml --cases eval/packs/invoice/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: clean-pdf
+    file: docs/allied_88304.pdf
+    sender: "ar@alliedsteel.com"
+    expect:
+      status: exported
+      fields: {header.invoice_number: "88304", header.invoice_date: "2026-11-24", header.due_date: "2026-12-24", header.po_number: "4500012", header.total_due: 6187.50, resolved.vendor_id: V2001}
+      lines:
+        - {resolved.item_number: RM-STL-16GA, resolved.po_line: "2", resolved.gl_account: 1310-00, quantity: 150, unit_price: 41.25, amount: 6187.50}
+  - id: scan-price-over-po
+    file: docs/coatings_scan.pdf
+    sender: "Fax <fax@example.com>"
+    expect:
+      status: needs_review
+      fields: {header.invoice_number: PC-7718, header.invoice_date: "2026-12-02", header.po_number: "4500019", header.freight_amount: 60, header.total_due: 1640, resolved.vendor_id: V2002}
+      lines:
+        - {resolved.item_number: SV-PWD-COAT, quantity: 4, unit_price: 395, amount: 1580}
+      flags_include: [price_variance]
+  - id: statement-is-not-an-invoice
+    file: docs/statement.pdf
+    sender: "ar@alliedsteel.com"
+    expect: {status: ignored}
+  - id: batch-of-three-scanned
+    file: docs/batch_scan.pdf
+    subject: "Scanned invoices"
+    expect:
+      documents:
+        - status: exported
+          fields: {header.invoice_number: "88391", header.invoice_date: "2026-12-01", header.po_number: "4500012", header.freight_amount: 185, header.total_due: 4745, resolved.vendor_id: V2001}
+          lines:
+            - {resolved.item_number: RM-STL-14GA, quantity: 60, unit_price: 48.50, amount: 2910}
+            - {resolved.item_number: RM-STL-16GA, quantity: 40, unit_price: 41.25, amount: 1650}
+        - status: exported
+          fields: {header.invoice_number: PC-7731, header.invoice_date: "2026-12-09", header.po_number: "4500019", header.total_due: 750, resolved.vendor_id: V2002}
+          lines:
+            - {resolved.item_number: SV-PWD-COAT, quantity: 2, unit_price: 375, amount: 750}
+        - status: needs_review
+          fields: {header.invoice_number: TJ-3391, header.invoice_date: "2026-12-03", header.tax_amount: 22.93, header.total_due: 389.73, resolved.vendor_id: null}
+          lines:
+            - {vendor_item_number: TR-LINER60, quantity: 8, unit_price: 31.75, amount: 254}
+            - {vendor_item_number: TR-SOAP1G, quantity: 12, unit_price: 9.40, amount: 112.80}
+          flags_include: [vendor_not_found]

@@ -1,0 +1,65 @@
+# QuickBooks Online: supplier invoices become bills
+#
+# Use it with `apply_presets: [quickbooks_bill]` in an invoice config, or paste and edit.
+#
+# Before the first run:
+#   1. Create an app at developer.intuit.com, connect the company once (the OAuth playground will do) and
+#      note the company id and refresh token. IntakeFlow keeps the token fresh after that.
+#   2. Set the QBO_ variables, with account numbers for freight, tax and lines without a PO. Turn on
+#      account numbers in QuickBooks. Start with QBO_SANDBOX=true.
+#   3. Run `intakeflow test-connections`.
+connections:
+  quickbooks:
+    type: quickbooks
+    realm_id: "${QBO_COMPANY_ID}"
+    client_id: "${QBO_CLIENT_ID}"
+    client_secret: "${QBO_CLIENT_SECRET}"
+    refresh_token: "${QBO_REFRESH_TOKEN}"
+    sandbox: "${QBO_SANDBOX:-false}"
+
+reference:
+  tables:
+    vendors:
+      source: quickbooks
+      connection: quickbooks
+      query: "select * from Vendor where Active = true"
+      rename: {Id: vendor_id, DisplayName: name, PrintOnCheckName: alias_names, PrimaryEmailAddr.Address: email_domains,
+               BillAddr.Line1: remit_line1, BillAddr.City: remit_city, BillAddr.CountrySubDivisionCode: remit_state, BillAddr.PostalCode: remit_postal_code}
+      domain_columns: [email_domains]
+    accounts:
+      source: quickbooks
+      connection: quickbooks
+      query: "select * from Account where Active = true"
+      rename: {Id: quickbooks_id, AcctNum: account_number}
+
+outputs:
+  vendor_invoice:
+    destinations:
+      - type: quickbooks
+        connection: quickbooks
+        record_type: Bill
+        body:
+          VendorRef: {value: "$resolved.vendor_id"}
+          DocNumber: "$header.invoice_number|truncate:21"
+          TxnDate: "$header.invoice_date|date"
+          DueDate: "$header.due_date|date"
+          PrivateNote: "IntakeFlow {job_id}"
+          Line:
+            - $each: lines
+              DetailType: AccountBasedExpenseLineDetail
+              Amount: "$line.amount|number"
+              Description: "$line.description|truncate:4000"
+              AccountBasedExpenseLineDetail:
+                AccountRef: {value: "$line.resolved.gl_account|default:${QBO_DEFAULT_ACCOUNT}|lookup:accounts.account_number.quickbooks_id"}
+            - $if: header.freight_amount
+              DetailType: AccountBasedExpenseLineDetail
+              Amount: "$header.freight_amount|number"
+              Description: Freight
+              AccountBasedExpenseLineDetail:
+                AccountRef: {value: "=${QBO_FREIGHT_ACCOUNT}|lookup:accounts.account_number.quickbooks_id"}
+            - $if: header.tax_amount
+              DetailType: AccountBasedExpenseLineDetail
+              Amount: "$header.tax_amount|number"
+              Description: Sales tax
+              AccountBasedExpenseLineDetail:
+                AccountRef: {value: "=${QBO_TAX_ACCOUNT}|lookup:accounts.account_number.quickbooks_id"}

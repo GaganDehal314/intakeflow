@@ -14,3 +14,6 @@ samples/
 **/inbox_done/
 **/out/
 eval/runs/
+*.db-wal
+*.db-shm
+eval/external/docs/

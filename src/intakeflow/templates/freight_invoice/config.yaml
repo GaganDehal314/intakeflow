@@ -1,0 +1,82 @@
+# Carrier freight bills checked against the rate that was quoted for the shipment.
+tenant: Example Logistics Desk
+timezone: America/Chicago
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: freight_invoice
+    description: "A trucking or parcel carrier's freight bill for moving a shipment: PRO number, bill of lading, charges."
+    classification_hints: ["Freight Bill", "Freight Invoice", "PRO Number", "Fuel Surcharge", "Linehaul"]
+    extraction_instructions: |
+      - One line item per charge (linehaul, fuel surcharge, each accessorial). A discount is a charge with a
+        negative amount. Do not report commodity lines (pieces, class, weight) as charges.
+    header_fields:
+      - {name: invoice_number, type: string, description: "Freight invoice number, if different from the PRO"}
+      - {name: pro_number, type: string, required: true, description: "Carrier PRO / tracking number"}
+      - {name: bol_number, type: string, description: "Our bill of lading number"}
+      - {name: carrier_name, type: string, required: true, description: "Carrier issuing the bill"}
+      - {name: invoice_date, type: date, required: true, description: "Bill date"}
+      - {name: ship_date, type: date, description: "Pickup date"}
+      - {name: due_date, type: date, description: "Payment due date"}
+      - {name: origin, type: address, description: "Shipper / origin"}
+      - {name: destination, type: address, description: "Consignee / destination"}
+      - {name: weight_lb, type: number, description: "Billed weight in pounds"}
+      - {name: freight_class, type: string, description: "Freight class"}
+      - {name: total_due, type: number, required: true, description: "Total charges due"}
+    line_item_fields:
+      - {name: charge_type, type: enum, enum_values: [linehaul, fuel, discount, liftgate, residential, detention, reweigh, limited_access, redelivery, other_accessorial], required: true, description: "Kind of charge"}
+      - {name: description, type: string, description: "Charge as printed"}
+      - {name: amount, type: number, required: true, description: "Amount"}
+
+reference:
+  tables:
+    carriers: {source: csv, path: reference/carriers.csv, list_columns: [alias_names]}
+    shipments: {source: csv, path: reference/shipments.csv}
+  matchers:
+    - name: carrier
+      strategies:
+        - name: name
+          table: carriers
+          keys: [{field: header.carrier_name, columns: [name, alias_names], method: fuzzy}]
+          set: {carrier_id: carrier_id}
+    - name: shipment
+      llm_tiebreak: false
+      learn: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      when_field_missing: error
+      strategies:
+        - name: bol
+          table: shipments
+          keys: [{field: header.bol_number, columns: [bol_number], method: normalized}]
+          set: {shipment_id: bol_number, quoted_total: quoted_total, booked_weight: weight_lb, gl_account: gl_account, approved: approved_accessorials}
+
+rules:
+  - {id: over_quote, type: reference_compare, field: header.total_due, reference: resolved.quoted_total, tolerance_pct: 2, severity: error,
+     message: "Billed {value}, quoted {reference} ({diff_pct}%)"}
+  - {id: weight_changed, type: reference_compare, field: header.weight_lb, reference: resolved.booked_weight, tolerance_pct: 1, severity: warning,
+     message: "Billed at {value} lb, booked at {reference} lb"}
+  - {id: accessorial_not_approved, type: expression, level: line, severity: error, field: line.amount,
+     expression: "line.get('charge_type') in ('linehaul', 'fuel', 'discount') or line.get('charge_type') in (resolved.get('approved') or '').split('|')",
+     message: "Line {line}: this extra charge was not approved on the booking"}
+  - {id: total_mismatch, type: sum, field: line.amount, result: header.total_due, tolerance_pct: 0.01, severity: error, message: "The charges add up to {expected}, the bill says {value}"}
+  - {id: duplicate_bill, type: duplicate, field: header.pro_number, scope_field: resolved.carrier_id, severity: error}
+
+outputs:
+  freight_invoice:
+    layout: header_detail
+    filename: "FRT_{resolved.carrier_id}_{header.pro_number}.csv"
+    columns:
+      - {name: CARRIER, source: resolved.carrier_id, record_types: [H]}
+      - {name: PRO, source: header.pro_number, record_types: [H]}
+      - {name: BOL, source: header.bol_number, record_types: [H]}
+      - {name: BILL_DATE, source: header.invoice_date, format: "%Y%m%d", record_types: [H]}
+      - {name: TOTAL, source: header.total_due, format: ".2f", record_types: [H]}
+      - {name: QUOTED, source: resolved.quoted_total, format: ".2f", record_types: [H]}
+      - {name: GL_ACCOUNT, source: resolved.gl_account, record_types: [H]}
+      - {name: CHARGE, source: line.charge_type, record_types: [L]}
+      - {name: AMOUNT, source: line.amount, format: ".2f", record_types: [L]}
+    destinations: [{type: folder, path: ./out/freight}]
+
+storage: {data_dir: ./data}

@@ -1,0 +1,14 @@
+# Any ERP with a file import (SyteLine, Epicor Kinetic, VISUAL, JobBOSS, Sage 100): orders by SFTP
+#
+# Use it with `apply_presets: [sftp_file]` in a purchase_order config, or paste and edit.
+# The columns come from the config's own `outputs.purchase_order.columns`: name and order them exactly
+# as the ERP's import map expects. Files arrive under a temporary name and are renamed when complete.
+outputs:
+  purchase_order:
+    destinations:
+      - type: sftp
+        host: "${ERP_SFTP_HOST}"
+        username: "${ERP_SFTP_USER}"
+        private_key_path: "${ERP_SFTP_KEY_PATH:-sftp-key}"
+        host_key: "${ERP_SFTP_HOST_KEY}"     # "ssh-ed25519 AAAA...", so a stand-in server is refused
+        path: "${ERP_SFTP_PATH:-/import/orders}"

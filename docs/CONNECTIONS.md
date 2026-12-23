@@ -70,8 +70,8 @@ That is also IntakeFlow's design.
                       │  client identity provider       │
                       │                                 ▼
                  ② ERP  ◄── read master data  (customers, ship-tos, items, xref, UOM, prices, stock)
-                        ◄── write orders       (file / SFTP / webhook today; native API next)
-                        ──► read back result   (order number or error; not built yet)
+                        ◄── write orders       (file / SFTP / webhook, NetSuite, QuickBooks, REST)
+                        ──► read back result   (record number or error)
                         ⑤ network path for on-premise ERPs: run inside the network, or VPN / agent
                          └──────────────────────────────────────────────────────┘
 ```
@@ -79,11 +79,11 @@ That is also IntakeFlow's design.
 | # | Connection | Required? | Direction | IntakeFlow today | Client provides |
 |---|---|---|---|---|---|
 | ① | **Document intake**: mailbox or drop folder | Yes | Read, plus move/tag/mark-read | Microsoft Graph, Front, IMAP, folder (SFTP landing, scan, fax). Testable alone with `intakeflow inbox` | Admin-consented app (M365 `Mail.ReadWrite`, limited to one mailbox) or API token or app password, and folder names |
-| ②a | **ERP read**: master data | Yes | Read | Scheduled refresh from CSV/XLSX exports, read-only SQL, or HTTP/JSON | Exports or a read-only account; for NetSuite, data carrying internal IDs (saved search or SuiteQL) |
-| ②b | **ERP write**: orders | Yes | Write | CSV to a watched folder or SFTP, or JSON webhook (to middleware or a client endpoint) | Import folder/SFTP plus the ERP import job, or API credentials with create-order permission |
-| ②c | **ERP read-back**: result | Strongly recommended | Read | **Gap**: the job ends at "exported" | Import log/error folder, or API response |
+| ②a | **ERP read**: master data | Yes | Read | CSV/XLSX exports, read-only SQL, HTTP/JSON, NetSuite SuiteQL or QuickBooks queries | Exports or a read-only account; for NetSuite, data carrying internal IDs (saved search or SuiteQL) |
+| ②b | **ERP write**: orders | Yes | Write | CSV, Excel or JSON to a watched folder or SFTP, webhook, or a record through NetSuite, QuickBooks Online or any REST API | Import folder/SFTP plus the ERP import job, or API credentials with create-order permission |
+| ②c | **ERP read-back**: result | Strongly recommended | Read | Record number, link and errors are shown for NetSuite, QuickBooks and REST. **Gap** for file imports: the import's own log is not read | Import log/error folder, or API response |
 | ③ | **AI model provider** | Yes | Outbound HTTPS | Claude API, Bedrock or Vertex (`claude_code` for development only) | Nothing (managed), or their own Bedrock/Vertex account when documents must stay in their cloud |
-| ④ | **Identity / SSO** for the review UI | Yes in production | Inbound auth | Basic auth or token only; SSO via a reverse proxy | Entra ID / Okta app registration, or a VPN-only deployment |
+| ④ | **Identity / SSO** for the review UI | Yes in production | Inbound auth | Accounts with roles, OpenID Connect single sign-on, API keys | Entra ID / Okta app registration, or a VPN-only deployment |
 | ⑤ | **Network path** to on-premise systems | When the ERP or file share is on-premise | — | Solved by running the container inside the client network (default deployment) | A VM/host inside the network; for a hosted SaaS, a VPN or small on-premise agent |
 | ⑥ | **Outbound email** (acknowledgements, clarification requests, rep alerts) | Optional | Send | **Gap** | Extra `Mail.Send` permission on the same mailbox app; client approval of what gets sent |
 
@@ -91,21 +91,20 @@ So clients should expect **two business connections** (① and ②), one **platf
 connection** they mostly don't manage (③), and one **IT connection** (④). ⑤ only matters
 for on-premise systems, and ⑥ is an upsell.
 
-### Gaps the competitor research exposes, in priority order
+### Not tried on a live account yet
 
-1. **Native ERP write with read-back (②b + ②c)**, starting with NetSuite: create a
-   *Pending Approval* sales order through SuiteTalk REST, with `externalId = intakeflow-<job>`
-   so retries never duplicate; store the returned order number on the job; show ERP errors
-   in the review queue. For file-based ERPs, watch the import's error/log folder instead.
-2. **Live or scheduled master-data pull from the ERP API** (NetSuite SuiteQL loader), so
-   clients don't have to schedule exports and internal IDs stay correct.
-3. **Attach the original PDF to the ERP order** (NetSuite File Cabinet / SAP archive link).
-4. **Stock and credit checks** before export, using the same reference-table mechanism
-   (an `inventory` table plus a rule).
-5. **Learning loop**: when a rep confirms an item, write the customer part number to the
-   cross-reference (IntakeFlow table, or NetSuite's customer part numbers).
-6. **Outbound acknowledgement / clarification email (⑥)**, sent only with an explicit
-   per-tenant setting and template.
+The NetSuite and QuickBooks clients follow the vendors' documentation and are tested against simulated answers.
+**They have not run against a real account.** Try a preset in a NetSuite sandbox or QuickBooks sandbox company
+first; custom forms, required fields and tax setup differ per account and usually need a line or two in the body.
+NetSuite integrations use OAuth 2.0 with a certificate, because NetSuite stops accepting token-based
+authentication for new integrations in 2027.1.
+
+### Still open, in priority order
+
+1. Read the import log of file-based ERPs, so a refused file shows up in the review queue.
+2. Attach the original PDF to the ERP record (NetSuite File Cabinet).
+3. Stock and credit checks before the order is sent. An `inventory` table and a rule already do this where the data can be read.
+4. Outgoing email: acknowledgements and questions to the sender, only with an explicit setting per company.
 
 ### Security posture to state in sales conversations
 

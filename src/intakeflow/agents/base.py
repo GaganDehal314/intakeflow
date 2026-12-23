@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import importlib
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from datetime import date, datetime
+from typing import Any
+from zoneinfo import ZoneInfo
 
 from ..config import TenantConfig
 from ..llm import LLM
@@ -18,8 +21,16 @@ class AgentContext:
     llm: LLM
     refs: ReferenceStore
     # Returns True if a document with this value was already exported (duplicate check).
-    already_exported: Callable[[str, str, Any, str | None, Any], bool] = lambda *a: False
+    already_exported: Callable[..., bool] = lambda *a: False
+    # Finds a match a reviewer taught us: (matcher, field, value, scope) -> {"id", "table", "row", ...}
+    find_learned: Callable[[str, str, str, str], dict[str, Any] | None] = lambda *a: None
+    connections: Any = None
+    load_file: Callable[[str], bytes | None] = lambda sha: None
     plugins: list[Any] = field(default_factory=list)
+    as_of: date | None = None  # evaluations run "as of" the day their documents were current
+
+    def today(self) -> date:
+        return self.as_of or datetime.now(ZoneInfo(self.cfg.timezone)).date()
 
     def load_plugins(self) -> None:
         self.plugins = [importlib.import_module(p) for p in self.cfg.plugins]

@@ -1,0 +1,1734 @@
+{
+ "one-pdf-weight-disagrees": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "commercial_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "commercial_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     },
+     {
+      "document_type": "packing_list",
+      "handwritten": false,
+      "legible": true,
+      "page": 3,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "bill_of_lading",
+      "handwritten": false,
+      "legible": true,
+      "page": 4,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "ee199f623818666f3770",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    282,
+    1288,
+    3654
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "carrier",
+      "impact": "minor",
+      "issue": "No SCAC is printed explicitly as a SCAC. MPLU appears as the B/L and container prefix, but that wasn't treated as the SCAC."
+     },
+     {
+      "field": "bl_number",
+      "impact": "minor",
+      "issue": "The email subject gives the reference 'BW-26-1187', which doesn't appear on the B/L. It's probably the shipper's or buyer's PO or reference number, not the B/L number."
+     }
+    ],
+    "document_notes": "One-page Meridian Pacific Line ocean B/L. Notify party: Example Customs Brokerage. Freight terms: FREIGHT COLLECT. Cargo: HOUSEWARES (LAMPS, PORCELAIN MUGS), 22.800 CBM. The consignee address on the document is only 'Baltimore MD'. Container MPLU 482913-1 has a valid ISO 6346 check digit. The covering email references BW-26-1187.",
+    "header": {
+     "bl_number": {
+      "confidence": 0.97,
+      "evidence": "B/L NO. MPLU2611NGB0457",
+      "page": 1,
+      "value": "MPLU2611NGB0457"
+     },
+     "carrier": {
+      "confidence": 0.9,
+      "evidence": "MERIDIAN PACIFIC LINE",
+      "page": 1,
+      "value": "Meridian Pacific Line"
+     },
+     "consignee_name": {
+      "confidence": 0.93,
+      "evidence": "Harborline Home Goods Inc, Baltimore MD",
+      "page": 1,
+      "value": "Harborline Home Goods Inc"
+     },
+     "gross_weight": {
+      "confidence": 0.96,
+      "evidence": "3,810.0 KGS",
+      "page": 1,
+      "value": 3810
+     },
+     "port_of_discharge": {
+      "confidence": 0.97,
+      "evidence": "BALTIMORE, MD",
+      "page": 1,
+      "value": "BALTIMORE, MD"
+     },
+     "port_of_loading": {
+      "confidence": 0.97,
+      "evidence": "NINGBO, CHINA",
+      "page": 1,
+      "value": "NINGBO, CHINA"
+     },
+     "shipped_on_board_date": {
+      "confidence": 0.96,
+      "evidence": "SHIPPED ON BOARD 26 NOV 2026",
+      "page": 1,
+      "value": "2026-11-26"
+     },
+     "shipper_name": {
+      "confidence": 0.97,
+      "evidence": "Ningbo Brightway Housewares Co., Ltd.",
+      "page": 1,
+      "value": "Ningbo Brightway Housewares Co., Ltd."
+     },
+     "total_packages": {
+      "confidence": 0.96,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": 350
+     },
+     "vessel": {
+      "confidence": 0.97,
+      "evidence": "PACIFIC HERON / 048E",
+      "page": 1,
+      "value": "PACIFIC HERON"
+     },
+     "voyage": {
+      "confidence": 0.96,
+      "evidence": "PACIFIC HERON / 048E",
+      "page": 1,
+      "value": "048E"
+     }
+    },
+    "line_items": [
+     {
+      "container_number": {
+       "confidence": 0.95,
+       "evidence": "MPLU 482913-1 40HC",
+       "page": 1,
+       "value": "MPLU 482913-1"
+      },
+      "container_type": {
+       "confidence": 0.95,
+       "evidence": "MPLU 482913-1 40HC",
+       "page": 1,
+       "value": "40HC"
+      },
+      "seal_number": {
+       "confidence": 0.95,
+       "evidence": "Seal CN8841207",
+       "page": 1,
+       "value": "CN8841207"
+      }
+     }
+    ]
+   },
+   "key": "7a4609d8a9024eaaa68e",
+   "model": "claude-opus-5-5",
+   "part": 3,
+   "task": "extract",
+   "tokens": [
+    2,
+    1593,
+    3041,
+    3992
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "packing_list_number",
+      "impact": "minor",
+      "issue": "The document has no separate packing list number. Only the invoice number BW-26-1187 is shown, so packing_list_number is left null."
+     },
+     {
+      "field": "line_items.part_number",
+      "impact": "minor",
+      "issue": "Two lines are both described as 'Table lamp' with similar part numbers (HL-LMP-220 and HL-LMP-221). Check they are separate items and not the same item listed twice."
+     }
+    ],
+    "document_notes": "One-page packing list from Ningbo Brightway Housewares dated 2026-11-20 for invoice BW-26-1187. The line totals match the printed totals: 5,700 PCS, 350 cartons, N.W. 3,060.0 kg, G.W. 3,510.0 kg and 22.80 CBM. Per-line CBM is also shown: 9.60, 8.40 and 4.80. The covering email has no sender and no extra instructions beyond the invoice reference.",
+    "header": {
+     "gross_weight": {
+      "confidence": 0.98,
+      "evidence": "G.W. 3,510.0 KGS",
+      "page": 1,
+      "value": 3510
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "Invoice No.: BW-26-1187",
+      "page": 1,
+      "value": "BW-26-1187"
+     },
+     "net_weight": {
+      "confidence": 0.98,
+      "evidence": "N.W. 3,060.0 KGS",
+      "page": 1,
+      "value": 3060
+     },
+     "package_type": {
+      "confidence": 0.95,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": "CARTONS"
+     },
+     "packing_list_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "shipper_name": {
+      "confidence": 0.95,
+      "evidence": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+      "page": 1,
+      "value": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD."
+     },
+     "total_packages": {
+      "confidence": 0.98,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": 350
+     },
+     "volume_cbm": {
+      "confidence": 0.98,
+      "evidence": "22.80 CBM",
+      "page": 1,
+      "value": 22.8
+     }
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Table lamp",
+       "page": 1,
+       "value": "Table lamp"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "1,050.0",
+       "page": 1,
+       "value": 1050
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "900.0",
+       "page": 1,
+       "value": 900
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-220",
+       "page": 1,
+       "value": "HL-LMP-220"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "600",
+       "page": 1,
+       "value": 600
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Porcelain mug",
+       "page": 1,
+       "value": "Porcelain mug"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "1,900.0",
+       "page": 1,
+       "value": 1900
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "1,680.0",
+       "page": 1,
+       "value": 1680
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "200",
+       "page": 1,
+       "value": 200
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-MUG-330",
+       "page": 1,
+       "value": "HL-MUG-330"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4,800",
+       "page": 1,
+       "value": 4800
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Table lamp",
+       "page": 1,
+       "value": "Table lamp"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "560.0",
+       "page": 1,
+       "value": 560
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "480.0",
+       "page": 1,
+       "value": 480
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "50",
+       "page": 1,
+       "value": 50
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-221",
+       "page": 1,
+       "value": "HL-LMP-221"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "300",
+       "page": 1,
+       "value": 300
+      }
+     }
+    ]
+   },
+   "key": "31de62e3ec79f4350ec7",
+   "model": "claude-opus-5-5",
+   "part": 2,
+   "task": "extract",
+   "tokens": [
+    2,
+    1737,
+    6322,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items.part_number",
+      "impact": "minor",
+      "issue": "The 'Item' column uses the prefix 'HL-', which matches the buyer (Harborline). These could be the buyer's part numbers and not the seller's item numbers. They were put in part_number either way."
+     }
+    ],
+    "document_notes": "This is a 2-page system-generated commercial invoice. Page 1 ends with 'To be continued', and line 3 is on page 2. The line totals (7,440.00 + 4,080.00 + 4,230.00 = 15,750.00) match the printed total and the amount written in words. The quantities add up to the printed total of 5,700 PCS. No separate consignee, freight, insurance or net weights are printed. The covering email has no sender and only gives the invoice reference in the subject line, with no additional instructions.",
+    "header": {
+     "buyer_name": {
+      "confidence": 0.97,
+      "evidence": "Sold to: Harborline Home Goods, Inc.",
+      "page": 1,
+      "value": "Harborline Home Goods, Inc."
+     },
+     "consignee_name": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.98,
+      "evidence": "Currency: USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "freight_amount": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "incoterm": {
+      "confidence": 0.95,
+      "evidence": "Terms: FOB NINGBO",
+      "page": 1,
+      "value": "FOB"
+     },
+     "incoterm_place": {
+      "confidence": 0.94,
+      "evidence": "Terms: FOB NINGBO",
+      "page": 1,
+      "value": "NINGBO"
+     },
+     "insurance_amount": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "invoice_date": {
+      "confidence": 0.97,
+      "evidence": "Date: 2026/11/20",
+      "page": 1,
+      "value": "2026-11-20"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "Invoice No.: BW-26-1187",
+      "page": 1,
+      "value": "BW-26-1187"
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "P/O: HL-PO-5521",
+      "page": 1,
+      "value": "HL-PO-5521"
+     },
+     "seller_address": {
+      "confidence": 0.93,
+      "evidence": "No. 288 Jiangnan Road, Ningbo, Zhejiang 315040, China",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Ningbo",
+       "country": "China",
+       "line1": "No. 288 Jiangnan Road",
+       "line2": null,
+       "name": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+       "phone": null,
+       "postal_code": "315040",
+       "state": "Zhejiang"
+      }
+     },
+     "seller_name": {
+      "confidence": 0.97,
+      "evidence": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+      "page": 1,
+      "value": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD."
+     },
+     "total_amount": {
+      "confidence": 0.98,
+      "evidence": "TOTAL: 5,700 PCS USD 15,750.00",
+      "page": 2,
+      "value": 15750
+     }
+    },
+    "line_items": [
+     {
+      "country_of_origin": {
+       "confidence": 0.97,
+       "evidence": "China",
+       "page": 1,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Table lamp, steel base, LED",
+       "page": 1,
+       "value": "Table lamp, steel base, LED"
+      },
+      "hts_code": {
+       "confidence": 0.96,
+       "evidence": "9405.21",
+       "page": 1,
+       "value": "9405.21"
+      },
+      "line_value": {
+       "confidence": 0.97,
+       "evidence": "7,440.00",
+       "page": 1,
+       "value": 7440
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.95,
+       "evidence": "HL-LMP-220",
+       "page": 1,
+       "value": "HL-LMP-220"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "600 PCS",
+       "page": 1,
+       "value": 600
+      },
+      "unit_value": {
+       "confidence": 0.97,
+       "evidence": "12.40",
+       "page": 1,
+       "value": 12.4
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "600 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "country_of_origin": {
+       "confidence": 0.97,
+       "evidence": "China",
+       "page": 1,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Porcelain mug 330ml, white",
+       "page": 1,
+       "value": "Porcelain mug 330ml, white"
+      },
+      "hts_code": {
+       "confidence": 0.96,
+       "evidence": "6912.00",
+       "page": 1,
+       "value": "6912.00"
+      },
+      "line_value": {
+       "confidence": 0.97,
+       "evidence": "4,080.00",
+       "page": 1,
+       "value": 4080
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.95,
+       "evidence": "HL-MUG-330",
+       "page": 1,
+       "value": "HL-MUG-330"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "4,800 PCS",
+       "page": 1,
+       "value": 4800
+      },
+      "unit_value": {
+       "confidence": 0.97,
+       "evidence": "0.85",
+       "page": 1,
+       "value": 0.85
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "4,800 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "country_of_origin": {
+       "confidence": 0.97,
+       "evidence": "China",
+       "page": 2,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.96,
+       "evidence": "Table lamp, wooden base, / LED",
+       "page": 2,
+       "value": "Table lamp, wooden base, LED"
+      },
+      "hts_code": {
+       "confidence": 0.96,
+       "evidence": "9405.21",
+       "page": 2,
+       "value": "9405.21"
+      },
+      "line_value": {
+       "confidence": 0.97,
+       "evidence": "4,230.00",
+       "page": 2,
+       "value": 4230
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.95,
+       "evidence": "HL-LMP-221",
+       "page": 2,
+       "value": "HL-LMP-221"
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "300 PCS",
+       "page": 2,
+       "value": 300
+      },
+      "unit_value": {
+       "confidence": 0.97,
+       "evidence": "14.10",
+       "page": 2,
+       "value": 14.1
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "300 PCS",
+       "page": 2,
+       "value": "PCS"
+      }
+     }
+    ]
+   },
+   "key": "90c7c5e5a4488c804087",
+   "model": "claude-opus-5-5",
+   "part": 1,
+   "task": "extract",
+   "tokens": [
+    2,
+    2449,
+    10110,
+    600
+   ]
+  }
+ ],
+ "scanned-packet-code-differs": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "commercial_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "packing_list",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "b90ade1d18b930bbd4d3",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    166,
+    2556,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "packing_list_number",
+      "impact": "minor",
+      "issue": "No packing list number appears on the document. Only the invoice reference STG/2026/0931 is shown."
+     },
+     {
+      "field": "line_items.description",
+      "impact": "minor",
+      "issue": "The table only has style codes, with no item descriptions. Description fields were left blank (null)."
+     },
+     {
+      "field": "volume_cbm",
+      "impact": "minor",
+      "issue": "The document gives no volume or carton dimensions."
+     }
+    ],
+    "document_notes": "This is a one-page scanned packing list with speckle noise, but all the values are readable. The line items add up to the printed totals: 650 pcs, 205 cartons, net 1,765 kg and gross 1,990 kg. The covering email has no sender or instructions.",
+    "header": {
+     "gross_weight": {
+      "confidence": 0.92,
+      "evidence": "gross 1,990 kg",
+      "page": 1,
+      "value": 1990
+     },
+     "invoice_number": {
+      "confidence": 0.9,
+      "evidence": "ref. invoice STG/2026/0931",
+      "page": 1,
+      "value": "STG/2026/0931"
+     },
+     "net_weight": {
+      "confidence": 0.92,
+      "evidence": "net 1,765 kg",
+      "page": 1,
+      "value": 1765
+     },
+     "package_type": {
+      "confidence": 0.92,
+      "evidence": "205 cartons",
+      "page": 1,
+      "value": "Cartons"
+     },
+     "packing_list_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": 1,
+      "value": null
+     },
+     "shipper_name": {
+      "confidence": 0.88,
+      "evidence": "Saigon Trail Gear JSC - ref. invoice STG/2026/0931",
+      "page": 1,
+      "value": "Saigon Trail Gear JSC"
+     },
+     "total_packages": {
+      "confidence": 0.93,
+      "evidence": "Totals: 650 pcs, 205 cartons",
+      "page": 1,
+      "value": 205
+     },
+     "volume_cbm": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     }
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "gross_weight": {
+       "confidence": 0.9,
+       "evidence": "1,250",
+       "page": 1,
+       "value": 1250
+      },
+      "net_weight": {
+       "confidence": 0.92,
+       "evidence": "1,125",
+       "page": 1,
+       "value": 1125
+      },
+      "packages": {
+       "confidence": 0.92,
+       "evidence": "125",
+       "page": 1,
+       "value": 125
+      },
+      "part_number": {
+       "confidence": 0.9,
+       "evidence": "CO-TENT-4P",
+       "page": 1,
+       "value": "CO-TENT-4P"
+      },
+      "quantity": {
+       "confidence": 0.92,
+       "evidence": "250",
+       "page": 1,
+       "value": 250
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.85,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "gross_weight": {
+       "confidence": 0.92,
+       "evidence": "740",
+       "page": 1,
+       "value": 740
+      },
+      "net_weight": {
+       "confidence": 0.92,
+       "evidence": "640",
+       "page": 1,
+       "value": 640
+      },
+      "packages": {
+       "confidence": 0.92,
+       "evidence": "80",
+       "page": 1,
+       "value": 80
+      },
+      "part_number": {
+       "confidence": 0.9,
+       "evidence": "CO-BAG-65L",
+       "page": 1,
+       "value": "CO-BAG-65L"
+      },
+      "quantity": {
+       "confidence": 0.92,
+       "evidence": "400",
+       "page": 1,
+       "value": 400
+      }
+     }
+    ]
+   },
+   "key": "e81e8dff4267573f5f52",
+   "model": "claude-opus-5-5",
+   "part": 2,
+   "task": "extract",
+   "tokens": [
+    2,
+    1318,
+    6058,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "po_number",
+      "impact": "minor",
+      "issue": "The invoice doesn't show a buyer PO number, and the covering email is blank apart from the file name."
+     },
+     {
+      "field": "line_items.net_weight",
+      "impact": "minor",
+      "issue": "The invoice doesn't print any net or gross weights. You'll need weights from a packing list for the customs entry."
+     }
+    ],
+    "document_notes": "One-page scanned commercial invoice with light speckle noise. All text is legible. The math checks out: 250 x 38.00 = 9,500.00 and 400 x 21.50 = 8,600.00, for goods of 18,100.00. Adding ocean freight of 1,240.00 and insurance of 60.00 gives the CIF total of USD 19,400.00. Country of origin is stated once for the whole invoice ('All goods made in Vietnam'), so it is applied to every line. The importer's address is 77 Alder Ave, Portland, OR 97205. No separate consignee is shown.",
+    "header": {
+     "buyer_name": {
+      "confidence": 0.96,
+      "evidence": "Importer Cascade Outdoor Supply LLC",
+      "page": 1,
+      "value": "Cascade Outdoor Supply LLC"
+     },
+     "consignee_name": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.96,
+      "evidence": "Total CIF USD 19,400.00",
+      "page": 1,
+      "value": "USD"
+     },
+     "freight_amount": {
+      "confidence": 0.94,
+      "evidence": "Ocean freight $1,240.00",
+      "page": 1,
+      "value": 1240
+     },
+     "incoterm": {
+      "confidence": 0.96,
+      "evidence": "CIF Portland OR",
+      "page": 1,
+      "value": "CIF"
+     },
+     "incoterm_place": {
+      "confidence": 0.93,
+      "evidence": "CIF Portland OR",
+      "page": 1,
+      "value": "Portland OR"
+     },
+     "insurance_amount": {
+      "confidence": 0.94,
+      "evidence": "Insurance $60.00",
+      "page": 1,
+      "value": 60
+     },
+     "invoice_date": {
+      "confidence": 0.95,
+      "evidence": "Date 02 Dec 2026",
+      "page": 1,
+      "value": "2026-12-02"
+     },
+     "invoice_number": {
+      "confidence": 0.95,
+      "evidence": "Invoice STG/2026/0931",
+      "page": 1,
+      "value": "STG/2026/0931"
+     },
+     "po_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "seller_address": {
+      "confidence": 0.92,
+      "evidence": "45 Vo Van Kiet, District 5 / Ho Chi Minh City, Vietnam",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Ho Chi Minh City",
+       "country": "Vietnam",
+       "line1": "45 Vo Van Kiet, District 5",
+       "line2": null,
+       "name": "Saigon Trail Gear JSC",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     },
+     "seller_name": {
+      "confidence": 0.96,
+      "evidence": "Exporter Saigon Trail Gear JSC",
+      "page": 1,
+      "value": "Saigon Trail Gear JSC"
+     },
+     "total_amount": {
+      "confidence": 0.96,
+      "evidence": "Total CIF USD 19,400.00",
+      "page": 1,
+      "value": 19400
+     }
+    },
+    "line_items": [
+     {
+      "country_of_origin": {
+       "confidence": 0.92,
+       "evidence": "All goods made in Vietnam",
+       "page": 1,
+       "value": "Vietnam"
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Camping tent, 4 person, polyester",
+       "page": 1,
+       "value": "Camping tent, 4 person, polyester"
+      },
+      "hts_code": {
+       "confidence": 0.92,
+       "evidence": "6306.22.9030",
+       "page": 1,
+       "value": "6306.22.9030"
+      },
+      "line_value": {
+       "confidence": 0.96,
+       "evidence": "$9,500.00",
+       "page": 1,
+       "value": 9500
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.95,
+       "evidence": "CO-TENT-4P",
+       "page": 1,
+       "value": "CO-TENT-4P"
+      },
+      "quantity": {
+       "confidence": 0.95,
+       "evidence": "250 ea",
+       "page": 1,
+       "value": 250
+      },
+      "unit_value": {
+       "confidence": 0.95,
+       "evidence": "$38.00",
+       "page": 1,
+       "value": 38
+      },
+      "uom": {
+       "confidence": 0.94,
+       "evidence": "250 ea",
+       "page": 1,
+       "value": "ea"
+      }
+     },
+     {
+      "country_of_origin": {
+       "confidence": 0.92,
+       "evidence": "All goods made in Vietnam",
+       "page": 1,
+       "value": "Vietnam"
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Trekking backpack 65 L, nylon",
+       "page": 1,
+       "value": "Trekking backpack 65 L, nylon"
+      },
+      "hts_code": {
+       "confidence": 0.92,
+       "evidence": "4202.92.1500",
+       "page": 1,
+       "value": "4202.92.1500"
+      },
+      "line_value": {
+       "confidence": 0.96,
+       "evidence": "$8,600.00",
+       "page": 1,
+       "value": 8600
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.95,
+       "evidence": "CO-BAG-65L",
+       "page": 1,
+       "value": "CO-BAG-65L"
+      },
+      "quantity": {
+       "confidence": 0.95,
+       "evidence": "400 ea",
+       "page": 1,
+       "value": 400
+      },
+      "unit_value": {
+       "confidence": 0.95,
+       "evidence": "$21.50",
+       "page": 1,
+       "value": 21.5
+      },
+      "uom": {
+       "confidence": 0.94,
+       "evidence": "400 ea",
+       "page": 1,
+       "value": "ea"
+      }
+     }
+    ]
+   },
+   "key": "33a348406ec3f0b190be",
+   "model": "claude-opus-5-5",
+   "part": 1,
+   "task": "extract",
+   "tokens": [
+    2,
+    2144,
+    8045,
+    600
+   ]
+  }
+ ],
+ "three-attachments-that-agree": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "commercial_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "commercial_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     }
+    ]
+   },
+   "key": "19b06da0d3d3b5f5c649",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    169,
+    2946,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "packing_list",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled Packing List; cartons, net and gross weights, CBM, no prices."
+     },
+     {
+      "confidence": 0.98,
+      "document_type": "bill_of_lading",
+      "index": 1,
+      "is_target": true,
+      "reason": "Ocean bill of lading with B/L number, vessel/voyage, ports, container/seal, packages and gross weight."
+     }
+    ],
+    "email_summary": "Shipment BW-26-1187 from Ningbo Brightway Housewares to Harborline Home Goods (Baltimore). The email includes a packing list for 350 cartons weighing 3,510 kg gross and an ocean bill of lading (MPLU2611NGB0457) for the vessel PACIFIC HERON 048E. The shipment goes from Ningbo to Baltimore and was shipped on board 26 Nov 2026. No commercial invoice is attached."
+   },
+   "key": "2db07b900c49c110c41a",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    379,
+    1079,
+    1600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "carrier",
+      "impact": "minor",
+      "issue": "No SCAC code is printed on the B/L, so the carrier name is given without one. 'MPLU' appears only as the container and B/L number prefix, so it was not used as a SCAC."
+     },
+     {
+      "field": "document_notes",
+      "impact": "minor",
+      "issue": "The email subject has a reference 'BW-26-1187' that does not appear on the B/L. It may be a shipper or PO reference. It was not mapped to any field."
+     }
+    ],
+    "document_notes": "Meridian Pacific Line ocean B/L, 1 page, 1 container (40HC). Cargo: housewares (lamps, porcelain mugs), 22.800 CBM. Freight terms: FREIGHT COLLECT. Notify party: Example Customs Brokerage. The consignee address shows only 'Baltimore MD'. The covering email subject references 'Shipment BW-26-1187'.",
+    "header": {
+     "bl_number": {
+      "confidence": 0.97,
+      "evidence": "B/L NO. MPLU2611NGB0457",
+      "page": 1,
+      "value": "MPLU2611NGB0457"
+     },
+     "carrier": {
+      "confidence": 0.93,
+      "evidence": "MERIDIAN PACIFIC LINE",
+      "page": 1,
+      "value": "Meridian Pacific Line"
+     },
+     "consignee_name": {
+      "confidence": 0.95,
+      "evidence": "CONSIGNEE Harborline Home Goods Inc, Baltimore MD",
+      "page": 1,
+      "value": "Harborline Home Goods Inc"
+     },
+     "gross_weight": {
+      "confidence": 0.97,
+      "evidence": "3,510.0 KGS",
+      "page": 1,
+      "value": 3510
+     },
+     "port_of_discharge": {
+      "confidence": 0.97,
+      "evidence": "PORT OF DISCHARGE BALTIMORE, MD",
+      "page": 1,
+      "value": "BALTIMORE, MD"
+     },
+     "port_of_loading": {
+      "confidence": 0.97,
+      "evidence": "PORT OF LOADING NINGBO, CHINA",
+      "page": 1,
+      "value": "NINGBO, CHINA"
+     },
+     "shipped_on_board_date": {
+      "confidence": 0.96,
+      "evidence": "SHIPPED ON BOARD 26 NOV 2026",
+      "page": 1,
+      "value": "2026-11-26"
+     },
+     "shipper_name": {
+      "confidence": 0.97,
+      "evidence": "SHIPPER Ningbo Brightway Housewares Co., Ltd.",
+      "page": 1,
+      "value": "Ningbo Brightway Housewares Co., Ltd."
+     },
+     "total_packages": {
+      "confidence": 0.97,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": 350
+     },
+     "vessel": {
+      "confidence": 0.97,
+      "evidence": "PACIFIC HERON / 048E",
+      "page": 1,
+      "value": "PACIFIC HERON"
+     },
+     "voyage": {
+      "confidence": 0.96,
+      "evidence": "PACIFIC HERON / 048E",
+      "page": 1,
+      "value": "048E"
+     }
+    },
+    "line_items": [
+     {
+      "container_number": {
+       "confidence": 0.95,
+       "evidence": "MPLU 482913-1 40HC",
+       "page": 1,
+       "value": "MPLU 482913-1"
+      },
+      "container_type": {
+       "confidence": 0.96,
+       "evidence": "MPLU 482913-1 40HC",
+       "page": 1,
+       "value": "40HC"
+      },
+      "seal_number": {
+       "confidence": 0.96,
+       "evidence": "Seal CN8841207",
+       "page": 1,
+       "value": "CN8841207"
+      }
+     }
+    ]
+   },
+   "key": "792bddbdf05005d71ecc",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1326,
+    4182,
+    2851
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "header.packing_list_number",
+      "impact": "minor",
+      "issue": "The document doesn't show a separate packing list number. Only the invoice number BW-26-1187 is given, so packing_list_number was left null."
+     },
+     {
+      "field": "line_items[0].part_number / line_items[2].part_number",
+      "impact": "minor",
+      "issue": "Two lines are both described as 'Table lamp' but have different part numbers (HL-LMP-220 and HL-LMP-221). Their weight per piece also differs (1.5 kg vs 1.6 kg). They look like two different models, not a duplicate line."
+     }
+    ],
+    "document_notes": "Packing list from Ningbo Brightway Housewares Co., Ltd., dated 2026/11/20 (2026-11-20), for invoice BW-26-1187. The line totals match the printed totals: 5,700 PCS, 350 cartons, N.W. 3,060.0 kg, G.W. 3,510.0 kg and 22.80 CBM. Each line also shows its own volume (9.60, 8.40 and 4.80 CBM), but there's no line-level field for it. The covering email has no sender and only the subject 'Shipment BW-26-1187', with no other instructions.",
+    "header": {
+     "gross_weight": {
+      "confidence": 0.98,
+      "evidence": "G.W. 3,510.0 KGS",
+      "page": 1,
+      "value": 3510
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "Invoice No.: BW-26-1187",
+      "page": 1,
+      "value": "BW-26-1187"
+     },
+     "net_weight": {
+      "confidence": 0.98,
+      "evidence": "N.W. 3,060.0 KGS",
+      "page": 1,
+      "value": 3060
+     },
+     "package_type": {
+      "confidence": 0.95,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": "CARTONS"
+     },
+     "packing_list_number": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": 1,
+      "value": null
+     },
+     "shipper_name": {
+      "confidence": 0.95,
+      "evidence": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+      "page": 1,
+      "value": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD."
+     },
+     "total_packages": {
+      "confidence": 0.98,
+      "evidence": "350 CARTONS",
+      "page": 1,
+      "value": 350
+     },
+     "volume_cbm": {
+      "confidence": 0.98,
+      "evidence": "22.80 CBM",
+      "page": 1,
+      "value": 22.8
+     }
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Table lamp",
+       "page": 1,
+       "value": "Table lamp"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "1,050.0",
+       "page": 1,
+       "value": 1050
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "900.0",
+       "page": 1,
+       "value": 900
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-220",
+       "page": 1,
+       "value": "HL-LMP-220"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "600",
+       "page": 1,
+       "value": 600
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Porcelain mug",
+       "page": 1,
+       "value": "Porcelain mug"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "1,900.0",
+       "page": 1,
+       "value": 1900
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "1,680.0",
+       "page": 1,
+       "value": 1680
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "200",
+       "page": 1,
+       "value": 200
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-MUG-330",
+       "page": 1,
+       "value": "HL-MUG-330"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4,800",
+       "page": 1,
+       "value": 4800
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Table lamp",
+       "page": 1,
+       "value": "Table lamp"
+      },
+      "gross_weight": {
+       "confidence": 0.98,
+       "evidence": "560.0",
+       "page": 1,
+       "value": 560
+      },
+      "net_weight": {
+       "confidence": 0.98,
+       "evidence": "480.0",
+       "page": 1,
+       "value": 480
+      },
+      "packages": {
+       "confidence": 0.98,
+       "evidence": "50",
+       "page": 1,
+       "value": 50
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-221",
+       "page": 1,
+       "value": "HL-LMP-221"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "300",
+       "page": 1,
+       "value": 300
+      }
+     }
+    ]
+   },
+   "key": "b3fd1038df58ccf84a79",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1800,
+    6322,
+    600
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "consignee_name",
+      "impact": "minor",
+      "issue": "No separate consignee or ship-to party is printed; only 'Sold to' is shown. The consignee was left null rather than assumed to be the buyer."
+     }
+    ],
+    "document_notes": "Two-page system-generated commercial invoice. The line items continue from page 1 onto page 2 ('To be continued'). Line totals (7,440.00 + 4,080.00 + 4,230.00) match the invoice total of USD 15,750.00. Quantities (600 + 4,800 + 300) match the total of 5,700 PCS. The total in words also matches. No freight, insurance or weights are printed. The covering email had no sender and only gave the subject 'Shipment BW-26-1187' with no extra instructions.",
+    "header": {
+     "buyer_name": {
+      "confidence": 0.98,
+      "evidence": "Sold to: Harborline Home Goods, Inc.",
+      "page": 1,
+      "value": "Harborline Home Goods, Inc."
+     },
+     "consignee_name": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency: USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "freight_amount": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "incoterm": {
+      "confidence": 0.96,
+      "evidence": "Terms: FOB NINGBO",
+      "page": 1,
+      "value": "FOB"
+     },
+     "incoterm_place": {
+      "confidence": 0.95,
+      "evidence": "Terms: FOB NINGBO",
+      "page": 1,
+      "value": "NINGBO"
+     },
+     "insurance_amount": {
+      "confidence": 0.9,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "invoice_date": {
+      "confidence": 0.97,
+      "evidence": "Date: 2026/11/20",
+      "page": 1,
+      "value": "2026-11-20"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Invoice No.: BW-26-1187",
+      "page": 1,
+      "value": "BW-26-1187"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "P/O: HL-PO-5521",
+      "page": 1,
+      "value": "HL-PO-5521"
+     },
+     "seller_address": {
+      "confidence": 0.95,
+      "evidence": "No. 288 Jiangnan Road, Ningbo, Zhejiang 315040, China",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Ningbo",
+       "country": "China",
+       "line1": "No. 288 Jiangnan Road",
+       "line2": null,
+       "name": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+       "phone": null,
+       "postal_code": "315040",
+       "state": "Zhejiang"
+      }
+     },
+     "seller_name": {
+      "confidence": 0.98,
+      "evidence": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD.",
+      "page": 1,
+      "value": "NINGBO BRIGHTWAY HOUSEWARES CO., LTD."
+     },
+     "total_amount": {
+      "confidence": 0.98,
+      "evidence": "TOTAL: 5,700 PCS USD 15,750.00",
+      "page": 2,
+      "value": 15750
+     }
+    },
+    "line_items": [
+     {
+      "country_of_origin": {
+       "confidence": 0.98,
+       "evidence": "China",
+       "page": 1,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Table lamp, steel base, LED",
+       "page": 1,
+       "value": "Table lamp, steel base, LED"
+      },
+      "hts_code": {
+       "confidence": 0.97,
+       "evidence": "9405.21",
+       "page": 1,
+       "value": "9405.21"
+      },
+      "line_value": {
+       "confidence": 0.98,
+       "evidence": "7,440.00",
+       "page": 1,
+       "value": 7440
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-220",
+       "page": 1,
+       "value": "HL-LMP-220"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "600 PCS",
+       "page": 1,
+       "value": 600
+      },
+      "unit_value": {
+       "confidence": 0.98,
+       "evidence": "12.40",
+       "page": 1,
+       "value": 12.4
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "600 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "country_of_origin": {
+       "confidence": 0.98,
+       "evidence": "China",
+       "page": 1,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Porcelain mug 330ml, white",
+       "page": 1,
+       "value": "Porcelain mug 330ml, white"
+      },
+      "hts_code": {
+       "confidence": 0.97,
+       "evidence": "6912.00",
+       "page": 1,
+       "value": "6912.00"
+      },
+      "line_value": {
+       "confidence": 0.98,
+       "evidence": "4,080.00",
+       "page": 1,
+       "value": 4080
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-MUG-330",
+       "page": 1,
+       "value": "HL-MUG-330"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4,800 PCS",
+       "page": 1,
+       "value": 4800
+      },
+      "unit_value": {
+       "confidence": 0.98,
+       "evidence": "0.85",
+       "page": 1,
+       "value": 0.85
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "4,800 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "country_of_origin": {
+       "confidence": 0.98,
+       "evidence": "China",
+       "page": 2,
+       "value": "China"
+      },
+      "description": {
+       "confidence": 0.96,
+       "evidence": "Table lamp, wooden base, / LED",
+       "page": 2,
+       "value": "Table lamp, wooden base, LED"
+      },
+      "hts_code": {
+       "confidence": 0.97,
+       "evidence": "9405.21",
+       "page": 2,
+       "value": "9405.21"
+      },
+      "line_value": {
+       "confidence": 0.98,
+       "evidence": "4,230.00",
+       "page": 2,
+       "value": 4230
+      },
+      "net_weight": {
+       "confidence": 0.9,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "part_number": {
+       "confidence": 0.98,
+       "evidence": "HL-LMP-221",
+       "page": 2,
+       "value": "HL-LMP-221"
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "300 PCS",
+       "page": 2,
+       "value": 300
+      },
+      "unit_value": {
+       "confidence": 0.98,
+       "evidence": "14.10",
+       "page": 2,
+       "value": 14.1
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "300 PCS",
+       "page": 2,
+       "value": "PCS"
+      }
+     }
+    ]
+   },
+   "key": "cc5aa210085b1852cbc6",
+   "model": "claude-opus-5-5",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2446,
+    10110,
+    600
+   ]
+  }
+ ]
+}

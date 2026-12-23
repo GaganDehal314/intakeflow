@@ -19,7 +19,7 @@ from typing import Any
 from ..config import Matcher
 from ..llm import nullable, strict_object, text_block
 from ..models import ExtractedDocument, Flag, get_path, is_empty
-from ..reference import Candidate, MatchResult, enrich, run_matcher
+from ..reference import Candidate, MatchResult, enrich, norm_code, norm_text, run_matcher
 from .base import AgentContext
 
 SYSTEM = """You reconcile values read from business documents with a company's ERP
@@ -31,6 +31,29 @@ Do not pick a record just because it is the closest: if a reasonable rep would c
 the customer to confirm, return null or a confidence below 0.8."""
 
 AI_ACCEPT = 0.80
+
+
+def alias_value(v: Any) -> str:
+    """The form a value is remembered in, so spacing, case and punctuation don't matter."""
+    if isinstance(v, dict):
+        v = " ".join(str(v.get(k) or "") for k in ("line1", "city", "state", "postal_code"))
+    return norm_text(v)
+
+
+def alias_scope(m: Matcher, ctx: dict[str, Any], line: dict[str, Any] | None) -> str | None:
+    """Whom the alias belongs to, e.g. one customer. None when that is not known yet."""
+    parts = []
+    for col, path in sorted(m.alias_scope().items()):
+        v = get_path(ctx, path, line)
+        if is_empty(v):
+            return None
+        parts.append(f"{col}={norm_code(v)}")
+    return ";".join(parts)
+
+
+def row_identity(m: Matcher, row: dict[str, Any]) -> dict[str, Any]:
+    """The columns that identify a record of this matcher's table."""
+    return {c: row.get(c) for c in m.pick_strategy().set.values() if not c.startswith("=")}
 
 
 class MatchingAgent:
@@ -56,7 +79,8 @@ class MatchingAgent:
 
     # ------------------------------------------------------------------ public
 
-    def run(self, doc: ExtractedDocument, meta: dict[str, Any]) -> list[Flag]:
+    def run(self, doc: ExtractedDocument, meta: dict[str, Any], overrides: dict[str, Any] | None = None) -> list[Flag]:
+        overrides = overrides or {}
         self.ctx.refs.ensure_fresh()
         flags: list[Flag] = []
         matchers = self.ctx.cfg.reference.matchers
@@ -67,7 +91,7 @@ class MatchingAgent:
         ctx = self._ctx(doc, meta)
         results: list[tuple[Matcher, int | None, MatchResult]] = []
         for m in header_m:
-            r = run_matcher(self.ctx.refs, m, ctx)
+            r = self._match(m, m.name, ctx, None, overrides)
             results.append((m, None, r))
             # Make a confident result visible to later header matchers (e.g. ship-to scoped by customer).
             if r.status == "matched" and r.chosen:
@@ -82,13 +106,52 @@ class MatchingAgent:
         for i in range(len(doc.lines)):
             for m in line_m:
                 ctx = self._ctx(doc, meta)
-                results.append((m, i, run_matcher(self.ctx.refs, m, ctx, self._line(doc, i))))
+                results.append((m, i, self._match(m, f"lines[{i}].{m.name}", ctx, self._line(doc, i), overrides)))
         self._tiebreak(results, doc, meta)
         for m, i, r in results:
             flags += self._finish(m, r, doc, meta, i)
         return flags
 
     # ------------------------------------------------------------------ helpers
+
+    def _known_row(self, m: Matcher, saved: dict[str, Any]) -> Candidate | None:
+        """The current version of a record someone chose earlier, if it still exists."""
+        strat = m.pick_strategy()
+        want = {c: v for c, v in (saved.get("row") or {}).items() if not is_empty(v)}
+        if saved.get("table") != strat.table or not want:
+            return None
+        first = next(iter(want))
+        for row in self.ctx.refs.lookup(strat.table, first, want[first]):
+            if all(norm_code(row.get(c)) == norm_code(v) for c, v in want.items()):
+                return Candidate(strat.name, strat.table, row, 1.0)
+        return None
+
+    def _match(self, m: Matcher, where: str, ctx: dict[str, Any], line: dict[str, Any] | None,
+               overrides: dict[str, Any]) -> MatchResult:
+        # 1. a reviewer chose the record for this document
+        if where in overrides:
+            c = self._known_row(m, overrides[where])
+            if c:
+                return MatchResult(m.name, "matched", c, [c], method="reviewer",
+                                   reason=f"chosen by {overrides[where].get('by', 'reviewer')}")
+        result = run_matcher(self.ctx.refs, m, ctx, line)
+        # 2. a reviewer taught us this value earlier
+        if m.learn:
+            scope = alias_scope(m, ctx, line)
+            for f in m.alias_fields() if scope is not None else []:
+                v = get_path(ctx, f, line)
+                if is_empty(v):
+                    continue
+                known = self.ctx.find_learned(m.name, f, alias_value(v), scope or "")
+                c = self._known_row(m, known) if known else None
+                if known and c:
+                    clash = ""
+                    if result.status == "matched" and result.chosen and row_identity(m, result.chosen.row) != row_identity(m, c.row) \
+                            and result.chosen.table == c.table:
+                        clash = " but the ERP data points to another record"
+                    return MatchResult(m.name, "matched", c, [c, *result.candidates][:5], method="learned",
+                                       reason=f"learned from {known.get('by', 'a reviewer')}{clash}", learned_id=known["id"])
+        return result
 
     @staticmethod
     def _ctx(doc: ExtractedDocument, meta: dict[str, Any]) -> dict[str, Any]:
@@ -141,7 +204,7 @@ class MatchingAgent:
             schema=self.schema,
         )
         decided = {d["case_id"]: d for d in out.get("decisions", [])}
-        for cid, m, i, r in cases:
+        for cid, _, _, r in cases:
             d = decided.get(cid)
             if not d:
                 continue
@@ -165,38 +228,51 @@ class MatchingAgent:
             "strategy": r.chosen.strategy if r.chosen else None,
             "method": r.method,
             "reason": r.reason,
+            "learned_id": r.learned_id,
+            "chosen": self._trim(r.chosen.row) if r.chosen else None,
             "candidates": [{"score": c.score, "strategy": c.strategy, "record": self._trim(c.row)} for c in r.candidates[:5]],
         }
         doc.match_details[where] = detail
         flags: list[Flag] = []
+        ctx = self._ctx(doc, meta)
+        line = self._line(doc, i) if i is not None else None
+        what = m.name.replace("_", " ").replace("po ", "PO ")
+        given = next((alias_value(v) if isinstance(v, dict) else str(v) for f in m.alias_fields()
+                      if not is_empty(v := get_path(ctx, f, line))), "")
+
+        def say(text: str) -> str:
+            return f"Line {i + 1}: {text}" if i is not None else text[0].upper() + text[1:]
+
         sev_map = {"error": "error", "warning": "warning"}
         if r.status == "matched" and r.chosen:
             self._apply(m, r.chosen, target)
             if r.method == "llm":
                 flags.append(Flag(code=f"{m.name}_ai_match", severity="warning", field=where, agent=self.name,
-                                  message=f"{m.name} matched by AI judgement, please confirm: {r.reason}",
+                                  message=say(f"please confirm the {what} the AI picked: {r.reason}"),
+                                  details={"chosen": self._trim(r.chosen.row)}))
+            elif r.method == "learned" and " but " in r.reason:
+                flags.append(Flag(code=f"{m.name}_learned_conflict", severity="warning", field=where, agent=self.name,
+                                  message=say(f"{what} was {r.reason}; check which is right"),
                                   details={"chosen": self._trim(r.chosen.row)}))
         elif r.status == "missing_input":
             if m.when_field_missing in sev_map:
                 flags.append(Flag(code=f"{m.name}_missing", severity=sev_map[m.when_field_missing], field=where,
-                                  agent=self.name, message=f"No data on the document to identify {m.name}"))
+                                  agent=self.name, message=say(f"nothing on the document says which {what} this is")))
         elif r.status == "ambiguous":
             best = r.candidates[0]
             if not m.llm_tiebreak:
                 self._apply(m, best, target)  # tentative: best guess, flagged for confirmation
             flags.append(Flag(code=f"{m.name}_uncertain", severity="warning" if not m.llm_tiebreak else sev_map.get(m.on_no_match, "warning"),
                               field=where, agent=self.name,
-                              message=f"{m.name} uncertain ({r.reason}); best candidate scored {best.score:.2f}",
+                              message=say(f"several records could be the {what}" + (f' "{given[:80]}"' if given else "")),
                               details={"candidates": detail["candidates"]}))
         else:  # no_match
             if m.on_no_match in sev_map:
                 flags.append(Flag(code=f"{m.name}_not_found", severity=sev_map[m.on_no_match], field=where, agent=self.name,
-                                  message=f"{m.name} not found in ERP reference data" + (f": {r.reason}" if r.reason else ""),
+                                  message=say(f"no {what} in your records matches" + (f' "{given[:80]}"' if given else " this document")),
                                   details={"candidates": detail["candidates"]}))
 
         # enrichment
-        ctx = self._ctx(doc, meta)
-        line = self._line(doc, i) if i is not None else None
         failed = enrich(self.ctx.refs, m, ctx, line, target)
         for msg in failed:
             flags.append(Flag(code=f"{m.name}_lookup_failed", severity="warning", field=where, agent=self.name,

@@ -1,0 +1,71 @@
+"""Recording real answers and running the whole pipeline on them again."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+from conftest import BOLT, SUMMIT_PO, Script
+
+from intakeflow import llm as llm_module
+from intakeflow.config import AgentModel
+from intakeflow.demo import TEMPLATES, run_demo, sample_sets
+from intakeflow.evaluate import run_eval
+from intakeflow.llm import FakeLLM, LLMError
+from intakeflow.recordings import Recorder, Replayer
+
+
+def test_record_then_replay_gives_the_same_result(tmp_path, monkeypatch):
+    from conftest import text_pdf
+
+    (tmp_path / "a.pdf").write_bytes(text_pdf("a page with enough words on it to count as a text layer"))
+    (tmp_path / "cases.yaml").write_text("as_of: 2026-12-22\ncases:\n- id: one\n  file: a.pdf\n  sender: jake@summithw.com\n"
+                                         "  expect: {status: exported, fields: {header.po_number: S-1}}\n")
+    script = Script().add("purchase_order", SUMMIT_PO, [BOLT])
+    monkeypatch.setattr(llm_module, "build_llm", lambda cfg: FakeLLM(script))
+    args = (TEMPLATES / "purchase_order" / "config.yaml", tmp_path / "cases.yaml")
+    live = run_eval(*args, tmp_path / "live", record=tmp_path / "r.json")
+    again = run_eval(*args, tmp_path / "again", replay=tmp_path / "r.json")
+    assert live["accuracy"] == again["accuracy"] == 1 and again["provider"] == "replay"
+
+
+def test_replay_lookup():
+    one = {"text": "read this", "type": "text"}
+    image = {"type": "image", "source": {"data": "differs by machine"}}
+    agent, ask = AgentModel(model="m", effort="low", max_tokens=10), dict(task="extract", system="s", schema={})
+    answers = iter([{"n": 1}, {"n": 2}])
+    rec = Recorder(FakeLLM(lambda *a: next(answers)))
+    rec.case = "a"
+    rec.structured(agent=agent, content=[one, image], **ask)
+    rec.structured(agent=agent, content=[{**one, "text": "other"}], **ask)
+    cases = json.loads(json.dumps(rec.cases))
+    r = Replayer(cases)
+    r.case = "a"
+    assert r.structured(agent=agent, content=[{**one, "text": "other"}], **ask) == {"n": 2}
+    assert r.structured(agent=agent, content=[one], **ask) == {"n": 1}
+    r = Replayer(cases)
+    r.case = "a"  # the prompt was reworded since: call order decides
+    assert [r.structured(agent=agent, content=[{**one, "text": f"new {i}"}], **ask)["n"] for i in range(2)] == [1, 2]
+    strict = Replayer(cases, exact=True)
+    strict.case = "a"
+    with pytest.raises(LLMError, match="connect a model"):
+        strict.structured(agent=agent, content=[{**one, "text": "new"}], **ask)
+    r.case = "someone's own file"
+    with pytest.raises(LLMError, match="connect a model"):
+        r.structured(agent=agent, content=[one], **ask)
+
+
+@pytest.mark.parametrize("name", list(sample_sets()))
+def test_labeled_set_on_recorded_readings(name, tmp_path):
+    """Every labeled document through the real pipeline, on what the model really answered."""
+    template, cases = sample_sets()[name]
+    rep = run_eval(TEMPLATES / template / "config.yaml", cases, tmp_path, replay=cases.with_name("recordings.json"))
+    misses = [(r["id"], c) for r in rep["results"] for c in r["extra"] + [c for d in r["documents"] for c in d["checks"]] if not c["ok"]]
+    assert not misses and rep["cases_fully_correct"] == rep["cases"]
+
+
+def test_demo(tmp_path):
+    p = run_demo(tmp_path / "d", "invoice")
+    n = p.jobs.total()
+    assert n >= 5 and {j.status for j in p.jobs.list()} >= {"exported", "needs_review", "ignored"}
+    assert run_demo(tmp_path / "d", "invoice").jobs.total() == n  # starting it again adds nothing

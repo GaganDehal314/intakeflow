@@ -1,0 +1,8 @@
+po_number,po_line,supplier_id,item_number,supplier_item_number,description,order_qty,uom,unit_price,need_by
+P-70115,1,V2010,BRG-6205-2RS,KB6205RS,Deep groove ball bearing 6205-2RS 25x52x15,400,EA,3.85,2027-02-05
+P-70115,2,V2010,BRG-6308-ZZ,KB6308ZZ,Deep groove ball bearing 6308-ZZ 40x90x23,120,EA,11.40,2027-02-05
+P-70115,3,V2010,BLT-B68,KVB68,V-belt B68 classical,60,EA,9.75,2027-02-12
+P-70122,1,V2001,RM-STL-14GA,CR14-4896,Cold rolled steel sheet 14ga 48x96,200,SHT,48.50,2027-01-29
+P-70122,2,V2001,RM-STL-16GA,CR16-4896,Cold rolled steel sheet 16ga 48x96,150,SHT,41.25,2027-01-29
+P-70131,1,V2033,HYD-CYL-2X8,OC-2008-TR,Hydraulic cylinder 2in bore x 8in stroke tie rod,12,EA,186.00,2027-02-19
+P-70131,2,V2033,HYD-HOSE-38,OH-38-R2,Hydraulic hose 3/8in SAE 100R2 per foot,500,FT,2.35,2027-02-19

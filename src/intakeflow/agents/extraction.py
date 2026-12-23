@@ -7,6 +7,7 @@ or renaming a field is a config change only. Layout-agnostic: no templates.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from ..config import DocumentType, FieldDef
@@ -116,6 +117,18 @@ def build_schema(dt: DocumentType) -> dict[str, Any]:
     return strict_object(props)
 
 
+def _field_path(name: str | None, doc: ExtractedDocument) -> str | None:
+    """The model's name for a field as our path, so a click on the note finds it."""
+    if not name:
+        return None
+    path = re.sub(r"^(?:header\.)?(?:line_items|lines)\[(\d+)\]", r"lines[\1]", name.strip())
+    if path.split(".")[0] in doc.header:
+        path = f"header.{path}"
+    m = re.match(r"lines\[(\d+)\]", path)
+    known = int(m[1]) < len(doc.lines) if m else path.startswith("header.")
+    return path if known else None
+
+
 class ExtractionAgent:
     name = "extractor"
 
@@ -178,7 +191,7 @@ class ExtractionAgent:
                 fv.page = orig[fv.page - 1]
         flags = [
             Flag(code="extractor_note", severity="warning" if a.get("impact", "affects_order") == "affects_order" else "info",
-                 message=a["issue"], field=a["field"], agent=self.name)
+                 message=a["issue"], field=_field_path(a["field"], doc), agent=self.name)
             for a in out.get("ambiguities", []) or []
         ]
         return doc, flags

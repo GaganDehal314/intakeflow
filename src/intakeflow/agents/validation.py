@@ -16,6 +16,8 @@ from typing import Any
 
 from ..config import DocumentType, Rule
 from ..models import ExtractedDocument, Flag, get_path, is_empty
+from ..reference import norm_code
+from ..safe_eval import safe_eval
 from .base import AgentContext
 
 
@@ -44,14 +46,23 @@ def _close(a: float, b: float, tol_pct: float) -> bool:
     return abs(a - b) <= max(abs(b) * tol_pct / 100.0, 0.005)
 
 
-_SAFE_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "round": round,
-                  "float": float, "int": int, "str": str, "bool": bool, "any": any, "all": all,
-                  "isinstance": isinstance, "list": list, "dict": dict, "set": set, "tuple": tuple}
-
-
 class _Fmt(defaultdict):
     def __missing__(self, key: str) -> str:
         return "{" + key + "}"
+
+
+def label(path: str | None) -> str:
+    """header.po_number -> PO number, line.unit_price -> Unit price"""
+    words = (path or "").split(".")[-1].split("_")
+    text = " ".join(w.upper() if w in ("po", "bl", "hts", "gl", "uom", "id", "upc") else w for w in words)
+    return text[:1].upper() + text[1:]
+
+
+def show(v: Any) -> Any:
+    """99.0 -> 99, 0.38500 -> 0.385: numbers as a person writes them."""
+    if isinstance(v, float):
+        return f"{v:,.4f}".rstrip("0").rstrip(".")
+    return v.replace("_", " ") if isinstance(v, str) and re.fullmatch(r"[a-z]+(_[a-z]+)+", v) else v
 
 
 class ValidationAgent:
@@ -60,11 +71,13 @@ class ValidationAgent:
     def __init__(self, ctx: AgentContext):
         self.ctx = ctx
 
-    def run(self, dt: DocumentType, doc: ExtractedDocument, meta: dict[str, Any]) -> list[Flag]:
+    def run(self, dt: DocumentType, doc: ExtractedDocument, meta: dict[str, Any],
+            packet: dict[str, list[dict[str, Any]]] | None = None) -> list[Flag]:
         flags: list[Flag] = []
         flags += self._builtin(dt, doc)
         ctx = doc.to_plain()
         ctx["meta"] = meta
+        ctx["packet"] = packet or {}  # the other documents that arrived with this one, by type
         for rule in self.ctx.cfg.rules:
             if rule.document_types and dt.name not in rule.document_types:
                 continue
@@ -82,7 +95,7 @@ class ValidationAgent:
         out: set[str] = set()
         strategies = {(m.name, s.name): s for m in self.ctx.cfg.reference.matchers for s in m.strategies}
         for where, d in doc.match_details.items():
-            if d.get("status") != "matched" or d.get("method") != "deterministic" or not d.get("strategy"):
+            if d.get("status") != "matched" or d.get("method") == "llm" or not d.get("strategy"):
                 continue
             prefix, _, name = where.rpartition(".")
             s = strategies.get((name, d["strategy"]))
@@ -155,10 +168,13 @@ class ValidationAgent:
     # ------------------------------------------------------------------ rules
 
     def _apply(self, r: Rule, ctx: dict, line: dict | None, i: int | None) -> list[Flag]:
-        where = (lambda p: (f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p))
+        def where(p: str | None) -> str | None:
+            return f"lines[{i}].{p.split('.', 1)[1]}" if i is not None and p and p.startswith("line.") else p
 
         def flag(field: str | None, default_msg: str, **vals: Any) -> list[Flag]:
-            msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **vals))
+            if i is not None:
+                default_msg = f"Line {i + 1}: {default_msg[0].lower() + default_msg[1:] if not default_msg[1:2].isupper() else default_msg}"
+            msg = (r.message or default_msg).format_map(_Fmt(str, line=(i + 1) if i is not None else "", **{k: show(v) for k, v in vals.items()}))
             return [Flag(code=r.id, severity=r.severity, field=where(field) if field else None,
                          message=msg, agent=self.name, details={k: v for k, v in vals.items()})]
 
@@ -168,59 +184,108 @@ class ValidationAgent:
             out = []
             for f in r.fields:
                 if is_empty(get(f)):
-                    out += flag(f, f"{f} is required", field_name=f)
+                    out += flag(f, f"{label(f)} is missing", field_name=f)
             return out
         if r.type == "regex":
             v = get(r.field)
             if not is_empty(v) and not re.fullmatch(r.pattern or ".*", str(v)):
-                return flag(r.field, f"{r.field} '{v}' does not match the expected format", value=v)
+                return flag(r.field, f"{label(r.field)} '{v}' does not match the expected format", value=v)
             return []
         if r.type == "range":
             v = _num(get(r.field))
             if v is not None and ((r.min is not None and v < r.min) or (r.max is not None and v > r.max)):
-                return flag(r.field, f"{r.field} {v} outside [{r.min}, {r.max}]", value=v)
+                return flag(r.field, f"{label(r.field)} {show(v)} is outside the allowed range", value=v)
             return []
         if r.type == "date_not_past":
             d = _date(get(r.field))
-            if d and d < date.today() - timedelta(days=r.grace_days):
-                return flag(r.field, f"{r.field} {d.isoformat()} is in the past", value=d.isoformat())
+            if d and d < self.ctx.today() - timedelta(days=r.grace_days):
+                return flag(r.field, f"{label(r.field)} {d.isoformat()} is in the past", value=d.isoformat())
             return []
         if r.type == "date_order":
             a, b = _date(get(r.field)), _date(get(r.other_field))
             if a and b and a > b:
-                return flag(r.field, f"{r.field} {a} is after {r.other_field} {b}", value=a.isoformat(), other=b.isoformat())
+                return flag(r.field, f"{label(r.field)} {a} is after {label(r.other_field).lower()} {b}", value=a.isoformat(), other=b.isoformat())
             return []
         if r.type == "arithmetic":
             a, b, res = _num(get(r.a)), _num(get(r.b)), _num(get(r.result))
             if None not in (a, b, res) and not _close(a * b, res, r.tolerance_pct):
-                return flag(r.result, f"{r.a} x {r.b} = {a * b:.2f} but document shows {res:.2f}",
+                return flag(r.result, f"{label(r.a)} times {label(r.b).lower()} is {a * b:,.2f}, but the document shows {res:,.2f}",
                             expected=round(a * b, 2), value=res)
             return []
         if r.type == "sum":
             total = _num(get(r.result))
             vals = [_num(get_path(ctx, r.field or "", ln)) for ln in ctx["lines"]]
             if total is not None and vals and None not in vals and not _close(sum(vals), total, r.tolerance_pct):
-                return flag(r.result, f"Line total {sum(vals):.2f} does not match {r.result} {total:.2f}",
+                return flag(r.result, f"The lines add up to {sum(vals):,.2f}, but {label(r.result).lower()} is {total:,.2f}",
                             expected=round(sum(vals), 2), value=total)
             return []
         if r.type == "reference_compare":
             v, ref = _num(get(r.field)), _num(get(r.reference))
             if v is not None and ref is not None and not _close(v, ref, r.tolerance_pct):
                 diff = (v - ref) / ref * 100 if ref else 0.0
-                return flag(r.field, f"{r.field} {v:.4g} differs from ERP {ref:.4g} ({diff:+.1f}%)",
+                return flag(r.field, f"{label(r.field)} is {show(v)}, your records say {show(ref)} ({diff:+.1f}%)",
                             value=v, reference=ref, diff_pct=round(diff, 2))
             return []
         if r.type == "duplicate":
             v = get(r.field)
             scope_v = get(r.scope_field) if r.scope_field else None
-            if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v):
-                return flag(r.field, f"{r.field} '{v}' was already processed (possible duplicate)", value=v)
+            if not is_empty(v) and self.ctx.already_exported(ctx.get("meta", {}).get("document_type", ""), r.field or "", v, r.scope_field, scope_v,
+                                                                 ctx.get("meta", {}).get("job_id", "")):
+                return flag(r.field, f"{label(r.field)} {v} was already sent: possible duplicate", value=v)
             return []
+        if r.type == "coverage":
+            want = {c: get(p) for c, p in r.where.items()}
+            if any(is_empty(v) for v in want.values()):
+                return []
+            have = {norm_code(get_path(ctx, r.field or "", ln)) for ln in ctx["lines"]}
+            out = []
+            for row in self.ctx.refs.table(r.table or ""):
+                if all(norm_code(row.get(c)) == norm_code(v) for c, v in want.items()) and norm_code(row.get(r.column)) not in have:
+                    out += flag(None, f"{row.get(r.column)} is missing from this document", **{"missing": row.get(r.column), "row": row})
+            return out
+        if r.type == "packet_compare":
+            return self._packet_compare(r, ctx, flag)
         if r.type == "expression":
             env = {"header": ctx["header"], "lines": ctx["lines"], "resolved": ctx["resolved"], "line": line, "meta": ctx.get("meta", {})}
             try:
-                ok = bool(eval(r.expression or "True", {"__builtins__": _SAFE_BUILTINS}, env))  # noqa: S307 - operator-authored config
+                ok = bool(safe_eval(r.expression or "True", env))
             except Exception as e:  # missing values etc. -> don't fail the document, report the rule
                 return [Flag(code=r.id, severity="info", message=f"rule could not be evaluated: {e}", agent=self.name)]
-            return [] if ok else flag(None, f"Rule {r.id} failed")
+            return [] if ok else flag(r.field, f"Rule {r.id} failed")
         return []
+
+    @staticmethod
+    def _packet_compare(r: Rule, ctx: dict, flag: Any) -> list[Flag]:
+        def read(doc: dict, path: str | None) -> Any:
+            if path and path.startswith("line."):
+                vals = [_num(get_path(doc, path, ln)) for ln in doc["lines"]]
+                return round(sum(v for v in vals if v is not None), 6) if vals and None not in vals else None
+            return get_path(doc, path or "")
+
+        label = (r.other_document or "").replace("_", " ")
+        others = ctx["packet"].get(r.other_document or "", [])
+        if not others:
+            if r.if_absent == "ignore":
+                return []
+            out = flag(None, f"No {label} arrived with this document")
+            for f in out:
+                f.severity = r.if_absent  # type: ignore[assignment]
+                f.message = f"No {label} arrived with this document"
+            return out
+        mine = read(ctx, r.field)
+        theirs = [v for v in (read(o, r.other_field or r.field) for o in others) if not is_empty(v)]
+        if is_empty(mine) or not theirs:
+            return []
+        nums = [_num(v) for v in theirs]
+        a = _num(mine)
+        if r.aggregate == "sum" and None not in nums:
+            theirs, nums = [sum(nums)], [sum(nums)]  # type: ignore[arg-type]
+        numeric = a is not None and None not in nums and not isinstance(mine, str)
+        ok = any(_close(a, n, r.tolerance_pct) for n in nums) if numeric else any(  # type: ignore[arg-type]
+            norm_code(mine) == norm_code(v) for v in theirs)
+        if ok:
+            return []
+        shown = ", ".join(f"{v:g}" if isinstance(v, float) else str(v) for v in theirs)
+        me = f"{mine:g}" if isinstance(mine, float) else mine
+        return flag(r.field, f"{(r.field or '').split('.')[-1].replace('_', ' ')} is {me} here but {shown} on the {label}",
+                    value=mine, other=shown)

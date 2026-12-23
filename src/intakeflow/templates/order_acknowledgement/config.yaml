@@ -1,0 +1,127 @@
+# Supplier order acknowledgements checked against our open purchase orders.
+# Catches price, quantity and date changes the day the confirmation arrives.
+tenant: Example Manufacturing Co (Purchasing)
+timezone: America/Chicago
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: order_acknowledgement
+    description: >
+      A supplier's confirmation of a purchase order we sent them (order acknowledgement, order
+      confirmation, sales order confirmation). Not a quote, invoice, packing slip or our own PO.
+    classification_hints: ["Order Acknowledgement", "Order Confirmation", "Sales Order", "Acknowledgment"]
+    extraction_instructions: |
+      - We are the buyer. supplier_name is the company that issued this document.
+      - buyer_item_number is OUR part number ("Customer Part", "Your Part #"); supplier_item_number is theirs.
+      - If the confirmation states one ship date for the whole order, put it in promised_date on the
+        header and leave the line dates empty.
+      - If a line is split into several shipments, report one entry per shipment.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Our purchase order number", aliases: ["Customer PO", "Your PO", "Cust Order No"]}
+      - {name: acknowledgement_number, type: string, description: "Supplier's own order or acknowledgement number", aliases: ["Order No", "SO #", "Acknowledgement No"]}
+      - {name: acknowledgement_date, type: date, description: "Date of this confirmation"}
+      - {name: supplier_name, type: string, required: true, description: "Supplier issuing the confirmation"}
+      - {name: promised_date, type: date, description: "Ship or delivery date promised for the whole order", aliases: ["Est. Ship Date", "Ship Date", "Delivery Date"]}
+      - {name: payment_terms, type: string, description: "Payment terms"}
+      - {name: freight_terms, type: string, description: "Freight or delivery terms"}
+      - {name: order_total, type: number, description: "Total of the confirmation"}
+      - {name: notes, type: string, description: "Notes about changes, substitutions, backorders or surcharges"}
+    line_item_fields:
+      - {name: po_line_number, type: string, description: "Our PO line number, if printed"}
+      - {name: buyer_item_number, type: string, description: "Our part number"}
+      - {name: supplier_item_number, type: string, description: "Supplier's part number"}
+      - {name: description, type: string, description: "Description"}
+      - {name: quantity, type: number, required: true, description: "Confirmed quantity"}
+      - {name: uom, type: string, description: "Unit of measure"}
+      - {name: unit_price, type: number, description: "Confirmed unit price"}
+      - {name: extended_price, type: number, description: "Line total"}
+      - {name: promised_date, type: date, description: "Ship or delivery date promised for this line"}
+
+reference:
+  tables:
+    suppliers: {source: csv, path: reference/suppliers.csv, key: supplier_id, list_columns: [alias_names, email_domains]}
+    open_pos: {source: csv, path: reference/open_pos.csv}
+  matchers:
+    - name: purchase_order
+      on_no_match: error
+      when_field_missing: error
+      review_threshold: 0.99
+      accept_threshold: 0.99
+      llm_tiebreak: false
+      learn: false
+      strategies:
+        - name: po_number
+          table: open_pos
+          keys: [{field: header.po_number, columns: [po_number], method: normalized}]
+          set: {po_number: po_number}
+    - name: supplier
+      strategies:
+        - name: email_domain
+          table: suppliers
+          keys: [{field: meta.sender_domain, columns: [email_domains], method: normalized}]
+          set: {supplier_id: supplier_id, supplier_name: name}
+        - name: name
+          table: suppliers
+          keys: [{field: header.supplier_name, columns: [name, alias_names], method: fuzzy}]
+          set: {supplier_id: supplier_id, supplier_name: name}
+    - name: po_line
+      level: line
+      on_no_match: error
+      when_field_missing: error
+      strategies:
+        - name: our_item
+          table: open_pos
+          scope: {po_number: resolved.po_number}
+          keys: [{field: line.buyer_item_number, columns: [item_number], method: normalized}]
+          set: &po_line {po_line: po_line, item_number: item_number, ordered_qty: order_qty, po_price: unit_price, need_by: need_by}
+        - name: supplier_item
+          table: open_pos
+          scope: {po_number: resolved.po_number}
+          keys: [{field: line.supplier_item_number, columns: [supplier_item_number], method: normalized}]
+          set: *po_line
+        - name: description
+          table: open_pos
+          scope: {po_number: resolved.po_number}
+          keys: [{field: line.description, columns: [description], method: fuzzy}]
+          set: *po_line
+
+review:
+  on_error: hold
+  on_warning: hold        # a changed date or price is what the buyer wants to see
+
+rules:
+  - {id: price_changed, type: reference_compare, level: line, field: line.unit_price, reference: line.resolved.po_price, tolerance_pct: 0, severity: error,
+     message: "Line {line}: supplier confirmed {value}, our PO says {reference} ({diff_pct}%)"}
+  - {id: quantity_changed, type: reference_compare, level: line, field: line.quantity, reference: line.resolved.ordered_qty, tolerance_pct: 0, severity: error,
+     message: "Line {line}: supplier confirmed {value}, we ordered {reference}"}
+  - {id: line_date_late, type: date_order, level: line, field: line.promised_date, other_field: line.resolved.need_by, severity: warning,
+     message: "Line {line}: promised {value}, we need it by {other}"}
+  - id: order_date_late
+    type: expression
+    level: line
+    severity: warning
+    expression: "not header.get('promised_date') or line.get('promised_date') or not line.get('resolved').get('need_by') or header.get('promised_date') <= line.get('resolved').get('need_by')"
+    message: "Line {line}: the order's promised date is after the date we need it"
+  - {id: po_line_missing, type: coverage, table: open_pos, where: {po_number: resolved.po_number}, column: po_line, field: line.resolved.po_line, severity: error,
+     message: "PO line {missing} is not on this confirmation"}
+  - {id: extension_mismatch, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.extended_price, severity: warning}
+
+outputs:
+  order_acknowledgement:
+    filename: "ACK_{header.po_number}_{job_id}.csv"
+    columns:
+      - {name: PO_NUMBER, source: resolved.po_number}
+      - {name: PO_LINE, source: line.resolved.po_line}
+      - {name: SUPPLIER_ID, source: resolved.supplier_id}
+      - {name: SUPPLIER_ORDER, source: header.acknowledgement_number}
+      - {name: ITEM, source: line.resolved.item_number}
+      - {name: CONFIRMED_QTY, source: line.quantity}
+      - {name: CONFIRMED_PRICE, source: line.unit_price, format: ".4f"}
+      - {name: PROMISED_DATE, source: line.promised_date, format: "%Y-%m-%d"}
+      - {name: ORDER_PROMISED_DATE, source: header.promised_date, format: "%Y-%m-%d"}
+      - {name: DIFFERENCES, source: line.flags.codes}
+    destinations:
+      - {type: folder, path: ./out/confirmations}
+
+storage: {data_dir: ./data}

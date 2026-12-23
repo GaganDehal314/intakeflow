@@ -1,0 +1,62 @@
+# NetSuite: supplier invoices become vendor bills waiting for approval
+#
+# Use it with `apply_presets: [netsuite_vendor_bill]` in an invoice config, or paste and edit.
+# Bills are entered on expense accounts, after the price and quantity checks against open_pos.
+# If you bill against received purchase orders in NetSuite, add orderDoc and orderLine to item lines instead.
+#
+# Setup is the same as netsuite_sales_order. Also set the account numbers that take freight, tax and
+# lines without a PO: NETSUITE_FREIGHT_ACCOUNT, NETSUITE_TAX_ACCOUNT, NETSUITE_DEFAULT_ACCOUNT.
+# approvalStatus 1 is Pending Approval.
+connections:
+  netsuite:
+    type: netsuite
+    account_id: "${NETSUITE_ACCOUNT_ID}"
+    client_id: "${NETSUITE_CLIENT_ID}"
+    certificate_id: "${NETSUITE_CERTIFICATE_ID}"
+    private_key_path: "${NETSUITE_PRIVATE_KEY_PATH:-netsuite-key.pem}"
+
+reference:
+  tables:
+    vendors:
+      source: netsuite
+      connection: netsuite
+      query: >
+        SELECT v.id AS vendor_id, v.companyname AS name, '' AS alias_names, v.email AS email_domains,
+               a.addr1 AS remit_line1, a.city AS remit_city, a.state AS remit_state, a.zip AS remit_postal_code
+        FROM vendor v
+        LEFT JOIN vendorAddressbook b ON b.entity = v.id AND b.defaultbilling = 'T'
+        LEFT JOIN vendorAddressbookEntityAddress a ON a.nkey = b.addressbookaddress
+        WHERE v.isinactive = 'F'
+      domain_columns: [email_domains]
+    accounts:
+      source: netsuite
+      connection: netsuite
+      query: "SELECT id AS netsuite_id, acctnumber AS account_number FROM account WHERE isinactive = 'F'"
+
+outputs:
+  vendor_invoice:
+    destinations:
+      - type: netsuite
+        connection: netsuite
+        record_type: vendorBill
+        body:
+          entity: {id: "$resolved.vendor_id"}
+          tranId: "$header.invoice_number"
+          tranDate: "$header.invoice_date|date"
+          dueDate: "$header.due_date|date"
+          approvalStatus: {id: "1"}
+          memo: "IntakeFlow {job_id}"
+          expense:
+            items:
+              - $each: lines
+                account: {id: "$line.resolved.gl_account|default:${NETSUITE_DEFAULT_ACCOUNT}|lookup:accounts.account_number.netsuite_id"}
+                amount: "$line.amount|number"
+                memo: "$line.description|truncate:300"
+              - $if: header.freight_amount
+                account: {id: "=${NETSUITE_FREIGHT_ACCOUNT}|lookup:accounts.account_number.netsuite_id"}
+                amount: "$header.freight_amount|number"
+                memo: Freight
+              - $if: header.tax_amount
+                account: {id: "=${NETSUITE_TAX_ACCOUNT}|lookup:accounts.account_number.netsuite_id"}
+                amount: "$header.tax_amount|number"
+                memo: Sales tax

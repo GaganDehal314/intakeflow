@@ -1,372 +1,591 @@
-"""REST API and the review queue UI.
+"""REST API, and the server behind the review screen (src/intakeflow/ui).
 
-Reps see every held document with its flags next to the original PDF, fix
-values inline (matching and validation re-run on save), then approve to
-export or reject. Everything is also available as JSON for integrations.
-
-Auth: set INTAKEFLOW_API_TOKEN (Bearer, for integrations) and/or
-INTAKEFLOW_UI_USER + INTAKEFLOW_UI_PASSWORD (HTTP Basic, for the UI).
-With neither set the server must only be exposed on localhost.
+The screen is a static page that uses only this API, so anything a person can
+do there a program can do with an API key. See auth.py for who may do what.
 """
 
 from __future__ import annotations
 
-import base64
-import html
+import csv
+import io
 import logging
-import os
-import secrets
-import tempfile
-import threading
-import time
+import re
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
+from datetime import timedelta
+from functools import lru_cache
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+from urllib.parse import quote, urlencode
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+import httpx
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from pydantic import BaseModel, Field
 
-from .orchestrator import Pipeline
+from . import pdf as pdfu
+from . import stats
+from .auth import SSO_COOKIE, Auth, AuthError, Principal
+from .config import TableSource
+from .erp import DeliveryError
+from .highlights import highlight_boxes
+from .models import Attachment, Job, utcnow
+from .orchestrator import Conflict, Pipeline, Runner
 
 log = logging.getLogger(__name__)
 
+UI = Path(__file__).parent / "ui"
+MAX_FILE_MB = 32
+MAX_FILES = 20
 
-def _auth(request: Request) -> str:
-    token = os.environ.get("INTAKEFLOW_API_TOKEN")
-    user, pw = os.environ.get("INTAKEFLOW_UI_USER"), os.environ.get("INTAKEFLOW_UI_PASSWORD")
-    if not token and not (user and pw):
-        return "anonymous"
-    h = request.headers.get("authorization", "")
-    if token and h.startswith("Bearer ") and secrets.compare_digest(h[7:], token):
-        return "api"
-    if user and pw and h.startswith("Basic "):
-        try:
-            u, _, p = base64.b64decode(h[6:]).decode().partition(":")
-        except Exception:
-            u, p = "", ""
-        if secrets.compare_digest(u, user) and secrets.compare_digest(p, pw):
-            return u
-    raise HTTPException(401, "unauthorized", headers={"WWW-Authenticate": 'Basic realm="intakeflow"'})
+SECURITY_HEADERS = {
+    # No inline scripts or styles and nothing from other sites: text on a document can never run as code.
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+                               "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
 
 
-def create_app(pipeline: Pipeline, poll: bool = False) -> FastAPI:
-    app = FastAPI(title="IntakeFlow", version="0.1.0")
+def app_version() -> str:
+    try:
+        return package_version("intakeflow")
+    except PackageNotFoundError:
+        return "dev"
+
+
+class LoginIn(BaseModel):
+    email: str = Field(max_length=200)
+    password: str = Field(max_length=1000)
+
+
+class SetupIn(LoginIn):
+    code: str = ""
+    name: str = ""
+
+
+class DocumentIn(BaseModel):
+    header: dict[str, Any] | None = None
+    lines: list[dict[str, Any]] | None = None
+    notes: str | None = None
+    version: str | None = None
+
+
+class MatchIn(BaseModel):
+    where: str
+    record: dict[str, Any]
+    remember: bool = False
+    version: str | None = None
+
+
+class ApproveIn(BaseModel):
+    accept_errors: bool = False
+    version: str | None = None
+
+
+class RejectIn(BaseModel):
+    reason: str = Field(default="", max_length=1000)
+    version: str | None = None
+
+
+class UserIn(BaseModel):
+    email: str
+    name: str = ""
+    role: Literal["viewer", "reviewer", "admin"] = "reviewer"
+    password: str | None = None
+
+
+class UserPatch(BaseModel):
+    role: Literal["viewer", "reviewer", "admin"] | None = None
+    active: bool | None = None
+    password: str | None = None
+
+
+class PasswordIn(BaseModel):
+    current: str = Field(max_length=1000)
+    new: str = Field(max_length=1000)
+
+
+class KeyIn(BaseModel):
+    name: str
+    role: Literal["viewer", "reviewer"] = "reviewer"
+
+
+def _summary(j: Job) -> dict[str, Any]:
+    head = {k: v.value for k, v in j.document.header.items()} if j.document else {}
+    resolved = j.document.resolved if j.document else {}
+    number = next((str(head[k]) for k in head if k.endswith("_number") and head[k]), None)
+    party = next((str(v) for k, v in resolved.items() if k.endswith("_name") and v), None) or next(
+        (str(v) for k, v in head.items() if k.endswith("_name") and v), None)
+    return {
+        "id": j.id, "status": j.status, "document_type": j.document_type, "number": number, "party": party,
+        "sender": j.sender, "subject": j.subject, "attachment": j.attachment_name, "part": j.meta.get("part"),
+        "created_at": j.created_at, "updated_at": j.updated_at, "error": j.error,
+        "errors": sum(f.severity == "error" for f in j.flags),
+        "warnings": sum(f.severity == "warning" for f in j.flags),
+        "first_flag": next((f.message for s in ("error", "warning") for f in j.flags if f.severity == s), None),
+        "records": [{"destination": d.destination, "number": d.external_number or d.external_id, "url": d.url}
+                    for d in j.deliveries if d.external_id or d.external_number],
+    }
+
+
+def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, start_workers: bool = True,
+               auth_transport: httpx.BaseTransport | None = None) -> FastAPI:
     p = pipeline
+    auth = Auth(p.jobs, p.cfg.auth, local_only=local_only, transport=auth_transport)
+    runner = Runner(p, poll=poll)
 
-    if poll and p.connectors:
-        def loop() -> None:
-            while True:
-                try:
-                    jobs = p.poll_once()
-                    if jobs:
-                        log.info("poll: %d jobs", len(jobs))
-                except Exception:
-                    log.exception("poll failed")
-                time.sleep(p.cfg.poll_interval_seconds)
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        if start_workers:
+            runner.start()
+        yield
+        runner.shutdown()
 
-        threading.Thread(target=loop, daemon=True, name="poller").start()
+    app = FastAPI(title="IntakeFlow", version=app_version(), lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app.state.auth, app.state.runner = auth, runner
 
-    def job_or_404(job_id: str):
+    @app.middleware("http")
+    async def headers(request: Request, call_next: Callable) -> Response:
+        size = request.headers.get("content-length", "")
+        limit = MAX_FILES * MAX_FILE_MB if request.url.path == "/api/upload" else MAX_FILE_MB
+        if size.isdigit() and int(size) > limit * 2**20:
+            return JSONResponse({"detail": "The upload is too large"}, 413)
+        r = await call_next(request)
+        for k, v in SECURITY_HEADERS.items():
+            r.headers.setdefault(k, v)
+        if request.url.path.startswith("/api/"):
+            r.headers.setdefault("Cache-Control", "no-store")
+        return r
+
+    @app.exception_handler(Conflict)
+    async def conflict(_: Request, e: Conflict) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, 409)
+
+    @app.exception_handler(AuthError)
+    async def bad_account(_: Request, e: AuthError) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, 400)
+
+    def needs(role: str) -> Callable[[Request], Principal]:
+        def dep(request: Request) -> Principal:
+            return auth.require(request, role)
+        return dep
+
+    Viewer, Reviewer, Admin = Depends(needs("viewer")), Depends(needs("reviewer")), Depends(needs("admin"))
+
+    def job_or_404(job_id: str) -> Job:
         j = p.jobs.get(job_id)
         if not j:
-            raise HTTPException(404, "job not found")
+            raise HTTPException(404, "This document does not exist, or its data was deleted by the retention policy")
         return j
 
-    # ------------------------------------------------------------------ JSON API
+    # ------------------------------------------------------------------ signing in
 
     @app.get("/health")
-    def health() -> dict:
-        return {"ok": True, "tenant": p.cfg.tenant, "jobs": p.jobs.counts()}
+    def health() -> JSONResponse:
+        ok = p.jobs.ping()
+        return JSONResponse({"ok": ok, "version": app.version}, 200 if ok else 503)
+
+    @app.get("/api/session")
+    def session(request: Request) -> dict:
+        who = auth.identify(request)
+        out: dict[str, Any] = {
+            "signed_in": who is not None, "setup_needed": auth.unclaimed and not auth.open,
+            "password_login": p.cfg.auth.password_login,
+            "sso": p.cfg.auth.oidc.button_label if p.cfg.auth.oidc else None,
+        }
+        if who:
+            out |= {"user": who.name, "role": who.role, "kind": who.kind, "tenant": p.cfg.tenant, "version": app.version,
+                    "timezone": p.cfg.timezone, "document_types": [d.name for d in p.cfg.document_types]}
+        return out
+
+    @app.post("/api/login")
+    def login(body: LoginIn, request: Request, response: Response) -> dict:
+        auth.login(request, response, body.email, body.password)
+        return {"ok": True}
+
+    @app.post("/api/logout")
+    def logout(request: Request, response: Response) -> dict:
+        auth.logout(request, response)
+        return {"ok": True}
+
+    @app.post("/api/setup")
+    def setup(body: SetupIn, request: Request, response: Response) -> dict:
+        auth.setup(request, response, body.code, body.email, body.name, body.password)
+        return {"ok": True}
+
+    @app.post("/api/password")
+    def change_password(body: PasswordIn, request: Request, response: Response, who: Principal = Viewer) -> dict:
+        if who.kind != "user":
+            raise HTTPException(400, "Only for people with an account")
+        from .auth import check_password
+
+        ip = request.client.host if request.client else ""
+        auth.throttle.check(ip, who.name)
+        u = p.jobs.user(who.id) or {}
+        if not check_password(body.current, u.get("password_hash")):
+            auth.throttle.failed(ip, who.name)
+            raise HTTPException(400, "The current password is wrong")
+        auth.update_user(who.id, password=body.new)  # signs out every session
+        auth._start_session(request, response, who.id)
+        return {"ok": True}
+
+    def _sso_problem(message: str) -> RedirectResponse:
+        r = RedirectResponse("/?" + urlencode({"problem": message}), 303)
+        r.delete_cookie(SSO_COOKIE, path="/auth")
+        return r
+
+    @app.get("/auth/sso")
+    def sso_start(request: Request) -> Response:
+        if not auth.oidc:
+            raise HTTPException(404, "Single sign-on is not configured")
+        try:
+            url, cookie = auth.oidc.start()
+        except (httpx.HTTPError, AuthError, KeyError, ValueError) as e:
+            log.error("single sign-on: %s", e)
+            return _sso_problem("The sign-in provider cannot be reached")
+        r = RedirectResponse(url, 303)
+        r.set_cookie(SSO_COOKIE, cookie, max_age=600, httponly=True, samesite="lax", secure=auth._secure(request), path="/auth")
+        return r
+
+    @app.get("/auth/callback")
+    def sso_finish(request: Request, code: str = "", state: str = "", error: str = "") -> Response:
+        if not auth.oidc:
+            raise HTTPException(404, "Single sign-on is not configured")
+        if error or not code:
+            return _sso_problem("Sign-in was cancelled or refused")
+        r = RedirectResponse("/", 303)
+        try:
+            email, name = auth.oidc.finish(code, state, request.cookies.get(SSO_COOKIE, ""))
+            auth.sso_login(request, r, email, name)
+        except AuthError as e:
+            return _sso_problem(str(e))
+        r.delete_cookie(SSO_COOKIE, path="/auth")
+        return r
+
+    # ------------------------------------------------------------------ documents
 
     @app.get("/api/jobs")
-    def list_jobs(status: str | None = None, limit: int = 200, user: str = Depends(_auth)) -> list[dict]:
-        return [
-            {"id": j.id, "status": j.status, "document_type": j.document_type, "sender": j.sender,
-             "subject": j.subject, "attachment": j.attachment_name, "created_at": j.created_at,
-             "errors": sum(f.severity == "error" for f in j.flags),
-             "warnings": sum(f.severity == "warning" for f in j.flags)}
-            for j in p.jobs.list(status, limit)
-        ]
+    def list_jobs(status: str = "", search: str = "", document_type: str = "", limit: int = 50, offset: int = 0,
+                  who: Principal = Viewer) -> dict:
+        limit, offset = max(1, min(limit, 200)), max(0, offset)
+        jobs = p.jobs.list(status or None, limit, offset, search.strip() or None, document_type or None)
+        return {"items": [_summary(j) for j in jobs],
+                "total": p.jobs.total(status or None, search.strip() or None, document_type or None),
+                "counts": p.jobs.counts(), "processing": p.jobs.open_packets()}
 
     @app.get("/api/jobs/{job_id}")
-    def get_job(job_id: str, user: str = Depends(_auth)) -> dict:
+    def get_job(job_id: str, who: Principal = Viewer) -> dict:
         j = job_or_404(job_id)
-        d = j.model_dump(mode="json")
+        d = j.model_dump(mode="json", exclude={"original"})
+        d["version"] = j.updated_at.isoformat()
         d["events"] = p.jobs.events(job_id)
+        d["siblings"] = [_summary(s) for s in p.jobs.packet_jobs(j.packet_id) if s.id != j.id]
+        try:
+            dt = p.cfg.doc_type(j.document_type or "")
+            d["definition"] = {"header": [f.model_dump(include={"name", "type", "required", "enum_values", "description"}) for f in dt.header_fields],
+                               "lines": [f.model_dump(include={"name", "type", "required", "enum_values", "description"}) for f in dt.line_item_fields]}
+        except KeyError:  # ignored, or the type was removed from the config
+            d["definition"] = {"header": [], "lines": []}
+        d["matchers"] = [{"name": m.name, "level": m.level} for m in p.cfg.reference.matchers]
+        d["min_confidence"] = p.cfg.review.min_field_confidence
+        d["file_stored"] = p.jobs.load_file(j.sha256) is not None
         return d
 
-    @app.get("/api/jobs/{job_id}/file")
-    def get_file(job_id: str, user: str = Depends(_auth)) -> Response:
-        data = p.jobs.load_file(job_or_404(job_id).sha256)
-        if data is None:
-            raise HTTPException(404, "file not stored")
-        return Response(data, media_type="application/pdf")
-
-    @app.get("/api/jobs/{job_id}/pages/{n}.png")
-    def page_png(job_id: str, n: int, user: str = Depends(_auth)) -> Response:
-        from . import pdf as pdfu
-
-        j = job_or_404(job_id)
+    def _pdf(j: Job) -> bytes:
         data = p.jobs.load_file(j.sha256)
-        if data is None or n < 0 or n >= pdfu.page_count(data):
-            raise HTTPException(404, "page not found")
-        rot = next((pg.rotation for pg in j.pages if pg.index == n), 0)
-        return Response(pdfu.render_page_png(data, n, dpi=110, rotation=rot, max_side=1700), media_type="image/png",
+        if data is None:
+            raise HTTPException(404, "The original is no longer stored")
+        return data
+
+    @app.get("/api/jobs/{job_id}/file")
+    def get_file(job_id: str, who: Principal = Viewer) -> Response:
+        j = job_or_404(job_id)
+        name = quote(Path(j.attachment_name or "document").stem + ".pdf")
+        # sandbox: scripts inside a hostile PDF or a sniffed file get no access to this site
+        return Response(_pdf(j), media_type="application/pdf", headers={
+            "Content-Disposition": f"inline; filename*=UTF-8''{name}", "Content-Security-Policy": "sandbox; default-src 'none'"})
+
+    @app.get("/api/jobs/{job_id}/pages")
+    def pages(job_id: str, who: Principal = Viewer) -> dict:
+        """Page list, and where on each page the values were read."""
+        j = job_or_404(job_id)
+        data = _pdf(j)
+        info = {pg.index: pg for pg in j.pages}
+        shown = sorted(info) or range(pdfu.page_count(data))
+        try:
+            boxes = highlight_boxes(j, data)
+        except Exception:  # damaged PDFs must not block the review
+            log.exception("highlights for %s", job_id)
+            boxes = {}
+        return {"pages": [{"number": i + 1, "role": info[i].role if i in info else "order_content",
+                           "text": info[i].has_text_layer if i in info else True} for i in shown], "boxes": boxes}
+
+    @lru_cache(maxsize=64)
+    def _png(sha: str, n: int, rotation: int) -> bytes:
+        data = p.jobs.load_file(sha)
+        if data is None or not 0 <= n < pdfu.page_count(data):
+            raise HTTPException(404, "There is no such page")
+        return pdfu.render_page_png(data, n, dpi=130, rotation=rotation, max_side=1900)
+
+    @app.get("/api/jobs/{job_id}/pages/{number}.png")
+    def page_png(job_id: str, number: int, who: Principal = Viewer) -> Response:
+        j = job_or_404(job_id)
+        _pdf(j)  # deleted originals must not be served from the cache
+        rot = next((pg.rotation for pg in j.pages if pg.index == number - 1), 0)
+        return Response(_png(j.sha256, number - 1, rot), media_type="image/png",
                         headers={"Cache-Control": "private, max-age=3600"})
 
-    @app.get("/api/jobs/{job_id}/preview.csv")
-    def preview(job_id: str, user: str = Depends(_auth)) -> PlainTextResponse:
+    @app.get("/api/jobs/{job_id}/output")
+    def output(job_id: str, who: Principal = Viewer) -> Response:
+        """The export file this document would produce, or produced."""
         j = job_or_404(job_id)
         if not j.document:
-            raise HTTPException(409, "nothing extracted")
-        return PlainTextResponse(p.exporter.render_csv(j, p.cfg.outputs[j.document_type or ""]))
+            raise HTTPException(409, "Nothing has been read from this document yet")
+        out = p.cfg.outputs[j.document_type or ""]
+        data, _ = p.exporter.render(j)
+        kind = {"csv": "text/csv; charset=utf-8", "json": "application/json",
+                "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}[out.format]
+        return Response(data, media_type=kind, headers={
+            "Content-Disposition": f"attachment; filename*=UTF-8''{quote(p.exporter.filename(j, out))}"})
 
     @app.post("/api/jobs/{job_id}/document")
-    def update_doc(job_id: str, body: dict[str, Any], user: str = Depends(_auth)) -> dict:
+    def update_doc(job_id: str, body: DocumentIn, who: Principal = Reviewer) -> dict:
         job_or_404(job_id)
-        return p.update_document(job_id, body, actor=user).model_dump(mode="json")
+        doc = body.model_dump(exclude={"version"}, exclude_none=True)
+        return _summary(p.update_document(job_id, doc, actor=who.name, version=body.version))
+
+    @app.get("/api/jobs/{job_id}/match")
+    def match_options(job_id: str, where: str, q: str = "", who: Principal = Viewer) -> dict:
+        job_or_404(job_id)
+        return p.match_options(job_id, where, q.strip())
+
+    @app.post("/api/jobs/{job_id}/match")
+    def match(job_id: str, body: MatchIn, who: Principal = Reviewer) -> dict:
+        job_or_404(job_id)
+        return _summary(p.choose_match(job_id, body.where, body.record, body.remember, actor=who.name, version=body.version))
 
     @app.post("/api/jobs/{job_id}/approve")
-    def approve(job_id: str, user: str = Depends(_auth)) -> dict:
+    def approve(job_id: str, body: ApproveIn | None = None, who: Principal = Reviewer) -> dict:
         job_or_404(job_id)
-        return p.approve(job_id, actor=user).model_dump(mode="json")
+        body = body or ApproveIn()
+        return _summary(p.approve(job_id, actor=who.name, accept_errors=body.accept_errors, version=body.version))
 
     @app.post("/api/jobs/{job_id}/reject")
-    def reject(job_id: str, body: dict[str, Any] | None = None, user: str = Depends(_auth)) -> dict:
+    def reject(job_id: str, body: RejectIn | None = None, who: Principal = Reviewer) -> dict:
         job_or_404(job_id)
-        return p.reject(job_id, (body or {}).get("reason", ""), actor=user).model_dump(mode="json")
+        body = body or RejectIn()
+        return _summary(p.reject(job_id, body.reason, actor=who.name, version=body.version))
 
     @app.post("/api/jobs/{job_id}/retry")
-    def retry(job_id: str, user: str = Depends(_auth)) -> dict:
+    def retry(job_id: str, who: Principal = Reviewer) -> dict:
         job_or_404(job_id)
-        return p.retry(job_id).model_dump(mode="json")
+        return _summary(p.retry(job_id, actor=who.name))
 
-    @app.post("/api/upload")
-    async def upload(file: UploadFile = File(...), sender: str = Form(""), subject: str = Form(""),
-                     user: str = Depends(_auth)) -> list[dict]:
-        with tempfile.TemporaryDirectory() as td:
-            path = Path(td) / Path(file.filename or "upload.pdf").name
-            path.write_bytes(await file.read())
-            jobs = p.process_file(path, sender=sender, subject=subject)
-        return [{"id": j.id, "status": j.status, "flags": len(j.flags)} for j in jobs]
+    # ------------------------------------------------------------------ sending documents in
+
+    @app.post("/api/upload", status_code=202)
+    def upload(files: list[UploadFile] = File(...), sender: str = Form(""), subject: str = Form(""), body: str = Form(""),
+               who: Principal = Reviewer) -> dict:
+        """Files sent together are treated as one message (their documents are checked against each other)."""
+        if len(files) > MAX_FILES:
+            raise HTTPException(413, f"Send at most {MAX_FILES} files at once")
+        got: list[tuple[str, bytes]] = []
+        for f in files:
+            data = f.file.read(MAX_FILE_MB * 2**20 + 1)
+            name = re.sub(r"[\x00-\x1f/\\]", "_", Path(f.filename or "upload.pdf").name)[:200]
+            if len(data) > MAX_FILE_MB * 2**20:
+                raise HTTPException(413, f"{name} is larger than {MAX_FILE_MB} MB")
+            if not data or not pdfu.is_supported(Attachment(filename=name, content_type=pdfu.guess_type(name), data=data)):
+                raise HTTPException(415, f"{name}: use a PDF, a page image (TIFF, PNG, JPG), Excel, Word or CSV file")
+            got.append((name, data))
+        pid = p.enqueue_files(got, sender=sender, subject=subject, body=body)
+        runner.notify()
+        return {"upload_id": pid, "status": "queued"}
+
+    @app.get("/api/uploads/{upload_id}")
+    def upload_status(upload_id: str, who: Principal = Viewer) -> dict:
+        k = p.jobs.packet(upload_id)
+        if not k:
+            raise HTTPException(404, "There is no such upload")
+        return {"upload_id": upload_id, "status": k["status"], "error": k["error"],
+                "documents": [_summary(j) for j in p.jobs.packet_jobs(upload_id)]}
 
     @app.post("/api/poll")
-    def poll_now(user: str = Depends(_auth)) -> list[dict]:
-        return [{"id": j.id, "status": j.status} for j in p.poll_once()]
+    def poll_now(who: Principal = Reviewer) -> dict:
+        jobs = p.poll_once()
+        return {"documents": [_summary(j) for j in jobs], "sources": p.poll_status}
+
+    # ------------------------------------------------------------------ dashboard and learning
+
+    @app.get("/api/stats")
+    def dashboard(days: int = 30, who: Principal = Viewer) -> dict:
+        days = max(1, min(days, 365))
+        return stats.summarize(p.jobs.since(utcnow() - timedelta(days=days)), p.cfg, days)
+
+    @app.get("/api/learned")
+    def learned(who: Principal = Viewer) -> list[dict]:
+        return p.jobs.list_learned()
+
+    @app.delete("/api/learned/{lid}")
+    def forget(lid: str, who: Principal = Reviewer) -> dict:
+        if not p.jobs.forget(lid):
+            raise HTTPException(404, "That was already removed")
+        log.info("learned match %s removed by %s", lid, who.name)
+        return {"ok": True}
+
+    # ------------------------------------------------------------------ settings
+
+    def _columns_used(table: str) -> set[str]:
+        used: set[str] = set()
+        for m in p.cfg.reference.matchers:
+            for s in m.strategies:
+                if s.table == table:
+                    used |= {c for k in s.keys for c in k.columns} | set(s.scope) | set(s.set.values())
+            for e in m.enrich:
+                if e.table == table:
+                    used |= set(e.where) | set(e.set.values())
+        for r in p.cfg.rules:
+            if r.table == table:
+                used |= set(r.where) | ({r.column} if r.column else set())
+        return used
+
+    def _table_info(name: str, t: TableSource) -> dict[str, Any]:
+        path = p.cfg.resolve_path(t.path) if t.path else None
+        return {"name": name, "source": t.source, "rows": len(p.refs.table(name)), "can_upload": t.source == "csv",
+                "columns": sorted(_columns_used(name)),
+                "updated_at": path.stat().st_mtime if path and path.exists() else None}
+
+    @app.get("/api/settings")
+    def settings(who: Principal = Viewer) -> dict:
+        """What this install does, in plain terms. Secrets are never included."""
+        c = p.cfg
+        try:
+            p.refs.ensure_fresh()
+        except Exception as e:  # shown on the page instead of breaking it
+            p.refs.error = f"{type(e).__name__}: {e}"
+        return {
+            "reference_error": p.refs.error,
+            "tenant": c.tenant, "timezone": c.timezone, "version": app.version,
+            "document_types": [{"name": d.name, "description": d.description, "header_fields": len(d.header_fields), "line_fields": len(d.line_item_fields),
+                                "destinations": [p.exporter.label(x) for x in c.outputs[d.name].destinations]} for d in c.document_types],
+            "sources": [{"name": x.name, "type": getattr(x, "type", ""), "status": p.poll_status.get(x.name)} for x in p.connectors],
+            "tables": [_table_info(n, t) for n, t in c.reference.tables.items()],
+            "connections": [{"name": n, "type": x.type} for n, x in c.connections.items()],
+            "rules": [{"id": r.id, "type": r.type, "severity": r.severity} for r in c.rules],
+            "review": c.review.model_dump(),
+            "model": {"provider": c.agents.provider, "name": c.agents.extractor.model, "second_reading": c.agents.verify},
+            "retention": {"originals_days": c.storage.keep_documents_days, "data_days": c.storage.keep_data_days},
+            "database": "SQLite" if p.jobs.is_sqlite else "Postgres",
+        }
 
     @app.post("/api/reference/reload")
-    def reload_refs(user: str = Depends(_auth)) -> dict:
+    def reload_refs(who: Principal = Reviewer) -> dict:
         p.refs.load()
-        return p.refs.stats()
+        return {"tables": [_table_info(n, t) for n, t in p.cfg.reference.tables.items()]}
 
-    # ------------------------------------------------------------------ UI
+    @app.get("/api/reference/{table}.csv")
+    def download_table(table: str, who: Principal = Viewer) -> Response:
+        t = p.cfg.reference.tables.get(table)
+        if t is None or t.source != "csv":
+            raise HTTPException(404, "There is no such file")
+        return Response(p.cfg.resolve_path(t.path or "").read_bytes(), media_type="text/csv",
+                        headers={"Content-Disposition": f"attachment; filename={table}.csv"})
 
-    @app.get("/", response_class=HTMLResponse)
-    def index(status: str | None = "needs_review", user: str = Depends(_auth)) -> str:
-        jobs = p.jobs.list(status or None, 300)
-        counts = p.jobs.counts()
-        tabs = "".join(
-            f'<a class="tab{" on" if (status or "") == s else ""}" href="/?status={s}">{lbl} ({counts.get(s, 0) if s else sum(counts.values())})</a>'
-            for s, lbl in [("needs_review", "Needs review"), ("exported", "Exported"), ("failed", "Failed"),
-                           ("ignored", "Ignored"), ("rejected", "Rejected"), ("", "All")]
-        )
-        rows = "".join(
-            f"<tr><td><a href='/jobs/{j.id}'>{j.id}</a></td><td><span class='st {j.status}'>{j.status}</span></td>"
-            f"<td>{html.escape(j.document_type or '')}</td><td>{html.escape(j.sender)}</td>"
-            f"<td>{html.escape(j.attachment_name)}</td>"
-            f"<td>{_val(j, 'po_number')}</td>"
-            f"<td><b class='e'>{sum(f.severity == 'error' for f in j.flags)}</b> / "
-            f"<b class='w'>{sum(f.severity == 'warning' for f in j.flags)}</b></td>"
-            f"<td>{_local(j.created_at, p.cfg.timezone)}</td></tr>"
-            for j in jobs
-        ) or "<tr><td colspan=8 class='empty'>Nothing here.</td></tr>"
-        body = f"""
-<header><h1>IntakeFlow <small>{html.escape(p.cfg.tenant)}</small></h1>
-<form class="up" method="post" action="/ui/upload" enctype="multipart/form-data">
-<input type="file" name="file" accept=".pdf,.tif,.tiff,.png,.jpg" required><button>Process file</button></form></header>
-<nav>{tabs}</nav>
-<table class="list"><thead><tr><th>Job</th><th>Status</th><th>Type</th><th>From</th><th>File</th><th>Doc #</th><th>Err / Warn</th><th>Received</th></tr></thead>
-<tbody>{rows}</tbody></table>"""
-        return _page("Review queue", body)
+    @app.put("/api/reference/{table}")
+    def replace_table(table: str, file: UploadFile = File(...), who: Principal = Admin) -> dict:
+        """Replace a reference CSV. The previous file is kept next to it as .previous."""
+        t = p.cfg.reference.tables.get(table)
+        if t is None or t.source != "csv":
+            raise HTTPException(404, "This table is not a CSV file")
+        data = file.file.read(MAX_FILE_MB * 2**20 + 1)
+        if len(data) > MAX_FILE_MB * 2**20:
+            raise HTTPException(413, f"The file is larger than {MAX_FILE_MB} MB")
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = data.decode("cp1252", errors="replace")  # what Excel writes on Windows
+        rows = list(csv.DictReader(io.StringIO(text)))
+        missing = sorted(_columns_used(table) - set(rows[0] if rows else []))
+        if not rows:
+            raise HTTPException(400, "The file has no rows")
+        if missing:
+            raise HTTPException(400, f"The file has no column named {', '.join(missing)}")
+        path = p.cfg.resolve_path(t.path or "")
+        if path.exists():
+            path.with_name(path.name + ".previous").write_bytes(path.read_bytes())
+        tmp = path.with_name(path.name + ".part")
+        tmp.write_text(text, encoding="utf-8", newline="")
+        tmp.replace(path)
+        p.refs.load()
+        log.info("reference table %s replaced by %s (%d rows)", table, who.name, len(rows))
+        return _table_info(table, t)
 
-    @app.post("/ui/upload")
-    async def ui_upload(file: UploadFile = File(...), user: str = Depends(_auth)) -> Response:
-        jobs = await upload(file=file, sender="", subject="", user=user)
-        target = f"/jobs/{jobs[0]['id']}" if jobs else "/"
-        return Response(status_code=303, headers={"Location": target})
+    @app.post("/api/connections/{name}/test")
+    def test_connection(name: str, who: Principal = Admin) -> dict:
+        if name not in p.cfg.connections:
+            raise HTTPException(404, "There is no such connection")
+        try:
+            return {"ok": True, "message": p.connections.get(name).test()}
+        except (DeliveryError, OSError, ValueError) as e:
+            return {"ok": False, "message": str(e)[:600]}
 
-    @app.get("/jobs/{job_id}", response_class=HTMLResponse)
-    def job_page(job_id: str, user: str = Depends(_auth)) -> str:
-        j = job_or_404(job_id)
-        return _page(f"Job {j.id}", _job_html(p, j))
+    @app.get("/api/users")
+    def users(who: Principal = Admin) -> list[dict]:
+        return [{**{k: v for k, v in u.items() if k != "password_hash"}, "has_password": bool(u["password_hash"]),
+                 "me": u["id"] == who.id} for u in p.jobs.users()]
+
+    @app.post("/api/users", status_code=201)
+    def add_user(body: UserIn, request: Request, response: Response, who: Principal = Admin) -> dict:
+        first = auth.unclaimed
+        if first and body.role != "admin":
+            raise HTTPException(400, "The first account must be an administrator")
+        u = auth.create_user(body.email, body.name, body.role, body.password)
+        if first:  # from now on people have to sign in; do not lock out whoever just did this
+            auth._start_session(request, response, u["id"])
+        return {"id": u["id"]}
+
+    @app.patch("/api/users/{uid}")
+    def edit_user(uid: str, body: UserPatch, who: Principal = Admin) -> dict:
+        try:
+            auth.update_user(uid, body.role, body.active, body.password)
+        except KeyError:
+            raise HTTPException(404, "There is no such account") from None
+        return {"ok": True}
+
+    @app.get("/api/keys")
+    def keys(who: Principal = Admin) -> list[dict]:
+        return p.jobs.api_keys()
+
+    @app.post("/api/keys", status_code=201)
+    def add_key(body: KeyIn, who: Principal = Admin) -> dict:
+        kid, key = auth.create_key(body.name, body.role, who.name)
+        return {"id": kid, "key": key}
+
+    @app.delete("/api/keys/{kid}")
+    def revoke_key(kid: str, who: Principal = Admin) -> dict:
+        if not p.jobs.revoke_api_key(kid):
+            raise HTTPException(404, "There is no such key")
+        return {"ok": True}
+
+    @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+    def no_such_api(rest: str) -> Response:
+        raise HTTPException(404, "There is no such address")
+
+    # ------------------------------------------------------------------ the review screen
+
+    @app.get("/ui/{name}")
+    def asset(name: str) -> FileResponse:
+        if name not in {"app.js", "style.css", "icon.svg"}:
+            raise HTTPException(404, "not found")
+        return FileResponse(UI / name, headers={"Cache-Control": "no-cache"})
+
+    @app.get("/{path:path}")
+    def index(path: str) -> FileResponse:
+        return FileResponse(UI / "index.html", media_type="text/html", headers={"Cache-Control": "no-cache"})
 
     return app
-
-
-def _local(dt, tz: str) -> str:
-    from zoneinfo import ZoneInfo
-
-    try:
-        return dt.astimezone(ZoneInfo(tz)).strftime("%Y-%m-%d %H:%M")
-    except Exception:
-        return dt.strftime("%Y-%m-%d %H:%M UTC")
-
-
-def _val(job, name: str) -> str:
-    if job.document and name in job.document.header:
-        return html.escape(str(job.document.header[name].value or ""))
-    return ""
-
-
-def _job_html(p: Pipeline, j) -> str:
-    import json
-
-    flags = "".join(
-        f"<li class='{f.severity}' data-field='{html.escape(f.field or '')}' onclick='jump(this.dataset.field)'><b>{html.escape(f.code)}</b>"
-        f"{' · <code>' + html.escape(f.field) + '</code>' if f.field else ''} — {html.escape(f.message)}</li>"
-        for f in sorted(j.flags, key=lambda f: {"error": 0, "warning": 1, "info": 2}[f.severity])
-    ) or "<li class='ok'>No flags.</li>"
-    can_act = j.status in ("needs_review", "failed", "exported") and j.document is not None
-    actions = ""
-    if can_act:
-        actions = ("<button onclick='save()'>Save &amp; re-check</button>"
-                   "<button class='primary' onclick='act(\"approve\")'>Approve &amp; export</button>"
-                   "<button class='danger' onclick='act(\"reject\")'>Reject</button>")
-    if j.status == "failed":
-        actions += "<button onclick='act(\"retry\")'>Retry</button>"
-    from . import pdf as pdfu
-
-    data = p.jobs.load_file(j.sha256)
-    n_pages = pdfu.page_count(data) if data else 0
-    roles = {pg.index: pg.role for pg in j.pages}
-    pages_html = "".join(
-        f"<figure><figcaption>Page {i + 1}{' · ' + roles[i].replace('_', ' ') if roles.get(i, 'order_content') != 'order_content' else ''}"
-        f"</figcaption><img loading='lazy' src='/api/jobs/{j.id}/pages/{i}.png' alt='page {i + 1}'></figure>"
-        for i in range(n_pages)
-    ) + f"<p><a href='/api/jobs/{j.id}/file' target='_blank'>Open original PDF</a></p>"
-    doc_json = json.dumps(j.document.model_dump(mode="json") if j.document else None)
-    flags_json = json.dumps([f.model_dump(mode="json") for f in j.flags])
-    return f"""
-<header><h1><a href="/">IntakeFlow</a> / {j.id} <span class='st {j.status}'>{j.status}</span></h1>
-<div class="actions">{actions}</div></header>
-<p class="meta">{html.escape(j.document_type or '')} · from {html.escape(j.sender)} · {html.escape(j.subject)} ·
-<a href="/api/jobs/{j.id}/preview.csv" target="_blank">CSV preview</a>
-{('· <span class=e>' + html.escape(j.error[:300]) + '</span>') if j.error else ''}</p>
-<div class="split">
-  <div class="pages">{pages_html}</div>
-  <div class="panel">
-    <h2>Flags</h2><ul class="flags">{flags}</ul>
-    <h2>Header</h2><table id="hdr" class="kv"></table>
-    <h2>Resolved from ERP</h2><table id="res" class="kv"></table>
-    <h2>Line items</h2><div class="scroll"><table id="lines" class="grid"></table></div>
-    <p><button onclick="addLine()">+ Add line</button></p>
-  </div>
-</div>
-<script>
-const JOB = "{j.id}";
-const DOC = {doc_json};
-const FLAGS = {flags_json};
-const flagged = new Set(FLAGS.filter(f => f.field).map(f => f.field));
-function esc(s) {{ return String(s ?? '').replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]); }}
-function show(v) {{ return v && typeof v === 'object' ? JSON.stringify(v) : (v ?? ''); }}
-function cell(path, fv) {{
-  const empty = fv.value === null || fv.value === '';
-  const cls = (!empty && fv.confidence < 0.8 ? 'low ' : '') + (flagged.has(path) || [...flagged].some(f => f.startsWith(path + '.')) ? 'flag' : '');
-  const tip = esc((fv.evidence || '') + ' (confidence ' + Math.round((fv.confidence || 0) * 100) + '%, page ' + (fv.page || '?') + ')');
-  if (fv.value && typeof fv.value === 'object') {{
-    return '<div class="addr">' + Object.entries(fv.value).map(([k, v]) =>
-      `<label><span>${{k.replace('_', ' ')}}</span><input class="${{cls}}" data-path="${{path}}" data-part="${{k}}" value="${{esc(v)}}" title="${{tip}}"></label>`).join('') + '</div>';
-  }}
-  return `<input class="${{cls}}" data-path="${{path}}" value="${{esc(show(fv.value))}}" title="${{tip}}">`;
-}}
-function render() {{
-  if (!DOC) return;
-  document.getElementById('hdr').innerHTML = Object.entries(DOC.header).map(([k, fv]) =>
-    `<tr><th>${{k}}</th><td>${{cell('header.' + k, fv)}}</td></tr>`).join('');
-  document.getElementById('res').innerHTML = Object.entries(DOC.resolved).map(([k, v]) =>
-    `<tr><th>${{k}}</th><td>${{esc(show(v))}}</td></tr>`).join('') || '<tr><td>(none)</td></tr>';
-  const cols = DOC.lines.length ? Object.keys(DOC.lines[0]) : [];
-  const rcols = [...new Set(DOC.line_resolved.flatMap(r => Object.keys(r)))];
-  let h = '<tr><th>#</th>' + cols.map(c => `<th>${{c}}</th>`).join('') + rcols.map(c => `<th class=r>${{c}}</th>`).join('') + '</tr>';
-  DOC.lines.forEach((ln, i) => {{
-    h += `<tr class="${{removed.has(i) ? 'removed' : ''}}" id="line-${{i}}"><td class="n">${{i + 1}}<button class="x" title="Remove / restore line" onclick="toggleLine(${{i}})">✕</button></td>` + cols.map(c => `<td>${{cell('lines[' + i + '].' + c, ln[c])}}</td>`).join('')
-      + rcols.map(c => `<td class=r>${{esc(show((DOC.line_resolved[i] || {{}})[c]))}}</td>`).join('') + '</tr>';
-  }});
-  document.getElementById('lines').innerHTML = h;
-  document.querySelectorAll('input[data-path]').forEach(el => el.addEventListener('change', () => commit(el)));
-}}
-const removed = new Set();
-function toggleLine(i) {{ removed.has(i) ? removed.delete(i) : removed.add(i); dirty = true; render(); }}
-function addLine() {{
-  const keys = DOC.lines.length ? Object.keys(DOC.lines[0]) : [];
-  DOC.lines.push(Object.fromEntries(keys.map(k => [k, {{value: null, confidence: 1, page: null, evidence: 'added by reviewer'}}])));
-  DOC.line_resolved.push({{}}); dirty = true; render();
-}}
-let dirty = false;
-function jump(field) {{
-  if (!field) return;
-  const m = field.match(/^lines\\[(\\d+)\\]/);
-  const el = document.querySelector(`input[data-path="${{field}}"]`) || (m && document.querySelector(`#line-${{m[1]}} input`));
-  if (el) {{ el.scrollIntoView({{block: 'center'}}); el.focus(); }}
-}}
-function parse(v) {{ const t = v.trim(); if (t === '') return null; if (t.startsWith('{{')) {{ try {{ return JSON.parse(t); }} catch (e) {{}} }} return t; }}
-// Every edit goes straight into DOC so a re-render (add/remove line) never loses it.
-function commit(el) {{
-  const p = el.dataset.path; let fv;
-  if (p.startsWith('header.')) fv = DOC.header[p.slice(7)];
-  else {{ const m = p.match(/^lines\\[(\\d+)\\]\\.(.+)$/); fv = DOC.lines[+m[1]][m[2]]; }}
-  if (el.dataset.part) {{ fv.value = fv.value || {{}}; fv.value[el.dataset.part] = el.value.trim() || null; }}
-  else fv.value = parse(el.value);
-  fv.confidence = 1.0; fv.evidence = 'edited by reviewer';
-  dirty = true;
-}}
-async function save() {{
-  document.querySelectorAll('input[data-path]').forEach(el => {{ if (el === document.activeElement) commit(el); }});
-  const r = await fetch(`/api/jobs/${{JOB}}/document`, {{method: 'POST', headers: {{'Content-Type': 'application/json'}},
-    body: JSON.stringify({{header: DOC.header, lines: DOC.lines.filter((_, i) => !removed.has(i)), notes: DOC.notes}})}});
-  if (!r.ok) return alert('Save failed: ' + await r.text());
-  location.reload();
-}}
-async function act(a) {{
-  if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.path) commit(document.activeElement);
-  if (dirty && a === 'approve') {{
-    alert('You have unsaved changes: saving and re-checking first. Approve again after reviewing the result.');
-    await save(); return;
-  }}
-  let body = null;
-  if (a === 'reject') {{ const reason = prompt('Reason for rejecting?'); if (reason === null) return; body = JSON.stringify({{reason}}); }}
-  const r = await fetch(`/api/jobs/${{JOB}}/${{a}}`, {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, body}});
-  if (!r.ok) return alert(a + ' failed: ' + await r.text());
-  location.reload();
-}}
-render();
-</script>"""
-
-
-_CSS = """
-:root{--bg:#f6f7f9;--fg:#1d2330;--mut:#667085;--card:#fff;--line:#e3e6eb;--acc:#2f5bd3;--err:#c62828;--warn:#b26a00;--ok:#2e7d32}
-@media (prefers-color-scheme: dark){:root{--bg:#14171c;--fg:#e6e8eb;--mut:#98a2b3;--card:#1c2027;--line:#2c323c;--acc:#7c9cff;--err:#ff6b6b;--warn:#f0b44c;--ok:#6fcf7a}}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);padding:16px 20px}
-a{color:var(--acc)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:20px;margin:0}h1 small{color:var(--mut);font-weight:400}h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:18px 0 6px}
-nav{margin:14px 0;display:flex;gap:6px;flex-wrap:wrap}.tab{padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--card)}.tab.on{border-color:var(--acc);color:var(--acc)}
-table{border-collapse:collapse;width:100%;background:var(--card)}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600}
-.list th{background:var(--bg)}.empty{color:var(--mut);text-align:center;padding:30px}
-.st{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line)}.st.needs_review{color:var(--warn)}.st.exported{color:var(--ok)}.st.failed,.st.rejected{color:var(--err)}
-b.e,.e{color:var(--err)}b.w{color:var(--warn)}button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-button.primary{background:var(--acc);border-color:var(--acc);color:#fff}button.danger{color:var(--err)}.actions{display:flex;gap:8px}
-.meta{color:var(--mut)}.split{display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,1.2fr);gap:16px;height:calc(100vh - 130px)}
-.pages{overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card)}
-.pages figure{margin:0 0 12px}.pages figcaption{font-size:12px;color:var(--mut);margin-bottom:4px}.pages img{width:100%;border:1px solid var(--line);background:#fff}
-.addr{display:grid;grid-template-columns:1fr 1fr;gap:4px}.addr label{display:flex;flex-direction:column;font-size:11px;color:var(--mut)}.panel{overflow:auto;padding-right:4px}
-.flags{list-style:none;padding:0;margin:0}.flags li{padding:6px 10px;border-left:3px solid var(--line);margin-bottom:4px;background:var(--card)}
-.flags li.error{border-color:var(--err)}.flags li.warning{border-color:var(--warn)}.flags li.ok{border-color:var(--ok)}
-.kv th{width:34%;color:var(--mut);font-weight:500}input{width:100%;min-width:70px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg)}
-input.low{background:color-mix(in srgb,var(--warn) 12%,var(--card))}input.flag{border-color:var(--err)}.scroll{overflow-x:auto}.grid td.r,.grid th.r{color:var(--mut);background:var(--bg)}
-.up{display:flex;gap:8px;align-items:center}.flags li[data-field]:not([data-field=""]){cursor:pointer}
-td.n{white-space:nowrap}button.x{margin-left:6px;padding:0 5px;font-size:11px;color:var(--mut)}tr.removed td{opacity:.4;text-decoration:line-through}
-@media (max-width:900px){.split{grid-template-columns:1fr;height:auto}.pages{max-height:60vh}}
-"""
-
-
-def _page(title: str, body: str) -> str:
-    return f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{html.escape(title)} · IntakeFlow</title><style>{_CSS}</style></head><body>{body}</body></html>"

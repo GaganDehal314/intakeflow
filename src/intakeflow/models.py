@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -15,13 +16,19 @@ def new_id() -> str:
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Attachment(BaseModel):
     filename: str
     content_type: str
     data: bytes = Field(repr=False)
+
+    @classmethod
+    def from_path(cls, path: Path) -> Attachment:
+        from .pdf import guess_type
+
+        return cls(filename=path.name, content_type=guess_type(path.name), data=path.read_bytes())
 
     @property
     def sha256(self) -> str:
@@ -63,6 +70,8 @@ class PageInfo(BaseModel):
     has_text_layer: bool = True
     handwritten: bool = False
     legible: bool = True
+    document_type: str | None = None  # set by triage when a file may hold several documents
+    starts_document: bool = False
 
 
 class ExtractedDocument(BaseModel):
@@ -92,10 +101,28 @@ JobStatus = Literal[
     "ignored",
     "processing",
     "needs_review",
+    "delivery_failed",  # approved, but at least one destination refused or could not be reached
     "exported",
     "rejected",
     "failed",
 ]
+
+
+class Delivery(BaseModel):
+    """What happened when a finished document was sent to one destination."""
+
+    destination: str  # label shown to people, e.g. "NetSuite salesOrder"
+    type: str
+    status: Literal["pending", "delivered", "failed"] = "pending"
+    # The record the client's system created, when it reports one.
+    external_id: str | None = None
+    external_number: str | None = None
+    url: str | None = None
+    location: str | None = None  # file path or endpoint
+    message: str | None = None  # error text from the client's system
+    retryable: bool = False  # a temporary failure, retried automatically
+    attempts: int = 0
+    at: datetime | None = None
 
 
 class Job(BaseModel):
@@ -114,6 +141,14 @@ class Job(BaseModel):
     document: ExtractedDocument | None = None
     flags: list[Flag] = Field(default_factory=list)
     outputs: list[str] = Field(default_factory=list)
+    deliveries: list[Delivery] = Field(default_factory=list)
+    # Documents that arrived together (one email, or one file split into several) share a packet id.
+    packet_id: str = ""
+    # Reviewer-chosen ERP records: matcher path -> {"table": ..., "row": {...}}
+    overrides: dict[str, Any] = Field(default_factory=dict)
+    # Values as first extracted, kept so corrections can be measured.
+    original: ExtractedDocument | None = None
+    corrections: list[str] = Field(default_factory=list)  # field paths a reviewer changed
     error: str | None = None
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)

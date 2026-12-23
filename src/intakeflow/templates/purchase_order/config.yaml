@@ -236,7 +236,7 @@ outputs:
 
 # ---------------------------------------------------------------- models
 agents:
-  provider: anthropic            # anthropic | bedrock | vertex | replay
+  provider: anthropic            # anthropic | bedrock | vertex | claude_code (development)
   refusal_fallbacks: true
   triage_mode: auto              # triage scans/faxes/multi-page files; skip for clean 1-2 page PDFs
   classifier: {model: claude-opus-5-5, effort: low, max_tokens: 4000}

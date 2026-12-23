@@ -1,0 +1,26 @@
+# intakeflow eval -c src/intakeflow/templates/purchase_order/config.yaml --cases eval/packs/purchase_order/cases.yaml
+as_of: 2026-12-22
+cases:
+  - id: excel-order
+    file: docs/summit_order.xlsx
+    sender: "Jake <jake@summithw.com>"
+    expect:
+      status: exported
+      fields: {header.po_number: S-55231, header.po_date: "2026-12-14", header.requested_ship_date: "2027-01-15", resolved.customer_id: C10112, resolved.ship_to_id: ST01}
+      lines:
+        - {resolved.item_number: HX-1420-ZP, quantity: 12, resolved.uom_code: BX, unit_price: 38}
+        - {resolved.item_number: TP-DUCT-48, quantity: 36, resolved.uom_code: RL, unit_price: 7.25}
+  - id: two-orders-in-one-pdf
+    file: docs/greatlakes_two_pos.pdf
+    sender: "Marta Kowalski <marta@glfab.com>"
+    expect:
+      documents:
+        - status: exported
+          fields: {header.po_number: GL-21190, header.requested_ship_date: "2027-01-20", header.freight_terms: prepaid_and_add, resolved.customer_id: C10078, resolved.ship_to_id: ST01}
+          lines:
+            - {resolved.item_number: HX-1420-ZP, quantity: 4, resolved.uom_code: BX, unit_price: 34}
+        - status: exported
+          fields: {header.po_number: GL-21191, resolved.customer_id: C10078, resolved.ship_to_id: ST02}
+          lines:
+            - {resolved.item_number: NT-1420-SS, quantity: 10, resolved.uom_code: BX, unit_price: 16.50}
+            - {resolved.item_number: HX-3816-ZP, quantity: 800, resolved.uom_code: EA, unit_price: 0.88}

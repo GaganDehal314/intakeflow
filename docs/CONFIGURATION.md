@@ -4,7 +4,7 @@ A client's whole setup is one YAML file plus their reference exports. Clients (o
 during a trial) change behaviour by editing config — no code. Start from a template:
 
 ```bash
-intakeflow init ./acme --template purchase_order   # or: invoice
+intakeflow init ./acme --template purchase_order   # see "Packs" below
 intakeflow check -c ./acme/config.yaml              # validates + loads reference data
 intakeflow process -c ./acme/config.yaml sample.pdf # one document end-to-end
 ```
@@ -23,6 +23,27 @@ mapping. Review it, then add matchers (below).
 Secrets: write `${ENV_VAR}` (or `${ENV_VAR:-default}`) anywhere in the file.
 
 ---
+
+## Packs
+
+| Template | Reads | Checks it against |
+|---|---|---|
+| `purchase_order` | Orders from customers | Customers, ship-tos, items, units, contract prices |
+| `invoice` | Supplier invoices | Vendors, open PO lines, price and quantity, duplicates |
+| `order_acknowledgement` | Supplier order confirmations | Our PO: price, quantity, dates, lines left out |
+| `import_entry` | Commercial invoice, packing list and bill of lading | Each other, and the parts library (duty code, origin) |
+| `insurance_certificate` | Certificates of insurance | What each vendor must carry: limits, dates, endorsements |
+| `freight_invoice` | Carrier bills | The booking: quote, weight, approved extra charges |
+
+Each comes with sample reference data. Replace the files in `reference/` with your own exports.
+
+## Presets
+
+`intakeflow preset` lists ready-made ERP connections; `intakeflow preset NAME` prints one with its setup steps. Use one with a line at the top of the config, which merges it underneath your own settings:
+
+```yaml
+apply_presets: [netsuite_sales_order]
+```
 
 ## Sections
 
@@ -131,8 +152,10 @@ customer.
 | `arithmetic` | `a`, `b`, `result`, `tolerance_pct` | qty × price = extension |
 | `sum` | `field` (line), `result` (header) | lines add up to subtotal |
 | `reference_compare` | `field`, `reference`, `tolerance_pct` | PO price vs ERP contract/list price |
+| `packet_compare` | `field`, `other_document`, `other_field`, `aggregate`, `if_absent` | packing list quantity = invoice quantity |
+| `coverage` | `table`, `where`, `column`, `field` | every line of our PO appears on the confirmation |
 | `duplicate` | `field`, `scope_field` | PO number already exported for this customer |
-| `expression` | `expression` (Python expression over `header`, `lines`, `line`, `resolved`, `meta`) | third-party freight requires a carrier account |
+| `expression` | `expression` (a safe subset of Python over `header`, `lines`, `line`, `resolved`, `meta`) | third-party freight requires a carrier account |
 
 Every rule has `id`, `severity` (`error` / `warning` / `info`), optional `level: line`,
 `message` (with `{value}`, `{reference}`, `{diff_pct}`, `{expected}`, `{line}`
@@ -185,13 +208,14 @@ sidecar is written alongside when there are flags.
 
 ```yaml
 agents:
-  provider: anthropic           # anthropic | bedrock | vertex | replay
+  provider: anthropic           # anthropic | bedrock | vertex | claude_code (development)
   triage_mode: auto             # auto | always | never
+  verify: never                 # never | scans | always: a second, independent reading
   extractor: {model: claude-opus-5-5, effort: high, max_tokens: 64000}
 ```
 
-`replay` answers from responses recorded with `intakeflow process --record`, for
-regression-testing config changes against a client's sample set at zero model cost.
+`verify` reads the values that reach the ERP a second time and flags every disagreement. It roughly doubles the model
+cost of a document; `scans` limits it to pages without a text layer.
 
 `claude_code` sends every agent request through the locally installed Claude Code CLI
 (headless `claude -p`, signed in with a Claude subscription) with the same system prompt,
@@ -210,7 +234,80 @@ should contain (header fields, resolved ERP keys, every line's item / qty / UOM 
 flags that must or must not appear). Each run uses a fresh job store and export folder and
 writes `report.md` + `report.json` under `eval/runs/<timestamp>/`. In a pilot, build this
 file from the client's samples and the orders their reps keyed, and re-run it after every
-config change. `eval/cases.yaml` is the built-in 8-document PO set.
+config change. The repository's own sets are in `eval/`; results are in [ACCURACY.md](ACCURACY.md).
+
+The report also counts documents that needed no edits, documents that went through without a person, and **silent
+errors**: documents sent without a person that had a wrong value. That last number has to be zero.
+
+`--record answers.json` keeps the model's answers. `--replay answers.json` runs the same set on them without a model:
+use it to see what a change to matchers, rules or outputs does to real readings, at no cost.
+
+### `connections` and record destinations
+
+A destination can create a record instead of writing a file:
+
+```yaml
+connections:
+  netsuite: {type: netsuite, account_id: "${NETSUITE_ACCOUNT_ID}", client_id: "...", certificate_id: "...", private_key_path: key.pem}
+outputs:
+  purchase_order:
+    destinations:
+      - type: netsuite            # netsuite | quickbooks | rest
+        connection: netsuite
+        record_type: salesOrder
+        body:
+          entity: {id: "$resolved.customer_id"}
+          otherRefNum: "$header.po_number"
+          item:
+            items:
+              - $each: lines
+                item: {id: "$line.resolved.item_number|lookup:items.item_number.netsuite_id"}
+                quantity: "$line.quantity|number"
+```
+
+| In a body | Means |
+|---|---|
+| `"$header.po_number"` | The value at that path. Empty values are left out |
+| `"text {job_id}"` | Plain text; `{job_id}` is filled in. `$$` is a literal dollar sign |
+| `"$path|number"`, `int`, `date`, `date:%m/%d/%Y`, `truncate:N`, `default:X` | Convert the value |
+| `"$path|lookup:table.column.wanted"` | Find the row where `column` equals the value and use `wanted`. No row: the document is not sent |
+| `"=4000|lookup:..."` | Start from a fixed value |
+| `$each: lines` | Repeat this entry for every line, as `$line...` |
+| `$if: header.freight_amount` | Leave the entry out when the value is empty or 0 |
+
+`source: netsuite` (SuiteQL) and `source: quickbooks` read reference tables over the same connection; `rename` maps
+their column names and `domain_columns` turns addresses into domains. `intakeflow test-connections` signs in to each.
+
+### `auth`: who can sign in
+
+```yaml
+auth:
+  public_url: https://intake.example.com       # needed for single sign-on and secure cookies
+  password_login: false                        # single sign-on only
+  session_hours: 12
+  oidc:                                        # Entra ID, Okta, Google Workspace, any OpenID Connect provider
+    issuer: https://login.microsoftonline.com/<tenant id>/v2.0
+    client_id: "${OIDC_CLIENT_ID}"
+    client_secret: "${OIDC_CLIENT_SECRET}"
+    allowed_domains: [example.com]
+    admin_emails: [it@example.com]
+    default_role: reviewer
+```
+
+Register `https://intake.example.com/auth/callback` as the redirect address with the provider.
+
+### `storage`, `workers`, `dashboard`
+
+```yaml
+storage:
+  data_dir: ./data
+  database_url: postgresql+psycopg://user:pass@host/db   # default: SQLite in data_dir
+  keep_documents_days: 90       # originals; null keeps them
+  keep_data_days: null          # values and history
+workers: 4                      # documents read at the same time
+email_body_documents: false     # treat an email without attachments as a document
+dashboard: {minutes_per_document: 6}   # measure this with the client; it drives "time saved"
+```
 
 ### `plugins`: escape hatch
 

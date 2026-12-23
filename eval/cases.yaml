@@ -7,6 +7,8 @@
 # A null expectation means "should be empty". `status` may be a list of acceptable values.
 # For a client pilot, write the same file from their samples + the ERP orders they became.
 
+as_of: 2026-11-16   # the documents' own time, so their dates never go stale
+
 cases:
   - id: A-clean-system-pdf
     file: docs/po_midwest_clean.pdf

@@ -1,0 +1,209 @@
+# Import entry packets for customs brokers and importers.
+# One email or one PDF usually holds a commercial invoice, a packing list and a bill of
+# lading. IntakeFlow splits them, reads each one, and checks them against each other.
+#
+# HTS codes are reported as printed and compared with the importer's parts library.
+# Classification stays the licensed broker's decision.
+tenant: Example Customs Brokerage
+timezone: America/New_York
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: commercial_invoice
+    description: "A commercial invoice for goods shipped across a border: seller, buyer, goods, values, origin, Incoterm."
+    classification_hints: ["Commercial Invoice", "Country of Origin", "Incoterms", "HS Code"]
+    extraction_instructions: |
+      - country_of_origin: as printed on the line; if it is stated once for the whole invoice, put it on every line.
+      - hts_code: only if printed. Never supply a code yourself.
+      - net_weight and gross_weight are for the line, in the unit printed; put the unit in weight_unit.
+    header_fields:
+      - {name: invoice_number, type: string, required: true, description: "Invoice number"}
+      - {name: invoice_date, type: date, required: true, description: "Invoice date"}
+      - {name: seller_name, type: string, required: true, description: "Seller / exporter"}
+      - {name: seller_address, type: address, description: "Seller / exporter address"}
+      - {name: buyer_name, type: string, required: true, description: "Buyer / importer (sold to)"}
+      - {name: consignee_name, type: string, description: "Consignee, if different from the buyer"}
+      - {name: po_number, type: string, description: "Buyer's purchase order number"}
+      - {name: incoterm, type: string, description: "Incoterm code, e.g. FOB, CIF, DAP"}
+      - {name: incoterm_place, type: string, description: "Named place after the Incoterm"}
+      - {name: currency, type: string, required: true, description: "ISO currency code"}
+      - {name: freight_amount, type: number, description: "Freight shown separately"}
+      - {name: insurance_amount, type: number, description: "Insurance shown separately"}
+      - {name: total_amount, type: number, required: true, description: "Invoice total"}
+    line_item_fields:
+      - {name: part_number, type: string, description: "Part or style number"}
+      - {name: description, type: string, required: true, description: "Description of the goods"}
+      - {name: hts_code, type: string, description: "HS / HTS code as printed"}
+      - {name: country_of_origin, type: string, required: true, description: "Country of origin"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: uom, type: string, description: "Unit of measure"}
+      - {name: unit_value, type: number, description: "Unit price"}
+      - {name: line_value, type: number, required: true, description: "Line total"}
+      - {name: net_weight, type: number, description: "Net weight of the line, if printed"}
+  - name: packing_list
+    description: "A packing list for a shipment: cartons or pallets, quantities, net and gross weights, usually no prices."
+    classification_hints: ["Packing List", "Cartons", "Gross Weight", "Net Weight"]
+    header_fields:
+      - {name: packing_list_number, type: string, description: "Packing list number"}
+      - {name: invoice_number, type: string, description: "Commercial invoice this packing list belongs to"}
+      - {name: shipper_name, type: string, description: "Shipper"}
+      - {name: total_packages, type: number, required: true, description: "Total number of packages"}
+      - {name: package_type, type: string, description: "Cartons, pallets ..."}
+      - {name: net_weight, type: number, description: "Total net weight in kg"}
+      - {name: gross_weight, type: number, required: true, description: "Total gross weight in kg"}
+      - {name: volume_cbm, type: number, description: "Total volume in cubic metres"}
+    line_item_fields:
+      - {name: part_number, type: string, description: "Part or style number"}
+      - {name: description, type: string, description: "Description"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: packages, type: number, description: "Packages for this line"}
+      - {name: net_weight, type: number, description: "Net weight in kg"}
+      - {name: gross_weight, type: number, description: "Gross weight in kg"}
+  - name: bill_of_lading
+    description: "An ocean, air or house bill of lading / waybill: shipper, consignee, vessel, containers, ports, packages, gross weight."
+    classification_hints: ["Bill of Lading", "Air Waybill", "Port of Loading", "Vessel", "Container No"]
+    header_fields:
+      - {name: bl_number, type: string, required: true, description: "Bill of lading number"}
+      - {name: carrier, type: string, description: "Carrier, with SCAC if printed"}
+      - {name: shipper_name, type: string, description: "Shipper"}
+      - {name: consignee_name, type: string, description: "Consignee"}
+      - {name: vessel, type: string, description: "Vessel name"}
+      - {name: voyage, type: string, description: "Voyage number"}
+      - {name: port_of_loading, type: string, description: "Port of loading"}
+      - {name: port_of_discharge, type: string, description: "Port of discharge"}
+      - {name: shipped_on_board_date, type: date, description: "On-board date"}
+      - {name: total_packages, type: number, required: true, description: "Number of packages"}
+      - {name: gross_weight, type: number, required: true, description: "Gross weight in kg"}
+    line_item_fields:
+      - {name: container_number, type: string, required: true, description: "Container number as printed"}
+      - {name: seal_number, type: string, description: "Seal number"}
+      - {name: container_type, type: string, description: "Size / type"}
+
+reference:
+  tables:
+    importers: {source: csv, path: reference/importers.csv, list_columns: [alias_names]}
+    parts: {source: csv, path: reference/parts.csv}
+    countries: {source: csv, path: reference/countries.csv, list_columns: [names]}
+  matchers:
+    - name: importer
+      strategies:
+        - name: name
+          table: importers
+          keys:
+            - {field: header.buyer_name, columns: [name, alias_names], method: fuzzy}
+          set: {importer_id: importer_id, importer_name: name}
+      on_no_match: error
+      when_field_missing: ignore          # packing lists and bills of lading name other parties
+    - name: country
+      level: line
+      llm_tiebreak: false
+      review_threshold: 0.99
+      accept_threshold: 0.99
+      when_field_missing: ignore
+      strategies:
+        - name: name_or_code
+          table: countries
+          keys: [{field: line.country_of_origin, columns: [code, names], method: normalized}]
+          set: {country_code: code}
+    - name: part
+      level: line
+      llm_tiebreak: false
+      review_threshold: 0.99
+      accept_threshold: 0.99
+      on_no_match: ignore                 # a new part is normal; the broker classifies it
+      when_field_missing: ignore
+      strategies:
+        - name: part_number
+          table: parts
+          scope: {importer_id: resolved.importer_id}
+          keys: [{field: line.part_number, columns: [part_number], method: normalized}]
+          set: {library_hts: hts_code, library_origin: origin}
+
+review:
+  on_error: hold
+  on_warning: hold
+
+rules:
+  - {id: line_value_mismatch, type: arithmetic, level: line, document_types: [commercial_invoice], a: line.quantity, b: line.unit_value, result: line.line_value, tolerance_pct: 0.1, severity: error}
+  - id: total_mismatch
+    type: expression
+    document_types: [commercial_invoice]
+    severity: error
+    field: header.total_amount
+    expression: "abs(sum(l.get('line_value') or 0 for l in lines) + (header.get('freight_amount') or 0) + (header.get('insurance_amount') or 0) - (header.get('total_amount') or 0)) < 0.02 or abs(sum(l.get('line_value') or 0 for l in lines) - (header.get('total_amount') or 0)) < 0.02"
+    message: "The lines do not add up to the invoice total"
+  - {id: hts_format, type: expression, level: line, document_types: [commercial_invoice], severity: warning, field: line.hts_code,
+     expression: "not line.get('hts_code') or len(digits(line.get('hts_code'))) in (6, 8, 10)", message: "Line {line}: the printed HTS code should have 6, 8 or 10 digits"}
+  - id: hts_differs_from_library
+    type: expression
+    level: line
+    document_types: [commercial_invoice]
+    severity: warning
+    field: line.hts_code
+    expression: "not line.get('hts_code') or not line.get('resolved').get('library_hts') or digits(line.get('resolved').get('library_hts')).startswith(digits(line.get('hts_code')))"
+    message: "Line {line}: the printed HTS code differs from the parts library"
+  - {id: origin_differs_from_library, type: expression, level: line, document_types: [commercial_invoice], severity: warning, field: line.country_of_origin,
+     expression: "not line.get('resolved').get('library_origin') or not line.get('resolved').get('country_code') or line.get('resolved').get('library_origin') == line.get('resolved').get('country_code')",
+     message: "Line {line}: the country of origin differs from the parts library"}
+  - {id: duplicate_invoice, type: duplicate, document_types: [commercial_invoice], field: header.invoice_number, scope_field: header.seller_name, severity: error}
+  # The three documents must agree with each other.
+  - {id: quantity_vs_packing_list, type: packet_compare, document_types: [commercial_invoice], field: line.quantity, other_document: packing_list, other_field: line.quantity,
+     aggregate: sum, tolerance_pct: 0, severity: error, if_absent: warning, message: "Total quantity is {value} on the invoice but {other} on the packing list"}
+  - {id: invoice_number_vs_packing_list, type: packet_compare, document_types: [packing_list], field: header.invoice_number, other_document: commercial_invoice, other_field: header.invoice_number,
+     severity: warning, message: "The packing list names invoice {value}, but the invoice here is {other}"}
+  - {id: packages_vs_bill_of_lading, type: packet_compare, document_types: [packing_list], field: header.total_packages, other_document: bill_of_lading, tolerance_pct: 0, severity: error,
+     message: "The packing list has {value} packages, the bill of lading {other}"}
+  - {id: weight_vs_bill_of_lading, type: packet_compare, document_types: [packing_list], field: header.gross_weight, other_document: bill_of_lading, tolerance_pct: 1, severity: error,
+     message: "Gross weight is {value} kg on the packing list but {other} kg on the bill of lading"}
+
+outputs:
+  commercial_invoice:
+    filename: "CI_{header.invoice_number}_{job_id}.csv"
+    columns:
+      - {name: IMPORTER_ID, source: resolved.importer_id}
+      - {name: INVOICE_NO, source: header.invoice_number}
+      - {name: INVOICE_DATE, source: header.invoice_date, format: "%Y-%m-%d"}
+      - {name: SELLER, source: header.seller_name}
+      - {name: INCOTERM, source: header.incoterm}
+      - {name: CURRENCY, source: header.currency}
+      - {name: LINE, source: line.line_no}
+      - {name: PART_NO, source: line.part_number}
+      - {name: DESCRIPTION, source: line.description, transform: [oneline]}
+      - {name: ORIGIN, source: line.resolved.country_code}
+      - {name: HTS_PRINTED, source: line.hts_code}
+      - {name: HTS_LIBRARY, source: line.resolved.library_hts}
+      - {name: QTY, source: line.quantity}
+      - {name: UOM, source: line.uom}
+      - {name: UNIT_VALUE, source: line.unit_value, format: ".4f"}
+      - {name: LINE_VALUE, source: line.line_value, format: ".2f"}
+      - {name: NET_WEIGHT, source: line.net_weight}
+    destinations: [{type: folder, path: ./out/entries}]
+  packing_list:
+    layout: header_only
+    filename: "PL_{header.invoice_number}_{job_id}.csv"
+    columns:
+      - {name: INVOICE_NO, source: header.invoice_number}
+      - {name: PACKAGES, source: header.total_packages}
+      - {name: PACKAGE_TYPE, source: header.package_type}
+      - {name: NET_KG, source: header.net_weight}
+      - {name: GROSS_KG, source: header.gross_weight}
+      - {name: CBM, source: header.volume_cbm}
+    destinations: [{type: folder, path: ./out/entries}]
+  bill_of_lading:
+    filename: "BL_{header.bl_number}_{job_id}.csv"
+    columns:
+      - {name: BL_NO, source: header.bl_number}
+      - {name: CARRIER, source: header.carrier}
+      - {name: VESSEL, source: header.vessel}
+      - {name: VOYAGE, source: header.voyage}
+      - {name: LOADING, source: header.port_of_loading}
+      - {name: DISCHARGE, source: header.port_of_discharge}
+      - {name: ON_BOARD, source: header.shipped_on_board_date, format: "%Y-%m-%d"}
+      - {name: PACKAGES, source: header.total_packages}
+      - {name: GROSS_KG, source: header.gross_weight}
+      - {name: CONTAINER, source: line.container_number}
+      - {name: SEAL, source: line.seal_number}
+    destinations: [{type: folder, path: ./out/entries}]
+
+storage: {data_dir: ./data}

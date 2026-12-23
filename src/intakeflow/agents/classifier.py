@@ -7,9 +7,9 @@ attachment, whether it is one of the tenant's configured document types.
 
 from __future__ import annotations
 
+from .. import pdf as pdfu
 from ..llm import image_block, strict_object, text_block
 from ..models import Attachment, InboundMessage
-from .. import pdf as pdfu
 from .base import AgentContext
 
 SYSTEM = """You triage an inbound business mailbox for {tenant}.

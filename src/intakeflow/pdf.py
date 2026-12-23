@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import io
 import logging
+import re
+import threading
+from typing import Any
 
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
@@ -22,14 +25,19 @@ EXT_TYPES = {
     ".png": "image/png",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".csv": "text/csv",
 }
+OFFICE_TYPES = {EXT_TYPES[".xlsx"], EXT_TYPES[".docx"], EXT_TYPES[".csv"]}
 
 TEXT_LAYER_MIN_CHARS = 40
+_PDFIUM = threading.Lock()  # pdfium is not thread-safe
 
 
 def guess_type(filename: str, declared: str = "") -> str:
     declared = (declared or "").lower().split(";")[0].strip()
-    if declared in PDF_TYPES or declared in IMAGE_TYPES:
+    if declared in PDF_TYPES or declared in IMAGE_TYPES or declared in OFFICE_TYPES:
         return declared
     for ext, t in EXT_TYPES.items():
         if filename.lower().endswith(ext):
@@ -43,7 +51,7 @@ MIN_IMAGE_SIDE_PX = 600  # logos, signature images and icons are smaller than an
 def is_supported(att: Attachment) -> bool:
     """PDFs, and images that could plausibly be a scanned page (not logos or broken inline images)."""
     t = guess_type(att.filename, att.content_type)
-    if t in PDF_TYPES:
+    if t in PDF_TYPES or t in OFFICE_TYPES:
         return True
     if t not in IMAGE_TYPES:
         return False
@@ -55,10 +63,14 @@ def is_supported(att: Attachment) -> bool:
 
 
 def to_pdf(att: Attachment) -> bytes:
-    """PDF passthrough; images (incl. multi-page fax TIFFs) are converted."""
+    """PDF passthrough; images (incl. multi-page fax TIFFs), Excel, Word and CSV files are converted."""
     t = guess_type(att.filename, att.content_type)
     if t in PDF_TYPES:
         return att.data
+    if t in OFFICE_TYPES:
+        from .office import office_to_pdf
+
+        return office_to_pdf(att.data, t)
     img = Image.open(io.BytesIO(att.data))
     frames = []
     try:
@@ -105,19 +117,98 @@ def inspect_pages(pdf: bytes, max_pages: int = 60) -> list[PageInfo]:
 def render_page_png(pdf: bytes, index: int, dpi: int = 100, rotation: int = 0, max_side: int = 1600) -> bytes:
     import pypdfium2 as pdfium
 
-    doc = pdfium.PdfDocument(pdf)
-    try:
-        page = doc[index]
-        img = page.render(scale=dpi / 72).to_pil()
-    finally:
-        doc.close()
+    with _PDFIUM:
+        doc = pdfium.PdfDocument(pdf)
+        try:
+            page = doc[index]
+            img = page.render(scale=dpi / 72).to_pil().convert("RGB")
+        finally:
+            doc.close()
     if rotation:
         # rotation = clockwise degrees needed to make the page upright
         img = img.rotate(-rotation, expand=True)
     img.thumbnail((max_side, max_side))
     out = io.BytesIO()
-    img.convert("RGB").save(out, format="PNG", optimize=True)
+    img.save(out, format="PNG")
     return out.getvalue()
+
+
+def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: dict[int, int]) -> dict[str, dict]:
+    """Where on the page each value was read, for highlighting in the review screen.
+
+    `wanted` is (field path, page index, texts to look for in order of preference). Boxes are
+    fractions of the page as shown (upright), so they fit any image size. Pages without
+    a text layer (scans) give no boxes.
+
+    The same number often appears many times on an order. The values of one line item sit on
+    one row, so a line's most distinctive value fixes the row and the others are taken from it.
+    """
+    import pypdfium2 as pdfium
+
+    found: dict[str, tuple[int, list[list[list[float]]]]] = {}  # path -> page, every place it appears
+    with _PDFIUM:
+        doc = pdfium.PdfDocument(pdf)
+        try:
+            pages: dict[int, tuple] = {}
+            for key, index, texts in wanted:
+                if index < 0 or index >= len(doc):
+                    continue
+                if index not in pages:
+                    page = doc[index]
+                    pages[index] = (page, page.get_textpage())
+                page, tp = pages[index]
+                for text in texts:
+                    text = " ".join(text.split())
+                    if not text or (len(text) < 2 and not text.isdigit()):
+                        continue
+                    search = tp.search(text, match_case=False, match_whole_word=len(text) < 6)
+                    hits = []
+                    while len(hits) < 40 and (hit := search.get_next()):
+                        start, length = hit
+                        if text[-1].isdigit() and re.match(r"[.,]\d", tp.get_text_range(start + length, 2) if start + length + 2 <= tp.count_chars() else ""):
+                            continue  # 99 inside 99.50
+                        rects = [tp.get_rect(i) for i in range(tp.count_rects(*hit))]
+                        if rects:
+                            hits.append([_to_view(r, page, rotations.get(index, 0)) for r in rects])
+                    if hits:
+                        found[key] = (index, hits)
+                        break
+        finally:
+            doc.close()
+
+    def row_of(key: str) -> str:
+        return key.split(".")[0] if key.startswith("lines[") else ""
+
+    mid = lambda hit: hit[0][1] + hit[0][3] / 2  # noqa: E731
+    anchors: dict[str, tuple[int, float]] = {}
+    taken: set[tuple[int, float]] = set()
+    for row in dict.fromkeys(row_of(k) for k in found if row_of(k)):  # in line order
+        k = min((k for k in found if row_of(k) == row), key=lambda k: len(found[k][1]))
+        index, hits = found[k]
+        # Identical rows (the same item ordered twice): each line takes the next one down.
+        free = [h for h in hits if (index, round(mid(h), 3)) not in taken] or hits
+        anchors[row] = (index, mid(free[0]))
+        taken.add((index, round(mid(free[0]), 3)))
+    out: dict[str, dict] = {}
+    for key, (index, hits) in found.items():
+        anchor = anchors.get(row_of(key))
+        if anchor and anchor[0] == index:
+            hits = sorted(hits, key=lambda h: abs(mid(h) - anchor[1]))
+            if len(hits) > 1 and abs(mid(hits[0]) - anchor[1]) > 0.05:
+                continue  # only found far from this line: better no box than a wrong one
+        out[key] = {"page": index + 1, "boxes": hits[0]}
+    return out
+
+
+def _to_view(rect: tuple, page: Any, extra_rotation: int) -> list[float]:
+    """PDF points (origin bottom-left, unrotated) -> [left, top, width, height] fractions of the upright page."""
+    l0, b0, r0, t0 = page.get_cropbox()
+    w, h = (r0 - l0) or 1, (t0 - b0) or 1
+    x1, x2 = (rect[0] - l0) / w, (rect[2] - l0) / w
+    y1, y2 = 1 - (rect[3] - b0) / h, 1 - (rect[1] - b0) / h
+    for _ in range(((page.get_rotation() + extra_rotation) % 360) // 90):  # each turn is 90 degrees clockwise
+        x1, x2, y1, y2 = 1 - y2, 1 - y1, x1, x2
+    return [round(v, 5) for v in (x1, y1, x2 - x1, y2 - y1)]
 
 
 KEEP_ROLES = {"order_content", "unknown"}

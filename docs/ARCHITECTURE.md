@@ -12,23 +12,23 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
                    └───────────────┬─────────────────────────────────────────────┘
                                    │ InboundMessage (sender, subject, body, attachments)
                                    ▼
-                        dedupe by file SHA-256
+                        stored, queued, dedupe by file SHA-256
                                    │
                 ┌──────────────────▼──────────────────┐
                 │ 1. ClassifierAgent  (Claude, low)    │  which attachments are POs / invoices / neither
                 └──────────────────┬──────────────────┘
-                     normalize: images & multi-page TIFF faxes → PDF
+                     normalize: images, TIFF faxes, Excel, Word, CSV → PDF
                 ┌──────────────────▼──────────────────┐
-                │ 2. TriageAgent      (Claude, low)    │  only for scans / >2 pages: page roles
-                │    cover sheet · T&C · blank · PO    │  + rotation → cleaned, upright PDF
+                │ 2. TriageAgent      (Claude, low)    │  only for scans / several pages: page roles,
+                │    cover sheet · T&C · blank · PO    │  rotation, and where each document starts
                 └──────────────────┬──────────────────┘
                 ┌──────────────────▼──────────────────┐
                 │ 3. ExtractionAgent  (Claude, high)   │  schema generated from tenant fields;
-                │    value + confidence + evidence     │  structured outputs (JSON schema)
+                │    value + confidence + evidence     │  structured outputs; optional 2nd reading
                 └──────────────────┬──────────────────┘
                 ┌──────────────────▼──────────────────┐
                 │ 4. MatchingAgent                     │  deterministic scoring vs ERP tables,
-                │    header first, then lines          │  one batched Claude tie-break per level
+                │    learned matches, header, lines    │  one batched Claude tie-break per level
                 │    + enrichment (prices, UOMs)       │  for ambiguous cases only
                 └──────────────────┬──────────────────┘
                 ┌──────────────────▼──────────────────┐
@@ -38,8 +38,8 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
                      review policy: errors → hold, warnings → export with flags (configurable)
                       │                                   │
           ┌───────────▼──────────┐            ┌───────────▼────────────┐
-          │ Review UI (reps fix, │──approve──►│ 6. ExportAgent         │ CSV per order → folder /
-          │ matching re-runs)    │            │    + .flags.json       │ SFTP / webhook (atomic)
+          │ Review UI (reps fix, │──approve──►│ 6. ExportAgent         │ file → folder / SFTP / webhook,
+          │ matching re-runs)    │            │    + read-back         │ or record → NetSuite / QuickBooks / REST
           └──────────────────────┘            └────────────────────────┘
                                    connector.mark(processed | review | ignored | failed)
 ```
@@ -51,7 +51,10 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `config.py` | Tenant config schema (pydantic). The whole customisation surface. `${ENV}` expansion for secrets |
 | `connectors/` | `fetch()` new messages without marking them; `mark()` the outcome (move folder / tag / mark read). Microsoft Graph, Front, IMAP, folder |
 | `pdf.py` | Image/TIFF → PDF, text-layer detection, page rendering, page subsetting and rotation |
-| `llm.py` | The only place that calls Claude. Structured outputs, streaming, prompt caching of the stable tenant instructions, refusal fallback, usage accounting, record/replay |
+| `llm.py` | The only place that calls Claude. Structured outputs, streaming, prompt caching of the stable tenant instructions, refusal fallback, usage and cost accounting |
+| `recordings.py` | Records real answers and replays them: the demo and the regression tests |
+| `erp.py` | NetSuite, QuickBooks and REST clients; the record templates |
+| `agents/verifier.py` | Optional second, independent reading; disagreements are flagged |
 | `agents/classifier.py` | Email + attachment triage |
 | `agents/triage.py` | Page roles and rotation for scans, faxes and multi-page files |
 | `agents/extraction.py` | Builds the JSON schema and prompt from field definitions; returns values with confidence, page and evidence |
@@ -61,9 +64,12 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `agents/export.py` | Renders the import file from the column mapping; delivers atomically |
 | `agents/discovery.py` | Onboarding: proposes a tenant config from sample PDFs + the ERP import template |
 | `orchestrator.py` | Runs the pipeline, applies the review policy, review actions (edit, approve, reject, retry) |
-| `store.py` | SQLite job store, original files, audit events |
-| `api.py` | REST API and review UI |
-| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `jobs` |
+| `store.py` | SQLite or Postgres: documents, upload queue, originals, audit events, learned matches, accounts |
+| `api.py`, `auth.py` | REST API; accounts, single sign-on, roles, API keys |
+| `ui/` | The review screen: a static page that uses only the API |
+| `highlights.py`, `stats.py` | Where values sit on the page; dashboard figures |
+| `presets/` | Ready-made ERP connections and record templates |
+| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |
 
 ## Why this split (multi-agent, code-orchestrated)
 
@@ -98,10 +104,26 @@ prompt caching, so repeated documents for the same tenant reuse that prefix.
 
 ## Data handling
 
-- Original files are stored by SHA-256 under `data/files/` (dedupe and retry);
-  `storage.keep_documents_days` documents the intended retention (enforce with a cron
-  job or object-store lifecycle rule).
-- Jobs and audit events in SQLite (`data/jobs.db`). For multi-instance deployments swap
-  `store.py` for Postgres; the interface is small.
+- Originals are stored by SHA-256 under `data/files/`. They are deleted after `storage.keep_documents_days`,
+  values and history after `storage.keep_data_days`. Documents still waiting for a person are kept.
+- A list of exported document numbers outlives both, so a duplicate is still caught.
+- Documents, history, accounts and the queue live in SQLite (`data/jobs.db`) or Postgres
+  (`storage.database_url`). With Postgres several servers can share one queue; originals then need shared storage.
 - No document content is sent anywhere except the configured model provider and the
   configured destinations.
+
+## Delivery without duplicates
+
+Before a document is sent, its number is claimed in the store, so two copies released at the same moment cannot
+both go out. Every record carries an idempotency key made from the document id: NetSuite gets it as `externalId`
+(the record is created or updated in place), QuickBooks as `requestid`, REST as an `Idempotency-Key` header.
+Outages are retried with growing pauses; an answer such as "invalid field value" is not retried but shown to the
+reviewer. When one of several destinations fails, only that one is tried again. After a record exists in the ERP,
+IntakeFlow's copy is locked.
+
+## Learning
+
+When a reviewer picks a record and ticks *remember*, the text on the document becomes an alias for that record,
+scoped the way the matcher is (an item number is learned for one customer, not for all). Nothing is trained: an
+alias is a row that can be read, counted and removed. If the reference data later gives a confident different
+answer, the document is flagged instead of following the alias.

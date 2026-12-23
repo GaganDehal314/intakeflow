@@ -24,7 +24,8 @@ document_types:
       - {name: vendor_item_number, type: string, description: "Vendor's item number"}
       - {name: quantity, type: number, description: "Invoiced quantity"}
       - {name: unit_price, type: number, description: "Unit price"}
-      - {name: amount, type: number, description: "Line amount"}
+      - {name: discount_pct, type: number, description: "Discount on this line in percent, e.g. 10 for 10%, if printed"}
+      - {name: amount, type: number, description: "Line amount after any line discount"}
 
 reference:
   tables:
@@ -54,10 +55,20 @@ reference:
           keys:
             - {field: line.vendor_item_number, columns: [item_number], method: normalized, weight: 0.5}
             - {field: line.description, columns: [description], method: fuzzy, weight: 0.5}
-          set: {po_line: po_line, item_number: item_number, po_unit_cost: unit_cost, gl_account: gl_account}
+          set: {po_line: po_line, item_number: item_number, po_unit_cost: unit_cost, po_open_qty: open_qty, gl_account: gl_account}
 
 rules:
   - {id: price_variance, type: reference_compare, level: line, field: line.unit_price, reference: line.resolved.po_unit_cost, tolerance_pct: 2, severity: error}
+  - {id: more_than_ordered, type: expression, level: line, severity: error, field: line.quantity,
+     expression: "not line.get('resolved').get('po_open_qty') or (line.get('quantity') or 0) <= float(line.get('resolved').get('po_open_qty'))",
+     message: "Line {line}: billed for more than is still open on the PO"}
+  - id: line_amount_mismatch
+    type: expression
+    level: line
+    severity: error
+    field: line.amount
+    expression: "line.get('quantity') is None or line.get('unit_price') is None or line.get('amount') is None or abs(line.get('quantity') * line.get('unit_price') * (1 - (line.get('discount_pct') or 0) / 100) - line.get('amount')) <= max(0.01, abs(line.get('amount')) * 0.005)"
+    message: "Line {line}: quantity times price does not give the line amount"
   - {id: total_check, type: expression, severity: error, message: "Subtotal + tax + freight does not equal total due",
      expression: "abs((header.get('subtotal') or 0) + (header.get('tax_amount') or 0) + (header.get('freight_amount') or 0) - (header.get('total_due') or 0)) < 0.02 or not header.get('subtotal')"}
   - {id: duplicate_invoice, type: duplicate, field: header.invoice_number, scope_field: resolved.vendor_id, severity: error}
