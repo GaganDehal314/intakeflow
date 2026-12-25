@@ -174,7 +174,7 @@ class Bench:
         for arm in steps:
             doc, price, why = self.read(arm, k, checked=len(steps) > 1 and arm == steps[0])
             usd += price
-            if before is not None and not rd.differences(self.dt, before, doc):
+            if before is not None and not rd.unsettled(self.dt, before, doc):
                 doc = before  # settled: the first reading is the one that was compared with the page
                 break
             if arm == steps[-1] or (before is None and not why):
@@ -203,16 +203,27 @@ SETUPS: list[tuple[str, str, tuple[str, ...]]] = [  # name, who sorts, who reads
 
 def main() -> None:
     b = Bench.load()
-    keys = b.of("test")
-    print(f"{len(keys)} documents, {sum(len(b.docs[k]['tall']) for k in keys)} pages")
-    print(f"{'setup':40}{'$/doc':>9}{'values right':>14}{'docs right':>11}{'lines missed':>13}{'extra':>6}  last read by")
+    learned = [cost(B.OPUS, b.full[f"full.opus/{k}"]["usage"]) for k in b.of("learn")]
+    print(f"learned from {len(learned)} documents that Opus read for ${sum(learned):.2f}")
+    for part, title in (("test", "The benchmark"), ("fresh", "Drawn at random, of whatever form")):
+        keys = b.of(part)
+        if keys:
+            table(b, title, keys)
+
+
+def table(b: Bench, title: str, keys: list[str]) -> None:
+    pages = sum(b.docs[k]["pages"] for k in keys)
+    print(f"\n{title}: {len(keys)} documents, {pages} pages")
+    print(f"{'setup':42}{'$/doc':>8}{'$/page':>8}{'values right':>14}{'docs right':>11}  settled by")
     for name, sorter, steps in SETUPS:
+        if any(f"{arm}/{keys[0]}" not in (b.full if arm.startswith("full") else b.short) for arm in steps):
+            continue  # not asked on these documents
         res, usd, by = [], 0.0, Counter()
         for k in keys:
             doc, price, last = b.cascade(k, steps)
             res.append(b.marks(k, doc))
             usd += price + b.answer(f"sort.{sorter}", k)[1]
             by[last] += 1
-        print(f"{name:40}{usd / len(keys):>9.4f}{sum(m.right for m in res) / sum(m.total for m in res):>14.2%}{sum(m.perfect for m in res):>11}"
-              f"{sum(m.missed for m in res):>13}{sum(m.extra for m in res):>6}  {dict(by)}")
-        print("   ", Counter(p.split(".")[-1] for m in res for p, _, _ in m.wrong).most_common(6))
+        wrong = Counter(p.split(".")[-1] for m in res for p, _, _ in m.wrong)
+        print(f"{name:42}{usd / len(keys):>8.4f}{usd / pages:>8.4f}{sum(m.right for m in res):>8}/{sum(m.total for m in res)}{sum(m.perfect for m in res):>8}/{len(keys)}"
+              f"  {dict(by)}{'  wrong: ' + str(dict(wrong)) if wrong else ''}")

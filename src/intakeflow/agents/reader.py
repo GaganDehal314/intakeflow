@@ -193,6 +193,19 @@ class _Finder:
         return True
 
 
+def missing(dt: DocumentType, doc: ExtractedDocument) -> list[str]:
+    """Required fields without a value."""
+    out = [f"{f.name} is missing" for f in dt.header_fields if f.required and is_empty(doc.header[f.name].value)]
+    if dt.line_item_fields and not doc.lines:
+        out.append("no lines")
+    return out + [f"line {i + 1}: {f.name} is missing" for i, row in enumerate(doc.lines) for f in dt.line_item_fields if f.required and is_empty(row[f.name].value)]
+
+
+def unsettled(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument) -> list[str]:
+    """What a second model's reading leaves open. That two models both found nothing does not mean that nothing is there."""
+    return differences(dt, a, b) or missing(dt, a)
+
+
 def differences(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument) -> list[str]:
     """Every field two models read differently. A name counts as the same when one is part of the other."""
     if len(a.lines) != len(b.lines):
@@ -233,9 +246,9 @@ def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answe
     out += [f"unsure: {u}" for u in answer.get("unsure") or [] if _matters(dt, str(u), important)]
     at = _Finder(words)
     care = lambda level, f: f.required or f"{level}.{f.name}" in important  # noqa: E731
-    out += [f"{f.name} is missing" for f in dt.header_fields if f.required and is_empty(doc.header[f.name].value)]
-    if dt.line_item_fields and not doc.lines:
-        out.append("no lines")
+    out += missing(dt, doc)
+    always = (body or {}).get("always") or []
+    out += [f"{f.name} is empty, but this form always had it" for f in dt.header_fields if f.name in always and not f.required and is_empty(doc.header[f.name].value)]
     for f in dt.header_fields:
         v = doc.header[f.name].value
         if care("header", f) and not is_empty(v) and not at.printed(f, v):
@@ -245,9 +258,7 @@ def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answe
     for i, row in enumerate(doc.lines):
         for f in dt.line_item_fields:
             v = row[f.name].value
-            if f.required and is_empty(v):
-                out.append(f"line {i + 1}: {f.name} is missing")
-            elif care("line", f) and not is_empty(v) and not at.printed(f, v):
+            if care("line", f) and not is_empty(v) and not at.printed(f, v):
                 out.append(f"line {i + 1}: {f.name} was not found on the page")
             elif care("line", f) and not is_empty(v) and at.crosses(f, v):
                 out.append(f"line {i + 1}: {f.name} joins two columns")
@@ -464,7 +475,7 @@ class EconomyReader:
         info["doubts"] = found[:20]
         if agents.confirmer:
             answer = self.ctx.llm.structured(agent=agents.confirmer, **ask)
-            unlike = differences(dt, doc, to_document(dt, answer, words))
+            unlike = unsettled(dt, doc, to_document(dt, answer, words))
             if not unlike:
                 info["problems"] = _remarks(answer)
                 return doc, {**info, "by": f"{agents.reader.model} and {agents.confirmer.model}"}

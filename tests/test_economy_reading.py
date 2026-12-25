@@ -245,6 +245,19 @@ def test_two_models_agree_or_not(dt):
     assert "lines against" in rd.differences(dt, a, b)[0]
 
 
+def test_two_models_that_find_nothing_settle_nothing(dt):
+    _, values = invoice(76)
+    values["header"]["invoice_date"] = None
+    a, b = as_document(dt, values), as_document(dt, values)
+    assert rd.differences(dt, a, b) == [] and rd.unsettled(dt, a, b) == ["invoice_date is missing"]
+
+
+def test_a_field_the_form_always_has_is_missed(dt, form):
+    pdf, values = invoice(77)
+    values["header"]["payment_terms"] = None
+    assert "payment_terms is empty, but this form always had it" in found(dt, form, small_answer(values), document_words(pdf))
+
+
 def test_a_notice_stands_on_its_own(dt):
     usual = [sample(dt, 1)]
     assert rd.notices(document_words(invoice(2, title="DUPLICATE INVOICE")[0]), usual) == ["duplicate"]

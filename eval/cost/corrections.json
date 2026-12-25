@@ -29,5 +29,20 @@
  "invoice_ruled_2_t1": {"drop": [6], "why": "the rest of line 12 on the next page"},
  "invoice_ruled_1_t2": {"set": {"6.start_date": "05/06/20", "6.end_date": "05/06/20"}, "why": "marked the weekly row"},
  "invoice_ruled_1_t4": {"set": {"1.end_date": "01/14/20"}, "why": "marked the weekly row"},
- "order_t1": {"ignore": ["program"], "why": "marked the comment under the program"}
+ "order_t1": {"ignore": ["program"], "why": "marked the comment under the program"},
+ "fresh_4": {"set": {"12.amount": "$700.00", "13.amount": "$900.00", "14.amount": "$800.00", "15.amount": "$600.00", "16.amount": "$800.00", "17.amount": "$600.00", "18.amount": "$600.00", "19.amount": "$360.00", "20.amount": "$360.00", "21.amount": "$300.00", "22.amount": "$800.00", "23.amount": "$800.00", "25.amount": "$600.00"}, "ignore": ["program"], "unmarked": 2, "why": "marked the rate as the amount (the totals add up to the printed gross); marked the comment column as program; two cancelled rows are printed but were not marked"},
+ "fresh_6": {"drop": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "why": "the same ten lines are printed in two tables and marked twice"},
+ "fresh_12": {"drop": [20], "why": "the rest of line 19 on the next page"},
+ "fresh_13": {"set": {"7.program": "M-F 1202a-107a Jimmy Kiml"}, "why": "cut text"},
+ "fresh_7": {"drop": [15], "why": "line 21 is repeated at the top of the next page and marked twice"},
+ "fresh_15": {"drop": [7], "why": "the rest of line 11 on the next page"},
+ "fresh_18": {"ignore": ["program"], "why": "every line prints two names"},
+ "fresh_21": {"ignore": ["program"], "why": "marked the comment column as program"},
+ "fresh_24": {"ignore": ["program"], "why": "marked the comment column as program"},
+ "fresh_25": {"ignore": ["program"], "unmarked": 1, "why": "every line prints two names; line 2 crosses the page break and was not marked"},
+ "fresh_26": {"ignore": ["program"], "also": {"station": "WKOW ABC (WKOW)"}, "why": "marked the comment column as program; company and station name are both printed"},
+ "fresh_30": {"set": {"12.start_date": "06/05/20", "12.end_date": "06/05/20", "21.start_date": "06/07/20", "21.end_date": "06/07/20"}, "why": "marked the weekly row"},
+ "fresh_32": {"set": {"3.amount": "$500.00"}, "why": "OCR lost a digit"},
+ "fresh_40": {"set": {"24.end_date": "03/07/20"}, "why": "marked the weekly row"},
+ "fresh_8": {"set": {"1.start_date": "01/30/20", "1.end_date": "02/04/20", "2.start_date": "01/31/20", "2.end_date": "02/03/20", "3.start_date": "02/01/20", "3.end_date": "02/01/20", "4.start_date": "02/01/20", "4.end_date": "02/01/20", "5.start_date": "02/02/20", "5.end_date": "02/02/20", "6.start_date": "02/02/20", "6.end_date": "02/02/20", "7.start_date": "02/02/20", "7.end_date": "02/02/20", "8.start_date": "02/02/20", "8.end_date": "02/02/20"}, "why": "the dates of a line stand in a day grid and were not marked"}
 }

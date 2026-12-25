@@ -530,7 +530,9 @@ def bar(samples: int) -> float:
 
 def learn(dt: DocumentType, samples: list[Sample]) -> dict[str, Any]:
     """Rules that reproduce every sample. `open` lists fields no rule was found for."""
-    body: dict[str, Any] = {"version": VERSION, "header": {}, "open": [], "table": None, "checks": []}
+    body: dict[str, Any] = {"version": VERSION, "header": {}, "open": [], "table": None, "checks": [], "always": []}
+    if len(samples) >= 3:
+        body["always"] = [f.name for f in dt.header_fields if not any(is_empty((s.document.header.get(f.name) or FieldValue()).value) for s in samples)]
     used: list[set[tuple[int, int]]] = [set() for _ in samples]
     for f in dt.header_fields:
         values = [s.document.header.get(f.name) or FieldValue() for s in samples]
