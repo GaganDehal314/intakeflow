@@ -17,3 +17,4 @@ eval/runs/
 *.db-wal
 *.db-shm
 eval/external/docs/
+eval/public/docs/

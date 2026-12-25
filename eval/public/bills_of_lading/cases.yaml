@@ -1,0 +1,82 @@
+# Real bills of lading from US accident investigation files. Labels written by hand from the pages, before any model read them.
+# A value that a person cannot read with certainty (blurred, blacked out, or open to more than one reading) has no label.
+# Files: python eval/public/fetch.py     Sources: eval/public/README.md
+# intakeflow eval -c src/intakeflow/templates/bill_of_lading/config.yaml --cases eval/public/bills_of_lading/cases.yaml
+as_of: '2026-12-26'
+cases:
+- id: household-goods-master     # page 1 of 4: the totals, no commodity rows
+  file: ../docs/supply_chain_39.pdf
+  expect:
+    document_type: bill_of_lading
+    fields: {header.bol_number: '03600000545929052', header.pro_number: null, header.ship_date: '2025-02-12', header.payment_terms: prepaid,
+      header.shipper.line1: 13219 South Kimberly-Clark Place, header.shipper.city: Jenks, header.shipper.state: OK, header.shipper.postal_code: '74037',
+      header.consignee.name: ALB-SFWY Salt Lake City Dist Ctr, header.consignee.line1: 620 W 600 N, header.consignee.city: North Salt Lake, header.consignee.state: UT, header.consignee.postal_code: '84054',
+      header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.cod_amount: null, header.driver_units: null,
+      header.total_units: 48, header.total_weight_lb: 15537}
+- id: warehouse-transfer
+  file: ../docs/supply_chain_38.pdf
+  expect:
+    document_type: bill_of_lading
+    fields: {header.bol_number: IND9_SAT3_ad99a8c4-4e88-47f4-9f73-c9ddbe6f66c2, header.ship_date: '2025-03-10', header.payment_terms: null,
+      header.shipper.line1: 1151 S Graham Rd, header.shipper.city: Greenwood, header.shipper.state: IN, header.shipper.postal_code: '46143',
+      header.consignee.name: SAT3, header.consignee.line1: 6806 Cal Turner Dr, header.consignee.city: San Antonio, header.consignee.state: TX, header.consignee.postal_code: '78220',
+      header.cod_amount: null, header.emergency_phone: null, header.driver_units: null, header.total_units: 50}
+    lines:
+    - {units: 50, pieces: 1079, weight_lb: 22523.44, freight_class: null, nmfc_item: null, un_number: null}
+- id: ethanol-rail-car
+  file: ../docs/supply_chain_40.pdf
+  expect:
+    document_type: bill_of_lading
+    fields: {header.bol_number: '3582421', header.pro_number: null, header.ship_date: '2022-01-06', header.payment_terms: null, header.po_numbers: null,
+      header.shipper.name: 'Hereford Ethanol Partners, LP', header.shipper.line1: 4300 County Road 8, header.shipper.city: Hereford, header.shipper.state: TX, header.shipper.postal_code: '79045',
+      header.consignee.name: Lincoln Oil, header.total_units: 1, header.total_weight_lb: null, header.driver_units: null}
+    lines:
+    - {units: 1, weight_lb: null, hazmat: true, un_number: UN1987, hazard_class: 3, packing_group: II, nmfc_item: null, freight_class: null}
+- id: propane-rail-car
+  file: ../docs/supply_chain_41.pdf
+  expect:
+    document_type: bill_of_lading
+    fields: {header.bol_number: '82411', header.pro_number: null, header.ship_date: '2024-04-13', header.payment_terms: prepaid,
+      header.shipper.name: Sacramento Energy Resources, header.shipper.line1: 1231 Old Annetta Rd, header.shipper.city: Aledo, header.shipper.state: TX, header.shipper.postal_code: '76008',
+      header.total_units: 1, header.total_weight_lb: 125273, header.driver_units: null}
+    lines:
+    - {units: 1, weight_lb: 125273, hazmat: true, un_number: UN1075, hazard_class: 2.1, packing_group: null, nmfc_item: null}
+- id: glycol-ether-rail-car
+  file: ../docs/supply_chain_42.pdf
+  expect:
+    document_type: bill_of_lading
+    fields: {header.bol_number: 8106253193-010, header.ship_date: '2023-01-26', header.payment_terms: prepaid, header.po_numbers: '4500694101',
+      header.consignee.city: Bayonne, header.consignee.state: NJ, header.consignee.postal_code: '07002', header.consignee.name: Equistar Chemicals LP,
+      header.bill_to.city: Houston, header.bill_to.postal_code: '77210', header.total_units: 1, header.total_weight_lb: 185750, header.driver_units: null}
+    lines:
+    - {units: 1, weight_lb: 185750, hazmat: true, un_number: NA1993, packing_group: III, nmfc_item: '149980', freight_class: null}
+- id: trailer-stack     # three poor scans of one LTL trailer's papers in one file: three shippers, three forms
+  file: ../docs/trailer_stack.pdf
+  expect:
+    documents:
+    - document_type: bill_of_lading
+      fields: {header.bol_number: '5008311', header.pro_number: '771364856429', header.ship_date: '2023-02-21', header.payment_terms: prepaid, header.po_numbers: TO-US-00441,
+        header.shipper.name: SmartRent, header.shipper.line1: 855 N 107th Ave, header.shipper.city: Avondale, header.shipper.state: AZ, header.shipper.postal_code: '85323',
+        header.consignee.city: Orlando, header.consignee.state: FL, header.consignee.postal_code: '32837', header.bill_to.name: null,
+        header.liftgate_delivery: true, header.inside_delivery: true, header.residential_delivery: false, header.appointment_delivery: false, header.cod_amount: null,
+        header.total_units: 1, header.total_weight_lb: 390}
+      lines:
+      - {units: 1, unit_type: pallet, pieces: 9, weight_lb: 390, length_in: 48, width_in: 40, height_in: 36, freight_class: 50, nmfc_item: null, un_number: null}
+    - document_type: bill_of_lading
+      fields: {header.bol_number: '00716490059403183', header.pro_number: '4015166503', header.ship_date: '2023-02-21', header.payment_terms: prepaid,
+        header.shipper.name: The Master Lock Company, header.shipper.line1: 24 North Freeport Drive, header.shipper.city: Nogales, header.shipper.state: AZ, header.shipper.postal_code: '85621',
+        header.consignee.city: Miami, header.consignee.state: FL, header.consignee.postal_code: '33126', header.bill_to.name: null,
+        header.liftgate_delivery: false, header.inside_delivery: false, header.residential_delivery: false, header.cod_amount: null, header.total_units: 1, header.total_weight_lb: 1070.85}
+      lines:
+      - {units: 1, unit_type: pallet, pieces: 94, weight_lb: 1070.85, nmfc_item: '95760', freight_class: 70, un_number: null}
+    - document_type: bill_of_lading     # hazardous, third party billing, class and total weight written by hand
+      fields: {header.bol_number: null, header.ship_date: '2023-02-17', header.payment_terms: third_party,
+        header.shipper.name: Huntsman Advanced Materials Americas Inc, header.shipper.city: Los Angeles, header.shipper.state: CA, header.shipper.postal_code: '90039',
+        header.consignee.name: Graco Roberts, header.consignee.line1: 3200 Avenue E East, header.consignee.city: Arlington, header.consignee.state: TX, header.consignee.postal_code: '76011',
+        header.bill_to.city: Shreveport, header.bill_to.state: LA, header.bill_to.postal_code: '71138',
+        header.total_units: 1, header.total_weight_lb: 855}
+      lines:
+      - {weight_lb: 150, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: II, freight_class: 55}
+      - {weight_lb: 552, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: III, freight_class: 55}
+      - {weight_lb: 104, hazmat: true, un_number: UN2079, hazard_class: 8, packing_group: II, freight_class: 55}
+      - {weight_lb: 9, hazmat: true, un_number: UN2922, packing_group: II, freight_class: 55}

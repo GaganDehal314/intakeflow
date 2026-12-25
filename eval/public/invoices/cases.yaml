@@ -1,0 +1,591 @@
+# Written by eval/public/fetch.py. Sources and licences: eval/public/README.md
+cases:
+- id: stephenville-axon-invoice
+  file: ../docs/stephenville-axon-invoice.pdf
+  expect:
+    fields: {header.invoice_number: INUS246402, header.invoice_date: '2024-05-01', header.supplier_name: Axon Enterprise Inc., header.supplier_vat_id: 86-0741227, header.po_number: null, header.currency: USD,
+      header.net_total: 67215.25, header.total_due: 67215.25}
+    lines:
+    - {item_number: '72036', quantity: 14.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '73840', quantity: 34.0, unit_price: 900.0, amount: 6120.0}
+    - {item_number: '73683', quantity: 34.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '73746', quantity: 14.0, unit_price: 2340.0, amount: 6552.0}
+    - {item_number: '73683', quantity: 42.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '80464', quantity: 45.0, unit_price: 520.9, amount: 4688.1}
+    - {item_number: '73309', quantity: 46.0, unit_price: 551.25, amount: 5071.5}
+    - {item_number: '73310', quantity: 46.0, unit_price: 571.33, amount: 5256.24}
+    - {item_number: '80464', quantity: 1.0, unit_price: 520.9, amount: 104.18}
+    - {item_number: '73686', quantity: 45.0, unit_price: 1440.0, amount: 12960.0}
+    - {item_number: '80465', quantity: 6.0, unit_price: 496.93, amount: 596.32}
+    - {item_number: '73689', quantity: 6.0, unit_price: 625.1, amount: 750.12}
+    - {item_number: '73688', quantity: 6.0, unit_price: 647.97, amount: 777.56}
+    - {item_number: '80466', quantity: 5.0, unit_price: 233.86, amount: 233.86}
+    - {item_number: '80400', quantity: 14.0, unit_price: 1015.57, amount: 3138.39}
+    - {item_number: '73391', quantity: 14.0, unit_price: 1015.57, amount: 3138.39}
+    - {item_number: '50041', quantity: 2.0, unit_price: 1750.0, amount: 700.0}
+    - {item_number: '50043', quantity: 1.0, unit_price: 1750.2, amount: 350.04}
+    - {item_number: '73202', quantity: 45.0, unit_price: 195.07, amount: 1755.63}
+    - {item_number: '73202', quantity: 1.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '11534', quantity: 50.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '74211', quantity: 5.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '71104', quantity: 5.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '74210', quantity: 6.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '71019', quantity: 6.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '70033', quantity: 6.0, unit_price: 43.9, amount: 52.68}
+    - {item_number: '80495', quantity: 14.0, unit_price: 371.56, amount: 1148.22}
+    - {item_number: '72048', quantity: 14.0, unit_price: 12.69, amount: 39.22}
+    - {item_number: '70112', quantity: 14.0, unit_price: 236.12, amount: 729.67}
+    - {item_number: '80379', quantity: 14.0, unit_price: 58.9, amount: 182.02}
+    - {item_number: '73313', quantity: 5.0, unit_price: 150.24, amount: 150.24}
+    - {item_number: '73314', quantity: 5.0, unit_price: 155.91, amount: 155.91}
+    - {item_number: '80410', quantity: 28.0, unit_price: 863.23, amount: 5335.23}
+    - {item_number: '80504', quantity: 4.0, unit_price: 4140.0, amount: 3312.01}
+    - {item_number: '74020', quantity: 50.0, unit_price: 0.0, amount: 0.0}
+    - {item_number: '71200', quantity: 14.0, unit_price: 210.73, amount: 651.21}
+    - {item_number: '11634', quantity: 14.0, unit_price: 1057.03, amount: 3266.51}
+- id: mission-tx-tyler-invoice
+  file: ../docs/mission-tx-tyler-invoice.pdf
+  expect:
+    fields: {header.invoice_number: 025-479686, header.invoice_date: '2024-10-01', header.supplier_name: 'Tyler Technologies, Inc.', header.supplier_vat_id: 75-2303920, header.po_number: null, header.currency: USD,
+      header.net_total: 162130.07, header.total_due: 162130.07}
+    lines:
+    - {item_number: null, quantity: 1.0, unit_price: 759.69, amount: 759.69}
+    - {item_number: null, quantity: 1.0, unit_price: 3150.0, amount: 3150.0}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 1907.85}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 16878.75}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 57011.23}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 49846.3}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 31581.9}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 994.35}
+- id: southampton-ny-york-env-invoice
+  file: ../docs/southampton-ny-york-env-invoice.pdf
+  expect:
+    fields: {header.invoice_number: '2105629', header.invoice_date: '2021-04-30', header.supplier_name: 'York Analytical Laboratories, Inc.', header.supplier_vat_id: 06-1332045, header.po_number: null,
+      header.currency: USD, header.net_total: 4191.5, header.total_due: 4191.5}
+    lines:
+    - {item_number: null, quantity: 8.0, unit_price: 95.0, amount: 760.0}
+    - {item_number: null, quantity: 12.0, unit_price: 275.0, amount: 3300.0}
+    - {item_number: null, quantity: 20.0, unit_price: 1.5, amount: 30.0}
+    - {item_number: null, quantity: 1.0, unit_price: null, amount: 101.5}
+- id: aclu_cdwg_invoice
+  file: ../docs/aclu_cdwg_invoice.pdf
+  expect:
+    fields: {header.invoice_number: NF67652, header.invoice_date: '2014-07-19', header.supplier_name: CDW Government, header.supplier_vat_id: 36-4230110, header.po_number: '95055', header.currency: USD,
+      header.net_total: 11989.25, header.total_due: 11989.25}
+    lines:
+    - {item_number: '2856676', quantity: 455.0, unit_price: 26.35, amount: 11989.25}
+- id: fort_bend_operativeiq_invoice
+  file: ../docs/fort_bend_operativeiq_invoice.pdf
+  expect:
+    fields: {header.invoice_number: '44920', header.invoice_date: '2022-05-18', header.supplier_name: EMS Technology Solutions LLC, header.supplier_vat_id: null, header.po_number: '212706', header.currency: USD,
+      header.net_total: 2150.0, header.total_due: 2150.0}
+    lines:
+    - {item_number: IQ10183, quantity: 1.0, unit_price: 1800.0, amount: 1800.0}
+    - {item_number: IQ10182, quantity: 1.0, unit_price: 350.0, amount: 350.0}
+- id: grafton_isotrope_invoice_19503
+  file: ../docs/grafton_isotrope_invoice_19503.pdf
+  expect:
+    fields: {header.invoice_number: '19503', header.invoice_date: '2024-09-03', header.supplier_name: 'isotrope, llc', header.supplier_vat_id: null, header.po_number: Dish 160R Upton St, header.currency: USD,
+      header.net_total: 4000.0, header.total_due: 4000.0}
+    lines:
+    - {item_number: null, quantity: 1.0, unit_price: 4000.0, amount: 4000.0}
+- id: hingham-grainger-invoice
+  file: ../docs/hingham-grainger-invoice.pdf
+  expect:
+    fields: {header.invoice_number: '9823373304', header.invoice_date: '2023-08-30', header.supplier_name: GRAINGER, header.supplier_vat_id: 36-1150280, header.po_number: WEB2454487473, header.currency: USD,
+      header.net_total: 392.07, header.total_due: 392.07}
+    lines:
+    - {item_number: 61DE01, quantity: 1.0, unit_price: 392.07, amount: 392.07}
+- id: hingham-wbmason-invoice
+  file: ../docs/hingham-wbmason-invoice.pdf
+  expect:
+    fields: {header.invoice_number: '253661463', header.invoice_date: '2025-04-16', header.supplier_name: 'W.B. MASON CO., INC.', header.supplier_vat_id: 04-2455641, header.po_number: null, header.currency: USD,
+      header.net_total: 47.29, header.total_due: 47.29}
+    lines:
+    - {item_number: KID21005779, quantity: 1.0, unit_price: 47.29, amount: 47.29}
+- id: customs_invoice_22p__s1
+  file: ../docs/2026-05-13T02-14-01__customs_invoice_22p__s1.pdf
+  expect:
+    fields: {header.invoice_number: '4811329', header.supplier_name: Maschinenfabrik Reicholz SE, header.currency: EUR, header.net_total: 316599.57}
+    line_key: item_number
+    lines:
+    - {item_number: R-44012-A, quantity: 2, unit_price: 1245.0, amount: 2490.0, hs_code: 8413.81.00, origin: Germany, net_weight_kg: 12.4}
+    - {item_number: R-44013-B, quantity: 1, unit_price: 3980.5, amount: 3980.5, hs_code: 8413.91.00, origin: Germany, net_weight_kg: 9.82}
+    - {item_number: R-44014-C, quantity: 4, unit_price: 85.75, amount: 343.0, hs_code: 7318.15.59, origin: Germany, net_weight_kg: 0.12}
+    - {item_number: R-44020-A, quantity: 1, unit_price: 11250.0, amount: 11250.0, hs_code: 8483.10.21, origin: Italy, net_weight_kg: 27.5}
+    - {item_number: R-44021-B, quantity: 6, unit_price: 412.0, amount: 2472.0, hs_code: 8482.10.10, origin: Sweden, net_weight_kg: 0.64}
+    - {item_number: R-45100-X, quantity: 1, unit_price: 63400.0, amount: 63400.0, hs_code: 8414.30.81, origin: Germany, net_weight_kg: 118.75}
+    - {item_number: R-46210-K, quantity: 1, unit_price: 184600.0, amount: 184600.0, hs_code: 8414.59.20, origin: Germany, net_weight_kg: 402.0}
+    - {item_number: R-46211-K, quantity: 2, unit_price: 780.0, amount: 1560.0, hs_code: 8409.99.00, origin: Germany, net_weight_kg: 4.1}
+    - {item_number: R-46220-S, quantity: 8, unit_price: 62.5, amount: 500.0, hs_code: 7307.99.80, origin: Czechia, net_weight_kg: 0.31}
+    - {item_number: R-47330-G, quantity: 1, unit_price: 44880.07, amount: 44880.07, hs_code: 8483.40.25, origin: Germany, net_weight_kg: 812.4}
+    - {item_number: R-47331-G, quantity: 3, unit_price: 374.0, amount: 1122.0, hs_code: 8487.90.40, origin: Germany, net_weight_kg: 1.25}
+    flags_include: [net_total_wrong]
+- id: customs_invoice_22p__s2
+  file: ../docs/2026-05-13T02-14-01__customs_invoice_22p__s2.pdf
+  expect:
+    fields: {header.invoice_number: '4811329', header.currency: EUR, header.net_total: 412875.4}
+    line_key: item_number
+    lines:
+    - {item_number: '3000000', quantity: 3, unit_price: 429.29, amount: 1287.87, hs_code: '8413.81', origin: DE, net_weight_kg: 0.05}
+    - {item_number: '3000001', quantity: 1, unit_price: 1567.99, amount: 1567.99, hs_code: '8414.30', origin: DE, net_weight_kg: 0.18}
+    - {item_number: '3000002', quantity: 1, unit_price: 51.59, amount: 51.59, hs_code: '8481.80', origin: IT, net_weight_kg: 0.31}
+    - {item_number: '3000003', quantity: 1, unit_price: 11224.0, amount: 11224.0, hs_code: '8483.40', origin: DE, net_weight_kg: 0.44}
+    - {item_number: '3000004', quantity: 5, unit_price: 1197.73, amount: 5988.65, hs_code: '8482.10', origin: AT, net_weight_kg: 0.57}
+    - {item_number: '3000005', quantity: 1, unit_price: 359.64, amount: 359.64, hs_code: '7318.15', origin: DE, net_weight_kg: 0.7}
+    - {item_number: '3000006', quantity: 1, unit_price: 3988.62, amount: 3988.62, hs_code: '8504.40', origin: CZ, net_weight_kg: 0.83}
+    - {item_number: '3000007', quantity: 2, unit_price: 97.1, amount: 194.2, hs_code: '9026.10', origin: DE, net_weight_kg: 0.96}
+    - {item_number: '3000008', quantity: 1, unit_price: 6326.22, amount: 6326.22, hs_code: '8413.81', origin: DE, net_weight_kg: 1.09}
+    - {item_number: '3000009', quantity: 1, unit_price: 1225.81, amount: 1225.81, hs_code: '8414.30', origin: DE, net_weight_kg: 1.22}
+    - {item_number: '3000010', quantity: 1, unit_price: 207.87, amount: 207.87, hs_code: '8481.80', origin: IT, net_weight_kg: 1.35}
+    - {item_number: '3000011', quantity: 1, unit_price: 3607.08, amount: 3607.08, hs_code: '8483.40', origin: DE, net_weight_kg: 1.48}
+    - {item_number: '3000012', quantity: 1, unit_price: 62.46, amount: 62.46, hs_code: '8482.10', origin: AT, net_weight_kg: 1.61}
+    - {item_number: '3000013', quantity: 4, unit_price: 8215.79, amount: 32863.16, hs_code: '7318.15', origin: DE, net_weight_kg: 1.74}
+    - {item_number: '3000014', quantity: 3, unit_price: 1248.17, amount: 3744.51, hs_code: '8504.40', origin: CZ, net_weight_kg: 1.87}
+    - {item_number: '3000015', quantity: 2, unit_price: 413.84, amount: 827.68, hs_code: '9026.10', origin: DE, net_weight_kg: 2.0}
+    - {item_number: '3000016', quantity: 4, unit_price: 2516.24, amount: 10064.96, hs_code: '8413.81', origin: DE, net_weight_kg: 2.13}
+    - {item_number: '3000017', quantity: 5, unit_price: 35.67, amount: 178.35, hs_code: '8414.30', origin: DE, net_weight_kg: 0.05}
+    - {item_number: '3000018', quantity: 1, unit_price: 8738.73, amount: 8738.73, hs_code: '8481.80', origin: IT, net_weight_kg: 0.18}
+    - {item_number: '3000019', quantity: 3, unit_price: 1667.66, amount: 5002.98, hs_code: '8483.40', origin: DE, net_weight_kg: 0.31}
+    - {item_number: '3000020', quantity: 1, unit_price: 353.54, amount: 353.54, hs_code: '8482.10', origin: AT, net_weight_kg: 0.44}
+    - {item_number: '3000021', quantity: 1, unit_price: 2144.66, amount: 2144.66, hs_code: '7318.15', origin: DE, net_weight_kg: 0.57}
+    - {item_number: '3000022', quantity: 2, unit_price: 98.36, amount: 196.72, hs_code: '8504.40', origin: CZ, net_weight_kg: 0.7}
+    - {item_number: '3000023', quantity: 1, unit_price: 10840.89, amount: 10840.89, hs_code: '9026.10', origin: DE, net_weight_kg: 0.83}
+    - {item_number: '3000024', quantity: 2, unit_price: 1184.9, amount: 2369.8, hs_code: '8413.81', origin: DE, net_weight_kg: 0.96}
+    - {item_number: '3000025', quantity: 1, unit_price: 597.47, amount: 597.47, hs_code: '8414.30', origin: DE, net_weight_kg: 1.09}
+    - {item_number: '3000026', quantity: 3, unit_price: 1311.91, amount: 3935.73, hs_code: '8481.80', origin: IT, net_weight_kg: 1.22}
+    - {item_number: '3000027', quantity: 4, unit_price: 56.12, amount: 224.48, hs_code: '8483.40', origin: DE, net_weight_kg: 1.35}
+    - {item_number: '3000028', quantity: 5, unit_price: 7963.94, amount: 39819.7, hs_code: '8482.10', origin: AT, net_weight_kg: 1.48}
+    - {item_number: '3000029', quantity: 4, unit_price: 1879.04, amount: 7516.16, hs_code: '7318.15', origin: DE, net_weight_kg: 1.61}
+    - {item_number: '3000030', quantity: 1, unit_price: 421.08, amount: 421.08, hs_code: '8504.40', origin: CZ, net_weight_kg: 1.74}
+    - {item_number: '3000031', quantity: 3, unit_price: 1644.79, amount: 4934.37, hs_code: '9026.10', origin: DE, net_weight_kg: 1.87}
+    - {item_number: '3000032', quantity: 1, unit_price: 84.75, amount: 84.75, hs_code: '8413.81', origin: DE, net_weight_kg: 2.0}
+    - {item_number: '3000033', quantity: 1, unit_price: 8785.17, amount: 8785.17, hs_code: '8414.30', origin: DE, net_weight_kg: 2.13}
+    - {item_number: '3000034', quantity: 5, unit_price: 1035.99, amount: 5179.95, hs_code: '8481.80', origin: IT, net_weight_kg: 0.05}
+    - {item_number: '3000035', quantity: 2, unit_price: 468.76, amount: 937.52, hs_code: '8483.40', origin: DE, net_weight_kg: 0.18}
+    - {item_number: '3000036', quantity: 1, unit_price: 2211.28, amount: 2211.28, hs_code: '8482.10', origin: AT, net_weight_kg: 0.31}
+    - {item_number: '3000037', quantity: 1, unit_price: 32.38, amount: 32.38, hs_code: '7318.15', origin: DE, net_weight_kg: 0.44}
+    - {item_number: '3000038', quantity: 1, unit_price: 13119.24, amount: 13119.24, hs_code: '8504.40', origin: CZ, net_weight_kg: 0.57}
+    - {item_number: '3000039', quantity: 1, unit_price: 1923.97, amount: 1923.97, hs_code: '9026.10', origin: DE, net_weight_kg: 0.7}
+    - {item_number: '3000040', quantity: 2, unit_price: 196.74, amount: 393.48, hs_code: '8413.81', origin: DE, net_weight_kg: 0.83}
+    - {item_number: '3000041', quantity: 1, unit_price: 3283.03, amount: 3283.03, hs_code: '8414.30', origin: DE, net_weight_kg: 0.96}
+    - {item_number: '3000042', quantity: 1, unit_price: 57.76, amount: 57.76, hs_code: '8481.80', origin: IT, net_weight_kg: 1.09}
+    - {item_number: '3000043', quantity: 4, unit_price: 10128.19, amount: 40512.76, hs_code: '8483.40', origin: DE, net_weight_kg: 1.22}
+    - {item_number: '3000044', quantity: 2, unit_price: 511.03, amount: 1022.06, hs_code: '8482.10', origin: AT, net_weight_kg: 1.35}
+    - {item_number: '3000045', quantity: 1, unit_price: 556.15, amount: 556.15, hs_code: '7318.15', origin: DE, net_weight_kg: 1.48}
+    - {item_number: '3000046', quantity: 2, unit_price: 2456.14, amount: 4912.28, hs_code: '8504.40', origin: CZ, net_weight_kg: 1.61}
+    - {item_number: '3000047', quantity: 1, unit_price: 72.04, amount: 72.04, hs_code: '9026.10', origin: DE, net_weight_kg: 1.74}
+    - {item_number: '3000048', quantity: 1, unit_price: 11282.23, amount: 11282.23, hs_code: '8413.81', origin: DE, net_weight_kg: 1.87}
+    - {item_number: '3000049', quantity: 1, unit_price: 968.67, amount: 968.67, hs_code: '8414.30', origin: DE, net_weight_kg: 2.0}
+    - {item_number: '3000050', quantity: 5, unit_price: 552.98, amount: 2764.9, hs_code: '8481.80', origin: IT, net_weight_kg: 2.13}
+    - {item_number: '3000051', quantity: 1, unit_price: 1798.15, amount: 1798.15, hs_code: '8483.40', origin: DE, net_weight_kg: 0.05}
+    - {item_number: '3000052', quantity: 2, unit_price: 89.9, amount: 179.8, hs_code: '8482.10', origin: AT, net_weight_kg: 0.18}
+    - {item_number: '3000053', quantity: 1, unit_price: 10353.65, amount: 10353.65, hs_code: '7318.15', origin: DE, net_weight_kg: 0.31}
+    - {item_number: '3000054', quantity: 5, unit_price: 1203.75, amount: 6018.75, hs_code: '8504.40', origin: CZ, net_weight_kg: 0.44}
+    - {item_number: '3000055', quantity: 1, unit_price: 345.88, amount: 345.88, hs_code: '9026.10', origin: DE, net_weight_kg: 0.57}
+    - {item_number: '3000056', quantity: 3, unit_price: 3852.31, amount: 11556.93, hs_code: '8413.81', origin: DE, net_weight_kg: 0.7}
+    - {item_number: '3000057', quantity: 2, unit_price: 119.76, amount: 239.52, hs_code: '8414.30', origin: DE, net_weight_kg: 0.83}
+    - {item_number: '3000058', quantity: 2, unit_price: 8656.66, amount: 17313.32, hs_code: '8481.80', origin: IT, net_weight_kg: 0.96}
+    - {item_number: '3000059', quantity: 1, unit_price: 1844.06, amount: 1844.06, hs_code: '8483.40', origin: DE, net_weight_kg: 1.09}
+    - {item_number: '3000060', quantity: 1, unit_price: 544.27, amount: 544.27, hs_code: '8482.10', origin: AT, net_weight_kg: 1.22}
+    - {item_number: '3000061', quantity: 1, unit_price: 2058.25, amount: 2058.25, hs_code: '7318.15', origin: DE, net_weight_kg: 1.35}
+    - {item_number: '3000062', quantity: 1, unit_price: 45.29, amount: 45.29, hs_code: '8504.40', origin: CZ, net_weight_kg: 1.48}
+    - {item_number: '3000063', quantity: 4, unit_price: 12387.12, amount: 49548.48, hs_code: '9026.10', origin: DE, net_weight_kg: 1.61}
+    - {item_number: '3000064', quantity: 1, unit_price: 1090.93, amount: 1090.93, hs_code: '8413.81', origin: DE, net_weight_kg: 1.74}
+    - {item_number: '3000065', quantity: 5, unit_price: 277.43, amount: 1387.15, hs_code: '8414.30', origin: DE, net_weight_kg: 1.87}
+    - {item_number: '3000066', quantity: 5, unit_price: 2109.11, amount: 10545.55, hs_code: '8481.80', origin: IT, net_weight_kg: 2.0}
+    - {item_number: '3000067', quantity: 2, unit_price: 104.59, amount: 209.18, hs_code: '8483.40', origin: DE, net_weight_kg: 2.13}
+    - {item_number: '3000068', quantity: 3, unit_price: 9109.88, amount: 27329.64, hs_code: '8482.10', origin: AT, net_weight_kg: 0.05}
+    - {item_number: '3000069', quantity: 1, unit_price: 100.01, amount: 100.01, hs_code: '7318.15', origin: DE, net_weight_kg: 0.18}
+    - {item_number: '3000070', quantity: 2, unit_price: 50.0, amount: 100.0, hs_code: '8504.40', origin: CZ, net_weight_kg: 0.31}
+    - {item_number: '3000071', quantity: 1, unit_price: 100.0, amount: 100.0, hs_code: '9026.10', origin: DE, net_weight_kg: 0.44}
+    - {item_number: '3000072', quantity: 2, unit_price: 50.0, amount: 100.0, hs_code: '8413.81', origin: DE, net_weight_kg: 0.57}
+    - {item_number: '3000073', quantity: 2, unit_price: 50.0, amount: 100.0, hs_code: '8414.30', origin: DE, net_weight_kg: 0.7}
+    - {item_number: '3000074', quantity: 5, unit_price: 20.0, amount: 100.0, hs_code: '8481.80', origin: IT, net_weight_kg: 0.83}
+    - {item_number: '3000075', quantity: 5, unit_price: 20.0, amount: 100.0, hs_code: '8483.40', origin: DE, net_weight_kg: 0.96}
+    - {item_number: '3000076', quantity: 4, unit_price: 25.0, amount: 100.0, hs_code: '8482.10', origin: AT, net_weight_kg: 1.09}
+    - {item_number: '3000077', quantity: 2, unit_price: 50.0, amount: 100.0, hs_code: '7318.15', origin: DE, net_weight_kg: 1.22}
+    - {item_number: '3000078', quantity: 4, unit_price: 25.0, amount: 100.0, hs_code: '8504.40', origin: CZ, net_weight_kg: 1.35}
+    - {item_number: '3000079', quantity: 2, unit_price: 50.0, amount: 100.0, hs_code: '9026.10', origin: DE, net_weight_kg: 1.48}
+    - {item_number: '3000080', quantity: 1, unit_price: 100.0, amount: 100.0, hs_code: '8413.81', origin: DE, net_weight_kg: 1.61}
+    - {item_number: '3000081', quantity: 5, unit_price: 20.0, amount: 100.0, hs_code: '8414.30', origin: DE, net_weight_kg: 1.74}
+    - {item_number: '3000082', quantity: 1, unit_price: 93.94, amount: 93.94, hs_code: '8481.80', origin: IT, net_weight_kg: 1.87}
+    - {item_number: '3000083', quantity: 1, unit_price: 106.06, amount: 106.06, hs_code: '8483.40', origin: DE, net_weight_kg: 2.0}
+    flags_exclude: [net_total_wrong]
+- id: customs_invoice_22p__s3
+  file: ../docs/2026-05-13T02-14-01__customs_invoice_22p__s3.pdf
+  expect:
+    fields: {header.invoice_number: '4906552', header.supplier_name: Reicholz Maschinenbau SE, header.net_total: 14872.36}
+    line_key: item_number
+    lines:
+    - {item_number: R1007-2, quantity: 12, unit_price: 4.87, amount: 58.44, hs_code: '7318.15', origin: DE}
+    - {item_number: R1014-3, quantity: 3, unit_price: 6.24, amount: 18.72, hs_code: '7318.21', origin: DE}
+    - {item_number: R1021-4, quantity: 14, unit_price: 7.61, amount: 106.54, hs_code: '4016.93', origin: DE}
+    - {item_number: R1028-5, quantity: 5, unit_price: 8.98, amount: 44.9, hs_code: '8482.10', origin: DE}
+    - {item_number: R1035-6, quantity: 16, unit_price: 10.35, amount: 165.6, hs_code: '7315.11', origin: IT}
+    - {item_number: R1042-7, quantity: 7, unit_price: 11.72, amount: 82.04, hs_code: '8482.50', origin: IN}
+    - {item_number: R1049-8, quantity: 18, unit_price: 13.09, amount: 235.62, hs_code: '4010.32', origin: DE}
+    - {item_number: R1056-9, quantity: 9, unit_price: 14.46, amount: 130.14, hs_code: '4009.31', origin: DE}
+    - {item_number: R1063-1, quantity: 20, unit_price: 15.83, amount: 316.6, hs_code: '8481.80', origin: DE}
+    - {item_number: R1070-2, quantity: 11, unit_price: 17.2, amount: 189.2, hs_code: '9026.20', origin: AT}
+    - {item_number: R1077-3, quantity: 2, unit_price: 18.57, amount: 37.14, hs_code: '8481.80', origin: DE}
+    - {item_number: R1084-4, quantity: 13, unit_price: 19.94, amount: 259.22, hs_code: '9031.80', origin: DE}
+    - {item_number: R1091-5, quantity: 4, unit_price: 21.31, amount: 85.24, hs_code: '8536.50', origin: DE}
+    - {item_number: R1098-6, quantity: 15, unit_price: 22.68, amount: 340.2, hs_code: '8501.10', origin: CN}
+    - {item_number: R1105-7, quantity: 6, unit_price: 24.05, amount: 144.3, hs_code: '8536.30', origin: PL}
+    - {item_number: R1112-8, quantity: 17, unit_price: 25.42, amount: 432.14, hs_code: '8504.40', origin: DE}
+    - {item_number: R1119-9, quantity: 8, unit_price: 26.79, amount: 214.32, hs_code: '8501.31', origin: DE}
+    - {item_number: R1126-1, quantity: 19, unit_price: 28.16, amount: 535.04, hs_code: '8483.40', origin: DE}
+    - {item_number: R1133-2, quantity: 10, unit_price: 29.53, amount: 295.3, hs_code: '8483.60', origin: DE}
+    - {item_number: R1140-3, quantity: 1, unit_price: 30.9, amount: 30.9, hs_code: '4016.93', origin: NL}
+    - {item_number: R1147-4, quantity: 12, unit_price: 32.27, amount: 387.24, hs_code: '4016.93', origin: DE}
+    - {item_number: R1154-5, quantity: 3, unit_price: 33.64, amount: 100.92, hs_code: '7415.39', origin: IN}
+    - {item_number: R1161-6, quantity: 14, unit_price: 35.01, amount: 490.14, hs_code: '8536.90', origin: DE}
+    - {item_number: R1168-7, quantity: 5, unit_price: 36.38, amount: 181.9, hs_code: '8516.80', origin: DE}
+    - {item_number: R1175-8, quantity: 16, unit_price: 37.75, amount: 604.0, hs_code: '9025.19', origin: RO}
+    - {item_number: R1182-9, quantity: 7, unit_price: 39.12, amount: 273.84, hs_code: '7318.15', origin: DE}
+    - {item_number: R1189-1, quantity: 18, unit_price: 40.49, amount: 728.82, hs_code: '7318.21', origin: DE}
+    - {item_number: R1196-2, quantity: 9, unit_price: 41.86, amount: 376.74, hs_code: '4016.93', origin: DE}
+    - {item_number: R1203-3, quantity: 20, unit_price: 43.23, amount: 864.6, hs_code: '8482.10', origin: DE}
+    - {item_number: R1210-4, quantity: 11, unit_price: 44.6, amount: 490.6, hs_code: '7315.11', origin: DE}
+    - {item_number: R1217-5, quantity: 2, unit_price: 45.97, amount: 91.94, hs_code: '8483.90', origin: DE}
+    - {item_number: R1224-6, quantity: 13, unit_price: 47.34, amount: 615.42, hs_code: '4010.32', origin: DE}
+    - {item_number: R1231-7, quantity: 4, unit_price: 48.71, amount: 194.84, hs_code: '8537.10', origin: US}
+    - {item_number: R1238-8, quantity: 15, unit_price: 50.08, amount: 751.2, hs_code: '8481.80', origin: DE}
+    - {item_number: R1245-9, quantity: 6, unit_price: 51.45, amount: 308.7, hs_code: '9026.20', origin: FR}
+    - {item_number: R1252-1, quantity: 17, unit_price: 52.82, amount: 897.94, hs_code: '8481.80', origin: DE}
+    - {item_number: R1259-2, quantity: 8, unit_price: 54.19, amount: 433.52, hs_code: '9031.80', origin: DE}
+    - {item_number: R1266-3, quantity: 19, unit_price: 55.56, amount: 1055.64, hs_code: '8536.50', origin: DE}
+    - {item_number: R1273-4, quantity: 10, unit_price: 56.93, amount: 569.3, hs_code: '8536.41', origin: DE}
+    - {item_number: R1280-5, quantity: 1, unit_price: 58.3, amount: 58.3, hs_code: '8536.30', origin: IT}
+    - {item_number: R1287-6, quantity: 12, unit_price: 59.67, amount: 716.04, hs_code: '8504.40', origin: DE}
+    - {item_number: R1294-7, quantity: 3, unit_price: 61.04, amount: 183.12, hs_code: '8501.31', origin: DE}
+    - {item_number: R1301-8, quantity: 14, unit_price: 62.41, amount: 873.74, hs_code: '8483.40', origin: DE}
+    - {item_number: R1308-9, quantity: 5, unit_price: 63.78, amount: 318.9, hs_code: '8483.60', origin: DE}
+    - {item_number: R1315-1, quantity: 16, unit_price: 65.15, amount: 1042.4, hs_code: '4016.93', origin: AT}
+    - {item_number: R1322-2, quantity: 7, unit_price: 66.52, amount: 465.64, hs_code: '4016.93', origin: DE}
+    - {item_number: R1329-3, quantity: 18, unit_price: 67.89, amount: 1222.02, hs_code: '8528.59', origin: CN}
+    - {item_number: R1336-4, quantity: 9, unit_price: 69.26, amount: 623.34, hs_code: '8536.90', origin: DE}
+    - {item_number: R1343-5, quantity: 20, unit_price: 70.63, amount: 1412.6, hs_code: '8516.80', origin: DE}
+    - {item_number: R1350-6, quantity: 11, unit_price: 72.0, amount: 792.0, hs_code: '9025.19', origin: PL}
+    - {item_number: R1357-7, quantity: 2, unit_price: 73.37, amount: 146.74, hs_code: '7318.15', origin: DE}
+    - {item_number: R1364-8, quantity: 13, unit_price: 74.74, amount: 971.62, hs_code: '7318.21', origin: DE}
+    - {item_number: R1371-9, quantity: 4, unit_price: 76.11, amount: 304.44, hs_code: '4016.93', origin: DE}
+    - {item_number: R1378-1, quantity: 15, unit_price: 77.48, amount: 1162.2, hs_code: '8482.10', origin: DE}
+    - {item_number: R1385-2, quantity: 6, unit_price: 78.85, amount: 473.1, hs_code: '7315.11', origin: NL}
+    - {item_number: R1392-3, quantity: 17, unit_price: 80.22, amount: 1363.74, hs_code: '8483.90', origin: DE}
+    - {item_number: R1399-4, quantity: 8, unit_price: 81.59, amount: 652.72, hs_code: '4010.32', origin: DE}
+    - {item_number: R1406-5, quantity: 19, unit_price: 82.96, amount: 1576.24, hs_code: '8483.30', origin: IN}
+    - {item_number: R1413-6, quantity: 10, unit_price: 84.33, amount: 843.3, hs_code: '8481.80', origin: DE}
+    - {item_number: R1420-7, quantity: 1, unit_price: 85.7, amount: 85.7, hs_code: '9026.20', origin: RO}
+    - {item_number: R1427-8, quantity: 12, unit_price: 87.07, amount: 1044.84, hs_code: '8481.80', origin: DE}
+    - {item_number: R1434-9, quantity: 3, unit_price: 88.44, amount: 265.32, hs_code: '9031.80', origin: DE}
+    - {item_number: R1441-1, quantity: 14, unit_price: 89.81, amount: 1257.34, hs_code: '8536.50', origin: DE}
+    - {item_number: R1448-2, quantity: 5, unit_price: 91.18, amount: 455.9, hs_code: '8536.41', origin: DE}
+    - {item_number: R1455-3, quantity: 16, unit_price: 92.55, amount: 1480.8, hs_code: '8536.30', origin: DE}
+    - {item_number: R1462-4, quantity: 7, unit_price: 93.92, amount: 657.44, hs_code: '8504.40', origin: DE}
+    - {item_number: R1469-5, quantity: 18, unit_price: 95.29, amount: 1715.22, hs_code: '8501.31', origin: DE}
+    - {item_number: R1476-6, quantity: 9, unit_price: 96.66, amount: 869.94, hs_code: '8483.40', origin: DE}
+    - {item_number: R1483-7, quantity: 20, unit_price: 98.03, amount: 1960.6, hs_code: '8209.00', origin: IN}
+    - {item_number: R1490-8, quantity: 11, unit_price: 4.4, amount: 48.4, hs_code: '4016.93', origin: FR}
+    - {item_number: R1497-9, quantity: 2, unit_price: 5.77, amount: 11.54, hs_code: '4016.93', origin: DE}
+    - {item_number: R1504-1, quantity: 13, unit_price: 7.14, amount: 92.82, hs_code: '8536.90', origin: DE}
+    - {item_number: R1511-2, quantity: 4, unit_price: 8.51, amount: 34.04, hs_code: '8536.90', origin: DE}
+    - {item_number: R1518-3, quantity: 15, unit_price: 9.88, amount: 148.2, hs_code: '8516.80', origin: DE}
+    - {item_number: R1525-4, quantity: 6, unit_price: 11.25, amount: 67.5, hs_code: '9025.19', origin: IT}
+    - {item_number: R1532-5, quantity: 17, unit_price: 12.62, amount: 214.54, hs_code: '7318.15', origin: DE}
+    - {item_number: R1539-6, quantity: 8, unit_price: 13.99, amount: 111.92, hs_code: '7318.21', origin: DE}
+    - {item_number: R1546-7, quantity: 19, unit_price: 15.36, amount: 291.84, hs_code: '4016.93', origin: DE}
+    - {item_number: R1553-8, quantity: 10, unit_price: 16.73, amount: 167.3, hs_code: '8482.10', origin: DE}
+    - {item_number: R1560-9, quantity: 1, unit_price: 18.1, amount: 18.1, hs_code: '9031.80', origin: CN}
+    - {item_number: R1567-1, quantity: 12, unit_price: 19.47, amount: 233.64, hs_code: '8483.90', origin: DE}
+    - {item_number: R1574-2, quantity: 3, unit_price: 20.84, amount: 62.52, hs_code: '4010.32', origin: DE}
+    - {item_number: R1581-3, quantity: 14, unit_price: 22.21, amount: 310.94, hs_code: '4009.31', origin: DE}
+    - {item_number: R1588-4, quantity: 5, unit_price: 23.58, amount: 117.9, hs_code: '8481.80', origin: DE}
+    - {item_number: R1595-5, quantity: 16, unit_price: 24.95, amount: 399.2, hs_code: '9026.20', origin: PL}
+    - {item_number: R1602-6, quantity: 7, unit_price: 26.32, amount: 184.24, hs_code: '8481.80', origin: DE}
+    - {item_number: R1609-7, quantity: 18, unit_price: 27.69, amount: 498.42, hs_code: '9031.80', origin: DE}
+    - {item_number: R1616-8, quantity: 9, unit_price: 29.06, amount: 261.54, hs_code: '8536.50', origin: DE}
+    - {item_number: R1623-9, quantity: 20, unit_price: 30.43, amount: 608.6, hs_code: '8536.41', origin: DE}
+    - {item_number: R1630-1, quantity: 11, unit_price: 31.8, amount: 349.8, hs_code: '8536.30', origin: NL}
+    - {item_number: R1637-2, quantity: 2, unit_price: 33.17, amount: 66.34, hs_code: '8414.10', origin: US}
+    - {item_number: R1644-3, quantity: 13, unit_price: 34.54, amount: 449.02, hs_code: '8501.31', origin: DE}
+    - {item_number: R1651-4, quantity: 4, unit_price: 35.91, amount: 143.64, hs_code: '8483.40', origin: DE}
+    - {item_number: R1658-5, quantity: 15, unit_price: 37.28, amount: 559.2, hs_code: '8483.60', origin: DE}
+    - {item_number: R1665-6, quantity: 6, unit_price: 38.65, amount: 231.9, hs_code: '4016.93', origin: RO}
+    - {item_number: R1672-7, quantity: 17, unit_price: 40.02, amount: 680.34, hs_code: '4016.93', origin: DE}
+    flags_include: [net_total_wrong]
+- id: customs_invoice_22p__s4
+  file: ../docs/2026-05-13T02-14-01__customs_invoice_22p__s4.pdf
+  expect:
+    fields: {header.invoice_number: '5024871', header.currency: EUR, header.net_total: 487260.0}
+    line_key: item_number
+    lines:
+    - {item_number: AR-20000, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.5}
+    - {item_number: AR-20001, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '73181535', origin: FR, net_weight_kg: 0.6}
+    - {item_number: AR-20002, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '73181590', origin: IT, net_weight_kg: 0.7}
+    - {item_number: AR-20003, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '73181568', origin: AT, net_weight_kg: 0.8}
+    - {item_number: AR-20004, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.9}
+    - {item_number: AR-20005, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '73170080', origin: FR, net_weight_kg: 1.0}
+    - {item_number: AR-20006, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '84839089', origin: IT, net_weight_kg: 1.1}
+    - {item_number: AR-20007, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '39269097', origin: AT, net_weight_kg: 0.5}
+    - {item_number: AR-20008, quantity: 1, unit_price: 5150.0, amount: 5150.0, hs_code: '73181535', origin: DE, net_weight_kg: 0.6}
+    - {item_number: AR-20009, quantity: 1, unit_price: 2700.0, amount: 2700.0, hs_code: '73181590', origin: FR, net_weight_kg: 0.7}
+    - {item_number: AR-20010, quantity: 1, unit_price: 4000.0, amount: 4000.0, hs_code: '73181568', origin: IT, net_weight_kg: 0.8}
+    - {item_number: AR-20011, quantity: 1, unit_price: 4800.0, amount: 4800.0, hs_code: '84819000', origin: AT, net_weight_kg: 0.9}
+    - {item_number: AR-20012, quantity: 1, unit_price: 6200.0, amount: 6200.0, hs_code: '73170080', origin: DE, net_weight_kg: 1.0}
+    - {item_number: AR-20013, quantity: 1, unit_price: 1850.0, amount: 1850.0, hs_code: '84839089', origin: FR, net_weight_kg: 1.1}
+    - {item_number: AR-20014, quantity: 1, unit_price: 3050.0, amount: 3050.0, hs_code: '39269097', origin: IT, net_weight_kg: 0.5}
+    - {item_number: AR-20015, quantity: 1, unit_price: 4400.0, amount: 4400.0, hs_code: '73181535', origin: AT, net_weight_kg: 0.6}
+    - {item_number: AR-20016, quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.7}
+    - {item_number: AR-20017, quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: FR, net_weight_kg: 0.8}
+    - {item_number: AR-20018, quantity: 1, unit_price: 2850.0, amount: 2850.0, hs_code: '84819000', origin: IT, net_weight_kg: 0.9}
+    - {item_number: AR-20019, quantity: 1, unit_price: 4900.0, amount: 4900.0, hs_code: '73170080', origin: AT, net_weight_kg: 1.0}
+    - {item_number: AR-20020, quantity: 1, unit_price: 3650.0, amount: 3650.0, hs_code: '84839089', origin: DE, net_weight_kg: 1.1}
+    - {item_number: AR-20021, quantity: 1, unit_price: 5050.0, amount: 5050.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.5}
+    - {item_number: AR-20022, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '73181535', origin: IT, net_weight_kg: 0.6}
+    - {item_number: AR-20023, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '73181590', origin: AT, net_weight_kg: 0.7}
+    - {item_number: AR-20024, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.8}
+    - {item_number: AR-20025, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.9}
+    - {item_number: AR-20026, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '73170080', origin: IT, net_weight_kg: 1.0}
+    - {item_number: AR-20027, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '84839089', origin: AT, net_weight_kg: 1.1}
+    - {item_number: AR-20028, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.5}
+    - {item_number: AR-20029, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '73181535', origin: FR, net_weight_kg: 0.6}
+    - {item_number: AR-20030, quantity: 1, unit_price: 5150.0, amount: 5150.0, hs_code: '73181590', origin: IT, net_weight_kg: 0.7}
+    - {item_number: AR-20031, quantity: 1, unit_price: 2700.0, amount: 2700.0, hs_code: '73181568', origin: AT, net_weight_kg: 0.8}
+    - {item_number: AR-20032, quantity: 1, unit_price: 4000.0, amount: 4000.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.9}
+    - {item_number: AR-20033, quantity: 1, unit_price: 4800.0, amount: 4800.0, hs_code: '73170080', origin: FR, net_weight_kg: 1.0}
+    - {item_number: AR-20034, quantity: 1, unit_price: 6200.0, amount: 6200.0, hs_code: '84839089', origin: IT, net_weight_kg: 1.1}
+    - {item_number: AR-20035, quantity: 1, unit_price: 1850.0, amount: 1850.0, hs_code: '39269097', origin: AT, net_weight_kg: 0.5}
+    - {item_number: AR-20036, quantity: 1, unit_price: 3050.0, amount: 3050.0, hs_code: '73181535', origin: DE, net_weight_kg: 0.6}
+    - {item_number: AR-20037, quantity: 1, unit_price: 4400.0, amount: 4400.0, hs_code: '73181590', origin: FR, net_weight_kg: 0.7}
+    - {item_number: AR-20038, quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181568', origin: IT, net_weight_kg: 0.8}
+    - {item_number: AR-20039, quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84819000', origin: AT, net_weight_kg: 0.9}
+    - {item_number: AR-20040, quantity: 1, unit_price: 2850.0, amount: 2850.0, hs_code: '73170080', origin: DE, net_weight_kg: 1.0}
+    - {item_number: AR-20041, quantity: 1, unit_price: 4900.0, amount: 4900.0, hs_code: '84839089', origin: FR, net_weight_kg: 1.1}
+    - {item_number: AR-20042, quantity: 1, unit_price: 3650.0, amount: 3650.0, hs_code: '39269097', origin: IT, net_weight_kg: 0.5}
+    - {item_number: AR-20043, quantity: 1, unit_price: 5050.0, amount: 5050.0, hs_code: '73181535', origin: AT, net_weight_kg: 0.6}
+    - {item_number: AR-20044, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.7}
+    - {item_number: AR-20045, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '73181568', origin: FR, net_weight_kg: 0.8}
+    - {item_number: AR-20046, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '84819000', origin: IT, net_weight_kg: 0.9}
+    - {item_number: AR-20047, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '73170080', origin: AT, net_weight_kg: 1.0}
+    - {item_number: AR-20048, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '84839089', origin: DE, net_weight_kg: 1.1}
+    - {item_number: AR-20049, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.5}
+    - {item_number: AR-20050, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '73181535', origin: IT, net_weight_kg: 0.6}
+    - {item_number: AR-20051, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '73181590', origin: AT, net_weight_kg: 0.7}
+    - {item_number: AR-20052, quantity: 1, unit_price: 5150.0, amount: 5150.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.8}
+    - {item_number: AR-20053, quantity: 1, unit_price: 2700.0, amount: 2700.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.9}
+    - {item_number: AR-20054, quantity: 1, unit_price: 4000.0, amount: 4000.0, hs_code: '73170080', origin: IT, net_weight_kg: 1.0}
+    - {item_number: AR-20055, quantity: 1, unit_price: 4800.0, amount: 4800.0, hs_code: '84839089', origin: AT, net_weight_kg: 1.1}
+    - {item_number: AR-20056, quantity: 1, unit_price: 6200.0, amount: 6200.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.5}
+    - {item_number: AR-20057, quantity: 1, unit_price: 1850.0, amount: 1850.0, hs_code: '73181535', origin: FR, net_weight_kg: 0.6}
+    - {item_number: AR-20058, quantity: 1, unit_price: 3050.0, amount: 3050.0, hs_code: '73181590', origin: IT, net_weight_kg: 0.7}
+    - {item_number: AR-20059, quantity: 1, unit_price: 4400.0, amount: 4400.0, hs_code: '73181568', origin: AT, net_weight_kg: 0.8}
+    - {item_number: AR-20060, quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.9}
+    - {item_number: AR-20061, quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73170080', origin: FR, net_weight_kg: 1.0}
+    - {item_number: AR-20062, quantity: 1, unit_price: 2850.0, amount: 2850.0, hs_code: '84839089', origin: IT, net_weight_kg: 1.1}
+    - {item_number: AR-20063, quantity: 1, unit_price: 4900.0, amount: 4900.0, hs_code: '39269097', origin: AT, net_weight_kg: 0.5}
+    - {item_number: AR-20064, quantity: 1, unit_price: 3650.0, amount: 3650.0, hs_code: '85371091', origin: CN, net_weight_kg: 0.6}
+    - {item_number: AR-20065, quantity: 1, unit_price: 5050.0, amount: 5050.0, hs_code: '73269098', origin: IN, net_weight_kg: 0.7}
+    - {item_number: AR-20066, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '84849000', origin: IT, net_weight_kg: 0.8}
+    - {item_number: AR-20067, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '85365080', origin: AT, net_weight_kg: 0.9}
+    - {item_number: AR-20068, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '84819000', origin: CN, net_weight_kg: 1.0}
+    - {item_number: AR-20069, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '73170080', origin: IN, net_weight_kg: 1.1}
+    - {item_number: AR-20070, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '84839089', origin: DE, net_weight_kg: 0.5}
+    - {item_number: AR-20071, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '85371091', origin: FR, net_weight_kg: 0.6}
+    - {item_number: AR-20072, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '73269098', origin: IT, net_weight_kg: 0.7}
+    - {item_number: AR-20073, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '84849000', origin: AT, net_weight_kg: 0.8}
+    - {item_number: AR-20074, quantity: 1, unit_price: 5150.0, amount: 5150.0, hs_code: '85365080', origin: CN, net_weight_kg: 0.9}
+    - {item_number: AR-20075, quantity: 1, unit_price: 2700.0, amount: 2700.0, hs_code: '39269097', origin: IN, net_weight_kg: 1.0}
+    - {item_number: AR-20076, quantity: 1, unit_price: 4000.0, amount: 4000.0, hs_code: '73181535', origin: DE, net_weight_kg: 1.1}
+    - {item_number: AR-20077, quantity: 1, unit_price: 4800.0, amount: 4800.0, hs_code: '73181590', origin: FR, net_weight_kg: 0.5}
+    - {item_number: AR-20078, quantity: 1, unit_price: 6200.0, amount: 6200.0, hs_code: '73181568', origin: IT, net_weight_kg: 0.6}
+    - {item_number: AR-20079, quantity: 1, unit_price: 1850.0, amount: 1850.0, hs_code: '84819000', origin: AT, net_weight_kg: 0.7}
+    - {item_number: AR-20080, quantity: 1, unit_price: 3050.0, amount: 3050.0, hs_code: '73170080', origin: CN, net_weight_kg: 0.8}
+    - {item_number: AR-20081, quantity: 1, unit_price: 4400.0, amount: 4400.0, hs_code: '84839089', origin: IN, net_weight_kg: 0.9}
+    - {item_number: AR-20082, quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: DE, net_weight_kg: 1.0}
+    - {item_number: AR-20083, quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73269098', origin: FR, net_weight_kg: 1.1}
+    - {item_number: AR-20084, quantity: 1, unit_price: 2850.0, amount: 2850.0, hs_code: '84849000', origin: IT, net_weight_kg: 0.5}
+    - {item_number: AR-20085, quantity: 1, unit_price: 4900.0, amount: 4900.0, hs_code: '85365080', origin: AT, net_weight_kg: 0.6}
+    - {item_number: AR-20086, quantity: 1, unit_price: 3650.0, amount: 3650.0, hs_code: '39269097', origin: CN, net_weight_kg: 0.7}
+    - {item_number: AR-20087, quantity: 1, unit_price: 5050.0, amount: 5050.0, hs_code: '73181535', origin: IN, net_weight_kg: 0.8}
+    - {item_number: AR-20088, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.9}
+    - {item_number: AR-20089, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '73181568', origin: FR, net_weight_kg: 1.0}
+    - {item_number: AR-20090, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '84819000', origin: IT, net_weight_kg: 1.1}
+    - {item_number: AR-20091, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '73170080', origin: AT, net_weight_kg: 0.5}
+    - {item_number: AR-20092, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '84839089', origin: CN, net_weight_kg: 0.6}
+    - {item_number: AR-20093, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '85371091', origin: IN, net_weight_kg: 0.7}
+    - {item_number: AR-20094, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '73269098', origin: DE, net_weight_kg: 0.8}
+    - {item_number: AR-20095, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '84849000', origin: FR, net_weight_kg: 0.9}
+    - {item_number: AR-20096, quantity: 1, unit_price: 5150.0, amount: 5150.0, hs_code: '85365080', origin: IT, net_weight_kg: 1.0}
+    - {item_number: AR-20097, quantity: 1, unit_price: 2700.0, amount: 2700.0, hs_code: '39269097', origin: AT, net_weight_kg: 1.1}
+    - {item_number: AR-20098, quantity: 1, unit_price: 4000.0, amount: 4000.0, hs_code: '73181535', origin: CN, net_weight_kg: 0.5}
+    - {item_number: AR-20099, quantity: 1, unit_price: 4800.0, amount: 4800.0, hs_code: '73181590', origin: IN, net_weight_kg: 0.6}
+    - {item_number: AR-20100, quantity: 1, unit_price: 6200.0, amount: 6200.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.7}
+    - {item_number: AR-20101, quantity: 1, unit_price: 1850.0, amount: 1850.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.8}
+    - {item_number: AR-20102, quantity: 1, unit_price: 3050.0, amount: 3050.0, hs_code: '73170080', origin: IT, net_weight_kg: 0.9}
+    - {item_number: AR-20103, quantity: 1, unit_price: 4400.0, amount: 4400.0, hs_code: '84839089', origin: AT, net_weight_kg: 1.0}
+    - {item_number: AR-20104, quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: CN, net_weight_kg: 1.1}
+    - {item_number: AR-20105, quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73269098', origin: IN, net_weight_kg: 0.5}
+    - {item_number: AR-20106, quantity: 1, unit_price: 2850.0, amount: 2850.0, hs_code: '84849000', origin: DE, net_weight_kg: 0.6}
+    - {item_number: AR-20107, quantity: 1, unit_price: 4900.0, amount: 4900.0, hs_code: '85365080', origin: FR, net_weight_kg: 0.7}
+    - {item_number: AR-20108, quantity: 1, unit_price: 3650.0, amount: 3650.0, hs_code: '39269097', origin: IT, net_weight_kg: 0.8}
+    - {item_number: AR-20109, quantity: 1, unit_price: 5050.0, amount: 5050.0, hs_code: '73181535', origin: AT, net_weight_kg: 0.9}
+    - {item_number: AR-20110, quantity: 1, unit_price: 2200.0, amount: 2200.0, hs_code: '73181590', origin: CN, net_weight_kg: 1.0}
+    - {item_number: AR-20111, quantity: 1, unit_price: 3500.0, amount: 3500.0, hs_code: '73181568', origin: IN, net_weight_kg: 1.1}
+    - {item_number: AR-20112, quantity: 1, unit_price: 4600.0, amount: 4600.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.5}
+    - {item_number: AR-20113, quantity: 1, unit_price: 5400.0, amount: 5400.0, hs_code: '73170080', origin: FR, net_weight_kg: 0.6}
+    - {item_number: AR-20114, quantity: 1, unit_price: 2100.0, amount: 2100.0, hs_code: '84839089', origin: IT, net_weight_kg: 0.7}
+    - {item_number: AR-20115, quantity: 1, unit_price: 3900.0, amount: 3900.0, hs_code: '85371091', origin: AT, net_weight_kg: 0.8}
+    - {item_number: AR-20116, quantity: 1, unit_price: 2950.0, amount: 2950.0, hs_code: '73269098', origin: CN, net_weight_kg: 0.9}
+    - {item_number: AR-20117, quantity: 1, unit_price: 4250.0, amount: 4250.0, hs_code: '84849000', origin: IN, net_weight_kg: 1.0}
+    - {item_number: AR-20118, quantity: 1, unit_price: 6210.0, amount: 6210.0, hs_code: '85365080', origin: DE, net_weight_kg: 1.1}
+    - {item_number: AR-20119, quantity: 1, unit_price: 18650.0, amount: 18650.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.5}
+    flags_exclude: [net_total_wrong]
+- id: customs_invoice_22p__s5
+  file: ../docs/2026-05-13T02-14-01__customs_invoice_22p__s5.pdf
+  expect:
+    fields: {header.invoice_number: '5104297', header.supplier_name: Reicholz Maschinenbau SE, header.currency: EUR, header.net_total: 568400.0}
+    line_key: item_number
+    lines:
+    - {item_number: '77005040', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77005053', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181535', origin: FR, net_weight_kg: 0.25}
+    - {item_number: '77005066', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '39269097', origin: IT, net_weight_kg: 0.48}
+    - {item_number: '77005079', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181590', origin: AT, net_weight_kg: 1.2}
+    - {item_number: '77005092', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181568', origin: NL, net_weight_kg: 0.86}
+    - {item_number: '77005105', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84819000', origin: DE, net_weight_kg: 2.4}
+    - {item_number: '77005118', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73170080', origin: FR, net_weight_kg: 0.075}
+    - {item_number: '77005131', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84839089', origin: DE, net_weight_kg: 3.15}
+    - {item_number: '77005144', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: CN, net_weight_kg: 0.5}
+    - {item_number: '77005157', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181535', origin: IT, net_weight_kg: 1.75}
+    - {item_number: '77005170', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.33}
+    - {item_number: '77005183', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181535', origin: AT, net_weight_kg: 5.2}
+    - {item_number: '77005196', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77005209', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181568', origin: NL, net_weight_kg: 0.91}
+    - {item_number: '77005222', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.12}
+    - {item_number: '77005235', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73170080', origin: DE, net_weight_kg: 0.25}
+    - {item_number: '77005248', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.48}
+    - {item_number: '77005261', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84839089', origin: FR, net_weight_kg: 1.2}
+    - {item_number: '77005274', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77005287', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '39269097', origin: IT, net_weight_kg: 2.4}
+    - {item_number: '77005300', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181535', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77005313', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: AT, net_weight_kg: 3.15}
+    - {item_number: '77005326', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.5}
+    - {item_number: '77005339', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181568', origin: NL, net_weight_kg: 1.75}
+    - {item_number: '77005352', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.33}
+    - {item_number: '77005365', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73170080', origin: DE, net_weight_kg: 5.2}
+    - {item_number: '77005378', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84839089', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77005391', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '85371091', origin: FR, net_weight_kg: 0.91}
+    - {item_number: '77005404', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77005417', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181535', origin: IT, net_weight_kg: 0.25}
+    - {item_number: '77005430', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.48}
+    - {item_number: '77005443', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: AT, net_weight_kg: 1.2}
+    - {item_number: '77005456', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77005469', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: CN, net_weight_kg: 2.4}
+    - {item_number: '77005482', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73170080', origin: NL, net_weight_kg: 0.075}
+    - {item_number: '77005495', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84839089', origin: FR, net_weight_kg: 3.15}
+    - {item_number: '77005508', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85371091', origin: DE, net_weight_kg: 0.5}
+    - {item_number: '77005521', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73170080', origin: DE, net_weight_kg: 1.75}
+    - {item_number: '77005534', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.33}
+    - {item_number: '77005547', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181535', origin: DE, net_weight_kg: 5.2}
+    - {item_number: '77005560', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181590', origin: IT, net_weight_kg: 0.64}
+    - {item_number: '77005573', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.91}
+    - {item_number: '77005586', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84819000', origin: AT, net_weight_kg: 0.12}
+    - {item_number: '77005599', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73170080', origin: DE, net_weight_kg: 0.25}
+    - {item_number: '77005612', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '84839089', origin: NL, net_weight_kg: 0.48}
+    - {item_number: '77005625', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84839089', origin: FR, net_weight_kg: 1.2}
+    - {item_number: '77005638', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85371091', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77005651', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '39269097', origin: DE, net_weight_kg: 2.4}
+    - {item_number: '77005664', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181535', origin: FR, net_weight_kg: 0.075}
+    - {item_number: '77005677', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181590', origin: DE, net_weight_kg: 3.15}
+    - {item_number: '77005690', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181568', origin: IT, net_weight_kg: 0.5}
+    - {item_number: '77005703', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85371091', origin: DE, net_weight_kg: 1.75}
+    - {item_number: '77005716', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84819000', origin: AT, net_weight_kg: 0.33}
+    - {item_number: '77005729', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73170080', origin: DE, net_weight_kg: 5.2}
+    - {item_number: '77005742', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '84839089', origin: NL, net_weight_kg: 0.64}
+    - {item_number: '77005755', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '85371091', origin: FR, net_weight_kg: 0.91}
+    - {item_number: '77005768', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77005781', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181535', origin: DE, net_weight_kg: 0.25}
+    - {item_number: '77005794', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181590', origin: CN, net_weight_kg: 0.48}
+    - {item_number: '77005807', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181568', origin: FR, net_weight_kg: 1.2}
+    - {item_number: '77005820', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77005833', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73170080', origin: IT, net_weight_kg: 2.4}
+    - {item_number: '77005846', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84839089', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77005859', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: AT, net_weight_kg: 3.15}
+    - {item_number: '77005872', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.5}
+    - {item_number: '77005885', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181535', origin: NL, net_weight_kg: 1.75}
+    - {item_number: '77005898', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: FR, net_weight_kg: 0.33}
+    - {item_number: '77005911', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: DE, net_weight_kg: 5.2}
+    - {item_number: '77005924', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77005937', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73170080', origin: FR, net_weight_kg: 0.91}
+    - {item_number: '77005950', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77005963', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181535', origin: IT, net_weight_kg: 0.25}
+    - {item_number: '77005976', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73269098', origin: DE, net_weight_kg: 0.48}
+    - {item_number: '77005989', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181590', origin: AT, net_weight_kg: 1.2}
+    - {item_number: '77006002', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77006015', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84819000', origin: NL, net_weight_kg: 2.4}
+    - {item_number: '77006028', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73170080', origin: FR, net_weight_kg: 0.075}
+    - {item_number: '77006041', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84839089', origin: DE, net_weight_kg: 3.15}
+    - {item_number: '77006054', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '85371091', origin: IN, net_weight_kg: 0.5}
+    - {item_number: '77006067', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73269098', origin: DE, net_weight_kg: 1.75}
+    - {item_number: '77006080', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84849000', origin: CN, net_weight_kg: 0.33}
+    - {item_number: '77006093', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85365080', origin: FR, net_weight_kg: 5.2}
+    - {item_number: '77006106', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '84133081', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77006119', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '39269097', origin: IT, net_weight_kg: 0.91}
+    - {item_number: '77006132', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181535', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77006145', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84849000', origin: AT, net_weight_kg: 0.25}
+    - {item_number: '77006158', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.48}
+    - {item_number: '77006171', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: NL, net_weight_kg: 1.2}
+    - {item_number: '77006184', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: US, net_weight_kg: 0.86}
+    - {item_number: '77006197', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73170080', origin: FR, net_weight_kg: 2.4}
+    - {item_number: '77006210', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84839089', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77006223', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85371091', origin: DE, net_weight_kg: 3.15}
+    - {item_number: '77006236', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73269098', origin: FR, net_weight_kg: 0.5}
+    - {item_number: '77006249', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84849000', origin: DE, net_weight_kg: 1.75}
+    - {item_number: '77006262', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '85365080', origin: IT, net_weight_kg: 0.33}
+    - {item_number: '77006275', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84133081', origin: IN, net_weight_kg: 5.2}
+    - {item_number: '77006288', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '39269097', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77006301', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181535', origin: AT, net_weight_kg: 0.91}
+    - {item_number: '77006314', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77006327', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181568', origin: NL, net_weight_kg: 0.25}
+    - {item_number: '77006340', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '85365080', origin: FR, net_weight_kg: 0.48}
+    - {item_number: '77006353', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84819000', origin: DE, net_weight_kg: 1.2}
+    - {item_number: '77006366', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73170080', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77006379', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84839089', origin: FR, net_weight_kg: 2.4}
+    - {item_number: '77006392', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '85371091', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77006405', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73269098', origin: IT, net_weight_kg: 3.15}
+    - {item_number: '77006418', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84849000', origin: DE, net_weight_kg: 0.5}
+    - {item_number: '77006431', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '85365080', origin: AT, net_weight_kg: 1.75}
+    - {item_number: '77006444', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84133081', origin: DE, net_weight_kg: 0.33}
+    - {item_number: '77006457', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '39269097', origin: NL, net_weight_kg: 5.2}
+    - {item_number: '77006470', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181535', origin: IN, net_weight_kg: 0.64}
+    - {item_number: '77006483', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: FR, net_weight_kg: 0.91}
+    - {item_number: '77006496', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: DE, net_weight_kg: 0.12}
+    - {item_number: '77006509', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.25}
+    - {item_number: '77006522', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73170080', origin: FR, net_weight_kg: 0.48}
+    - {item_number: '77006535', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84839089', origin: CN, net_weight_kg: 1.2}
+    - {item_number: '77006548', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '85371091', origin: DE, net_weight_kg: 0.86}
+    - {item_number: '77006561', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73269098', origin: IT, net_weight_kg: 2.4}
+    - {item_number: '77006574', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84849000', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77006587', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '85365080', origin: AT, net_weight_kg: 3.15}
+    - {item_number: '77006600', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '84133081', origin: DE, net_weight_kg: 0.5}
+    - {item_number: '77006613', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84133081', origin: NL, net_weight_kg: 1.75}
+    - {item_number: '77006626', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.33}
+    - {item_number: '77006639', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '73181535', origin: DE, net_weight_kg: 5.2}
+    - {item_number: '77006652', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77006665', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181568', origin: US, net_weight_kg: 0.91}
+    - {item_number: '77006678', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84819000', origin: FR, net_weight_kg: 0.12}
+    - {item_number: '77006691', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73170080', origin: DE, net_weight_kg: 0.25}
+    - {item_number: '77006704', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84839089', origin: IT, net_weight_kg: 0.48}
+    - {item_number: '77006717', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '85371091', origin: DE, net_weight_kg: 1.2}
+    - {item_number: '77006730', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73269098', origin: IN, net_weight_kg: 0.86}
+    - {item_number: '77006743', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '84849000', origin: AT, net_weight_kg: 2.4}
+    - {item_number: '77006756', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '85365080', origin: DE, net_weight_kg: 0.075}
+    - {item_number: '77006769', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84133081', origin: NL, net_weight_kg: 3.15}
+    - {item_number: '77006782', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '39269097', origin: FR, net_weight_kg: 0.5}
+    - {item_number: '77006795', quantity: 1, unit_price: 3200.0, amount: 3200.0, hs_code: '73181535', origin: DE, net_weight_kg: 1.75}
+    - {item_number: '77006808', quantity: 1, unit_price: 4100.0, amount: 4100.0, hs_code: '73181590', origin: DE, net_weight_kg: 0.33}
+    - {item_number: '77006821', quantity: 1, unit_price: 5500.0, amount: 5500.0, hs_code: '73181568', origin: FR, net_weight_kg: 5.2}
+    - {item_number: '77006834', quantity: 1, unit_price: 3700.0, amount: 3700.0, hs_code: '84819000', origin: DE, net_weight_kg: 0.64}
+    - {item_number: '77006847', quantity: 1, unit_price: 3800.0, amount: 3800.0, hs_code: '73170080', origin: IT, net_weight_kg: 0.91}
+    flags_exclude: [net_total_wrong]
