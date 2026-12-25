@@ -1,0 +1,872 @@
+{
+"full.haiku/delta_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labeled on the invoice. The address shown is the letterhead address at the top of the page, which was used as remit_to."
+},
+{
+"field": "subtotal",
+"impact": "minor",
+"issue": "The pre-tax total is labeled 'Merchandise total' rather than 'Subtotal'; it was mapped to subtotal."
+},
+{
+"field": "line_items.quantity",
+"impact": "minor",
+"issue": "No unit of measure is printed on the invoice for any line (quantities are bare numbers)."
+}
+],
+"document_notes": "Single-page Delta Industrial Supply invoice D212046 billed to Example Manufacturing Co (Customer PO 4577459). Four lines; line extensions (qty x price) and the merchandise total 6,189.31 reconcile, and 6,189.31 + 386.83 tax + 85.00 freight = 6,661.14 amount due. Sales tax is 6.25%. Shipping: Ship via UPS Ground; freight charge 85.00 with no freight account number printed. No discounts are printed. The sold-to address is shown and no separate ship-to address appears. The covering email contains only 'Document attached' with no extra PO, ship date, or shipping instructions.",
+"header": {
+"due_date": {
+"confidence": 0.97,
+"evidence": "Due: 10/26/2026",
+"page": 1,
+"value": "2026-10-26"
+},
+"freight_amount": {
+"confidence": 0.96,
+"evidence": "Freight 85.00",
+"page": 1,
+"value": 85
+},
+"invoice_date": {
+"confidence": 0.97,
+"evidence": "Date: 09/26/2026",
+"page": 1,
+"value": "2026-09-26"
+},
+"invoice_number": {
+"confidence": 0.98,
+"evidence": "Number: D212046",
+"page": 1,
+"value": "D212046"
+},
+"payment_terms": {
+"confidence": 0.97,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.95,
+"evidence": "Customer PO: 4577459",
+"page": 1,
+"value": "4577459"
+},
+"remit_to": {
+"confidence": 0.6,
+"evidence": "Delta Industrial Supply 4100 Harbor Fwy, Long Beach, CA 90810",
+"page": 1,
+"value": {
+"attention": null,
+"city": "Long Beach",
+"country": null,
+"line1": "4100 Harbor Fwy",
+"line2": null,
+"name": "Delta Industrial Supply",
+"phone": null,
+"postal_code": "90810",
+"state": "CA"
+}
+},
+"subtotal": {
+"confidence": 0.93,
+"evidence": "Merchandise total 6,189.31",
+"page": 1,
+"value": 6189.31
+},
+"tax_amount": {
+"confidence": 0.96,
+"evidence": "Sales tax 6.25% 386.83",
+"page": 1,
+"value": 386.83
+},
+"total_due": {
+"confidence": 0.98,
+"evidence": "Amount due 6,661.14",
+"page": 1,
+"value": 6661.14
+},
+"vendor_name": {
+"confidence": 0.98,
+"evidence": "Delta Industrial Supply 4100 Harbor Fwy, Long Beach, CA 90810",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.97,
+"evidence": "2,704.96",
+"page": 1,
+"value": 2704.96
+},
+"description": {
+"confidence": 0.95,
+"evidence": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate",
+"page": 1,
+"value": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate"
+},
+"discount_pct": {
+"confidence": 0.9,
+"evidence": null,
+"page": 1,
+"value": null
+},
+"quantity": {
+"confidence": 0.97,
+"evidence": "316",
+"page": 1,
+"value": 316
+},
+"unit_price": {
+"confidence": 0.97,
+"evidence": "8.56",
+"page": 1,
+"value": 8.56
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "SW-LIM-02",
+"page": 1,
+"value": "SW-LIM-02"
+}
+},
+{
+"amount": {
+"confidence": 0.97,
+"evidence": "2,763.70",
+"page": 1,
+"value": 2763.7
+},
+"description": {
+"confidence": 0.95,
+"evidence": "Cold rolled steel sheet 14ga 48 x 96",
+"page": 1,
+"value": "Cold rolled steel sheet 14ga 48 x 96"
+},
+"discount_pct": {
+"confidence": 0.9,
+"evidence": null,
+"page": 1,
+"value": null
+},
+"quantity": {
+"confidence": 0.97,
+"evidence": "145",
+"page": 1,
+"value": 145
+},
+"unit_price": {
+"confidence": 0.97,
+"evidence": "19.06",
+"page": 1,
+"value": 19.06
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "RM-STL-14GA",
+"page": 1,
+"value": "RM-STL-14GA"
+}
+},
+{
+"amount": {
+"confidence": 0.97,
+"evidence": "317.24",
+"page": 1,
+"value": 317.24
+},
+"description": {
+"confidence": 0.97,
+"evidence": "Hydraulic filter 10 micron",
+"page": 1,
+"value": "Hydraulic filter 10 micron"
+},
+"discount_pct": {
+"confidence": 0.9,
+"evidence": null,
+"page": 1,
+"value": null
+},
+"quantity": {
+"confidence": 0.97,
+"evidence": "154",
+"page": 1,
+"value": 154
+},
+"unit_price": {
+"confidence": 0.97,
+"evidence": "2.06",
+"page": 1,
+"value": 2.06
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "FLT-HYD-10",
+"page": 1,
+"value": "FLT-HYD-10"
+}
+},
+{
+"amount": {
+"confidence": 0.97,
+"evidence": "403.41",
+"page": 1,
+"value": 403.41
+},
+"description": {
+"confidence": 0.95,
+"evidence": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted",
+"page": 1,
+"value": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted"
+},
+"discount_pct": {
+"confidence": 0.9,
+"evidence": null,
+"page": 1,
+"value": null
+},
+"quantity": {
+"confidence": 0.97,
+"evidence": "21",
+"page": 1,
+"value": 21
+},
+"unit_price": {
+"confidence": 0.97,
+"evidence": "19.21",
+"page": 1,
+"value": 19.21
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "RM-STL-16GA",
+"page": 1,
+"value": "RM-STL-16GA"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+3916,
+0,
+8530
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 15.3,
+"turns": [
+[
+2,
+6,
+0,
+8530
+]
+],
+"usage": [
+2,
+3916,
+0,
+8530
+]
+},
+"full.opus/delta_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labelled on the invoice. Only the vendor's letterhead address is printed (4100 Harbor Fwy, Long Beach, CA 90810); confirm against the vendor master before paying."
+}
+],
+"document_notes": "Ship via: UPS Ground. Sold to: Example Manufacturing Co, 100 Factory Way, Peoria, IL 61602. Vendor letterhead address: 4100 Harbor Fwy, Long Beach, CA 90810. Sales tax rate printed as 6.25%. Line extensions, merchandise total and amount due all reconcile.",
+"header": {
+"due_date": {
+"confidence": 0.99,
+"evidence": "Due: 10/26/2026",
+"page": 1,
+"value": "2026-10-26"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 85.00",
+"page": 1,
+"value": 85
+},
+"invoice_date": {
+"confidence": 0.99,
+"evidence": "Date: 09/26/2026",
+"page": 1,
+"value": "2026-09-26"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D212046",
+"page": 1,
+"value": "D212046"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4577459",
+"page": 1,
+"value": "4577459"
+},
+"remit_to": {
+"confidence": 0.75,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 6,189.31",
+"page": 1,
+"value": 6189.31
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 386.83",
+"page": 1,
+"value": 386.83
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 6,661.14",
+"page": 1,
+"value": 6661.14
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "2,704.96",
+"page": 1,
+"value": 2704.96
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate",
+"page": 1,
+"value": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "316",
+"page": 1,
+"value": 316
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "8.56",
+"page": 1,
+"value": 8.56
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "SW-LIM-02",
+"page": 1,
+"value": "SW-LIM-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "2,763.70",
+"page": 1,
+"value": 2763.7
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Cold rolled steel sheet 14ga 48 x 96",
+"page": 1,
+"value": "Cold rolled steel sheet 14ga 48 x 96"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "145",
+"page": 1,
+"value": 145
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "19.06",
+"page": 1,
+"value": 19.06
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "RM-STL-14GA",
+"page": 1,
+"value": "RM-STL-14GA"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "317.24",
+"page": 1,
+"value": 317.24
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Hydraulic filter 10 micron",
+"page": 1,
+"value": "Hydraulic filter 10 micron"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "154",
+"page": 1,
+"value": 154
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "2.06",
+"page": 1,
+"value": 2.06
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "FLT-HYD-10",
+"page": 1,
+"value": "FLT-HYD-10"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "403.41",
+"page": 1,
+"value": 403.41
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted",
+"page": 1,
+"value": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "21",
+"page": 1,
+"value": 21
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "19.21",
+"page": 1,
+"value": 19.21
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "RM-STL-16GA",
+"page": 1,
+"value": "RM-STL-16GA"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+2156,
+0,
+8470
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 16.3,
+"turns": [
+[
+2,
+3,
+0,
+8470
+]
+],
+"usage": [
+2,
+2156,
+0,
+8470
+]
+},
+"full.sonnet/delta_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labelled. The letterhead shows 4100 Harbor Fwy, Long Beach, CA 90810, but it was not copied into remit_to; check the vendor master for the payment address."
+}
+],
+"document_notes": "Ship via: UPS Ground. The line amounts add up to the merchandise total of 6,189.31, and that total plus sales tax (6.25%) and freight matches the amount due of 6,661.14. No units of measure are printed. The covering email has a subject only (\"Document attached\") and gives no further instructions.",
+"header": {
+"due_date": {
+"confidence": 0.99,
+"evidence": "Due: 10/26/2026",
+"page": 1,
+"value": "2026-10-26"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 85.00",
+"page": 1,
+"value": 85
+},
+"invoice_date": {
+"confidence": 0.99,
+"evidence": "Date: 09/26/2026",
+"page": 1,
+"value": "2026-09-26"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D212046",
+"page": 1,
+"value": "D212046"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4577459",
+"page": 1,
+"value": "4577459"
+},
+"remit_to": {
+"confidence": 0.9,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 6,189.31",
+"page": 1,
+"value": 6189.31
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 386.83",
+"page": 1,
+"value": 386.83
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 6,661.14",
+"page": 1,
+"value": 6661.14
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "2,704.96",
+"page": 1,
+"value": 2704.96
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate",
+"page": 1,
+"value": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "316",
+"page": 1,
+"value": 316
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "8.56",
+"page": 1,
+"value": 8.56
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "SW-LIM-02",
+"page": 1,
+"value": "SW-LIM-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "2,763.70",
+"page": 1,
+"value": 2763.7
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Cold rolled steel sheet 14ga 48 x 96",
+"page": 1,
+"value": "Cold rolled steel sheet 14ga 48 x 96"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "145",
+"page": 1,
+"value": 145
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "19.06",
+"page": 1,
+"value": 19.06
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "RM-STL-14GA",
+"page": 1,
+"value": "RM-STL-14GA"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "317.24",
+"page": 1,
+"value": 317.24
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Hydraulic filter 10 micron",
+"page": 1,
+"value": "Hydraulic filter 10 micron"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "154",
+"page": 1,
+"value": 154
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "2.06",
+"page": 1,
+"value": 2.06
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "FLT-HYD-10",
+"page": 1,
+"value": "FLT-HYD-10"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "403.41",
+"page": 1,
+"value": 403.41
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted",
+"page": 1,
+"value": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "21",
+"page": 1,
+"value": 21
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "19.21",
+"page": 1,
+"value": 19.21
+},
+"vendor_item_number": {
+"confidence": 0.97,
+"evidence": "RM-STL-16GA",
+"page": 1,
+"value": "RM-STL-16GA"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+2318,
+0,
+8472
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 15.1,
+"turns": [
+[
+2,
+3,
+0,
+8472
+]
+],
+"usage": [
+2,
+2318,
+0,
+8472
+]
+},
+"sort.haiku/delta_4": {
+"answer": {
+"attachments": [
+{
+"confidence": 0.97,
+"document_type": "vendor_invoice",
+"index": 0,
+"is_target": true,
+"reason": "Titled INVOICE from Delta Industrial Supply (supplier) billing Example Manufacturing for goods: invoice number, date, due date, Net 30 terms, line items, merchandise total, sales tax, freight, and Amount Due. It references a customer PO number but is an invoice, not a PO. It is a US sales-tax invoice with no GSTIN/HSN/CGST/SGST, so it is not a gst_invoice. Not a freight bill or BOL."
+}
+],
+"email_summary": "Email \"Document attached\" contains one PDF (delta.pdf) with a single-page invoice from Delta Industrial Supply to Example Manufacturing Co for limit switches, steel sheet, and hydraulic filters. Invoice D212046 dated 09/26/2026, due 10/26/2026, amount due $6,661.14. Classified as a vendor_invoice (target) with high confidence."
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+517,
+0,
+3211
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 5.7,
+"turns": [
+[
+2,
+4,
+0,
+3211
+]
+],
+"usage": [
+2,
+517,
+0,
+3211
+]
+},
+"sort.opus/delta_4": {
+"answer": {
+"attachments": [
+{
+"confidence": 0.98,
+"document_type": "vendor_invoice",
+"index": 0,
+"is_target": true,
+"reason": "Supplier invoice D212046 from Delta Industrial Supply billing Example Manufacturing Co for goods, with due date, Net 30 terms and amount due of 6,661.14. The customer PO number is only a reference, and freight is a line charge rather than a carrier bill."
+}
+],
+"email_summary": "Email with no body text and one attachment: a vendor invoice (D212046, dated 09/26/2026, due 10/26/2026) from Delta Industrial Supply for 6,661.14, referencing customer PO 4577459."
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+286,
+0,
+3151
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 5.1,
+"turns": [
+[
+2,
+24,
+0,
+3151
+]
+],
+"usage": [
+2,
+286,
+0,
+3151
+]
+}
+}
