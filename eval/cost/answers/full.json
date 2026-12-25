@@ -43083,6 +43083,3964 @@
 17797
 ]
 },
+"full.haiku/order_5": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_number 6",
+"impact": "affects_order",
+"issue": "Line numbering jumps from 5 to 7; no line 6 appears on any page. It may be a deleted or unprinted booking. The printed line amounts still sum to the 6530.00 total, so this may only be a numbering gap."
+},
+{
+"field": "line 7 program",
+"impact": "affects_order",
+"issue": "Line 7 has no inventory code on page 1. Its description 'M-F 730p-8p' appears only as text above its weekly row on page 2, and I took it as the program name. Confirm this belongs to line 7."
+},
+{
+"field": "line 5 dates",
+"impact": "minor",
+"issue": "Line 5 runs 06/02/20-06/05/20, but its weekly row shows 06/01/20-06/07/20. I used the line's Start/End columns. Several other lines (12-17, 21, 24-27) show the same pattern of weekly dates wider than the line dates."
+},
+{
+"field": "line 28 quantity",
+"impact": "minor",
+"issue": "Line 28 shows 0 in the Spots column but 5 in the Spots total column, split over two weekly rows (4 + 1). The printed amount 600.00 equals 5 x 120.00, so I used the printed amount."
+},
+{
+"field": "product",
+"impact": "minor",
+"issue": "Product Desc is 'General', while Product Codes reads 'Candidate - National - House'. I used the Product Desc value."
+},
+{
+"field": "flight_start",
+"impact": "minor",
+"issue": "The Bill Plan starts 06/01/20, but the order Flight Dates are 06/02/20-06/08/20. I used the flight dates."
+}
+],
+"document_notes": "Printed WVIR order (Order/Rev 1639523), 3 pages, 29 line items present (line 6 absent). Line amounts sum to 6530.00, matching the printed gross total; net is 5550.50 after 15% agency commission (gross extracted). Alt Order # WOC12518668 is not the contract number. The covering email has only 'Document attached' and gives no PO number or extra shipping or ship-date instructions.",
+"header": {
+"advertiser": {
+"confidence": 0.93,
+"evidence": "Advertiser Name: Friends of RD Huffstetler",
+"page": 1,
+"value": "Friends of RD Huffstetler"
+},
+"agency": {
+"confidence": 0.9,
+"evidence": "Agency Name: Buying Time",
+"page": 1,
+"value": "Buying Time"
+},
+"contract_number": {
+"confidence": 0.92,
+"evidence": "Order / Rev: 1639523",
+"page": 1,
+"value": "1639523"
+},
+"flight_end": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"flight_start": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+},
+"gross_amount": {
+"confidence": 0.95,
+"evidence": "Totals 65 $6,530.00 $5,550.50 240.62",
+"page": 1,
+"value": 6530
+},
+"product": {
+"confidence": 0.6,
+"evidence": "Product Desc: General",
+"page": 1,
+"value": "General"
+},
+"station": {
+"confidence": 0.85,
+"evidence": "WVIR (station header; Ch column on every line)",
+"page": 1,
+"value": "WVIR"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$350.00",
+"page": 1,
+"value": 350
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 1 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 1 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 1 WVIR 06/02/20 06/08/20 Sunrise News 5a",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sunrise News 5a (5:30 AM-6:00 AM)",
+"page": 1,
+"value": "Sunrise News 5a"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 1 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$360.00",
+"page": 1,
+"value": 360
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 2 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 2 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 2 WVIR 06/02/20 06/08/20 Sunrise News 6a",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sunrise News 6a (6:30 AM-7:00 AM)",
+"page": 1,
+"value": "Sunrise News 6a"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 2 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$400.00",
+"page": 1,
+"value": 400
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 3 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 3 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 3 WVIR 06/02/20 06/08/20 News @ 5p",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "News @ 5p (5:00 PM-5:30 PM)",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 3 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$500.00",
+"page": 1,
+"value": 500
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 4 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 4 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 4 WVIR 06/02/20 06/08/20 News @ 5p",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "News @ 5p (5:30 PM-6:00 PM)",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 4 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$800.00",
+"page": 1,
+"value": 800
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 5 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "N 5 WVIR 06/02/20 06/05/20",
+"page": 1,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 5 WVIR 06/02/20 06/05/20 News @ 6p",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "News @ 6p",
+"page": 1,
+"value": "News @ 6p"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "N 5 WVIR 06/02/20 06/05/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$650.00",
+"page": 1,
+"value": 650
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 7 WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 7 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 7 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "7"
+},
+"program": {
+"confidence": 0.6,
+"evidence": "M-F 730p-8p",
+"page": 2,
+"value": "M-F 730p-8p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 7 WVIR 06/02/20 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 8 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 8 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 8 WVIR 06/02/20 06/08/20 Late News 11p M-F",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "News @ 11p M-F (11:00 PM-11:30 PM)",
+"page": 2,
+"value": "Late News 11p M-F"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 8 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$140.00",
+"page": 2,
+"value": 140
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 9 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 9 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 9 WVIR 06/02/20 06/08/20 NBC The Tonight Show",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC The Tonight Show (11:30 PM-12:30 XM)",
+"page": 2,
+"value": "NBC The Tonight Show"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 9 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$20.00",
+"page": 2,
+"value": 20
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 10 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 10 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 10 WVIR 06/02/20 06/08/20 NBC Late Night",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Late Night (12:30 XM-1:30 XM)",
+"page": 2,
+"value": "NBC Late Night"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 10 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$180.00",
+"page": 2,
+"value": 180
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 11 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 11 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 11 WVIR 06/02/20 06/08/20 NBC Monday Prime Hr 3",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Monday Prime Hr 3",
+"page": 2,
+"value": "NBC Monday Prime Hr 3"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 11 WVIR 06/02/20 06/08/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 12 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 12 WVIR 06/02/20 06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 12 WVIR 06/02/20 06/03/20 NBC Wednesday Prime Hr 1",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Wednesday Prime Hr 1",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 12 WVIR 06/02/20 06/03/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 13 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 13 WVIR 06/02/20 06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 13 WVIR 06/02/20 06/03/20 NBC Wednesday Prime Hr 2",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Wednesday Prime Hr 2",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 2"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 13 WVIR 06/02/20 06/03/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 14 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 14 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 14 WVIR 06/02/20 06/04/20 NBC Thursday Prime Hr 1",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Thursday Prime Hr 1",
+"page": 2,
+"value": "NBC Thursday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 14 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 15 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 15 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 15 WVIR 06/02/20 06/04/20 NBC Thursday Prime 2a",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Thursday Prime 2a (9:00 PM-9:30 PM)",
+"page": 2,
+"value": "NBC Thursday Prime 2a"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 15 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 16 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 16 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 16 WVIR 06/02/20 06/04/20 NBC Thursday Prime 2b",
+"page": 2,
+"value": "16"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Thursday Prime 2b",
+"page": 2,
+"value": "NBC Thursday Prime 2b"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 16 WVIR 06/02/20 06/04/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$120.00",
+"page": 2,
+"value": 120
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 17 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 17 WVIR 06/02/20 06/05/20",
+"page": 2,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 17 WVIR 06/02/20 06/05/20 NBC Friday Prime Special",
+"page": 2,
+"value": "17"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Friday Prime Special (9:00 PM-11:00 PM)",
+"page": 2,
+"value": "NBC Friday Prime Special"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 17 WVIR 06/02/20 06/05/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 18 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 18 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 18 WVIR 06/02/20 06/06/20 Sunrise News Weekend",
+"page": 2,
+"value": "18"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sunrise News Weekend (7:00 AM-7:30 AM)",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 18 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 19 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 19 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 19 WVIR 06/02/20 06/06/20 Sunrise News Weekend",
+"page": 2,
+"value": "19"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sunrise News Weekend (7:30 AM-8:00 AM)",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 19 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$60.00",
+"page": 2,
+"value": 60
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 20 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 20 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 20 WVIR 06/02/20 06/06/20 NBC Sa Today",
+"page": 2,
+"value": "20"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Sa Today",
+"page": 2,
+"value": "NBC Sa Today"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 20 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$80.00",
+"page": 2,
+"value": 80
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 21 WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 21 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 21 WVIR 06/02/20 06/06/20 Early News Rotator Sa-Su",
+"page": 2,
+"value": "21"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Early News Rotator Sa-Su",
+"page": 2,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 21 WVIR 06/02/20 06/06/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 22 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 22 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 22 WVIR 06/02/20 06/06/20 Sa 7p-730p",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sa 7p-730p",
+"page": 3,
+"value": "Sa 7p-730p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 22 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 23 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 23 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 23 WVIR 06/02/20 06/06/20 Sa 730p-8p",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sa 730p-8p",
+"page": 3,
+"value": "Sa 730p-8p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 23 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 24 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 24 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 24 WVIR 06/02/20 06/06/20 NBC Saturday Night Live",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Saturday Night Live (11:30 PM-1:00 XM)",
+"page": 3,
+"value": "NBC Saturday Night Live"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 24 WVIR 06/02/20 06/06/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 25 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 25 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 25 WVIR 06/02/20 06/07/20 NBC Su Today",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Su Today",
+"page": 3,
+"value": "NBC Su Today"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 25 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$100.00",
+"page": 3,
+"value": 100
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 26 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 26 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 26 WVIR 06/02/20 06/07/20 NBC Meet The Press",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Meet The Press",
+"page": 3,
+"value": "NBC Meet The Press"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 26 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 27 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 27 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 27 WVIR 06/02/20 06/07/20 Early News Rotator Sa-Su",
+"page": 3,
+"value": "27"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Early News Rotator Sa-Su",
+"page": 3,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 27 WVIR 06/02/20 06/07/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$600.00",
+"page": 3,
+"value": 600
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 28 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 28 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 28 WVIR 06/02/20 06/08/20 M-F 7p-730p",
+"page": 3,
+"value": "28"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "M-F 7p-730p",
+"page": 3,
+"value": "M-F 7p-730p"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 28 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 29 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 29 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 29 WVIR 06/02/20 06/08/20 NBC Today Show III",
+"page": 3,
+"value": "29"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "NBC Today Show III",
+"page": 3,
+"value": "NBC Today Show III"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 29 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "$10.00",
+"page": 3,
+"value": 10
+},
+"channel": {
+"confidence": 0.93,
+"evidence": "N 30 WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.93,
+"evidence": "N 30 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.93,
+"evidence": "N 30 WVIR 06/02/20 06/08/20 Sunrise News 430a",
+"page": 3,
+"value": "30"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Sunrise News 430a",
+"page": 3,
+"value": "Sunrise News 430a"
+},
+"start_date": {
+"confidence": 0.93,
+"evidence": "N 30 WVIR 06/02/20 06/08/20",
+"page": 3,
+"value": "2020-06-02"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+16705,
+4414,
+11704
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 55.5,
+"turns": [
+[
+2,
+6,
+4414,
+11704
+]
+],
+"usage": [
+2,
+16705,
+4414,
+11704
+]
+},
+"full.haiku/order_6": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items start_date/end_date (N3, N4, N15, N18\u2013N23, N25, N26, N19)",
+"impact": "affects_order",
+"issue": "Several lines print a line-level date range that differs from the Week: row beneath them (e.g. N3 line 07/01/20\u201307/04/20 vs Week 06/29/20\u201307/05/20; N19 line 07/01/20\u201307/01/20 vs Week 06/29/20\u201307/05/20; N18 line ends 07/06/20 vs Week ends 07/07/20). Line-level dates were used."
+},
+{
+"field": "header.flight_start",
+"impact": "affects_order",
+"issue": "Header flight dates are 07/01/20\u201307/07/20, but the Bill Plan starts 06/29/20 and several weekly rows begin 06/29/20. Header flight dates were used."
+},
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Line numbers are printed as 'N 1' through 'N 9' with a space and 'N10' through 'N27' without; normalized to 'N1'\u2013'N27'."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line has an Inventory Code (e.g. 'M-F 530-7am News') and a separate '(Program: ...)' name. The program name from the parentheses was used as the program."
+},
+{
+"field": "line_items.program N5 and N6 and N7 and N9",
+"impact": "minor",
+"issue": "N5's program name 'PRICE IS RIGHT' appears on page 2 as a continuation of the line that starts on page 1. Program text for N6 is printed as \"LET''''S\" and N7/N9 as '&amp;', read as LET'S and &."
+},
+{
+"field": "header.contract_number",
+"impact": "minor",
+"issue": "A revision is not printed separately; 'Order / Rev' shows only 708821 with Original Date / Rev 05/22/20. Alt Order # WOC12513249 was not used as the contract number."
+},
+{
+"field": "header.gross_amount",
+"impact": "minor",
+"issue": "Gross total is $27,900.00 and net is $23,715.00 (15% agency commission). Gross was used, and the line amounts sum to 27,900.00."
+}
+],
+"document_notes": "Single broadcast order (ORDER, KXLF) across three printed pages, 27 numbered lines (N1\u2013N27) totaling 76 spots and $27,900.00 gross. Lines are all channel \"All\". Page 2 and page 3 carry the header with Advertiser \"Majority Forward\". Each line's own total is taken from the Amount column; the line amounts sum to the document gross. Weekly \"Week:\" rows and program/inventory sub-rows were treated as part of their parent line and not as separate lines. Billing contact Rick Weiner, the Advertiser/Agency External IDs and the revenue codes are not extracted because the schema has no fields for them.",
+"header": {
+"advertiser": {
+"confidence": 0.95,
+"evidence": "Advertiser Name: Majority Forward",
+"page": 1,
+"value": "Majority Forward"
+},
+"agency": {
+"confidence": 0.93,
+"evidence": "Agency Name: Waterfront Strategies",
+"page": 1,
+"value": "Waterfront Strategies"
+},
+"contract_number": {
+"confidence": 0.95,
+"evidence": "Order / Rev: 708821",
+"page": 1,
+"value": "708821"
+},
+"flight_end": {
+"confidence": 0.93,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"flight_start": {
+"confidence": 0.93,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+},
+"gross_amount": {
+"confidence": 0.95,
+"evidence": "Totals 76 $27,900.00 $23,715.00 0.00",
+"page": 1,
+"value": 27900
+},
+"product": {
+"confidence": 0.85,
+"evidence": "Product Desc: ISSUE",
+"page": 1,
+"value": "ISSUE"
+},
+"station": {
+"confidence": 0.9,
+"evidence": "KXLF (logo, Channel 4)",
+"page": 1,
+"value": "KXLF"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 1 All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 1 All 07/01/20 07/07/20",
+"page": 1,
+"value": "N1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: MONTANA THIS MORNING)",
+"page": 1,
+"value": "MONTANA THIS MORNING"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$2,000.00",
+"page": 1,
+"value": 2000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 2 All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 2 All 07/01/20 07/07/20",
+"page": 1,
+"value": "N2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: CBS THIS MORNING)",
+"page": 1,
+"value": "CBS THIS MORNING"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$150.00",
+"page": 1,
+"value": 150
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 3 All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 1,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 3 All 07/01/20 07/04/20",
+"page": 1,
+"value": "N3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: CBS SATURDAY MORNING)",
+"page": 1,
+"value": "CBS SATURDAY MORNING"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 4 All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 1,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 4 All 07/01/20 07/05/20",
+"page": 1,
+"value": "N4"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: CBS SUNDAY MORNING)",
+"page": 1,
+"value": "CBS SUNDAY MORNING"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 5 All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 5 All 07/01/20 07/07/20",
+"page": 1,
+"value": "N5"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "(Program: PRICE IS RIGHT)",
+"page": 2,
+"value": "PRICE IS RIGHT"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$450.00",
+"page": 2,
+"value": 450
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 6 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 6 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N6"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "(Program: LET''''S MAKE A DEAL)",
+"page": 2,
+"value": "LET'S MAKE A DEAL"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 7 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 7 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N7"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: YOUNG &amp; RESTLESS)",
+"page": 2,
+"value": "YOUNG & RESTLESS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$800.00",
+"page": 2,
+"value": 800
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 8 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 8 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N8"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: NOON NEWS)",
+"page": 2,
+"value": "NOON NEWS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$525.00",
+"page": 2,
+"value": 525
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 9 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 9 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N9"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: BOLD &amp; BEAUTIFUL)",
+"page": 2,
+"value": "BOLD & BEAUTIFUL"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N10 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N10 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N10"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: THE TALK)",
+"page": 2,
+"value": "THE TALK"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N11 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N11 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N11"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: KELLY CLARKSON)",
+"page": 2,
+"value": "KELLY CLARKSON"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N12 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N12 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N12"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: Dr. Oz)",
+"page": 2,
+"value": "Dr. Oz"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N13 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N13 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N13"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: Dr. Phil)",
+"page": 2,
+"value": "Dr. Phil"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$4,000.00",
+"page": 2,
+"value": 4000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N14 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N14 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N14"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 5:30P NEWS M-F)",
+"page": 2,
+"value": "5:30P NEWS M-F"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N15 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 2,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N15 All 07/01/20 07/05/20",
+"page": 2,
+"value": "N15"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 5:30 NEWS SUNDAY)",
+"page": 2,
+"value": "5:30 NEWS SUNDAY"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$2,000.00",
+"page": 2,
+"value": 2000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N16 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N16 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N16"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: JEOPARDY)",
+"page": 2,
+"value": "JEOPARDY"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,800.00",
+"page": 2,
+"value": 1800
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N17 All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N17 All 07/01/20 07/07/20",
+"page": 2,
+"value": "N17"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: WHEEL OF FORTUNE)",
+"page": 2,
+"value": "WHEEL OF FORTUNE"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N18 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/06/20",
+"page": 3,
+"value": "2020-07-06"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N18 All 07/01/20 07/06/20",
+"page": 3,
+"value": "N18"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: BULL)",
+"page": 3,
+"value": "BULL"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/06/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N19 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/01/20",
+"page": 3,
+"value": "2020-07-01"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N19 All 07/01/20 07/01/20",
+"page": 3,
+"value": "N19"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: GAME ON)",
+"page": 3,
+"value": "GAME ON"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,600.00",
+"page": 3,
+"value": 1600
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N20 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/02/20",
+"page": 3,
+"value": "2020-07-02"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N20 All 07/01/20 07/02/20",
+"page": 3,
+"value": "N20"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: YOUNG SHELDON/MAN WITH PLAN)",
+"page": 3,
+"value": "YOUNG SHELDON/MAN WITH PLAN"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/02/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N21 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/03/20",
+"page": 3,
+"value": "2020-07-03"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N21 All 07/01/20 07/03/20",
+"page": 3,
+"value": "N21"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: BLUE BLOODS)",
+"page": 3,
+"value": "BLUE BLOODS"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/03/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$300.00",
+"page": 3,
+"value": 300
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N22 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N22 All 07/01/20 07/04/20",
+"page": 3,
+"value": "N22"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 48 HOURS)",
+"page": 3,
+"value": "48 HOURS"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N23 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N23 All 07/01/20 07/05/20",
+"page": 3,
+"value": "N23"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 60 MINUTES)",
+"page": 3,
+"value": "60 MINUTES"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$3,000.00",
+"page": 3,
+"value": 3000
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N24 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N24 All 07/01/20 07/07/20",
+"page": 3,
+"value": "N24"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 10:00P NWS M-F)",
+"page": 3,
+"value": "10:00P NWS M-F"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N25 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N25 All 07/01/20 07/04/20",
+"page": 3,
+"value": "N25"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 10:00P NWS SAT)",
+"page": 3,
+"value": "10:00P NWS SAT"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/04/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N26 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N26 All 07/01/20 07/05/20",
+"page": 3,
+"value": "N26"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: 10:00P NWS SUN)",
+"page": 3,
+"value": "10:00P NWS SUN"
+},
+"start_date": {
+"confidence": 0.9,
+"evidence": "07/01/20 07/05/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$375.00",
+"page": 3,
+"value": 375
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N27 All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N27 All 07/01/20 07/07/20",
+"page": 3,
+"value": "N27"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "(Program: LATE SHOW - COLBERT)",
+"page": 3,
+"value": "LATE SHOW - COLBERT"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "07/01/20 07/07/20",
+"page": 3,
+"value": "2020-07-01"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+13803,
+4414,
+11799
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 45.4,
+"turns": [
+[
+2,
+4,
+4414,
+11799
+]
+],
+"usage": [
+2,
+13803,
+4414,
+11799
+]
+},
+"full.haiku/order_7": {
+"answer": {
+"ambiguities": [
+{
+"field": "product",
+"impact": "minor",
+"issue": "Product Desc reads 'BROADCAST' while Product Codes reads 'PL State Candidate'; extracted the Product Desc value."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line shows an inventory code (e.g. 'Sa CBS This Morning', 'M-F 10-11am') and a separate program title printed below it (e.g. 'MAKE A DEAL', 'KELLY CLARKSON', 'KXLF 530 NEWS'). Used the inventory code as program; the program titles may be preferred."
+},
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Printed as 'N 1' through 'N 9' with a space and 'N10' without; normalized to 'N1'..'N10'."
+},
+{
+"field": "flight_end",
+"impact": "minor",
+"issue": "Bill Plan end date is 04/07/20 while flight dates and line dates run to 04/12/20; used the flight dates from the header."
+},
+{
+"field": "contract_number",
+"impact": "minor",
+"issue": "Order / Rev shows 691352 with no revision suffix; Original Date / Rev shows 03/31/20 / 03/31/20. Alt Order # 9516639 was not used as the contract number."
+},
+{
+"field": "channel",
+"impact": "minor",
+"issue": "Ch column reads 'All' on every line; the station is KXLF per the logo."
+}
+],
+"document_notes": "Two-page KXLF broadcast order (order 691352, printed 04/02/20) for Gianforte /Republican/ Governor via Medium Buying LLC. Ten booked lines (N1-N10; N1-N5 on page 1, N6-N10 on page 2) with 24 spots totalling $2,545.00 gross, which matches the printed totals and the sum of the line amounts. Net after 15% agency commission is $2,163.25 (not extracted, as gross is required). Covering email contains no extra instructions.",
+"header": {
+"advertiser": {
+"confidence": 0.9,
+"evidence": "Advertiser Name: Gianforte /Republican/ Governor",
+"page": 1,
+"value": "Gianforte /Republican/ Governor"
+},
+"agency": {
+"confidence": 0.9,
+"evidence": "Agency Name: Medium Buying LLC",
+"page": 1,
+"value": "Medium Buying LLC"
+},
+"contract_number": {
+"confidence": 0.95,
+"evidence": "Order / Rev: 691352",
+"page": 1,
+"value": "691352"
+},
+"flight_end": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 03/30/20 - 04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"flight_start": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 03/30/20 - 04/12/20",
+"page": 1,
+"value": "2020-03-30"
+},
+"gross_amount": {
+"confidence": 0.95,
+"evidence": "Totals 24 $2,545.00 $2,163.25 0.00",
+"page": 1,
+"value": 2545
+},
+"product": {
+"confidence": 0.6,
+"evidence": "Product Desc: BROADCAST (Product Codes: PL State Candidate)",
+"page": 1,
+"value": "BROADCAST"
+},
+"station": {
+"confidence": 0.85,
+"evidence": "KXLF logo; Sales Office: HRWAS",
+"page": 1,
+"value": "KXLF"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $115.00 P-6 0.00 NM 1 $115.00",
+"page": 1,
+"value": 115
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 1 All 03/30/20",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 1 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 1 All 03/30/20 04/05/20 CM 6:00 AM-8:00 AM",
+"page": 1,
+"value": "N1"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Sa CBS This Morning (6:00 AM-8:00 AM)",
+"page": 1,
+"value": "Sa CBS This Morning"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 1 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $190.00 P-6 0.00 NM 1 $190.00",
+"page": 1,
+"value": 190
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 2 All 03/30/20",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 2 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 2 All 03/30/20 04/05/20 CM 7:00 AM-8:30 AM",
+"page": 1,
+"value": "N2"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Sunday Morning",
+"page": 1,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 2 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $100.00 P-6 0.00 NM 3 $300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 3 All 04/06/20",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 3 All 04/06/20 04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 3 All 04/06/20 04/12/20 CM 7:00 AM-9:00 AM MT-----",
+"page": 1,
+"value": "N3"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F CBS This Morning",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 3 All 04/06/20 04/12/20",
+"page": 1,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $100.00 P-6 0.00 NM 3 $300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 4 All 03/30/20",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 4 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 4 All 03/30/20 04/05/20 CM 7:00 AM-9:00 AM ---TF--",
+"page": 1,
+"value": "N4"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F CBS This Morning (7:00 AM-9:00 AM)",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 4 All 03/30/20 04/05/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $50.00 P-6 0.00 NM 3 $150.00",
+"page": 1,
+"value": 150
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 5 All 04/06/20",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 5 All 04/06/20 04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 5 All 04/06/20 04/12/20 CM 10:00 AM-11:00 AM",
+"page": 1,
+"value": "N5"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 10-11am",
+"page": 1,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 5 All 04/06/20 04/12/20",
+"page": 1,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $50.00 P-6 0.00 NM 3 $150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 6 All 03/30/20",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 6 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 6 All 03/30/20 04/05/20 CM 10:00 AM-11:00 AM",
+"page": 2,
+"value": "N6"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 10-11am (MAKE A DEAL)",
+"page": 2,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 6 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $50.00 P-6 0.00 NM 3 $150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 7 All 04/06/20",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 7 All 04/06/20 04/12/20",
+"page": 2,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 7 All 04/06/20 04/12/20 CM 2:00 PM-3:00 PM",
+"page": 2,
+"value": "N7"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 2-3pm (KELLY CLARKSON)",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 7 All 04/06/20 04/12/20",
+"page": 2,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "3 $50.00 P-6 0.00 NM 3 $150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 8 All 03/30/20",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 8 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 8 All 03/30/20 04/05/20 CM 2:00 PM-3:00 PM",
+"page": 2,
+"value": "N8"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 2-3pm (KELLY CLARKSON)",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 8 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "2 $260.00 P-6 0.00 NM 2 $520.00",
+"page": 2,
+"value": 520
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N 9 All 04/06/20",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 9 All 04/06/20 04/12/20",
+"page": 2,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 9 All 04/06/20 04/12/20 CM 5:30 PM-6:00 PM",
+"page": 2,
+"value": "N9"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 530pm News (KXLF 530 NEWS)",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 9 All 04/06/20 04/12/20",
+"page": 2,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "2 $260.00 P-6 0.00 NM 2 $520.00",
+"page": 2,
+"value": 520
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N10 All 03/30/20",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N10 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N10 All 03/30/20 04/05/20 CM 5:30 PM-6:00 PM",
+"page": 2,
+"value": "N10"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 530pm News (KXLF 530 NEWS)",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N10 All 03/30/20 04/05/20",
+"page": 2,
+"value": "2020-03-30"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+7525,
+4414,
+7057
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 27.1,
+"turns": [
+[
+2,
+6,
+4414,
+7057
+]
+],
+"usage": [
+2,
+7525,
+4414,
+7057
+]
+},
+"full.haiku/order_8": {
+"answer": {
+"ambiguities": [
+{
+"field": "line N7 start_date",
+"impact": "affects_order",
+"issue": "Page 2 text layer reads 04/28/20 as the start date, while the printed image appears to read 01/28/20. The week rows (01/27/20 week) support 01/28/20. Verify against the original."
+},
+{
+"field": "product",
+"impact": "minor",
+"issue": "Product Desc is blank. Product Codes shows PL1 on the image and PEA in the text layer, so no product description could be confirmed. Left null."
+},
+{
+"field": "line N21 program",
+"impact": "minor",
+"issue": "Inventory code is 'Fri Spcl 2' and the description line reads '20/20'. Used the description as the program."
+},
+{
+"field": "line N20 spots",
+"impact": "minor",
+"issue": "Spots column is partly garbled in the text layer ('41'); the image shows 1 spot and the $500.00 amount matches one spot."
+},
+{
+"field": "lines N4, N12, N23 program",
+"impact": "minor",
+"issue": "Program descriptions are cut off in print ('This Week with George Stephar', 'Entertainment Tonight (Weeken', 'America's Funniest Home Videc')."
+},
+{
+"field": "line N4 and N22 week rows",
+"impact": "minor",
+"issue": "Week row dates print as 04/27/20 instead of 01/27/20 (likely typo). Line dates are unaffected."
+},
+{
+"field": "line N15 program",
+"impact": "minor",
+"issue": "Inventory code and description both read 'Tuesday Prime C'; the line continues onto page 3 and is reported once."
+}
+],
+"document_notes": "Broadcast order 378372 from KAAL-TV (ABC 6 News) for advertiser Bernie 2020 via agency Blue West Media, print date 01/08/20, flight 01/28/20 to 02/03/20. The document has 26 numbered lines (N1 to N26) across 3 pages, all on channel KAAL. The line amounts sum to $11,745.00 and the spots sum to 61, matching the printed totals. Gross is $11,745.00; the net of $9,983.25 is after the 15% agency commission and was not used as gross. Rate values printed with footnote markers (e.g. '$75.003') were read as the rate, and amounts were taken from the Amount column.",
+"header": {
+"advertiser": {
+"confidence": 0.9,
+"evidence": "Advertiser Name: Bernie 2020",
+"page": 1,
+"value": "Bernie 2020"
+},
+"agency": {
+"confidence": 0.95,
+"evidence": "Agency Name: Blue West Media",
+"page": 1,
+"value": "Blue West Media"
+},
+"contract_number": {
+"confidence": 0.95,
+"evidence": "Orders Order / Rev: 378372",
+"page": 1,
+"value": "378372"
+},
+"flight_end": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-02-03"
+},
+"flight_start": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-01-28"
+},
+"gross_amount": {
+"confidence": 0.95,
+"evidence": "Totals 61 $11,745.00 $9,983.25",
+"page": 1,
+"value": 11745
+},
+"product": {
+"confidence": 0.5,
+"evidence": "Product Desc: (blank); Product Codes: PL1",
+"page": 1,
+"value": null
+},
+"station": {
+"confidence": 0.9,
+"evidence": "KAAL-TV",
+"page": 1,
+"value": "KAAL-TV"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "$750.00",
+"page": 1,
+"value": 750
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 1 KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "01/28/20 02/03/20 M-F GMA",
+"page": 1,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 1 KAAL 01/28/20 02/03/20 M-F GMA",
+"page": 1,
+"value": "N1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Good Morning America",
+"page": 1,
+"value": "Good Morning America"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "01/28/20 02/03/20 M-F GMA",
+"page": 1,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$60.00",
+"page": 1,
+"value": 60
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 2 KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "02/01/20 02/01/20 SA GMA",
+"page": 1,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 2 KAAL 02/01/20 02/01/20 SA GMA",
+"page": 1,
+"value": "N2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "GMA Saturday",
+"page": 2,
+"value": "GMA Saturday"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "02/01/20 02/01/20 SA GMA",
+"page": 1,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$75.00",
+"page": 2,
+"value": 75
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N3 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N3 KAAL 02/02/20 02/02/20 SU GMA",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N3 KAAL 02/02/20 02/02/20 SU GMA",
+"page": 2,
+"value": "N3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "GMA Sunday",
+"page": 2,
+"value": "GMA Sunday"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N3 KAAL 02/02/20 02/02/20 SU GMA",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$380.00",
+"page": 2,
+"value": 380
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 4 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 4 KAAL 02/02/20 02/02/20 SU THIS WEEK",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.8,
+"evidence": "N 4 KAAL 02/02/20 02/02/20 SU THIS WEEK",
+"page": 2,
+"value": "N4"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "This Week with George Stephar",
+"page": 2,
+"value": "This Week with George Stephar"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 4 KAAL 02/02/20 02/02/20 SU THIS WEEK",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$240.00",
+"page": 2,
+"value": 240
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 5 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "01/28/20 01/31/20 M-F 9-10a",
+"page": 2,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 5 KAAL 01/28/20 01/31/20 M-F 9-10a",
+"page": 2,
+"value": "N5"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Live With Kelly",
+"page": 2,
+"value": "Live With Kelly"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "01/28/20 01/31/20 M-F 9-10a",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$210.00",
+"page": 2,
+"value": 210
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 6 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 6 KAAL 01/28/20 02/03/20 M-F The View",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 6 KAAL 01/28/20 02/03/20 M-F The View",
+"page": 2,
+"value": "N6"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The View",
+"page": 2,
+"value": "The View"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 6 KAAL 01/28/20 02/03/20 M-F The View",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 7 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.9,
+"evidence": "N 7 KAAL 01/28/20 02/03/20 M-F 11a-Noon",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.6,
+"evidence": "N 7 KAAL 01/28/20 02/03/20 M-F 11a-Noon",
+"page": 2,
+"value": "N7"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Rachael Ray",
+"page": 2,
+"value": "Rachael Ray"
+},
+"start_date": {
+"confidence": 0.6,
+"evidence": "N 7 KAAL 01/28/20 02/03/20 (text layer reads 04/28/20)",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 8 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 8 KAAL 01/28/20 02/03/20 M-F 2-3p",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N 8 KAAL 01/28/20 02/03/20 M-F 2-3p",
+"page": 2,
+"value": "N8"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Hot Bench",
+"page": 2,
+"value": "Hot Bench"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 8 KAAL 01/28/20 02/03/20 M-F 2-3p",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$160.00",
+"page": 2,
+"value": 160
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 9 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 9 KAAL 01/28/20 02/03/20 M-F 3-4p",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 9 KAAL 01/28/20 02/03/20 M-F 3-4p",
+"page": 2,
+"value": "N9"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The Kelly Clarkson Show",
+"page": 2,
+"value": "The Kelly Clarkson Show"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 9 KAAL 01/28/20 02/03/20 M-F 3-4p",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$300.00",
+"page": 2,
+"value": 300
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N10 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N10 KAAL 01/28/20 02/03/20 M-F 4-5p",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N10 KAAL 01/28/20 02/03/20 M-F 4-5p",
+"page": 2,
+"value": "N10"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The Ellen Degeneres Show",
+"page": 2,
+"value": "The Ellen Degeneres Show"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N10 KAAL 01/28/20 02/03/20 M-F 4-5p",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N11 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N11 KAAL 01/28/20 02/03/20 M-F Late Fringe",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N11 KAAL 01/28/20 02/03/20 M-F Late Fringe",
+"page": 2,
+"value": "N11"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Jimmy Kimmel Live",
+"page": 2,
+"value": "Jimmy Kimmel Live"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N11 KAAL 01/28/20 02/03/20 M-F Late Fringe",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$30.00",
+"page": 2,
+"value": 30
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N12 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N12 KAAL 02/01/20 02/01/20 Sat Late Fringe",
+"page": 2,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.8,
+"evidence": "N12 KAAL 02/01/20 02/01/20 Sat Late Fringe",
+"page": 2,
+"value": "N12"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "Entertainment Tonight (Weeken",
+"page": 2,
+"value": "Entertainment Tonight (Weeken"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N12 KAAL 02/01/20 02/01/20 Sat Late Fringe",
+"page": 2,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$750.00",
+"page": 2,
+"value": 750
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N13 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N13 KAAL 01/28/20 01/28/20 Tuesday Prime A",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N13 KAAL 01/28/20 01/28/20 Tuesday Prime A",
+"page": 2,
+"value": "N13"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The Conners / Bless This Mess",
+"page": 2,
+"value": "The Conners / Bless This Mess"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N13 KAAL 01/28/20 01/28/20 Tuesday Prime A",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$400.00",
+"page": 2,
+"value": 400
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N14 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N14 KAAL 01/28/20 01/28/20 Tuesday Prime B",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N14 KAAL 01/28/20 01/28/20 Tuesday Prime B",
+"page": 2,
+"value": "N14"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Mixed-ish / Black-ish",
+"page": 2,
+"value": "Mixed-ish / Black-ish"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N14 KAAL 01/28/20 01/28/20 Tuesday Prime B",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$400.00",
+"page": 3,
+"value": 400
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N15 KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N15 KAAL 01/28/20 01/28/20 Tuesday Prime C",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N15 KAAL 01/28/20 01/28/20 Tuesday Prime C",
+"page": 2,
+"value": "N15"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Tuesday Prime C",
+"page": 2,
+"value": "Tuesday Prime C"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N15 KAAL 01/28/20 01/28/20 Tuesday Prime C",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N16 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N16 KAAL 01/29/20 01/29/20 Wednesday Prime B",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N16 KAAL 01/29/20 01/29/20 Wednesday Prime B",
+"page": 3,
+"value": "N16"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Modern Family / Single Parents",
+"page": 3,
+"value": "Modern Family / Single Parents"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N16 KAAL 01/29/20 01/29/20 Wednesday Prime B",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N17 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N17 KAAL 01/29/20 01/29/20 Wednesday Prime C",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N17 KAAL 01/29/20 01/29/20 Wednesday Prime C",
+"page": 3,
+"value": "N17"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Stumptown",
+"page": 3,
+"value": "Stumptown"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N17 KAAL 01/29/20 01/29/20 Wednesday Prime C",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N18 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N18 KAAL 01/30/20 01/30/20 Thursday Prime A",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N18 KAAL 01/30/20 01/30/20 Thursday Prime A",
+"page": 3,
+"value": "N18"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Station 19",
+"page": 3,
+"value": "Station 19"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N18 KAAL 01/30/20 01/30/20 Thursday Prime A",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N19 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N19 KAAL 01/30/20 01/30/20 Thursday Prime B",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N19 KAAL 01/30/20 01/30/20 Thursday Prime B",
+"page": 3,
+"value": "N19"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Grey's Anatomy",
+"page": 3,
+"value": "Grey's Anatomy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N19 KAAL 01/30/20 01/30/20 Thursday Prime B",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N20 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N20 KAAL 01/31/20 01/31/20 Friday Prime A",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N20 KAAL 01/31/20 01/31/20 Friday Prime A",
+"page": 3,
+"value": "N20"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Fri Prime A",
+"page": 3,
+"value": "Fri Prime A"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N20 KAAL 01/31/20 01/31/20 Friday Prime A",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N21 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N21 KAAL 01/31/20 01/31/20 Fri Spcl 2",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.75,
+"evidence": "N21 KAAL 01/31/20 01/31/20 Fri Spcl 2 / 20/20",
+"page": 3,
+"value": "N21"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "Fri Spcl 2 / 20/20",
+"page": 3,
+"value": "20/20"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N21 KAAL 01/31/20 01/31/20 Fri Spcl 2",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N22 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N22 KAAL 02/01/20 02/01/20 NBA Regular Season",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N22 KAAL 02/01/20 02/01/20 NBA Regular Season",
+"page": 3,
+"value": "N22"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "NBA Regular Season",
+"page": 3,
+"value": "NBA Regular Season"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N22 KAAL 02/01/20 02/01/20 NBA Regular Season",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$900.00",
+"page": 3,
+"value": 900
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N23 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N23 KAAL 02/02/20 02/02/20 Sunday Prime A",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.75,
+"evidence": "N23 KAAL 02/02/20 02/02/20 Sunday Prime A",
+"page": 3,
+"value": "N23"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "America's Funniest Home Videc",
+"page": 3,
+"value": "America's Funniest Home Videc"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N23 KAAL 02/02/20 02/02/20 Sunday Prime A",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N24 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N24 KAAL 02/02/20 02/02/20 Sunday Prime C",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N24 KAAL 02/02/20 02/02/20 Sunday Prime C",
+"page": 3,
+"value": "N24"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Shark Tank",
+"page": 3,
+"value": "Shark Tank"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N24 KAAL 02/02/20 02/02/20 Sunday Prime C",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$60.00",
+"page": 3,
+"value": 60
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N25 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N25 KAAL 02/01/20 02/01/20 Specials",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N25 KAAL 02/01/20 02/01/20 Specials Pro Bowl Skills",
+"page": 3,
+"value": "N25"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Pro Bowl Skills (1:00 PM-2:00 PM)",
+"page": 3,
+"value": "Pro Bowl Skills"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N25 KAAL 02/01/20 02/01/20 Specials",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.9,
+"evidence": "$180.00",
+"page": 3,
+"value": 180
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N26 KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N26 KAAL 02/01/20 02/01/20 College Basketball",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.9,
+"evidence": "N26 KAAL 02/01/20 02/01/20 College Basketball",
+"page": 3,
+"value": "N26"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "College Basketball",
+"page": 3,
+"value": "College Basketball"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N26 KAAL 02/01/20 02/01/20 College Basketball",
+"page": 3,
+"value": "2020-02-01"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+17290,
+4414,
+11018
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 58.9,
+"turns": [
+[
+2,
+6,
+4414,
+11018
+]
+],
+"usage": [
+2,
+17290,
+4414,
+11018
+]
+},
 "full.opus/contract_1_1": {
 "answer": {
 "ambiguities": [
@@ -106043,6 +110001,2330 @@
 17737
 ]
 },
+"full.opus/order_5": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Line numbering skips from 5 to 7; no line 6 is printed. The printed line amounts still add up to the $6,530.00 total, so nothing appears to be missing."
+},
+{
+"field": "line_items[line 8].program",
+"impact": "minor",
+"issue": "Two different names are printed: inventory code 'Late News 11p M-F' and description 'News @ 11p M-F'. The inventory code was used."
+},
+{
+"field": "line_items[line 28]",
+"impact": "minor",
+"issue": "The line shows 0 spots per week and no days, but its weekly rows show 4 + 1 spots and the line total is 5 spots / $600.00."
+}
+],
+"document_notes": "WVIR station order, 3 pages, printed 05/29/20. Alt Order # WOC12518668, Estimate 8746. 65 spots, gross $6,530.00, net $5,550.50 after 15% agency commission. Line 7 starts on page 1 and its program name is on page 2; line 21 continues from page 2 to page 3. The bill plan starts 06/01/20, while the flight starts 06/02/20.",
+"header": {
+"advertiser": {
+"confidence": 0.98,
+"evidence": "Friends of RD Huffstetler",
+"page": 1,
+"value": "Friends of RD Huffstetler"
+},
+"agency": {
+"confidence": 0.98,
+"evidence": "Agency Name: Buying Time",
+"page": 1,
+"value": "Buying Time"
+},
+"contract_number": {
+"confidence": 0.98,
+"evidence": "Order / Rev: 1639523",
+"page": 1,
+"value": "1639523"
+},
+"flight_end": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"flight_start": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+},
+"gross_amount": {
+"confidence": 0.98,
+"evidence": "Totals 65 $6,530.00 $5,550.50",
+"page": 1,
+"value": 6530
+},
+"product": {
+"confidence": 0.95,
+"evidence": "Product Desc: General",
+"page": 1,
+"value": "General"
+},
+"station": {
+"confidence": 0.97,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$350.00",
+"page": 1,
+"value": 350
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News 5a",
+"page": 1,
+"value": "Sunrise News 5a"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$360.00",
+"page": 1,
+"value": 360
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News 6a",
+"page": 1,
+"value": "Sunrise News 6a"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$400.00",
+"page": 1,
+"value": 400
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 3",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "News @ 5p",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 1,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 4",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "News @ 5p",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$800.00",
+"page": 1,
+"value": 800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/05/20",
+"page": 1,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 5",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "News @ 6p",
+"page": 1,
+"value": "News @ 6p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$650.00",
+"page": 1,
+"value": 650
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 7",
+"page": 1,
+"value": "7"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "M-F 730p-8p",
+"page": 2,
+"value": "M-F 730p-8p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Late News 11p M-F",
+"page": 2,
+"value": "Late News 11p M-F"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$140.00",
+"page": 2,
+"value": 140
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC The Tonight Show",
+"page": 2,
+"value": "NBC The Tonight Show"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$20.00",
+"page": 2,
+"value": 20
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Late Night",
+"page": 2,
+"value": "NBC Late Night"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$180.00",
+"page": 2,
+"value": 180
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Monday Prime Hr 3",
+"page": 2,
+"value": "NBC Monday Prime Hr 3"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Wednesday Prime Hr 1",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Wednesday Prime Hr 2",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 2"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Thursday Prime Hr 1",
+"page": 2,
+"value": "NBC Thursday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Thursday Prime 2a",
+"page": 2,
+"value": "NBC Thursday Prime 2a"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 16",
+"page": 2,
+"value": "16"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Thursday Prime 2b",
+"page": 2,
+"value": "NBC Thursday Prime 2b"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$120.00",
+"page": 2,
+"value": 120
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/05/20",
+"page": 2,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 17",
+"page": 2,
+"value": "17"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Friday Prime Special",
+"page": 2,
+"value": "NBC Friday Prime Special"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 18",
+"page": 2,
+"value": "18"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News Weekend",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 19",
+"page": 2,
+"value": "19"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News Weekend",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$60.00",
+"page": 2,
+"value": 60
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 20",
+"page": 2,
+"value": "20"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Sa Today",
+"page": 2,
+"value": "NBC Sa Today"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$80.00",
+"page": 2,
+"value": 80
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 21",
+"page": 2,
+"value": "21"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Early News Rotator Sa-Su",
+"page": 2,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sa 7p-730p",
+"page": 3,
+"value": "Sa 7p-730p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sa 730p-8p",
+"page": 3,
+"value": "Sa 730p-8p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Saturday Night Live",
+"page": 3,
+"value": "NBC Saturday Night Live"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Su Today",
+"page": 3,
+"value": "NBC Su Today"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 3,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Meet The Press",
+"page": 3,
+"value": "NBC Meet The Press"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 27",
+"page": 3,
+"value": "27"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Early News Rotator Sa-Su",
+"page": 3,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.97,
+"evidence": "$600.00",
+"page": 3,
+"value": 600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 28",
+"page": 3,
+"value": "28"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "M-F 7p-730p",
+"page": 3,
+"value": "M-F 7p-730p"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 29",
+"page": 3,
+"value": "29"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Today Show III",
+"page": 3,
+"value": "NBC Today Show III"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$10.00",
+"page": 3,
+"value": 10
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 30",
+"page": 3,
+"value": "30"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News 430a",
+"page": 3,
+"value": "Sunrise News 430a"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+8491,
+4413,
+11645
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 54.7,
+"turns": [
+[
+2,
+8,
+4413,
+11645
+]
+],
+"usage": [
+2,
+8491,
+4413,
+11645
+]
+},
+"full.opus/order_6": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints an inventory code, a description (identical except on line 27) and a separate comment such as \"(Program: MONTANA THIS MORNING)Jul-Aug AVG\". The description was used as the program; the program names in the comments were not captured."
+},
+{
+"field": "line_items[27].program",
+"impact": "minor",
+"issue": "Inventory code \"M-F 1035-1137pm\" differs from the description \"The Late Show\"; the description was used. The code also says 1137pm while the time column ends at 11:38 PM."
+},
+{
+"field": "contract_number",
+"impact": "minor",
+"issue": "An alternate order number, WOC12513249, is also printed. The station's Order / Rev number 708821 was used; no separate revision number is shown."
+}
+],
+"document_notes": "KXLF station order, 3 pages, printed 05/22/20. 27 lines, 76 spots; line amounts add up to the printed gross total of $27,900.00. Net $23,715.00 after 15% agency commission. Estimate 8397, Alt Order # WOC12513249. The \"N\" before each line number is a flag and was left out of the line number. Line 5 continues from page 1 to 2 and line 17 from page 2 to 3; each is reported once. The bill plan starts 06/29/20, before the 07/01/20 flight start. The covering email has no order information.",
+"header": {
+"advertiser": {
+"confidence": 0.98,
+"evidence": "Advertiser Name: Majority Forward",
+"page": 1,
+"value": "Majority Forward"
+},
+"agency": {
+"confidence": 0.98,
+"evidence": "Agency Name: Waterfront Strategies",
+"page": 1,
+"value": "Waterfront Strategies"
+},
+"contract_number": {
+"confidence": 0.98,
+"evidence": "Order / Rev: 708821",
+"page": 1,
+"value": "708821"
+},
+"flight_end": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"flight_start": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 76 $27,900.00",
+"page": 1,
+"value": 27900
+},
+"product": {
+"confidence": 0.96,
+"evidence": "Product Desc: ISSUE",
+"page": 1,
+"value": "ISSUE"
+},
+"station": {
+"confidence": 0.97,
+"evidence": "KXLF",
+"page": 1,
+"value": "KXLF"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 530-7am News",
+"page": 1,
+"value": "M-F 530-7am News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$2,000.00",
+"page": 1,
+"value": 2000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F CBS This Morning",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$150.00",
+"page": 1,
+"value": 150
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/04/20",
+"page": 1,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 3",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Sa CBS This Morning",
+"page": 1,
+"value": "Sa CBS This Morning"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/05/20",
+"page": 1,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 4",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.87,
+"evidence": "CBS Sunday Morning",
+"page": 1,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 5",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 9-10am",
+"page": 1,
+"value": "M-F 9-10am"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$450.00",
+"page": 2,
+"value": 450
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 10-11am",
+"page": 2,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 11am-12pm",
+"page": 2,
+"value": "M-F 11am-12pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$800.00",
+"page": 2,
+"value": 800
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 12pm News",
+"page": 2,
+"value": "M-F 12pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$525.00",
+"page": 2,
+"value": 525
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 1230-1pm",
+"page": 2,
+"value": "M-F 1230-1pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 1-2pm",
+"page": 2,
+"value": "M-F 1-2pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 2-3pm",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 3-4pm",
+"page": 2,
+"value": "M-F 3-4pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 4-5pm",
+"page": 2,
+"value": "M-F 4-5pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$4,000.00",
+"page": 2,
+"value": 4000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 530pm News",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/05/20",
+"page": 2,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Su 530pm News",
+"page": 2,
+"value": "Su 530pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$2,000.00",
+"page": 2,
+"value": 2000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N16",
+"page": 2,
+"value": "16"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 6-630pm",
+"page": 2,
+"value": "M-F 6-630pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,800.00",
+"page": 2,
+"value": 1800
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N17",
+"page": 2,
+"value": "17"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 630-7pm",
+"page": 2,
+"value": "M-F 630-7pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/06/20",
+"page": 3,
+"value": "2020-07-06"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Monday Prime C",
+"page": 3,
+"value": "Monday Prime C"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Wednesday Prime A",
+"page": 3,
+"value": "Wednesday Prime A"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,600.00",
+"page": 3,
+"value": 1600
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/02/20",
+"page": 3,
+"value": "2020-07-02"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Thursday Prime A",
+"page": 3,
+"value": "Thursday Prime A"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/03/20",
+"page": 3,
+"value": "2020-07-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Friday Prime C",
+"page": 3,
+"value": "Friday Prime C"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$300.00",
+"page": 3,
+"value": 300
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Saturday Prime C",
+"page": 3,
+"value": "Saturday Prime C"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Sunday Prime A",
+"page": 3,
+"value": "Sunday Prime A"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$3,000.00",
+"page": 3,
+"value": 3000
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "M-F 10pm News",
+"page": 3,
+"value": "M-F 10pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Sa 10pm News",
+"page": 3,
+"value": "Sa 10pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Su 10pm News",
+"page": 3,
+"value": "Su 10pm News"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$375.00",
+"page": 3,
+"value": 375
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N27",
+"page": 3,
+"value": "27"
+},
+"program": {
+"confidence": 0.55,
+"evidence": "M-F 1035-1137pm / The Late Show",
+"page": 3,
+"value": "The Late Show"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+7965,
+4413,
+11740
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 52.0,
+"turns": [
+[
+2,
+6,
+4413,
+11740
+]
+],
+"usage": [
+2,
+7965,
+4413,
+11740
+]
+},
 "full.opus/order_7": {
 "answer": {
 "ambiguities": [
@@ -106519,6 +112801,1092 @@
 3444,
 4413,
 6998
+]
+},
+"full.opus/order_8": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints an inventory code (e.g. 'M-F GMA') with a program name beneath it (e.g. 'Good Morning America'). The program name was used; the inventory code is kept in the evidence."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Program names on lines 4, 12 and 23 are cut off by the column width on the form. Lines 4 and 12 are given as printed; the clipped last letter on line 23 was read as 'o' ('Video')."
+},
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Line numbers are printed with an 'N' prefix (e.g. 'N 1'), read as a status flag and not as part of the number."
+}
+],
+"document_notes": "KAAL-TV (abc 6 News) order, 3 pages, printed 01/08/20 23:38:32. Estimate 1822; no revision number, alternate order number or product description printed. 61 spots, gross $11,745.00, net $9,983.25 after 15% agency commission. The 26 line amounts add up to the printed gross total. Lines 2 and 15 continue onto the next page and are reported once. Primary AE: Chris Mans. Billing: Cash, Broadcast calendar, EOM/EOC. Agency address: 5130 E. 18th Avenue, Denver, CO 80220-1318.",
+"header": {
+"advertiser": {
+"confidence": 0.98,
+"evidence": "Advertiser Name: Bernie 2020",
+"page": 1,
+"value": "Bernie 2020"
+},
+"agency": {
+"confidence": 0.98,
+"evidence": "Agency Name: Blue West Media",
+"page": 1,
+"value": "Blue West Media"
+},
+"contract_number": {
+"confidence": 0.98,
+"evidence": "Order / Rev: 378372",
+"page": 1,
+"value": "378372"
+},
+"flight_end": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-02-03"
+},
+"flight_start": {
+"confidence": 0.98,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-01-28"
+},
+"gross_amount": {
+"confidence": 0.98,
+"evidence": "Totals 61 $11,745.00",
+"page": 1,
+"value": 11745
+},
+"product": {
+"confidence": 0.93,
+"evidence": "Product Desc: (blank)",
+"page": 1,
+"value": null
+},
+"station": {
+"confidence": 0.96,
+"evidence": "KAAL-TV",
+"page": 1,
+"value": "KAAL-TV"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$750.00",
+"page": 1,
+"value": 750
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 1,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F GMA / Good Morning America",
+"page": 1,
+"value": "Good Morning America"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 1,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$60.00",
+"page": 1,
+"value": 60
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 1,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "SA GMA / GMA Saturday",
+"page": 2,
+"value": "GMA Saturday"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 1,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$75.00",
+"page": 2,
+"value": 75
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 3",
+"page": 2,
+"value": "3"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "SU GMA / GMA Sunday",
+"page": 2,
+"value": "GMA Sunday"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$380.00",
+"page": 2,
+"value": 380
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 4",
+"page": 2,
+"value": "4"
+},
+"program": {
+"confidence": 0.72,
+"evidence": "SU THIS WEEK / This Week with George Stephar",
+"page": 2,
+"value": "This Week with George Stephar"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$240.00",
+"page": 2,
+"value": 240
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/31/20",
+"page": 2,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 5",
+"page": 2,
+"value": "5"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F 9-10a / Live With Kelly",
+"page": 2,
+"value": "Live With Kelly"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$210.00",
+"page": 2,
+"value": 210
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F The View / The View",
+"page": 2,
+"value": "The View"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F 11a-Noon / Rachael Ray",
+"page": 2,
+"value": "Rachael Ray"
+},
+"start_date": {
+"confidence": 0.97,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F 2-3p / Hot Bench",
+"page": 2,
+"value": "Hot Bench"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$160.00",
+"page": 2,
+"value": 160
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F 3-4p / The Kelly Clarkson Show",
+"page": 2,
+"value": "The Kelly Clarkson Show"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$300.00",
+"page": 2,
+"value": 300
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F 4-5p / The Ellen Degeneres Show",
+"page": 2,
+"value": "The Ellen Degeneres Show"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "M-F Late Fringe / Jimmy Kimmel Live",
+"page": 2,
+"value": "Jimmy Kimmel Live"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$30.00",
+"page": 2,
+"value": 30
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 2,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.72,
+"evidence": "Sat Late Fringe / Entertainment Tonight (Weeken",
+"page": 2,
+"value": "Entertainment Tonight (Weeken"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 2,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$750.00",
+"page": 2,
+"value": 750
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Tuesday Prime A / The Conners / Bless This Mess",
+"page": 2,
+"value": "The Conners / Bless This Mess"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$400.00",
+"page": 2,
+"value": 400
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Tuesday Prime B / Mixed-ish / Black-ish",
+"page": 2,
+"value": "Mixed-ish / Black-ish"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$400.00",
+"page": 2,
+"value": 400
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "Tuesday Prime C / Tuesday Prime C",
+"page": 2,
+"value": "Tuesday Prime C"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 16",
+"page": 3,
+"value": "16"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Wednesday Prime B / Modern Family / Single Parents",
+"page": 3,
+"value": "Modern Family / Single Parents"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 17",
+"page": 3,
+"value": "17"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Wednesday Prime C / Stumptown",
+"page": 3,
+"value": "Stumptown"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Thursday Prime A / Station 19",
+"page": 3,
+"value": "Station 19"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Thursday Prime B / Grey's Anatomy",
+"page": 3,
+"value": "Grey's Anatomy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.72,
+"evidence": "Friday Prime A / Fri Prime A",
+"page": 3,
+"value": "Fri Prime A"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Fri Spcl 2 / 20/20",
+"page": 3,
+"value": "20/20"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "NBA Regular Season / NBA Regular Season",
+"page": 3,
+"value": "NBA Regular Season"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$900.00",
+"page": 3,
+"value": 900
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.65,
+"evidence": "Sunday Prime A / America's Funniest Home Videc",
+"page": 3,
+"value": "America's Funniest Home Video"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Sunday Prime C / Shark Tank",
+"page": 3,
+"value": "Shark Tank"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$60.00",
+"page": 3,
+"value": 60
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.74,
+"evidence": "Specials / Pro Bowl Skills",
+"page": 3,
+"value": "Pro Bowl Skills"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$180.00",
+"page": 3,
+"value": 180
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.95,
+"evidence": "N 26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "College Basketball / College Basketball",
+"page": 3,
+"value": "College Basketball"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+8424,
+4413,
+10959
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 56.8,
+"turns": [
+[
+2,
+3,
+4413,
+10959
+]
+],
+"usage": [
+2,
+8424,
+4413,
+10959
 ]
 },
 "full.sonnet/contract_1_4": {
@@ -148594,6 +155962,3889 @@
 17739
 ]
 },
+"full.sonnet/order_5": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Line numbering jumps from 5 to 7; no line 6 is printed. The 29 printed lines add up to the document totals (65 spots, $6,530.00), so no booked amount appears to be missing."
+},
+{
+"field": "line_items[line 28]",
+"impact": "minor",
+"issue": "The line header shows 0 spots per week and no days (-------), but the weekly rows show 4 + 1 spots and the line total is 5 spots, $600.00."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints two names in the Inventory Code column. The first (inventory code name) was used. Where they differ, the second adds the time range, or for line 8 reads 'News @ 11p M-F' instead of 'Late News 11p M-F'."
+}
+],
+"document_notes": "WideOrbit-style station order, 3 pages. Alt Order # WOC12518668, Estimate 8746. Agency commission 15%, net amount $5,550.50. Line 7 starts on page 1 and its description continues on page 2. The covering email gives no additional instructions.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "Advertiser Name: Friends of RD Huffstetler",
+"page": 1,
+"value": "Friends of RD Huffstetler"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Agency Name: Buying Time",
+"page": 1,
+"value": "Buying Time"
+},
+"contract_number": {
+"confidence": 0.99,
+"evidence": "Order / Rev: 1639523",
+"page": 1,
+"value": "1639523"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 06/02/20 - 06/08/20",
+"page": 1,
+"value": "2020-06-02"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 65 $6,530.00",
+"page": 1,
+"value": 6530
+},
+"product": {
+"confidence": 0.95,
+"evidence": "Product Desc: General",
+"page": 1,
+"value": "General"
+},
+"station": {
+"confidence": 0.98,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$350.00",
+"page": 1,
+"value": 350
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Sunrise News 5a",
+"page": 1,
+"value": "Sunrise News 5a"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$360.00",
+"page": 1,
+"value": 360
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Sunrise News 6a",
+"page": 1,
+"value": "Sunrise News 6a"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$400.00",
+"page": 1,
+"value": 400
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 3",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "News @ 5p",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 1,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 4",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "News @ 5p (5:30 PM-6:00 PM)",
+"page": 1,
+"value": "News @ 5p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$800.00",
+"page": 1,
+"value": 800
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/05/20",
+"page": 1,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 5",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "News @ 6p",
+"page": 1,
+"value": "News @ 6p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$650.00",
+"page": 1,
+"value": 650
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 1,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 1,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 7",
+"page": 1,
+"value": "7"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "M-F 730p-8p",
+"page": 2,
+"value": "M-F 730p-8p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 1,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "Late News 11p M-F",
+"page": 2,
+"value": "Late News 11p M-F"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$140.00",
+"page": 2,
+"value": 140
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC The Tonight Show",
+"page": 2,
+"value": "NBC The Tonight Show"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$20.00",
+"page": 2,
+"value": 20
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Late Night",
+"page": 2,
+"value": "NBC Late Night"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$180.00",
+"page": 2,
+"value": 180
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 2,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Monday Prime Hr 3",
+"page": 2,
+"value": "NBC Monday Prime Hr 3"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Wednesday Prime Hr 1",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$250.00",
+"page": 2,
+"value": 250
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/03/20",
+"page": 2,
+"value": "2020-06-03"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Wednesday Prime Hr 2",
+"page": 2,
+"value": "NBC Wednesday Prime Hr 2"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Thursday Prime Hr 1",
+"page": 2,
+"value": "NBC Thursday Prime Hr 1"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Thursday Prime 2a",
+"page": 2,
+"value": "NBC Thursday Prime 2a"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/04/20",
+"page": 2,
+"value": "2020-06-04"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 16",
+"page": 2,
+"value": "16"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Thursday Prime 2b",
+"page": 2,
+"value": "NBC Thursday Prime 2b"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$120.00",
+"page": 2,
+"value": 120
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/05/20",
+"page": 2,
+"value": "2020-06-05"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 17",
+"page": 2,
+"value": "17"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Friday Prime Special",
+"page": 2,
+"value": "NBC Friday Prime Special"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 18",
+"page": 2,
+"value": "18"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News Weekend (7:00 AM-7:30 AM)",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$50.00",
+"page": 2,
+"value": 50
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 19",
+"page": 2,
+"value": "19"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "Sunrise News Weekend (7:30 AM-8:00 AM)",
+"page": 2,
+"value": "Sunrise News Weekend"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$60.00",
+"page": 2,
+"value": 60
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 20",
+"page": 2,
+"value": "20"
+},
+"program": {
+"confidence": 0.98,
+"evidence": "NBC Sa Today",
+"page": 2,
+"value": "NBC Sa Today"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$80.00",
+"page": 2,
+"value": 80
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 2,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 2,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 21",
+"page": 2,
+"value": "21"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "Early News Rotator Sa-Su",
+"page": 2,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 2,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "Sa 7p-730p",
+"page": 3,
+"value": "Sa 7p-730p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "Sa 730p-8p",
+"page": 3,
+"value": "Sa 730p-8p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/06/20",
+"page": 3,
+"value": "2020-06-06"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBC Saturday Night Live",
+"page": 3,
+"value": "NBC Saturday Night Live"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.98,
+"evidence": "NBC Su Today",
+"page": 3,
+"value": "NBC Su Today"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 3,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.98,
+"evidence": "NBC Meet The Press",
+"page": 3,
+"value": "NBC Meet The Press"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$80.00",
+"page": 3,
+"value": 80
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/07/20",
+"page": 3,
+"value": "2020-06-07"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 27",
+"page": 3,
+"value": "27"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "Early News Rotator Sa-Su",
+"page": 3,
+"value": "Early News Rotator Sa-Su"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$600.00",
+"page": 3,
+"value": 600
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 28",
+"page": 3,
+"value": "28"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "M-F 7p-730p",
+"page": 3,
+"value": "M-F 7p-730p"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$40.00",
+"page": 3,
+"value": 40
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 29",
+"page": 3,
+"value": "29"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "NBC Today Show III",
+"page": 3,
+"value": "NBC Today Show III"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$10.00",
+"page": 3,
+"value": 10
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WVIR",
+"page": 3,
+"value": "WVIR"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "06/08/20",
+"page": 3,
+"value": "2020-06-08"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 30",
+"page": 3,
+"value": "30"
+},
+"program": {
+"confidence": 0.97,
+"evidence": "Sunrise News 430a",
+"page": 3,
+"value": "Sunrise News 430a"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "06/02/20",
+"page": 3,
+"value": "2020-06-02"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+9709,
+4413,
+11647
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 51.1,
+"turns": [
+[
+2,
+5,
+4413,
+11647
+]
+],
+"usage": [
+2,
+9709,
+4413,
+11647
+]
+},
+"full.sonnet/order_6": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints an inventory code, a description under it, and a '(Program: ...)' show name (e.g. 'M-F 530-7am News' and 'MONTANA THIS MORNING'). The description under the inventory code was used. Confirm if the ERP should carry the show name instead."
+},
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "The Ln column prints 'N' before each number (e.g. 'N 1'). It was treated as a status flag and left out of the line number."
+},
+{
+"field": "header.flight_start",
+"impact": "minor",
+"issue": "Bill Plan and some weekly rows start 06/29/20 (apparently the broadcast week), while Flight Dates and line start dates are 07/01/20. The flight dates were used."
+}
+],
+"document_notes": "KXLF order 708821 (Alt Order # WOC12513249, Estimate 8397), 3 pages, 27 booked lines. The line amounts add up to the printed gross total of $27,900.00, and the line spot counts add up to the printed 76. Net amount is $23,715.00 after 15% agency commission.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "Advertiser Name: Majority Forward",
+"page": 1,
+"value": "Majority Forward"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Agency Name: Waterfront Strategies",
+"page": 1,
+"value": "Waterfront Strategies"
+},
+"contract_number": {
+"confidence": 0.99,
+"evidence": "Order / Rev: 708821",
+"page": 1,
+"value": "708821"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 07/01/20 - 07/07/20",
+"page": 1,
+"value": "2020-07-01"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 76 $27,900.00 $23,715.00",
+"page": 1,
+"value": 27900
+},
+"product": {
+"confidence": 0.97,
+"evidence": "Product Desc: ISSUE",
+"page": 1,
+"value": "ISSUE"
+},
+"station": {
+"confidence": 0.97,
+"evidence": "KXLF",
+"page": 1,
+"value": "KXLF"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 530-7am News",
+"page": 1,
+"value": "M-F 530-7am News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$2,000.00",
+"page": 1,
+"value": 2000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F CBS This Morning",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 1,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/04/20",
+"page": 1,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 3",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Sa CBS This Morning",
+"page": 1,
+"value": "Sa CBS This Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/05/20",
+"page": 1,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 4",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "CBS Sunday Morning",
+"page": 1,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,600.00",
+"page": 1,
+"value": 1600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 1,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 5",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 9-10am",
+"page": 1,
+"value": "M-F 9-10am"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 1,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$450.00",
+"page": 2,
+"value": 450
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 10-11am",
+"page": 2,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 11am-12pm",
+"page": 2,
+"value": "M-F 11am-12pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$800.00",
+"page": 2,
+"value": 800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 12pm News",
+"page": 2,
+"value": "M-F 12pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$525.00",
+"page": 2,
+"value": 525
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 1230-1pm",
+"page": 2,
+"value": "M-F 1230-1pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 1-2pm",
+"page": 2,
+"value": "M-F 1-2pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 2-3pm",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 3-4pm",
+"page": 2,
+"value": "M-F 3-4pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$600.00",
+"page": 2,
+"value": 600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 4-5pm",
+"page": 2,
+"value": "M-F 4-5pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$4,000.00",
+"page": 2,
+"value": 4000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 530pm News",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/05/20",
+"page": 2,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Su 530pm News",
+"page": 2,
+"value": "Su 530pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$2,000.00",
+"page": 2,
+"value": 2000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N16",
+"page": 2,
+"value": "16"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 6-630pm",
+"page": 2,
+"value": "M-F 6-630pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,800.00",
+"page": 2,
+"value": 1800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 2,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N17",
+"page": 2,
+"value": "17"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 630-7pm",
+"page": 2,
+"value": "M-F 630-7pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 2,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/06/20",
+"page": 3,
+"value": "2020-07-06"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Monday Prime C",
+"page": 3,
+"value": "Monday Prime C"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Wednesday Prime A",
+"page": 3,
+"value": "Wednesday Prime A"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,600.00",
+"page": 3,
+"value": 1600
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/02/20",
+"page": 3,
+"value": "2020-07-02"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Thursday Prime A",
+"page": 3,
+"value": "Thursday Prime A"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/03/20",
+"page": 3,
+"value": "2020-07-03"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Friday Prime C",
+"page": 3,
+"value": "Friday Prime C"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$300.00",
+"page": 3,
+"value": 300
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Saturday Prime C",
+"page": 3,
+"value": "Saturday Prime C"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Sunday Prime A",
+"page": 3,
+"value": "Sunday Prime A"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$3,000.00",
+"page": 3,
+"value": 3000
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "M-F 10pm News",
+"page": 3,
+"value": "M-F 10pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/04/20",
+"page": 3,
+"value": "2020-07-04"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Sa 10pm News",
+"page": 3,
+"value": "Sa 10pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/05/20",
+"page": 3,
+"value": "2020-07-05"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Su 10pm News",
+"page": 3,
+"value": "Su 10pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$375.00",
+"page": 3,
+"value": 375
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 3,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "07/07/20",
+"page": 3,
+"value": "2020-07-07"
+},
+"line_number": {
+"confidence": 0.92,
+"evidence": "N27",
+"page": 3,
+"value": "27"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "M-F 1035-1137pm / The Late Show",
+"page": 3,
+"value": "The Late Show"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "07/01/20",
+"page": 3,
+"value": "2020-07-01"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+8625,
+4413,
+11742
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 44.9,
+"turns": [
+[
+2,
+3,
+4413,
+11742
+]
+],
+"usage": [
+2,
+8625,
+4413,
+11742
+]
+},
+"full.sonnet/order_7": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line also prints a second title in capitals below the description (e.g. SATURDAY CBS THIS MORN, MAKE A DEAL, KELLY CLARKSON, KXLF 530 NEWS). The Inventory Code description was used as the program."
+},
+{
+"field": "flight_end",
+"impact": "minor",
+"issue": "The Bill Plan shows an end date of 04/07/20, while the flight dates end 04/12/20. The flight dates were used."
+}
+],
+"document_notes": "KXLF order 691352 (Alt Order # 9516639, Estimate 795), 2 pages. The 10 line amounts add to the printed gross of 2545.00, and spots total 24. The printed net amount is 2163.25 at 15% agency commission. The \"N\" printed before each line number was not included in the line number. The covering email gives no additional instructions.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "Advertiser Name: Gianforte /Republican/ Governor",
+"page": 1,
+"value": "Gianforte /Republican/ Governor"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Agency Name: Medium Buying LLC",
+"page": 1,
+"value": "Medium Buying LLC"
+},
+"contract_number": {
+"confidence": 0.99,
+"evidence": "Order / Rev: 691352",
+"page": 1,
+"value": "691352"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 03/30/20 - 04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 03/30/20 - 04/12/20",
+"page": 1,
+"value": "2020-03-30"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 24 $2,545.00",
+"page": 2,
+"value": 2545
+},
+"product": {
+"confidence": 0.95,
+"evidence": "Product Desc: BROADCAST",
+"page": 1,
+"value": "BROADCAST"
+},
+"station": {
+"confidence": 0.98,
+"evidence": "KXLF",
+"page": 1,
+"value": "KXLF"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$115.00",
+"page": 1,
+"value": 115
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "Sa CBS This Morning",
+"page": 1,
+"value": "Sa CBS This Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$190.00",
+"page": 1,
+"value": 190
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "CBS Sunday Morning",
+"page": 1,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 3",
+"page": 1,
+"value": "3"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F CBS This Morning",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/06/20",
+"page": 1,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$300.00",
+"page": 1,
+"value": 300
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 1,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 4",
+"page": 1,
+"value": "4"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F CBS This Morning",
+"page": 1,
+"value": "M-F CBS This Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 1,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 1,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 1,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/12/20",
+"page": 1,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 5",
+"page": 1,
+"value": "5"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 10-11am",
+"page": 1,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/06/20",
+"page": 1,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 10-11am",
+"page": 2,
+"value": "M-F 10-11am"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 2,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/12/20",
+"page": 2,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 2-3pm",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/06/20",
+"page": 2,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 2-3pm",
+"page": 2,
+"value": "M-F 2-3pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 2,
+"value": "2020-03-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$520.00",
+"page": 2,
+"value": 520
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/12/20",
+"page": 2,
+"value": "2020-04-12"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 530pm News",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/06/20",
+"page": 2,
+"value": "2020-04-06"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$520.00",
+"page": 2,
+"value": 520
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "All",
+"page": 2,
+"value": "All"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/05/20",
+"page": 2,
+"value": "2020-04-05"
+},
+"line_number": {
+"confidence": 0.98,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.89,
+"evidence": "M-F 530pm News",
+"page": 2,
+"value": "M-F 530pm News"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "03/30/20",
+"page": 2,
+"value": "2020-03-30"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+3999,
+4413,
+7000
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 22.2,
+"turns": [
+[
+2,
+3,
+4413,
+7000
+]
+],
+"usage": [
+2,
+3999,
+4413,
+7000
+]
+},
+"full.sonnet/order_8": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "The program names on lines 4, 12 and 23 are cut off at the column edge. They are reported as printed, not completed."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints an inventory code above a description (for example 'M-F GMA' and 'Good Morning America'). The description was used as the program."
+},
+{
+"field": "line_items.line_number",
+"impact": "minor",
+"issue": "Line numbers are printed with an 'N' prefix (for example 'N 1'). It was treated as a status marker and left out of the line number."
+}
+],
+"document_notes": "KAAL-TV order 378372, estimate 1822, 3 pages, 26 booked lines and 61 spots. The line amounts add up to the printed gross total of $11,745.00. The net total is $9,983.25 at 15% agency commission. Product Desc is blank; the product code 'PL1' was not used as the product. The covering email gives no additional instructions.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "Advertiser Name: Bernie 2020",
+"page": 1,
+"value": "Bernie 2020"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Agency Name: Blue West Media",
+"page": 1,
+"value": "Blue West Media"
+},
+"contract_number": {
+"confidence": 0.99,
+"evidence": "Order / Rev: 378372",
+"page": 1,
+"value": "378372"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-02-03"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 01/28/20 - 02/03/20",
+"page": 1,
+"value": "2020-01-28"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 61 $11,745.00",
+"page": 3,
+"value": 11745
+},
+"product": {
+"confidence": 0.95,
+"evidence": null,
+"page": null,
+"value": null
+},
+"station": {
+"confidence": 0.99,
+"evidence": "KAAL-TV",
+"page": 1,
+"value": "KAAL-TV"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$750.00",
+"page": 1,
+"value": 750
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 1,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Good Morning America",
+"page": 1,
+"value": "Good Morning America"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 1,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$60.00",
+"page": 1,
+"value": 60
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 1,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 1,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 2",
+"page": 1,
+"value": "2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "GMA Saturday",
+"page": 2,
+"value": "GMA Saturday"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 1,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$75.00",
+"page": 2,
+"value": 75
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 3",
+"page": 2,
+"value": "3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "GMA Sunday",
+"page": 2,
+"value": "GMA Sunday"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$380.00",
+"page": 2,
+"value": 380
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 4",
+"page": 2,
+"value": "4"
+},
+"program": {
+"confidence": 0.82,
+"evidence": "This Week with George Stephar",
+"page": 2,
+"value": "This Week with George Stephar"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 2,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$240.00",
+"page": 2,
+"value": 240
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/31/20",
+"page": 2,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 5",
+"page": 2,
+"value": "5"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Live With Kelly",
+"page": 2,
+"value": "Live With Kelly"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$210.00",
+"page": 2,
+"value": 210
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "The View",
+"page": 2,
+"value": "The View"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Rachael Ray",
+"page": 2,
+"value": "Rachael Ray"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$150.00",
+"page": 2,
+"value": 150
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Hot Bench",
+"page": 2,
+"value": "Hot Bench"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$160.00",
+"page": 2,
+"value": 160
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "The Kelly Clarkson Show",
+"page": 2,
+"value": "The Kelly Clarkson Show"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$300.00",
+"page": 2,
+"value": 300
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "The Ellen Degeneres Show",
+"page": 2,
+"value": "The Ellen Degeneres Show"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 2,
+"value": 700
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/03/20",
+"page": 2,
+"value": "2020-02-03"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Jimmy Kimmel Live",
+"page": 2,
+"value": "Jimmy Kimmel Live"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$30.00",
+"page": 2,
+"value": 30
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 2,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.83,
+"evidence": "Entertainment Tonight (Weeken",
+"page": 2,
+"value": "Entertainment Tonight (Weeken"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 2,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$750.00",
+"page": 2,
+"value": 750
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "The Conners / Bless This Mess",
+"page": 2,
+"value": "The Conners / Bless This Mess"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$400.00",
+"page": 2,
+"value": 400
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Mixed-ish / Black-ish",
+"page": 2,
+"value": "Mixed-ish / Black-ish"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$400.00",
+"page": 2,
+"value": 400
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 2,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N15",
+"page": 2,
+"value": "15"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Tuesday Prime C",
+"page": 2,
+"value": "Tuesday Prime C"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/28/20",
+"page": 2,
+"value": "2020-01-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N16",
+"page": 3,
+"value": "16"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Modern Family / Single Parents",
+"page": 3,
+"value": "Modern Family / Single Parents"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N17",
+"page": 3,
+"value": "17"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Stumptown",
+"page": 3,
+"value": "Stumptown"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/29/20",
+"page": 3,
+"value": "2020-01-29"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Station 19",
+"page": 3,
+"value": "Station 19"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,000.00",
+"page": 3,
+"value": 1000
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Grey's Anatomy",
+"page": 3,
+"value": "Grey's Anatomy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/30/20",
+"page": 3,
+"value": "2020-01-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.91,
+"evidence": "Fri Prime A",
+"page": 3,
+"value": "Fri Prime A"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "20/20",
+"page": 3,
+"value": "20/20"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "01/31/20",
+"page": 3,
+"value": "2020-01-31"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$650.00",
+"page": 3,
+"value": 650
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "NBA Regular Season",
+"page": 3,
+"value": "NBA Regular Season"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$900.00",
+"page": 3,
+"value": 900
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.6,
+"evidence": "America's Funniest Home Videc",
+"page": 3,
+"value": "America's Funniest Home Videc"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$750.00",
+"page": 3,
+"value": 750
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "Shark Tank",
+"page": 3,
+"value": "Shark Tank"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/02/20",
+"page": 3,
+"value": "2020-02-02"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$60.00",
+"page": 3,
+"value": 60
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Pro Bowl Skills",
+"page": 3,
+"value": "Pro Bowl Skills"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$180.00",
+"page": 3,
+"value": 180
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "KAAL",
+"page": 3,
+"value": "KAAL"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.95,
+"evidence": "College Basketball",
+"page": 3,
+"value": "College Basketball"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "02/01/20",
+"page": 3,
+"value": "2020-02-01"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+9062,
+4413,
+10961
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 47.9,
+"turns": [
+[
+2,
+4,
+4413,
+10961
+]
+],
+"usage": [
+2,
+9062,
+4413,
+10961
+]
+},
 "sort.haiku/contract_1_4": {
 "answer": {
 "pages": [
@@ -152161,6 +163412,111 @@
 3393
 ]
 },
+"sort.haiku/order_7": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+167,
+1434,
+2736
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 3.2,
+"turns": [
+[
+2,
+25,
+1434,
+2736
+]
+],
+"usage": [
+2,
+167,
+1434,
+2736
+]
+},
+"sort.haiku/order_8": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 3,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+335,
+1434,
+4044
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 5.3,
+"turns": [
+[
+2,
+4,
+1434,
+4044
+]
+],
+"usage": [
+2,
+335,
+1434,
+4044
+]
+},
 "sort.opus/contract_1_4": {
 "answer": {
 "pages": [
@@ -155726,6 +167082,111 @@
 224,
 1433,
 3334
+]
+},
+"sort.opus/order_7": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+167,
+1433,
+2677
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 4.6,
+"turns": [
+[
+2,
+24,
+1433,
+2677
+]
+],
+"usage": [
+2,
+167,
+1433,
+2677
+]
+},
+"sort.opus/order_8": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 3,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+224,
+1433,
+3985
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 6.0,
+"turns": [
+[
+2,
+24,
+1433,
+3985
+]
+],
+"usage": [
+2,
+224,
+1433,
+3985
 ]
 }
 }
