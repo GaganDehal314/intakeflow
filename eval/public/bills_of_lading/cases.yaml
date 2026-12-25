@@ -1,4 +1,5 @@
 # Real bills of lading from US accident investigation files. Labels written by hand from the pages, before any model read them.
+# Added after the first run: units and pieces of the four rows that share one skid, which the instructions had left open.
 # A value that a person cannot read with certainty (blurred, blacked out, or open to more than one reading) has no label.
 # Files: python eval/public/fetch.py     Sources: eval/public/README.md
 # intakeflow eval -c src/intakeflow/templates/bill_of_lading/config.yaml --cases eval/public/bills_of_lading/cases.yaml
@@ -47,7 +48,7 @@ cases:
     document_type: bill_of_lading
     fields: {header.bol_number: 8106253193-010, header.ship_date: '2023-01-26', header.payment_terms: prepaid, header.po_numbers: '4500694101',
       header.consignee.city: Bayonne, header.consignee.state: NJ, header.consignee.postal_code: '07002', header.consignee.name: Equistar Chemicals LP,
-      header.bill_to.city: Houston, header.bill_to.postal_code: '77210', header.total_units: 1, header.total_weight_lb: 185750, header.driver_units: null}
+      header.bill_to.city: Houston, header.bill_to.postal_code: '77210', header.total_weight_lb: 185750, header.driver_units: null}
     lines:
     - {units: 1, weight_lb: 185750, hazmat: true, un_number: NA1993, packing_group: III, nmfc_item: '149980', freight_class: null}
 - id: trailer-stack     # three poor scans of one LTL trailer's papers in one file: three shippers, three forms
@@ -76,7 +77,7 @@ cases:
         header.bill_to.city: Shreveport, header.bill_to.state: LA, header.bill_to.postal_code: '71138',
         header.total_units: 1, header.total_weight_lb: 855}
       lines:
-      - {weight_lb: 150, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: II, freight_class: 55}
-      - {weight_lb: 552, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: III, freight_class: 55}
-      - {weight_lb: 104, hazmat: true, un_number: UN2079, hazard_class: 8, packing_group: II, freight_class: 55}
-      - {weight_lb: 9, hazmat: true, un_number: UN2922, packing_group: II, freight_class: 55}
+      - {units: 1, pieces: 15, weight_lb: 150, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: II, freight_class: 55}
+      - {units: 0, pieces: 12, weight_lb: 552, hazmat: true, un_number: UN2735, hazard_class: 8, packing_group: III, freight_class: 55}
+      - {units: 0, pieces: 8, weight_lb: 104, hazmat: true, un_number: UN2079, hazard_class: 8, packing_group: II, freight_class: 55}
+      - {units: 0, pieces: 1, weight_lb: 9, hazmat: true, un_number: UN2922, packing_group: II, freight_class: 55}

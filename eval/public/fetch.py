@@ -41,7 +41,7 @@ CUSTOMS = [f"2026-05-13T02-14-01__customs_invoice_22p__s{i}" for i in (1, 2, 3, 
 
 
 # Corrections of the data set's answers, each checked on the page after the first run (README, "Labels").
-CORRECTED = {"gov_clin_schedule_0005": {"header.total_amount": 48870000.0}}  # box 20 of page 1; the data set has it empty
+CORRECTED = {"gov_clin_schedule_0005": {"header.total_amount": 49364708.61}}  # the last legible total, page 33; the data set has it empty
 # These files hold the contract and later modifications of it (form SF 30 or its summary of changes).
 MODIFIED = {"gov_clin_schedule_0005", "gov_clin_schedule_0031", "gov_clin_schedule_0033", "gov_clin_schedule_0035"}
 

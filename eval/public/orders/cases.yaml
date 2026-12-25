@@ -66,7 +66,7 @@ cases:
 - id: gov_clin_schedule_0005
   file: ../docs/gov_clin_schedule_0005.pdf
   expect:
-    fields: {header.contract_number: W911QY20D0017, header.order_date: '2020-05-11', header.total_amount: 48870000.0, header.modified: true}
+    fields: {header.contract_number: W911QY20D0017, header.order_date: '2020-05-11', header.total_amount: 49364708.61, header.modified: true}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: Each, unit_price: null, amount: 48870000.0}

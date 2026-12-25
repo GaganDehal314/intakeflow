@@ -20,6 +20,8 @@ document_types:
         unchecked box is false. Never leave them null.
       - One line item per commodity row, in order. Subtotals, the grand total, blank rows and rows that only list the
         customer's order numbers are not line items.
+      - units counts what the driver counts: pallets, skids, crates, and loose drums or cartons. Boxes that ride on a pallet or
+        skid are pieces. When several rows share one skid, units is 1 on the first of them and 0 on the others.
       - Dimensions are per handling unit, in inches. weight_lb is the weight of the whole row.
       - nmfc_item and nmfc_sub: "156600-02" and "156600 sub 2" are item 156600, sub 02. Keep the leading zero.
       - driver_units: the number of handling units the driver signed for (often handwritten near the signature).
