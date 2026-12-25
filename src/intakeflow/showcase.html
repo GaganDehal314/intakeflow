@@ -28,7 +28,7 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--acc);outline-of
 .read{padding:18px 20px;max-height:760px;overflow:auto}
 .verdict{font-size:21px;font-weight:800;line-height:1.2}.stop{color:var(--stop)}.go{color:var(--go)}
 .why{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.why li{background:var(--soft);padding:9px 12px;border-radius:5px}
-.tabs{display:flex;gap:18px;margin:18px 0 6px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;min-height:44px;color:var(--mut);cursor:pointer;font-weight:600}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--field)}
+.tabs{display:flex;gap:18px;margin:18px 0 6px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;min-height:44px;color:var(--mut);cursor:pointer;font-weight:600}.tabs button[aria-selected=true]{color:var(--ink);border-color:light-dark([[color.field]],var(--acc))}
 dl{display:grid;grid-template-columns:minmax(110px,34%) 1fr;margin:0;font-size:15px}dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{overflow-wrap:anywhere}
 .f:hover,.f:focus{background:color-mix(in srgb,var(--acc) 35%,transparent)}.bad{color:var(--stop);font-weight:600}
 .yours{font-size:13px;color:var(--mut)}
@@ -43,7 +43,7 @@ pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.55 ui-mono
 .big{font-size:clamp(44px,8vw,92px);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}.bars{margin-top:24px;display:grid;gap:12px}.bars i{display:block;height:26px;background:var(--acc-ink);margin-top:4px;min-width:3px}.bars .after{background:var(--field)}
 .fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}.fine ul{padding-left:1.1em;margin:14px 0 0}.fine li{margin-bottom:8px}.fine p{margin-top:14px;max-width:60ch}
 [hidden]{display:none!important}
-@media(max-width:820px){.desk,.calc,.fine{grid-template-columns:minmax(0,1fr)}.paper{max-height:440px}.read{max-height:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.desk,.calc,.fine{grid-template-columns:minmax(0,1fr)}.paper{max-height:440px}.read{max-height:none}.scroll{max-height:440px;overflow:auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -73,12 +73,12 @@ pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.55 ui-mono
 </div></section>
 
 <section class="band save"><div class="in">
-<h2>What typing costs you today</h2>
+<h2>What you would save on typing</h2>
 <div class="calc">
 <form id="calc">
-<label for="c-volume">[[DOCUMENTS]] a month<input id="c-volume" inputmode="numeric"></label>
+<label for="c-volume">[[DOCUMENTS_CAP]] a month<input id="c-volume" inputmode="numeric"></label>
 <label for="c-typing">Minutes to type and check one<input id="c-typing" inputmode="decimal"></label>
-<label for="c-hourly">Cost of an hour of office work, in dollars<input id="c-hourly" inputmode="decimal"></label>
+<label for="c-hourly">Cost of an hour of office work, in [[MONEY]]<input id="c-hourly" inputmode="decimal"></label>
 <label for="c-share">Share a person still looks at, in percent<input id="c-share" inputmode="decimal"></label>
 <label for="c-review">Minutes for one of those<input id="c-review" inputmode="decimal"></label>
 </form>
@@ -109,10 +109,10 @@ function pick(d){
  $('paper').scrollTop=0;
  $('verdict').textContent=held(d)?'Stopped for a person':'Sent without a person';$('verdict').className='verdict '+(held(d)?'stop':'go');
  const say=d.flags.filter(f=>f.severity==='error'||!held(d)).map(f=>el('li',{textContent:f.message}));
- $('why').replaceChildren(...(say.length?say:[el('li',{textContent:'Every value was found, the figures add up, and the payer and the destination are known.'})]));
+ $('why').replaceChildren(...(say.length?say:[el('li',{textContent:D.clear})]));
  $('fields').replaceChildren(...d.fields.flatMap(f=>{const v=el('dd',{textContent:f.value});if(bad.has(f.path)&&f.path)v.classList.add('bad');if(f.path)track(v,f.path);if(f.yours)v.append(el('span',{className:'yours',textContent:'  from your records'}));return[el('dt',{textContent:f.label}),v]}));
  $('lines').replaceChildren(el('thead',{},el('tr',{},...d.columns.map(c=>el('th',{textContent:c})))),el('tbody',{},...d.lines.map(r=>el('tr',{},...r.map(c=>{const t=track(el('td',{textContent:c.value}),c.path);if(bad.has(c.path))t.classList.add('bad');return t})))));
- $('sentnote').textContent=held(d)?`Nothing is sent until a person decides. After that, this file goes out as ${d.output_name}.`:`Sent as ${d.output_name}. The layout is set to match your import.`;
+ $('sentnote').textContent=!d.output_name?(held(d)?'Nothing is sent until a person decides. After that, this order is posted.':'This order is posted as soon as it is read.'):held(d)?`Nothing is sent until a person decides. After that, this file goes out as ${d.output_name}.`:`Sent as ${d.output_name}. The layout is set to match your import.`;
  $('out').textContent=d.output;
 }
 function show(t){tab=t;for(const k of['read','sent']){$('t-'+k).setAttribute('aria-selected',k===t);$('p-'+k).hidden=k!==t}}
@@ -126,7 +126,7 @@ $('notes').append(...D.notes.map(t=>el('li',{textContent:t})),el('li',{textConte
 const C=D.calculator,F={volume:C.volume,typing:C.minutes_typing,hourly:C.hourly_cost,share:C.share_reviewed,review:C.minutes_review};
 const num=i=>Math.max(0,parseFloat($('c-'+i).value.replace(/[^0-9.]/g,''))||0);
 function calc(){const v=num('volume'),before=v*num('typing')/60,after=v*Math.min(num('share'),100)/100*num('review')/60,saved=Math.max(0,before-after);
- $('r-money').textContent='$'+n0(saved*num('hourly')*12);$('r-text').textContent=`a year, from ${n0(saved)} fewer hours of typing each month`;
+ $('r-money').textContent=D.currency+n0(saved*num('hourly')*12);$('r-text').textContent=`a year, from ${n0(saved)} fewer hours of typing each month`;
  $('bars').replaceChildren(...[['Today',before,''],['With IntakeFlow',after,'after']].map(([l,h,c])=>{const i=el('i',{className:c});i.style.width=(before||after?h/Math.max(before,after)*100:0)+'%';return el('div',{},`${l}: ${n0(h)} hours a month`,i)}))}
 for(const k in F){$('c-'+k).value=k==='volume'?n0(F[k]):F[k];$('c-'+k).oninput=calc}
 $('calc').onsubmit=e=>e.preventDefault();calc();pick(D.docs[0]);

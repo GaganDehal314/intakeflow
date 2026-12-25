@@ -294,7 +294,10 @@ class ExportAgent:
         body = self.ctx.transform("before_create", body, job, self.ctx.cfg)
         key = d.idempotency_key.format(job_id=job.id)
         if d.type == "rest":
-            answer = self._already_there(d, client, ctx, rec) or client.send(d.method, d.url or "", body, key)
+            answer = self._already_there(d, client, ctx, rec)
+            if answer is None:
+                rec.posted = True
+                answer = client.send(d.method, d.url or "", body, key)
             dig = lambda p: get_path(answer, p) if p and isinstance(answer, dict) else None  # noqa: E731
             text = lambda v: None if v is None else str(v)  # noqa: E731
             rec.external_id, rec.external_number = text(dig(d.result_id)), text(dig(d.result_number))
@@ -311,7 +314,7 @@ class ExportAgent:
         found = client.find(quoted)
         if found is None:
             return None
-        if rec.attempts > 1:  # an earlier try got through, only its answer was lost
+        if rec.posted:  # an earlier try got through, only its answer was lost
             prefix = (d.result_id or "").rpartition(".")[0]
             for part in reversed(prefix.split(".") if prefix else []):
                 found = {part: found}

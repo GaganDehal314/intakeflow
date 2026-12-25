@@ -8,6 +8,7 @@ documents: bills of lading
 document: bill of lading
 sender: shipper
 system: your billing system
+clear: Every value was found, the figures add up, and the payer and the destination are known.
 colors: {field: "#9c2a1c", field_dark: "#5e1a12", accent: "#ffd23f", accent_ink: "#2b1a00"}
 # Shown first, in this order. The rest follow.
 featured:

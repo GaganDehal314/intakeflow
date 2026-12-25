@@ -1,0 +1,39 @@
+# Words and figures for the buyer-facing page: intakeflow showcase --pack travel_retail_orders
+page_title: Travel retail orders, checked
+title: The mistakes in a duty-free order, found before the goods are packed
+intro: >-
+  Airport shops order by mail, as a PDF, a spreadsheet or a form filled in by hand. IntakeFlow reads the order, tests case packs,
+  prices, currency and barcodes against your own data, and prepares the sales order for Business Central.
+documents: orders
+document: order
+sender: shop
+system: Business Central
+preset: business_central_sales_order
+clear: The shop and every article are known, the case packs are whole, and price and currency are the agreed ones.
+colors: {field: "#7a1748", field_dark: "#470c29", accent: "#ffbfa3", accent_ink: "#3a0f1d"}
+featured:
+  atoll-3-pen: Filled in by hand, with one amount that does not add up
+  atoll-2: A quantity that breaks a case
+  savanna-2: Ordered in the wrong currency
+  gulf-5-reminder: A reminder that would have been entered twice
+  gulf-3: An article that has been replaced
+  savanna-4-excel: A spreadsheet, nothing to correct
+stops:
+  broken_case: {title: Quantity breaks a case, why: "The warehouse cannot ship it as ordered. One question now replaces a short shipment."}
+  wrong_currency: {title: Wrong currency, why: "Entered as written, the invoice and the payment will not match."}
+  duplicate_order: {title: The same order again, why: "A reminder that repeats the whole order looks like a new one. Entered twice, it ships twice."}
+  item_replaced: {title: Article has been replaced, why: "The shop can confirm the new one before the shelf is empty."}
+  price_differs: {title: Price is not the agreed one, why: "The shop is working from an old list. Better settled before the invoice."}
+  barcode_wrong: {title: Barcode with a wrong digit, why: "The check digit gives it away, so the wrong article is not picked."}
+  line_amount: {title: Line amount does not add up, why: "Either the quantity or the price was written wrong. Only the shop knows which."}
+  ordered_twice: {title: Article listed twice, why: "Two lines for one article may be a double order or a mistake."}
+labels: {uom: Unit, item_number: Article, incoterm: Delivery terms}
+summary: [po_number, po_date, customer_name, outlet, ship_to, requested_delivery_date, currency, incoterm, order_total]
+resolved: {customer_id: Customer account, ship_to_id: Delivery address}
+line_columns: [barcode, item_number, description, quantity, uom, unit_price, amount]
+calculator: {volume: 1200, minutes_typing: 12, hourly_cost: 22, share_reviewed: 40, minutes_review: 3}
+notes:
+  - The companies, articles, barcodes and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
+  - The link to Business Central is written from its published interface and has been tested against simulated answers only, not yet on a live company. An import file is available too.
+  - Shops, case packs, prices and currencies come from your Business Central. Here they are sample tables.
+pilot: Send 50 of last month's orders with the sales orders your team entered from them, the ones that went wrong included. You get back the same comparison on your own orders, and a list of what would have been stopped.

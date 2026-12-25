@@ -122,6 +122,7 @@ class Delivery(BaseModel):
     message: str | None = None  # error text from the client's system
     retryable: bool = False  # a temporary failure, retried automatically
     attempts: int = 0
+    posted: bool = False  # the record was sent at least once, so it may exist even when no answer came
     at: datetime | None = None
 
 
