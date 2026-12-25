@@ -94,7 +94,7 @@ for on-premise systems, and ⑥ is an upsell.
 ### Not tried on a live account yet
 
 The NetSuite and QuickBooks clients follow the vendors' documentation and are tested against simulated answers.
-**They have not run against a real account.** Try a preset in a NetSuite sandbox or QuickBooks sandbox company
+**They have not run against a real account**, and neither have the SAP (`sap_sales_order`) and Business Central (`business_central_sales_order`) presets. Try a preset in a NetSuite sandbox or QuickBooks sandbox company
 first; custom forms, required fields and tax setup differ per account and usually need a line or two in the body.
 NetSuite integrations use OAuth 2.0 with a certificate, because NetSuite stops accepting token-based
 authentication for new integrations in 2027.1.

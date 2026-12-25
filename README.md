@@ -20,7 +20,7 @@ uv venv && uv pip install -e .            # or: python3 -m venv .venv && .venv/b
 .venv/bin/intakeflow demo                 # then open http://127.0.0.1:8080
 ```
 
-Six packs are ready, each with sample documents:
+Eleven packs are ready, each with sample documents:
 
 | `intakeflow demo --pack` | For | What it catches |
 |---|---|---|
@@ -30,6 +30,13 @@ Six packs are ready, each with sample documents:
 | `import_entry` | Customs brokers, importers | Invoice, packing list and bill of lading that disagree; duty codes that differ from the parts library |
 | `insurance_certificate` | Construction, property | Expired policies, limits too low, missing endorsements |
 | `freight_invoice` | Shippers, logistics | Billed above the quote, extra charges nobody approved |
+| `bill_of_lading` | Freight carriers | Class too low for the density, driver and shipper counts that differ, payer on hold, missing hazardous material details |
+| `long_orders` | Made-to-order manufacturers | Options not offered on a model, old list prices, wrong contract discount, changes that come after production started |
+| `food_orders` | Food producers | Discounts above the agreement, promotions that are over, wrong barcodes and tax numbers, in Spanish, Italian and English |
+| `travel_retail_orders` | Travel retail suppliers | Broken case packs, wrong currency, replaced articles, reminders entered as new orders |
+| `invoice_matching` | Accounts payable in Germany | Billed for more than arrived, price above the order, lost cash discount, wrong VAT |
+
+`intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer.
 
 A new document type needs configuration, not code: `intakeflow discover` proposes a first version from a few samples.
 
@@ -49,12 +56,13 @@ When a person corrects a match, IntakeFlow remembers it if asked, shows it in a 
 | Documents | Values read correctly | Sent with a wrong value | Model cost each |
 |---|---|---|---|
 | 31 made for this project, in six packs | 458 of 458 | 0 | $0.04 to $0.07 |
+| 91 more made for five demos | 4,967 of 4,967 | 0 | $0.07 to $0.18 |
 | 10 public samples made by others | 211 of 211 | 0 | about $0.10 |
 
 These are samples, mostly generated and mostly clean. **They are not a promise for your documents**; the first
 week of a pilot measures that. Details, limits and how to repeat it: [docs/ACCURACY.md](docs/ACCURACY.md).
 
-**Not proven yet:** the NetSuite and QuickBooks connections are tested against simulated answers only. Try them in a
+**Not proven yet:** the NetSuite, QuickBooks, SAP and Business Central connections are tested against simulated answers only. Try them in a
 sandbox account first. See [docs/CONNECTIONS.md](docs/CONNECTIONS.md).
 
 ## Use it for a company
