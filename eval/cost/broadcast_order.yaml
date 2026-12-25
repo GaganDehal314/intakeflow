@@ -1,0 +1,25 @@
+# The one document type of the public set: orders, contracts and invoices for television advertising time (see README.md).
+name: broadcast_order
+description: "An order, contract or invoice between a television station and an advertiser or its agency for advertising time, with one line per booked program."
+classification_hints: ["Contract Agreement Between", "Flight Dates", "Order Flight", "Spots/Week", "Advertiser", "Air Time", "Account Executive"]
+extraction_instructions: |
+  - A line item is one numbered booking line (Line or Ln column). The weekly rows ("Week:"), spot rows with an air date or
+    air time, comments and totals under it belong to that line and are not line items of their own.
+  - A line keeps its number when it continues on the next page: report it once.
+  - amount is the line's own total in the Amount or Total column. Null when the form has no such column; never use a rate or add up spots.
+header_fields:
+  - {name: contract_number, type: string, required: true, description: "Contract or order number without the revision. On an invoice this is the order number, not the invoice number"}
+  - {name: advertiser, type: string, required: true, description: "Advertiser, exactly as printed"}
+  - {name: agency, type: string, description: "Advertising agency, only if the form names it under a label such as Agency"}
+  - {name: product, type: string, description: "Product or product description"}
+  - {name: station, type: string, description: "Television station or property that sells the time, as printed"}
+  - {name: flight_start, type: date, description: "First day of the flight or contract dates (on an invoice: order flight or flight dates, not the invoice period)"}
+  - {name: flight_end, type: date, description: "Last day of the flight or contract dates"}
+  - {name: gross_amount, type: number, description: "Gross total of the whole document, before agency commission"}
+line_item_fields:
+  - {name: line_number, type: string, required: true, description: "Line number as printed"}
+  - {name: channel, type: string, description: "Station or channel of the line (Ch or Channel column)"}
+  - {name: program, type: string, required: true, description: "Description or program of the line, as printed"}
+  - {name: start_date, type: date, required: true, description: "Start date of the line"}
+  - {name: end_date, type: date, required: true, description: "End date of the line"}
+  - {name: amount, type: number, description: "Total amount of the line, if the form prints one"}

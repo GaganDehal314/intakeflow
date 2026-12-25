@@ -18,4 +18,6 @@ eval/runs/
 *.db-shm
 eval/external/docs/
 eval/cost/requests/
-eval/cost/gst/
+eval/cost/vrdu/
+eval/cost/docs/
+eval/cost/truth.json

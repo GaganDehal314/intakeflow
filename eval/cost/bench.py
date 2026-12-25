@@ -1,6 +1,6 @@
 """The cost benchmark: which model reads which document, at what cost, and is it right?
 
-    python eval/cost/bench.py fetch              # the public GST invoices (not kept in this repository)
+    python eval/cost/bench.py fetch              # the public documents (not kept in this repository)
     python eval/cost/bench.py ask full           # write the requests of a stage to eval/cost/requests/
     python eval/cost/bench.py run full           # answer them (needs a signed-in Claude Code, or --provider anthropic)
     python eval/cost/bench.py ask short          # needs the answers of `full`: templates are learned from them
@@ -15,13 +15,13 @@ from __future__ import annotations
 
 import argparse
 import base64
+import gzip
 import hashlib
 import json
 import os
 import subprocess
 import threading
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -33,67 +33,67 @@ from intakeflow.agents.base import AgentContext
 from intakeflow.config import AgentModel, DocumentType, TenantConfig, load_config
 from intakeflow.llm import Usage
 from intakeflow.models import Attachment, InboundMessage
-from intakeflow.pdf import clean_pdf, inspect_pages, to_pdf
+from intakeflow.pdf import clean_pdf, inspect_pages
 
 ROOT = Path(__file__).parent
 REPO = ROOT.parent.parent
 TEMPLATES = REPO / "src/intakeflow/templates"
 OPUS, SONNET, HAIKU = "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"
 MODELS = {"opus": OPUS, "sonnet": SONNET, "haiku": HAIKU}
-GST = "https://huggingface.co/datasets/Divya52/indian-gst-invoices/resolve/fece40b9a96ac3949934fc05c714853a5283d730/synthetic/"
+VRDU = "https://github.com/google-research-datasets/vrdu"
+VRDU_COMMIT = "04a4df7ac5cc694e51c48115c03fe428f0e240cc"
 
 
 # ------------------------------------------------------------------ documents
 
 def fetch() -> None:
-    """24 invoices of three layouts and 4 handwritten ones from the dataset's own test split, CC BY 4.0."""
-    out = ROOT / "gst"
-    out.mkdir(exist_ok=True)
-    rows = [json.loads(x) for x in urllib.request.urlopen(GST + "metadata.jsonl").read().decode().splitlines() if x.strip()]
-    truth = {}
-    for layout, plan in {"classic": "ccccsspp", "minimal": "ccccsspp", "thermal": "ccccsspp", "handwritten": "sspp"}.items():
-        pools = {lv[0]: iter([r for r in rows if r["split"] == "test" and r["layout"] == layout and r["level"] == lv]) for lv in ("clean", "scan", "photo")}
-        for i, lv in enumerate(plan):
-            r = next(pools[lv])
-            name = f"gst_{layout}_{i + 1}"
-            path = out / f"{name}.pdf"
-            if not path.exists():
-                data = urllib.request.urlopen(GST + r["file_name"]).read()
-                path.write_bytes(to_pdf(Attachment(filename=Path(r["file_name"]).name, content_type="", data=data)))
-            t = json.loads(r["label"])
-            tot = t["totals"]
-            truth[name] = {
-                "file": f"gst/{name}.pdf", "form": f"gst_{layout}", "document_type": "gst_invoice", "learn": layout != "handwritten" and i < 3, "must_hold": False, "level": r["level"],
-                "header": {"invoice_number": t["invoice_number"], "invoice_date": t["invoice_date"], "supplier_name": t["supplier"]["name"], "supplier_gstin": t["supplier"]["gstin"],
-                           "buyer_name": t["buyer"]["name"], "buyer_gstin": t["buyer"]["gstin"], "taxable_total": tot["taxable_value"], "cgst_total": tot["cgst"], "sgst_total": tot["sgst"],
-                           "igst_total": tot["igst"], "grand_total": tot["grand_total"]},
-                "lines": [{k: x[k] for k in ("hsn_sac", "quantity", "rate", "taxable_value")} for x in t["line_items"]]}
-    (out / "truth.json").write_text(json.dumps(truth, indent=1))
-    print(len(truth), "public invoices")
+    """The chosen files of Google's VRDU ad-buy forms: public filings, labeled by hand. Only these files are downloaded."""
+    here = ROOT / "vrdu"
+    git = lambda *a: subprocess.run(["git", "-C", str(here), "-c", "gc.auto=0", *a], check=True)  # noqa: E731
+    if not (here / ".git").exists():
+        here.mkdir(exist_ok=True)
+        git("init", "-q")
+        git("remote", "add", "origin", VRDU)
+        git("config", "remote.origin.promisor", "true")
+        git("config", "remote.origin.partialclonefilter", "blob:none")
+    names = [n for form in json.loads((ROOT / "vrdu.json").read_text()).values() for n in form]
+    git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", VRDU_COMMIT)
+    git("checkout", "-q", VRDU_COMMIT, "--", "ad-buy-form/main/dataset.jsonl.gz", *[f"ad-buy-form/main/pdfs/{n}" for n in names])
+    print(len(names), "public documents")
 
 
-def _bol() -> dict[str, dict]:
-    pack = REPO / "eval/packs/bill_of_lading"
-    if not pack.exists():
+LABELS = {"contract_num": "contract_number", "flight_from": "flight_start", "flight_to": "flight_end", "property": "station", "program_desc": "program",
+          "program_start_date": "start_date", "program_end_date": "end_date", "sub_amount": "amount"}
+
+
+def _vrdu() -> dict[str, dict]:
+    """Every label is a list of the texts the annotators marked: a value printed twice may be printed in two ways."""
+    main = ROOT / "vrdu/ad-buy-form/main"
+    if not main.exists():
         return {}
+    chosen = {n: (form, i) for form, ns in json.loads((ROOT / "vrdu.json").read_text()).items() for i, n in enumerate(ns)}
     out = {}
-    for c in yaml.safe_load((pack / "cases.yaml").read_text())["cases"]:
-        form, _, n = c["id"].rpartition("-")
-        if form not in ("harlan", "prairie", "northlane", "lakeshore", "corvid") or not n.isdigit():
-            continue
-        e = c["expect"]
-        out[f"{form}_{n}"] = {"file": f"../packs/bill_of_lading/{c['file']}", "form": form, "document_type": "bill_of_lading", "learn": int(n) <= 3, "must_hold": False,
-                              "header": {k.removeprefix("header."): v for k, v in e["fields"].items() if k.startswith("header.")},
-                              "lines": [{k: v for k, v in ln.items() if not k.startswith("resolved")} for ln in e["lines"]]}
-    return out
+    with gzip.open(main / "dataset.jsonl.gz", "rt") as f:
+        for row in map(json.loads, f):
+            if row["filename"] not in chosen:
+                continue
+            form, i = chosen[row["filename"]]
+            header, lines = {}, []
+            for name, spans in row["annotations"]:
+                if isinstance(name, str):
+                    header[LABELS.get(name, name)] = [s[0].strip() for s in spans]
+                    continue
+                for group in spans:
+                    cells = group if isinstance(group[0], list) else [group]
+                    lines.append({"at": min((c[1][0], c[1][2]) for c in cells), **{LABELS.get(n, n): c[0].strip() for n, c in zip(name, cells)}})
+            lines.sort(key=lambda x: x["at"])
+            out[f"{form}_{i + 1}"] = {"file": f"vrdu/ad-buy-form/main/pdfs/{row['filename']}", "form": form, "document_type": "broadcast_order", "learn": form != "long" and i < 3,
+                                      "pages": len(row["ocr"]["pages"]), "header": header, "lines": lines}
+    return dict(sorted(out.items()))
 
 
 def documents() -> dict[str, dict]:
-    docs = json.loads((ROOT / "truth.json").read_text()) | _bol()
-    g = ROOT / "gst/truth.json"
-    if g.exists():
-        docs |= json.loads(g.read_text())
-    return docs
+    return _vrdu()
 
 
 def types() -> dict[str, DocumentType]:
@@ -101,7 +101,7 @@ def types() -> dict[str, DocumentType]:
     for t in ("invoice", "freight_invoice", "purchase_order", "bill_of_lading"):
         for d in load_config(TEMPLATES / t / "config.yaml").document_types:
             out[d.name] = d
-    out["gst_invoice"] = DocumentType.model_validate(yaml.safe_load((ROOT / "gst.yaml").read_text()))
+    out["broadcast_order"] = DocumentType.model_validate(yaml.safe_load((ROOT / "broadcast_order.yaml").read_text()))
     return out
 
 
