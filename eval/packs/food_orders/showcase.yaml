@@ -1,0 +1,37 @@
+# Words and figures for the buyer-facing page: intakeflow showcase --pack food_orders
+page_title: Food orders, checked
+title: Orders in three languages, checked against each customer's price conditions
+intro: >-
+  Supermarkets and distributors send orders in Spanish, Italian and English, each in its own layout. IntakeFlow reads them,
+  finds the customer, the article and the agreed price, and prepares the sales order for SAP.
+documents: orders
+document: order
+sender: customer
+system: SAP
+preset: sap_sales_order
+clear: The customer, the delivery address and every article are known, and the prices are the agreed ones.
+colors: {field: "#4d5a16", field_dark: "#2b330b", accent: "#f4d23c", accent_ink: "#262300"}
+currency: "€"
+featured:
+  sol-2: The customer took a larger discount than agreed
+  sol-3: A promotion that has already ended
+  lago-3: An Italian order at the wrong price
+  norte-3: One digit wrong in a barcode
+  lago-1: An Italian order, nothing to correct
+  borgo-2: A tax number that cannot be right
+stops:
+  discount_too_high: {title: More discount than agreed, why: "Caught here, it is one mail. Caught later, it is a credit note and a discussion at the next negotiation."}
+  promotion_over: {title: Promotion already over, why: "The order is still welcome, at the normal price. Someone has to tell the customer."}
+  price_differs: {title: Price is not the agreed one, why: "Either the customer has an old list, or your price condition is out of date. Both are worth knowing before the invoice."}
+  barcode_wrong: {title: Barcode with a wrong digit, why: "The check digit gives it away, so the wrong bottle is not picked."}
+  tax_number_wrong: {title: Tax number that cannot exist, why: "An invoice with a wrong tax number comes back."}
+labels: {ean: Barcode, uom: Unit, discount_pct: Discount %, item_number: Our reference, customer_part_number: Customer's reference, tax_id: Tax number}
+summary: [po_number, po_date, customer_name, tax_id, ship_to, requested_delivery_date, promotion, currency, order_total, delivery_notes]
+resolved: {customer_id: Customer in SAP, ship_to_id: Delivery address in SAP}
+line_columns: [ean, item_number, customer_part_number, description, quantity, uom, unit_price, discount_pct, amount]
+calculator: {volume: 4000, minutes_typing: 8, hourly_cost: 24, share_reviewed: 35, minutes_review: 2}
+notes:
+  - The companies, articles, barcodes, tax numbers and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
+  - The link to SAP is written from SAP's published sales order interface and has been tested against simulated answers only, not yet on a live SAP system. An import file is available too.
+  - Customers, price conditions and promotions come from your SAP. Here they are sample tables.
+pilot: Send 50 of last month's orders, in every language you receive, with the sales orders your team entered from them. You get back the same comparison on your own orders, value by value.

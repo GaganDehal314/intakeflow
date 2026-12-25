@@ -1,0 +1,39 @@
+# Words and figures for the buyer-facing page: intakeflow showcase --pack invoice_matching
+page_title: Supplier invoices, matched
+title: Supplier invoices matched to the order and the goods receipt, line by line
+intro: >-
+  Reading an invoice is the easy half. IntakeFlow also compares every line with what was ordered and what arrived,
+  in German and in English, and tells your team exactly which line is wrong and by how much.
+documents: supplier invoices
+document: invoice
+sender: supplier
+system: your ERP
+clear: Every line was ordered and received, the price is the order's, and tax and totals are right.
+colors: {field: "#123f8c", field_dark: "#0a2450", accent: "#8fe3cf", accent_ink: "#04261f"}
+currency: "€"
+featured:
+  rheintal-2: Billed for more than arrived
+  rheintal-3: The price is above the order
+  keller-4: The agreed cash discount is missing
+  rheintal-5: Nothing to correct
+  borough-2: The wrong tax rate
+  rheintal-1-second-copy: The same invoice a second time
+stops:
+  billed_more_than_received: {title: Billed for more than arrived, why: "Paid as billed, the money is gone until someone notices the missing goods."}
+  price_above_order: {title: Price above the order, why: "The supplier changed the price without asking. The buyer decides, with both figures in view."}
+  cash_discount_lost: {title: Agreed cash discount missing, why: "Two or three percent of the invoice, lost if nobody compares it with the contract."}
+  vat_number_wrong: {title: Tax number that cannot exist, why: "Input tax can be refused for an invoice with a wrong number."}
+  vat_rate: {title: Wrong tax rate, why: "The invoice has to be corrected by the supplier before it is booked."}
+  net_total_wrong: {title: Lines and total differ, why: "One of the two is wrong, and only the supplier can say which."}
+  order_line_not_found: {title: Not on the order, why: "Someone has to say who ordered it, or send it back."}
+  duplicate_invoice: {title: Same invoice twice, why: "A second copy by mail is the most common way to pay twice."}
+labels: {uom: Unit, item_number: Material, vat_pct: VAT %, supplier_vat_id: Supplier's VAT number, price_unit: Price per, order_line: Order line, cash_discount_pct: Cash discount %, net_days: Days to pay}
+summary: [invoice_number, invoice_date, supplier_name, supplier_vat_id, po_number, delivery_note, net_total, vat_pct, vat_amount, total_due, currency, cash_discount_pct, cash_discount_days, net_days]
+resolved: {vendor_id: Supplier account}
+line_columns: [order_line, item_number, description, quantity, uom, unit_price, price_unit, amount]
+calculator: {volume: 6000, minutes_typing: 6, hourly_cost: 38, share_reviewed: 35, minutes_review: 2}
+notes:
+  - The companies, tax numbers, materials and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of mail.
+  - Orders, goods receipts and supplier terms come from your ERP. Here they are sample tables.
+  - The import file shown is an example. A direct posting to SAP has not been built or tested for invoices yet.
+pilot: Send 100 of last month's supplier invoices with their orders and goods receipts, the difficult ones included. You get back the same comparison on your own invoices, line by line.

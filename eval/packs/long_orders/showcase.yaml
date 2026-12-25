@@ -1,0 +1,40 @@
+# Words and figures for the buyer-facing page: intakeflow showcase --pack long_orders
+page_title: Made-to-order orders, checked
+title: Thirty lines of option codes, entered and checked in one pass
+intro: >-
+  A dealer's order runs over several pages, and every line has a model, a fabric, a finish and a discount. IntakeFlow
+  reads all of them, tests each choice against your catalog and contract, and sends only a buildable order to production.
+documents: orders and change orders
+document: order
+sender: dealer
+system: your order system
+clear: Every line was found, every option is offered on its model, and the prices follow the list and the contract.
+colors: {field: "#0f5560", field_dark: "#083239", accent: "#ffb545", accent_ink: "#2a1800"}
+featured:
+  ridgeline-2: A fabric that is not offered on this model, and a finish left out
+  cobalt-2: A discontinued model and the wrong discount
+  ridgeline-change-2: A change that comes after production started
+  ridgeline-1: Several pages, nothing to correct
+  ridgeline-4: Priced from last year's list
+  cobalt-change-1: A change to a line that is not on the order
+stops:
+  fabric_not_offered: {title: Fabric not offered on this model, why: "Found at entry it is one question to the dealer. Found at cutting it is a stopped line and a late delivery."}
+  finish_not_offered: {title: Finish not offered on this model, why: "The order cannot be built as written."}
+  fabric_missing: {title: Fabric left out, why: "Production would wait for the answer."}
+  finish_missing: {title: Finish left out, why: "Someone would have to guess, or the line waits in planning."}
+  discontinued: {title: Discontinued model, why: "The dealer can choose the successor today, before the client is promised a date."}
+  discount_differs: {title: Discount is not the contract's, why: "A few points on a large order are worth more than the time it takes to enter it."}
+  list_price_old: {title: Old list price, why: "Accepted as written, the order ships below today's price."}
+  too_late: {title: Change after production started, why: "Someone has to decide: stop, rework or refuse. The dealer needs to hear it the same day."}
+  old_quantity_differs: {title: The change starts from the wrong quantity, why: "The dealer and you are looking at two different orders. Better to settle it before anything is cut."}
+  line_not_on_order: {title: Change to a line that does not exist, why: "Entered on the next best line, it changes the wrong furniture."}
+labels: {unit_price: Net price, extended_price: Amount, discount_pct: Discount %, tag: Room tag, old_quantity: Was, fabric_code: Fabric, finish_code: Finish, line_number: Line, item_number: Model}
+summary: [po_number, po_date, change_number, change_date, quote_number, customer_name, project, ship_to, requested_delivery_date, reason, order_total]
+resolved: {customer_id: Customer account}
+line_columns: [line_number, action, item_number, description, fabric_code, finish_code, tag, old_quantity, quantity, list_price, discount_pct, unit_price, extended_price, delivery_date]
+calculator: {volume: 2500, minutes_typing: 25, hourly_cost: 30, share_reviewed: 40, minutes_review: 4}
+notes:
+  - The companies, models, prices and orders are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
+  - The catalog, the contract discounts and the state of production come from your systems. Here they are sample tables.
+  - The import file shown is an example. Its columns are set to match what your order system takes.
+pilot: Send 50 of last month's orders and change orders with the lines your team entered from them. You get back the same comparison on your own orders, line by line.

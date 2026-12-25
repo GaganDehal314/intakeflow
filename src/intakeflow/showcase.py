@@ -18,8 +18,9 @@ from typing import Any
 import yaml
 
 from .agents.validation import label, show
-from .config import TenantConfig
+from .config import TenantConfig, _expand
 from .demo import TEMPLATES, run_demo, sample_sets
+from .erp import render_body
 from .evaluate import run_eval
 from .highlights import highlight_boxes
 from .models import Job, is_empty
@@ -53,6 +54,14 @@ def _text(v: Any) -> str:
     return str(show(v))
 
 
+def _erp_request(p: Any, job: Job, preset: str) -> str:
+    """The order as the preset would post it, with the preset's own defaults for sales area, order type and so on."""
+    raw = yaml.safe_load((Path(__file__).parent / "presets" / f"{preset}.yaml").read_text(encoding="utf-8"))
+    d = raw["outputs"][job.document_type]["destinations"][0]
+    body = render_body(_expand(d["body"]), {**p.exporter.context(job), "lookup": p.ctx.refs.lookup})
+    return f"{d.get('method', 'POST')} {d['url']}\n\n" + json.dumps(body, indent=2, ensure_ascii=False, default=str)
+
+
 def _document(p: Any, job: Job, spec: dict[str, Any]) -> dict[str, Any]:
     assert job.document is not None
     doc = job.document
@@ -63,11 +72,22 @@ def _document(p: Any, job: Job, spec: dict[str, Any]) -> dict[str, Any]:
     names = [n for n in spec.get("summary") or header if n in header]
     # Yes/no services are worth a row only when the answer is yes.
     names += [n for n, f in header.items() if f.type == "boolean" and n not in names and doc.header[n].value]
-    fields = [{"path": f"header.{n}", "label": label(n), "value": _text(doc.header[n].value), "sure": doc.header[n].confidence} for n in names
+    enums = {f.name for f in dt.header_fields + dt.line_item_fields if f.type == "enum"}
+
+    def text(name: str, v: Any) -> str:
+        if isinstance(v, (int, float)) and name.endswith(("price", "amount", "_total", "_due")):
+            return f"{v:,.2f}"
+        t = _text(v)
+        return t[:1].upper() + t[1:] if name in enums else t
+
+    words = spec.get("labels") or {}
+    fields = [{"path": f"header.{n}", "label": words.get(n, label(n)), "value": text(n, doc.header[n].value), "sure": doc.header[n].confidence} for n in names
               if not is_empty(doc.header[n].value)]
     fields += [{"path": "", "label": lab, "value": _text(doc.resolved[k]), "sure": 1, "yours": True} for k, lab in (spec.get("resolved") or {}).items() if doc.resolved.get(k)]
-    columns = [c for c in spec.get("line_columns") or [f.name for f in dt.line_item_fields] if any(not is_empty(ln[c].value) for ln in doc.lines)]
-    data, _ = p.exporter.render(job)
+    known = [f.name for f in dt.line_item_fields]
+    columns = [c for c in spec.get("line_columns") or known if c in known and any(not is_empty(ln[c].value) for ln in doc.lines)]
+    preset = spec.get("preset") if job.document_type == "purchase_order" else None
+    sent = _erp_request(p, job, preset) if preset else p.exporter.render(job)[0].decode(errors="replace")
     return {
         "id": job.message_id.removeprefix("demo-") + (f"-{job.meta['part']['number']}" if job.meta.get("part") else ""),
         "case": job.message_id.removeprefix("demo-"),
@@ -77,10 +97,10 @@ def _document(p: Any, job: Job, spec: dict[str, Any]) -> dict[str, Any]:
         "boxes": boxes,
         "flags": [{"code": f.code, "severity": f.severity, "message": f.message, "path": f.field or ""} for f in job.flags if f.severity != "info"],
         "fields": fields,
-        "columns": [label(c) for c in columns],
-        "lines": [[{"path": f"lines[{i}].{c}", "value": _text(ln[c].value)} for c in columns] for i, ln in enumerate(doc.lines)],
-        "output": data.decode(errors="replace"),
-        "output_name": p.exporter.filename(job, p.cfg.outputs[job.document_type]),
+        "columns": [words.get(c, label(c)) for c in columns],
+        "lines": [[{"path": f"lines[{i}].{c}", "value": text(c, ln[c].value)} for c in columns] for i, ln in enumerate(doc.lines)],
+        "output": sent,
+        "output_name": None if preset else p.exporter.filename(job, p.cfg.outputs[job.document_type]),
         "cost": (job.meta.get("llm_usage") or {}).get("cost_usd"),
         "scan": any(not pg.has_text_layer for pg in job.pages),
     }
@@ -105,7 +125,8 @@ def collect(pack: str) -> dict[str, Any]:
     s = measured["summary"]["all"]
     costs = [d["cost"] for d in docs if d["cost"] is not None]
     return {
-        **{k: spec[k] for k in ("page_title", "title", "intro", "documents", "document", "sender", "system", "colors", "calculator", "notes", "pilot")},
+        **{k: spec[k] for k in ("page_title", "title", "intro", "documents", "document", "sender", "system", "colors", "calculator", "notes", "pilot", "clear")},
+        "currency": spec.get("currency", "$"),
         "docs": docs,
         "stops": [{"code": c, "count": n, **(spec["stops"].get(c) or {"title": label(c), "why": ""})} for c, n in stopped.most_common()],
         "totals": {"files": len({j.sha256 for j in jobs}), "documents": len(docs), "through": sum(d["status"] == "exported" for d in docs),
@@ -121,7 +142,8 @@ def build_page(pack: str) -> str:
     data = collect(pack)
     page = Path(__file__).with_name("showcase.html").read_text(encoding="utf-8")
     c = data.pop("colors")
-    fill = {"PAGE_TITLE": data["page_title"], "TITLE": data["title"], "INTRO": data["intro"], "PILOT": data["pilot"], "SYSTEM": data["system"], "DOCUMENT": data["document"], "DOCUMENTS": data["documents"]}
+    fill = {"PAGE_TITLE": data["page_title"], "TITLE": data["title"], "INTRO": data["intro"], "PILOT": data["pilot"], "SYSTEM": data["system"], "DOCUMENT": data["document"], "DOCUMENTS": data["documents"],
+            "DOCUMENTS_CAP": data["documents"][:1].upper() + data["documents"][1:], "MONEY": {"$": "dollars", "€": "euros"}[data["currency"]]}
     for k, v in fill.items():
         page = page.replace(f"[[{k}]]", html.escape(" ".join(v.split())))
     for k, v in c.items():

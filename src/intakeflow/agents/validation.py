@@ -54,14 +54,16 @@ class _Fmt(defaultdict):
 def label(path: str | None) -> str:
     """header.po_number -> PO number, line.unit_price -> Unit price"""
     words = (path or "").split(".")[-1].split("_")
-    text = " ".join(w.upper() if w in ("po", "bl", "hts", "gl", "uom", "id", "upc") else w for w in words)
+    text = " ".join(w.upper() if w in ("po", "bl", "bol", "pro", "nmfc", "un", "ean", "vat", "cod", "hs", "hts", "gl", "uom", "id", "upc") else w for w in words)
     return text[:1].upper() + text[1:]
 
 
 def show(v: Any) -> Any:
-    """99.0 -> 99, 0.38500 -> 0.385: numbers as a person writes them."""
+    """99.0 -> 99, 0.38500 -> 0.385, 4000 -> 4,000: numbers as a person writes them."""
     if isinstance(v, float):
         return f"{v:,.4f}".rstrip("0").rstrip(".")
+    if isinstance(v, int) and not isinstance(v, bool):
+        return f"{v:,}"
     return v.replace("_", " ") if isinstance(v, str) and re.fullmatch(r"[a-z]+(_[a-z]+)+", v) else v
 
 
