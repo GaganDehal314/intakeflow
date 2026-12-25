@@ -32,8 +32,11 @@ def value(f: FieldDef, text: str) -> Any:
     return ly.norm(text) or None
 
 
-def right(f: FieldDef, got: Any, marks: list[str]) -> bool:
+def right(f: FieldDef, got: Any, marks: list[str], page: Any = None) -> bool:
+    """page: finds text on the printed page. A name with the time from the next column added to it is wrong, however alike."""
     if is_empty(got):
+        return False
+    if page is not None and page.crosses(f, got) and not any(ly.norm(got) == value(f, t) for t in marks):
         return False
     for text in marks:
         want = value(f, text)
@@ -116,7 +119,7 @@ def correct(doc: dict, fix: dict | None) -> dict:
     return {**doc, "header": header, "lines": lines, "unmarked": fix.get("unmarked", 0)}
 
 
-def compare(dt: DocumentType, doc: dict, got: ExtractedDocument) -> Marks:
+def compare(dt: DocumentType, doc: dict, got: ExtractedDocument, page: Any = None) -> Marks:
     m = Marks()
     for f in dt.header_fields:
         marks = [t for t in doc["header"].get(f.name, []) if value(f, t) is not None]
@@ -124,7 +127,7 @@ def compare(dt: DocumentType, doc: dict, got: ExtractedDocument) -> Marks:
             continue
         m.total += 1
         v = got.header.get(f.name)
-        if v and right(f, v.value, marks):
+        if v and right(f, v.value, marks, page):
             m.right += 1
         else:
             m.wrong.append((f.name, v.value if v else None, marks[0]))
@@ -158,7 +161,7 @@ def compare(dt: DocumentType, doc: dict, got: ExtractedDocument) -> Marks:
                 continue
             m.total += 1
             v = cell(got.lines[j], f) if j is not None else None
-            if right(f, v, [want[i][f.name]]):
+            if right(f, v, [want[i][f.name]], page):
                 m.right += 1
             else:
                 m.wrong.append((f"line {i + 1}.{f.name}", v, want[i][f.name]))

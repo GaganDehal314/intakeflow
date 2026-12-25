@@ -183,7 +183,9 @@ class Tagger:
                     v = _value(f, text)
                     if not is_empty(v):
                         cur = rows[-1] if rows else None
-                        if cur is None or (f.name in cur and not (f.type == "string" and 0 < li - at.get(f.name, li) <= 2)):
+                        # Text of a field goes on over the next printed lines; a second code (a line or item number) starts a new row.
+                        wraps = f.type == "string" and 0 < li - at.get(f.name, li) <= 2 and not (is_code(text) and cur and is_code(str(cur[f.name].value)))
+                        if cur is None or (f.name in cur and not wraps):
                             cur = {}
                             rows.append(cur)
                             at = {}
@@ -202,6 +204,11 @@ class Tagger:
                 out.lines.append({f.name: row.get(f.name) or FieldValue(value=None, confidence=0.0) for f in dt.line_item_fields})
         out.line_resolved = [{} for _ in out.lines]
         return out
+
+
+def is_code(text: str) -> bool:
+    """A number or code, as opposed to words."""
+    return any(c.isdigit() for c in text) and " " not in text.strip()
 
 
 def _value(f: FieldDef, text: str) -> Any:

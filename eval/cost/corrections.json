@@ -18,5 +18,16 @@
  "contract_grid_5": {"also": {"station": "WAOW+ ABC (WAOW)"}, "why": "company and station name are both printed"},
  "contract_grid_6": {"also": {"station": "WAOW+ ABC (WAOW)"}, "why": "company and station name are both printed"},
  "contract_grid_7": {"also": {"station": "WAOW+ ABC (WAOW)"}, "why": "company and station name are both printed"},
- "invoice_ruled_1_7": {"unmarked": 1, "why": "line 5, WSAZ News 3 @ 4p, is printed but was not marked"}
+ "invoice_ruled_1_7": {"unmarked": 1, "why": "line 5, WSAZ News 3 @ 4p, is printed but was not marked"},
+ "contract_1_t2": {"drop": [8], "why": "a spot row under line 7 on the next page"},
+ "contract_3_t1": {"set": {"11.start_date": "09/22/20", "11.end_date": "09/28/20"}, "why": "marked the weekly row"},
+ "contract_grid_t1": {"also": {"station": "WAOW+ ABC (WAOW)"}, "why": "company and station name are both printed"},
+ "contract_grid_t3": {"also": {"station": "WAOW+ ABC (WAOW)"}, "why": "company and station name are both printed"},
+ "invoice_boxed_2_t4": {"set": {"3.end_date": "05/10/20", "5.end_date": "05/10/20", "7.end_date": "05/10/20", "9.end_date": "05/10/20", "12.end_date": "05/10/20", "15.end_date": "05/10/20"}, "why": "marked the first of two weeks"},
+ "invoice_boxed_3_t2": {"set": {"1.end_date": "02/23/20", "2.end_date": "02/23/20", "3.end_date": "02/23/20", "4.end_date": "02/23/20"}, "why": "marked the first of two weeks"},
+ "invoice_ruled_1_t1": {"drop": [18], "why": "the rest of line 17 on the next page"},
+ "invoice_ruled_2_t1": {"drop": [6], "why": "the rest of line 12 on the next page"},
+ "invoice_ruled_1_t2": {"set": {"6.start_date": "05/06/20", "6.end_date": "05/06/20"}, "why": "marked the weekly row"},
+ "invoice_ruled_1_t4": {"set": {"1.end_date": "01/14/20"}, "why": "marked the weekly row"},
+ "order_t1": {"ignore": ["program"], "why": "marked the comment under the program"}
 }

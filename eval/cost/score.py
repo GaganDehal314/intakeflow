@@ -6,6 +6,7 @@ import json
 import pickle
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -103,23 +104,91 @@ def tagger(samples: dict[str, list[ly.Sample]]) -> Any:
     return Tagger.train(B.types()["broadcast_order"], [(s.words, s.document) for ss in samples.values() for s in ss if s.words.source != "none"])
 
 
+@dataclass
+class Bench:
+    """Everything a setup needs to be replayed."""
+
+    dt: Any
+    docs: dict[str, dict]
+    words: dict[str, DocumentWords]
+    bodies: dict[str, dict]
+    tagger: Any
+    full: dict[str, dict]
+    short: dict[str, dict]
+    pages: dict[str, Any]
+
+    @classmethod
+    def load(cls) -> Bench:
+        dt, docs = B.types()["broadcast_order"], B.documents("learn", "test", "tune")
+        docs, words = marked(docs)
+        bodies, samples = templates(docs, words)
+        return cls(dt, docs, words, bodies, tagger(samples), answers("full"), answers("short"), {k: rd._Finder(w) for k, w in words.items()})
+
+    def of(self, part: str) -> list[str]:
+        return [k for k, d in self.docs.items() if d["part"] == part]
+
+    def answer(self, arm: str, k: str) -> tuple[dict, float]:
+        a = (self.full if arm.startswith(("full", "sort")) else self.short)[f"{arm}/{k}"]
+        return a["answer"], cost(B.MODELS[arm.split(".")[1]], a["usage"])
+
+    def read(self, arm: str, k: str, checked: bool = False) -> tuple[ExtractedDocument, float, list[str]]:
+        """One reading, its cost and, if checked by code, the reasons to doubt it."""
+        answer, usd = self.answer(arm, k)
+        if arm.startswith("full"):
+            return full_reading(self.dt, answer), usd, []
+        doc = rd.to_document(self.dt, answer, self.words[k] if checked or arm == "short.sonnet" else None)
+        why = []
+        if checked:
+            form = self.docs[k]["form"]
+            second = self.tagger.read(self.dt, self.words[k]) if self.words[k].source != "none" else None
+            why = rd.doubts(self.dt, doc, self.words[k], answer, self.bodies.get(form), IMPORTANT, second)
+        return doc, usd, why
+
+    def marks(self, k: str, doc: ExtractedDocument) -> M.Marks:
+        return M.compare(self.dt, self.docs[k], doc, self.pages[k])
+
+    def cascade(self, k: str, steps: tuple[str, ...]) -> tuple[ExtractedDocument, float, str]:
+        """The first reading has to be confirmed by code, a middle one by agreeing with the reading before it; the last one stands.
+        Returns the document, the cost of all steps taken and the step that settled it."""
+        usd, before = 0.0, None
+        for arm in steps:
+            doc, price, why = self.read(arm, k, checked=len(steps) > 1 and arm == steps[0])
+            usd += price
+            if before is not None and not rd.differences(self.dt, before, doc):
+                doc = before  # settled: the first reading is the one that was compared with the page
+                break
+            if arm == steps[-1] or (before is None and not why):
+                break
+            before = doc
+        return doc, usd, arm
+
+
+SETUPS: list[tuple[str, str, tuple[str, ...]]] = [  # name, who sorts, who reads
+    ("Opus, today's prompt", "opus", ("full.opus",)),
+    ("Sonnet, today's prompt", "haiku", ("full.sonnet",)),
+    ("Haiku, today's prompt", "haiku", ("full.haiku",)),
+    ("Opus, template + values only", "haiku", ("short.opus",)),
+    ("Sonnet, template + values only", "haiku", ("short.sonnet",)),
+    ("Haiku, template + values only", "haiku", ("short.haiku",)),
+    ("Hybrid: Haiku, checked, else Opus", "haiku", ("short.haiku", "full.opus")),
+    ("Hybrid: Haiku, Sonnet agrees, else Opus", "haiku", ("short.haiku", "short.sonnet", "full.opus")),
+    ("Hybrid: Haiku, Haiku agrees, else Opus", "haiku", ("short.haiku", "full.haiku", "full.opus")),
+    ("Hybrid: Haiku, Haiku agrees, else Sonnet", "haiku", ("short.haiku", "full.haiku", "full.sonnet")),
+]
+
+
 def main() -> None:
-    dt, docs = B.types()["broadcast_order"], B.documents("test")
-    full, short = answers("full"), answers("short")
-    docs, words = marked(docs)
-    print(f"{'setup':22}{'docs':>5}{'$/doc':>9}{'values right':>14}{'all right':>10}{'lines missed':>13}{'extra':>6}")
-    for arm in ("full.opus", "full.sonnet", "full.haiku", "short.opus", "short.sonnet", "short.haiku", "plain.haiku"):
-        got = full if arm.startswith("full") else short
-        keys = [k for k in docs if f"{arm}/{k}" in got]
-        if not keys:
-            continue
-        res, usd = [], 0.0
+    b = Bench.load()
+    keys = b.of("test")
+    print(f"{len(keys)} documents, {sum(len(b.docs[k]['tall']) for k in keys)} pages")
+    print(f"{'setup':40}{'$/doc':>9}{'values right':>14}{'docs right':>11}{'lines missed':>13}{'extra':>6}  last read by")
+    for name, sorter, steps in SETUPS:
+        res, usd, by = [], 0.0, Counter()
         for k in keys:
-            a = got[f"{arm}/{k}"]
-            read = full_reading(dt, a["answer"]) if arm.startswith("full") else rd.to_document(dt, a["answer"])
-            res.append(M.compare(dt, docs[k], read))
-            usd += cost(B.MODELS[arm.split(".")[1]], a["usage"])
-        n = len(keys)
-        print(f"{arm:22}{n:>5}{usd / n:>9.4f}{sum(m.right for m in res) / sum(m.total for m in res):>14.2%}{sum(m.perfect for m in res):>10}"
-              f"{sum(m.missed for m in res):>13}{sum(m.extra for m in res):>6}")
+            doc, price, last = b.cascade(k, steps)
+            res.append(b.marks(k, doc))
+            usd += price + b.answer(f"sort.{sorter}", k)[1]
+            by[last] += 1
+        print(f"{name:40}{usd / len(keys):>9.4f}{sum(m.right for m in res) / sum(m.total for m in res):>14.2%}{sum(m.perfect for m in res):>11}"
+              f"{sum(m.missed for m in res):>13}{sum(m.extra for m in res):>6}  {dict(by)}")
         print("   ", Counter(p.split(".")[-1] for m in res for p, _, _ in m.wrong).most_common(6))

@@ -465,7 +465,8 @@ class AgentsConfig(_Base):
     # full = the extractor reads every document. economy = embedded invoice data, learned forms and the small `reader`
     # model come first, and the extractor reads what code could not confirm (docs/COST.md).
     reading: Literal["full", "economy"] = "full"
-    reader: AgentModel = Field(default_factory=lambda: AgentModel(model="claude-haiku-5-5", effort="low", max_tokens=32000))
+    reader: AgentModel = Field(default_factory=lambda: AgentModel(model="claude-haiku-5-5", effort="low"))
+    confirmer: AgentModel | None = Field(default_factory=lambda: AgentModel(model="claude-sonnet-5-6", effort="low"))  # null: every doubt goes to the extractor
     triage_mode: Literal["auto", "always", "never"] = "auto"
     # Look for several documents inside one multi-page file (invoice batches, import packets).
     split_documents: bool = True

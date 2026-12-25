@@ -1,12 +1,14 @@
-"""Economical reading: the cheapest reader that can be trusted with a document reads it.
+"""Economy reading: every document is read by the cheapest reader that code can vouch for.
 
-    known form, rules learned  ->  read by code, no model            (reading.mode: hybrid)
-    otherwise                  ->  a small model, short answer, told where things are on this form
-    any check fails            ->  the full extractor, exactly as with reading.mode: full
+    invoice data embedded in the PDF      ->  read by code, no model
+    a known form whose rules are learned  ->  read by code, no model
+    anything else                         ->  a small model, values only, told where things are on this form
+    code has a doubt                      ->  a second model reads it the same way; if both agree, that settles it
+    they differ                           ->  the full extractor, as with `agents.reading: full`
 
-A small model is trusted only as far as code can confirm it. What it read must be printed
-on the page, sums that always hold must hold, rules learned for this form must agree, and it
-must not have said it was unsure. See docs/COST.md for what this saves.
+What the small model read must be printed on the page and stay within its column, sums that always hold must hold, the rules
+and the word reader learned from this company's earlier documents must not contradict it, and it must not have said it was
+unsure. docs/COST.md has the measurements.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ log = logging.getLogger(__name__)
 RULES_AFTER = 3  # documents of a form before code alone may read it
 FORM_SAMPLES = 5  # documents a form is learned from
 TAGGER_SAMPLES = 9  # documents of a type before the word reader is trained
+SURE = 0.9  # what the word reader has to be sure of before it raises a doubt
 LEARN_FROM = 60  # newest documents of a type that are looked at
 
 SYSTEM = """You copy data from business documents into {tenant}'s ERP fields.
@@ -107,6 +110,7 @@ def to_document(dt: DocumentType, answer: dict[str, Any], words: DocumentWords |
     def value(f: FieldDef, v: Any, path: str) -> FieldValue:
         if is_empty(v):
             return FieldValue(value=None, confidence=0.6 if path in unsure else 0.95)
+        v = at.one_column(f, v)
         page, evidence = at.find(f, v)
         return FieldValue(value=v, confidence=0.6 if path in unsure else 0.97, page=page, evidence=evidence)
 
@@ -125,6 +129,7 @@ class _Finder:
     def __init__(self, words: DocumentWords | None):
         self.words = words if words and words.source != "none" else None
         self.flat = ""
+        self.columns: list[str] = []
         self.pages: list[int] = []
         self.figures: set[float] = set()
         self.dates: dict[str, tuple[int, str]] = {}
@@ -132,6 +137,7 @@ class _Finder:
             for ln in self.words.lines:
                 t = ly.norm(ln.text())
                 self.flat += t
+                self.columns += [ly.norm(ln.text(a, b)) for a, b in ln.segments]
                 self.pages += [ln.page + 1] * len(t)
                 for comma in (False, True):
                     self.figures |= {round(abs(v), 6) for v in ly.numbers(ln.text(), comma)}
@@ -150,6 +156,24 @@ class _Finder:
         i = self.flat.find(ly.norm(text)) if ly.norm(text) else -1
         return (self.pages[i], text) if i >= 0 else (None, None)
 
+    def crosses(self, f: FieldDef, v: Any) -> bool:
+        """Does a text run from one column of a printed line into the next? A small model likes to add the time to the name."""
+        if self.words is None or f.type != "string" or " " not in str(v).strip():
+            return False
+        t = ly.norm(v)
+        return t in self.flat and not any(t in c for c in self.columns)
+
+    def one_column(self, f: FieldDef, v: Any) -> Any:
+        """The text without a time or number that stands in the next column. Anything else that crosses columns is left as it is."""
+        if not self.crosses(f, v):
+            return v
+        words = str(v).split()
+        for n in range(len(words) - 1, 0, -1):
+            head = " ".join(words[:n])
+            if _is_time(" ".join(words[n:])) and any(ly.norm(head) in c for c in self.columns):
+                return head
+        return v
+
     def printed(self, f: FieldDef, v: Any) -> bool:
         if self.words is None:
             return False
@@ -165,11 +189,34 @@ class _Finder:
         return True
 
 
+def differences(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument) -> list[str]:
+    """Every field two models read differently. A name counts as the same when one is part of the other."""
+    if len(a.lines) != len(b.lines):
+        return [f"{len(a.lines)} lines against {len(b.lines)}"]
+    rows = [("", dt.header_fields, a.header, b.header)]
+    rows += [(f"line {i + 1}: ", dt.line_item_fields, x, y) for i, (x, y) in enumerate(zip(a.lines, b.lines))]
+    return [f"{at}{f.name}" for at, fields, x, y in rows for f in fields if not _same(f, x[f.name].value, y[f.name].value)]
+
+
+def _same(f: FieldDef, a: Any, b: Any) -> bool:
+    if is_empty(a) or is_empty(b):
+        return is_empty(a) and is_empty(b)
+    if ly.same_value(f.type, a, b):
+        return True
+    x, y = ly.norm(a), ly.norm(b)
+    return f.type == "string" and not tagging.is_code(str(a)) and min(len(x), len(y)) >= 3 and (x in y or y in x)
+
+
+def _is_time(text: str) -> bool:
+    """11:35 PM-12:35 XM, 7-9a, 630p-7p, 9.50: figures with no word among them."""
+    rest = re.sub(r"(?i)(?<![a-z])(?:[ap]|[apnx]m)(?![a-z])", "", text)
+    return any(c.isdigit() for c in rest) and not any(c.isalpha() for c in rest)
+
+
 def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answer: dict[str, Any], body: dict[str, Any] | None,
            important: set[str], second: ExtractedDocument | None = None) -> list[str]:
     """Reasons not to trust a small model's reading. Empty: code could confirm it."""
     out = [f"unsure: {u}" for u in answer.get("unsure") or [] if _matters(dt, str(u), important)]
-    out += [f"noticed: {p[:80]}" for p in answer.get("problems") or []]
     at = _Finder(words)
     care = lambda level, f: f.required or f"{level}.{f.name}" in important  # noqa: E731
     out += [f"{f.name} is missing" for f in dt.header_fields if f.required and is_empty(doc.header[f.name].value)]
@@ -179,6 +226,8 @@ def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answe
         v = doc.header[f.name].value
         if care("header", f) and not is_empty(v) and not at.printed(f, v):
             out.append(f"{f.name} was not found on the page")
+        elif care("header", f) and not is_empty(v) and at.crosses(f, v):
+            out.append(f"{f.name} joins two columns")
     for i, row in enumerate(doc.lines):
         for f in dt.line_item_fields:
             v = row[f.name].value
@@ -186,6 +235,8 @@ def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answe
                 out.append(f"line {i + 1}: {f.name} is missing")
             elif care("line", f) and not is_empty(v) and not at.printed(f, v):
                 out.append(f"line {i + 1}: {f.name} was not found on the page")
+            elif care("line", f) and not is_empty(v) and at.crosses(f, v):
+                out.append(f"line {i + 1}: {f.name} joins two columns")
     if body:
         out += ly.failed_checks(dt, body.get("checks") or [], doc)
         if words.source == "text":
@@ -214,7 +265,7 @@ def _against_rules(dt: DocumentType, doc: ExtractedDocument, words: DocumentWord
             continue
         if v is not None and not ly.same_value(f.type, v, doc.header[f.name].value):
             out.append(f"{f.name}: the form's usual place says otherwise")
-    if body.get("table"):
+    if body.get("table") and ly.can_read(body):
         try:
             n = len(ly._read_table(dt, body["table"], words)[0])
             if n != len(doc.lines):
@@ -225,31 +276,43 @@ def _against_rules(dt: DocumentType, doc: ExtractedDocument, words: DocumentWord
 
 
 def _against(dt: DocumentType, doc: ExtractedDocument, second: ExtractedDocument, important: set[str]) -> list[str]:
-    """Where a second reader found something else. Names and descriptions are left to the check that they are printed:
-    two readers often stop at a different word, and that is no reason to doubt either."""
-    care = lambda level, f: (f.required or f"{level}.{f.name}" in important) and f.type != "address"  # noqa: E731
+    """Where the word reader found something else. It knows which words are amounts, dates and numbers far better than which
+    line they belong to, so lines are compared as a whole: every amount read has to be an amount to it as well, and what it
+    is sure of has to be among the values read. Names are left to the check that they are printed: two readers often stop at
+    a different word, and that is no reason to doubt either."""
+    care = lambda level, f: f.required or f"{level}.{f.name}" in important  # noqa: E731
     out = []
     for f in dt.header_fields:
-        a, b = doc.header[f.name].value, second.header.get(f.name)
-        if care("header", f) and b and not is_empty(b.value) and not _agree(f, a, b.value):
+        b = second.header.get(f.name)
+        if care("header", f) and b and b.confidence >= SURE and _is_figure(f, b.value) and not ly.same_value(f.type, doc.header[f.name].value, b.value):
             out.append(f"{f.name}: a second reader says {str(b.value)[:30]!r}")
     if not second.lines:
         return out
-    if len(second.lines) != len(doc.lines):
-        out.append(f"{len(doc.lines)} lines read, a second reader found {len(second.lines)}")
-        return out
-    for i, (row, other) in enumerate(zip(doc.lines, second.lines)):
-        for f in dt.line_item_fields:
-            b = other.get(f.name)
-            if care("line", f) and b and not is_empty(b.value) and not _agree(f, row[f.name].value, b.value):
-                out.append(f"line {i + 1}: {f.name}: a second reader says {str(b.value)[:30]!r}")
+    for f in dt.line_item_fields:
+        if not care("line", f):
+            continue
+        given = [row[f.name].value for row in doc.lines if not is_empty(row[f.name].value)]
+        read = {_key(v) for v in given if _is_figure(f, v)}
+        if f.type == "string" and len(read) * 2 < len({_key(v) for v in given}):
+            continue  # names, some of which happen to be short codes
+        seen = [row[f.name] for row in second.lines if f.name in row and _is_figure(f, row[f.name].value)]
+        more = {_key(v.value) for v in seen if v.confidence >= SURE} - read
+        # A code the word reader did not notice says little; an amount or date it takes for something else says a lot.
+        less = read - {_key(v.value) for v in seen} if f.type != "string" and seen else set()
+        if more:
+            out.append(f"lines: a second reader also found {f.name} {', '.join(sorted(more)[:3])}")
+        if less:
+            out.append(f"lines: a second reader does not take {', '.join(sorted(less)[:3])} for {f.name}")
     return out
 
 
-def _agree(f: FieldDef, a: Any, b: Any) -> bool:
-    if f.type == "string" and not (re.search(r"\d", str(b)) and " " not in str(b).strip()):
-        return True  # a name, not a number or code
-    return ly.same_value(f.type, a, b)
+def _is_figure(f: FieldDef, v: Any) -> bool:
+    """A number, a date or a code, as opposed to a name."""
+    return not is_empty(v) and (f.type in ("number", "integer", "date") or (f.type == "string" and tagging.is_code(str(v))))
+
+
+def _key(v: Any) -> str:
+    return f"{abs(v):.2f}" if isinstance(v, (int, float)) else re.sub(r"\.0+$", "", str(v).strip()).upper()
 
 
 # ----------------------------------------------------------------- the forms a company already receives
@@ -362,15 +425,23 @@ class EconomyReader:
                 return ly.read(dt, body, words).document, {**info, "by": "rules"}
             except ly.Declined as e:
                 info["rules"] = str(e)
-        agent = self.ctx.cfg.agents.reader
-        answer = self.ctx.llm.structured(task="read", agent=agent, system=short_system(self.ctx.cfg.tenant, dt), schema=short_schema(dt),
-                                         content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
+        agents = self.ctx.cfg.agents
+        ask: dict[str, Any] = dict(task="read", system=short_system(self.ctx.cfg.tenant, dt), schema=short_schema(dt), content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
+        answer = self.ctx.llm.structured(agent=agents.reader, **ask)
         doc = to_document(dt, answer, words)
         second = known.tagger.read(dt, words) if known.tagger and form else None
         found = doubts(dt, doc, words, answer, body, important, second)
-        if found:
-            return None, {**info, "doubts": found[:20]}
-        return doc, {**info, "by": agent.model}
+        info["problems"] = [str(p)[:200] for p in answer.get("problems") or []][:10]
+        if not found:
+            return doc, {**info, "by": agents.reader.model}
+        info["doubts"] = found[:20]
+        if agents.confirmer:
+            other = to_document(dt, self.ctx.llm.structured(agent=agents.confirmer, **ask), words)
+            unlike = differences(dt, doc, other)
+            if not unlike:
+                return doc, {**info, "by": f"{agents.reader.model} and {agents.confirmer.model}"}
+            info["differences"] = unlike[:20]
+        return None, info
 
 
 def teaches(job: Job) -> bool:

@@ -160,5 +160,29 @@
   "contract_3": [
    "d55bb10d-bd95-3468-2ed8-a9f8152c5c25.pdf"
   ]
+ },
+ "confirm": {
+  "order": [
+   "415256-collect-files-72064-political-file-2012-federal.pdf",
+   "d1ba9225-5d0a-63a9-e0fe-859838e0a716.pdf",
+   "e5a6c68d-c013-d50e-d782-b79c84f26e73.pdf",
+   "f9472cd5-f76d-ad74-6c00-36cb43111d0f.pdf"
+  ],
+  "invoice_boxed_1": [],
+  "invoice_ruled_1": [
+   "ac6c1999-2149-55bd-23b9-36df7cbc1e99.pdf",
+   "b34fc957-b080-594f-589d-d923cc152a1b.pdf",
+   "d0af75ac-1258-3235-7f52-b3bf4fbaeb31.pdf",
+   "e0f80dc6-ea62-babb-44b7-9b71546f2618.pdf"
+  ],
+  "contract_grid": [],
+  "invoice_boxed_2": [],
+  "invoice_boxed_3": [
+   "dbd3ea93-a44a-4c42-df97-c4cfb6e33453.pdf"
+  ],
+  "contract_1": [],
+  "invoice_ruled_2": [],
+  "contract_2": [],
+  "contract_3": []
  }
 }
