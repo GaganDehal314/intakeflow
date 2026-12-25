@@ -40,6 +40,12 @@ TRAILER = [55, 56, 64]  # three pages of one file: the papers of a single traile
 CUSTOMS = [f"2026-05-13T02-14-01__customs_invoice_22p__s{i}" for i in (1, 2, 3, 4, 5)]
 
 
+# Corrections of the data set's answers, each checked on the page after the first run (README, "Labels").
+CORRECTED = {"gov_clin_schedule_0005": {"header.total_amount": 48870000.0}}  # box 20 of page 1; the data set has it empty
+# These files hold the contract and later modifications of it (form SF 30 or its summary of changes).
+MODIFIED = {"gov_clin_schedule_0005", "gov_clin_schedule_0031", "gov_clin_schedule_0033", "gov_clin_schedule_0035"}
+
+
 def get(source: tuple[str, str], path: str) -> Path:
     out = CACHE / Path(path).name
     if not out.exists():
@@ -88,8 +94,10 @@ def order(d: dict[str, Any]) -> dict[str, Any]:
              "requisition_number": ("requisition_number", "requisition_purchase_request_number")}
     f = {k: v for k, v in f.items() if k not in asked or any(a in d for a in asked[k])}  # only what the data set has an answer for
     rows = d.get("line_items") or d.get("clin_line_items") or d.get("clin_items") or []
-    lines = [{"item_no": str(r.get("item_number") or r.get("item_no") or r.get("line_no")), "quantity": number(r.get("quantity_ordered", r.get("quantity"))), "unit": r.get("unit", r.get("unit_of_measure")),
+    lines = [{"item_no": r.get("item_number") or r.get("item_no") or r.get("line_no"), "quantity": number(r.get("quantity_ordered", r.get("quantity"))), "unit": r.get("unit", r.get("unit_of_measure")),
               "unit_price": number(r.get("unit_price")), "amount": number(r.get("amount", r.get("extended_price")))} for r in rows]
+    # A row without a printed number has no label for it and is paired by position.
+    lines = [{**r, "item_no": str(r["item_no"])} if r["item_no"] else {k: v for k, v in r.items() if k != "item_no"} for r in lines]
     return {"fields": {f"header.{k}": v for k, v in f.items()}, "line_key": "item_no", "lines": lines}
 
 
@@ -160,7 +168,13 @@ def main() -> None:
         sums[pdf.name] = hashlib.sha256(pdf.read_bytes()).hexdigest()
         return {"id": name, "file": f"../docs/{pdf.name}", "expect": expect}
 
-    write("orders", [case(n, get(EXTRACT, known[n]["_pdf"]), order(known[n])) for n in ORDERS])
+    orders = []
+    for n in ORDERS:
+        expect = order(known[n])
+        expect["fields"] |= {**CORRECTED.get(n, {}), "header.modified": n in MODIFIED}
+        expect["flags_include" if n in MODIFIED else "flags_exclude"] = ["later_modification"]
+        orders.append(case(n, get(EXTRACT, known[n]["_pdf"]), expect))
+    write("orders", orders)
     cases = [case(n, get(EXTRACT, known[n]["_pdf"]), invoice(known[n])) for n in INVOICES]
     for n in CUSTOMS:
         pdf, gold = get(OMNI, f"pdfs/{n}.pdf"), json.loads(get(OMNI, f"gold/{n}.json").read_text())

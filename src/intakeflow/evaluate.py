@@ -132,7 +132,7 @@ def evaluate_document(job: Job, exp: dict[str, Any]) -> DocumentResult:
         res.checks.append(Check("line_count", len(lines), len(ctx["lines"]), len(lines) == len(ctx["lines"]), value=True))
         key, left = exp.get("line_key"), list(ctx["lines"])
         for i, ln in enumerate(lines):
-            if key:  # one missed line must not make every line after it look wrong
+            if key and key in ln:  # one missed line must not make every line after it look wrong
                 actual_line = next((a for a in left if same(ln[key], get_path({}, "line." + key, a))), {})
                 left = [a for a in left if a is not actual_line]
             else:

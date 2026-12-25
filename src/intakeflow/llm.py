@@ -238,7 +238,7 @@ class ClaudeCodeLLM:
     product serving clients must use an API key (or Bedrock/Vertex).
     """
 
-    def __init__(self, cfg: AgentsConfig, binary: str = "claude", timeout: int = 900):
+    def __init__(self, cfg: AgentsConfig, binary: str = "claude", timeout: int = 1800):
         import shutil
 
         self.cfg = cfg
@@ -261,6 +261,7 @@ class ClaudeCodeLLM:
             "--json-schema", json.dumps(schema),
         ]
         env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # use the signed-in subscription
+        env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(agent.max_tokens)
         try:
             proc = subprocess.run(cmd, input=line, capture_output=True, text=True, timeout=self.timeout, env=env, check=False)
         except subprocess.TimeoutExpired as e:

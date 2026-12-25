@@ -239,7 +239,7 @@ agents:
   provider: anthropic           # anthropic | bedrock | vertex | claude_code (development)
   triage_mode: auto             # auto | always | never
   verify: never                 # never | scans | always: a second, independent reading
-  extractor: {model: claude-opus-5-5, effort: high, max_tokens: 64000}
+  extractor: {model: claude-opus-5-5, effort: high, max_tokens: 128000}
 ```
 
 `verify` reads the values that reach the ERP a second time and flags every disagreement. It roughly doubles the model

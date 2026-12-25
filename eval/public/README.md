@@ -35,5 +35,8 @@ The documents belong to their publishers. Use them to test, not in anything hand
 - Two customs invoices contradict themselves: the items of one add up to 2.00 less than its total, those of the other to about three
   times its total. The total check has to stop both, and the labels say so.
 - When a run shows that a label is wrong, the correction goes into `fetch.py` with its reason, and the result is reported
-  before and after.
+  before and after. After the first run (25 December 2026): 23 rows of one contract carry no item number, which the script had
+  turned into the word "None"; and the total of `gov_clin_schedule_0005` is printed in box 20, where the data set has none.
+- `modified` and the flag `later_modification` were added after the first run, from the pages of the four files concerned.
+- The model's answers are not committed: they repeat text of documents that belong to others.
 - Lines are paired by item number (`line_key`), so one missed line counts once and not for every line below it.
