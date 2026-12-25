@@ -11,15 +11,29 @@ must not have said it was unsure. See docs/COST.md for what this saves.
 
 from __future__ import annotations
 
+import logging
 import re
+import threading
+from dataclasses import dataclass, field
 from typing import Any
 
+from .. import einvoice
 from .. import layouts as ly
+from .. import pdf as pdfu
+from .. import tagger as tagging
 from ..config import DocumentType, FieldDef
 from ..llm import nullable, pdf_block, strict_object, text_block
-from ..models import ExtractedDocument, FieldValue, InboundMessage, is_empty
-from ..words import DocumentWords, as_text
+from ..models import ExtractedDocument, FieldValue, InboundMessage, Job, PageInfo, is_empty
+from ..words import DocumentWords, as_text, document_words
+from .base import AgentContext
 from .extraction import ADDRESS_PARTS, _describe
+
+log = logging.getLogger(__name__)
+
+RULES_AFTER = 3  # documents of a form before code alone may read it
+FORM_SAMPLES = 5  # documents a form is learned from
+TAGGER_SAMPLES = 9  # documents of a type before the word reader is trained
+LEARN_FROM = 60  # newest documents of a type that are looked at
 
 SYSTEM = """You copy data from business documents into {tenant}'s ERP fields.
 
@@ -236,3 +250,129 @@ def _agree(f: FieldDef, a: Any, b: Any) -> bool:
     if f.type == "string" and not (re.search(r"\d", str(b)) and " " not in str(b).strip()):
         return True  # a name, not a number or code
     return ly.same_value(f.type, a, b)
+
+
+# ----------------------------------------------------------------- the forms a company already receives
+
+
+@dataclass
+class Form:
+    """One sender's form, learned from documents that were read before."""
+
+    name: str
+    samples: list[ly.Sample]
+    body: dict[str, Any]
+    static: dict[str, float]
+
+
+@dataclass
+class Known:
+    """What is known about one document type: its forms, and the word reader trained on all of them."""
+
+    forms: list[Form] = field(default_factory=list)
+    tagger: Any = None
+    built_from: tuple[str, ...] = ()
+
+
+def build(dt: DocumentType, samples: list[ly.Sample], use_tagger: bool = True) -> Known:
+    """Group documents by form and learn each form. Newest first, so a redesigned form replaces the old one."""
+    groups: list[list[ly.Sample]] = []
+    for s in samples:
+        for g in groups:
+            if len(g) < FORM_SAMPLES and ly.similarity(ly.static_words(g), s.words) >= ly.bar(len(g)):
+                g.append(s)
+                break
+        else:
+            groups.append([s])
+    out = Known(built_from=tuple(s.key for s in samples))
+    for g in groups:
+        try:
+            out.forms.append(Form(g[0].key, g, ly.learn(dt, g), ly.static_words(g)))
+        except Exception:  # noqa: BLE001 - a form that cannot be learned is read without a template
+            log.exception("could not learn a form of %s", dt.name)
+    if use_tagger and len(samples) >= TAGGER_SAMPLES and tagging.available():
+        out.tagger = tagging.Tagger.train(dt, [(s.words, s.document) for s in samples])
+    return out
+
+
+def recognize(known: Known, words: DocumentWords) -> Form | None:
+    best = max(known.forms, key=lambda f: ly.similarity(f.static, words), default=None)
+    return best if best and ly.similarity(best.static, words) >= ly.bar(len(best.samples)) else None
+
+
+class EconomyReader:
+    """Reads a document at the lowest cost that code can vouch for. Returns None when only the full reading will do."""
+
+    name = "reader"
+
+    def __init__(self, ctx: AgentContext, jobs: Any = None):
+        self.ctx = ctx
+        self.jobs = jobs
+        self._known: dict[str, Known] = {}
+        self._lock = threading.Lock()
+
+    def refresh(self, dt: DocumentType) -> Known:
+        """Learn from the newest released documents whose values can be trusted: read in full, or corrected or approved by a
+        person. A cheap reading nobody looked at teaches nothing, so a mistake cannot confirm itself."""
+        if self.jobs is None:
+            return self._known.get(dt.name) or Known()
+        teach = [j for j in self.jobs.list(status="exported", limit=400, document_type=dt.name) if j.document and j.sha256 and teaches(j)][:LEARN_FROM]
+        ids = tuple(f"{j.id}:{j.updated_at.isoformat()}" for j in teach)
+        with self._lock:
+            now = self._known.get(dt.name)
+            if now and now.built_from == ids:
+                return now
+            cached = {s.key: s for f in (now.forms if now else []) for s in f.samples}
+            samples = []
+            for j, i in zip(teach, ids):
+                s = cached.get(i)
+                if s is None:
+                    data = self.jobs.load_file(j.sha256)
+                    if data is None:
+                        continue
+                    s = ly.Sample(document_words(pdfu.clean_pdf(data, j.pages)), j.document, i)
+                if s.words.source != "none":
+                    samples.append(s)
+            built = build(dt, samples)
+            built.built_from = ids
+            self._known[dt.name] = built
+            return built
+
+    def run(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo], important: set[str],
+            source: bytes | None = None) -> tuple[ExtractedDocument | None, dict[str, Any]]:
+        """The document, or None with the reasons why it needs the full reading."""
+        if any(p.handwritten for p in pages):
+            return None, {"doubts": ["handwriting"]}
+        words = document_words(clean_pdf)
+        xml = einvoice.embedded_xml(source) if source else None
+        if xml:
+            doc = einvoice.read(dt, xml)
+            wanted = [n for level, table in (("header", "header"), ("line", "lines")) for n in einvoice.unread(dt, table) if f"{level}.{n}" in important]
+            against = einvoice.differs(dt, doc, words) if doc else ["the embedded invoice data is incomplete"]
+            if doc and not wanted and not against:
+                return doc, {"form": None, "by": "embedded data"}
+            if doc and against:  # the sender's own two versions disagree: the page is read in full and a person can compare
+                return None, {"form": None, "doubts": against}
+        known = self._known.get(dt.name) or self.refresh(dt)
+        form = recognize(known, words)
+        info: dict[str, Any] = {"form": form.name if form else None}
+        body = form.body if form else None
+        if form and len(form.samples) >= RULES_AFTER and ly.can_read(body):
+            try:
+                return ly.read(dt, body, words).document, {**info, "by": "rules"}
+            except ly.Declined as e:
+                info["rules"] = str(e)
+        agent = self.ctx.cfg.agents.reader
+        answer = self.ctx.llm.structured(task="read", agent=agent, system=short_system(self.ctx.cfg.tenant, dt), schema=short_schema(dt),
+                                         content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
+        doc = to_document(dt, answer, words)
+        second = known.tagger.read(dt, words) if known.tagger and form else None
+        found = doubts(dt, doc, words, answer, body, important, second)
+        if found:
+            return None, {**info, "doubts": found[:20]}
+        return doc, {**info, "by": agent.model}
+
+
+def teaches(job: Job) -> bool:
+    by = (job.meta.get("reading") or {}).get("by", "full")
+    return by == "full" or bool(job.corrections) or bool(job.meta.get("approved_by"))

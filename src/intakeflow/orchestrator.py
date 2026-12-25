@@ -29,6 +29,7 @@ from . import pdf as pdfu
 from .agents import (
     AgentContext,
     ClassifierAgent,
+    EconomyReader,
     ExportAgent,
     ExtractionAgent,
     MatchingAgent,
@@ -38,7 +39,7 @@ from .agents import (
 )
 from .agents.matching import alias_scope, alias_value, row_identity
 from .agents.triage import split_pages
-from .config import Matcher, TenantConfig
+from .config import DocumentType, Matcher, TenantConfig
 from .connectors import Connector, Outcome, build_connectors
 from .erp import Connections
 from .llm import LLM, LLMError, build_llm, reading_part, track_usage
@@ -109,6 +110,7 @@ class Pipeline:
         self.classifier = ClassifierAgent(self.ctx)
         self.triage = TriageAgent(self.ctx)
         self.extractor = ExtractionAgent(self.ctx)
+        self.reader = EconomyReader(self.ctx, self.jobs)
         self.verifier = VerifierAgent(self.ctx)
         self.matcher = MatchingAgent(self.ctx)
         self.validator = ValidationAgent(self.ctx)
@@ -384,7 +386,10 @@ class Pipeline:
                 job.flags.append(Flag(code="illegible_pages", severity="warning", agent="triage",
                                       message="Some pages are hard to read; check the original"))
             clean = pdfu.clean_pdf(data, job.pages)
-            doc, flags = self.extractor.run(dt, clean, msg, job.pages)
+            doc, flags = self._cheaply(job, dt, data, clean, msg)
+            if doc is None:
+                doc, flags = self.extractor.run(dt, clean, msg, job.pages)
+                job.meta.setdefault("reading", {})["by"] = "full"
             job.document = doc
             job.flags += flags
             self.ctx.hook("after_extraction", job, self.cfg)
@@ -403,6 +408,20 @@ class Pipeline:
             job.meta.pop("retry", None)
             self.jobs.event(job.id, "pipeline", "extracted", {"usage": job.meta["llm_usage"]})
         self.jobs.save(job)
+
+    def _cheaply(self, job: Job, dt: DocumentType, data: bytes, clean: bytes, msg: InboundMessage) -> tuple[ExtractedDocument | None, list[Flag]]:
+        """The document at a fraction of the cost, if that reading can be confirmed. Any trouble here means the full reading."""
+        job.meta.pop("reading", None)
+        if self.cfg.agents.reading != "economy":
+            return None, []
+        whole = not job.meta.get("part")  # data embedded in a file belongs to the file, not to one document split from it
+        try:
+            doc, info = self.reader.run(dt, clean, msg, job.pages, self.validator.important_fields(dt), source=data if whole else None)
+        except Exception as e:  # noqa: BLE001
+            log.warning("economy reading of %s failed: %s", job.id, e)
+            doc, info = None, {"doubts": [f"error: {str(e)[:200]}"]}
+        job.meta["reading"] = info
+        return doc, []
 
     def _match(self, job: Job) -> None:
         assert job.document is not None
@@ -594,6 +613,7 @@ class Pipeline:
                 raise Conflict(f"{n} problem{'s' if n > 1 else ''} still open. Fix {'them' if n > 1 else 'it'}, or approve anyway.")
             if job.status == "delivery_failed":
                 return self._deliver(job, actor)
+            job.meta["approved_by"] = actor
             return self._decide_and_export(job, force=True, actor=actor)
 
     def reject(self, job_id: str, reason: str = "", actor: str = "reviewer", version: str | None = None) -> Job:
@@ -683,6 +703,12 @@ class Pipeline:
                 n += 1
         return n
 
+    def learn_forms(self) -> None:
+        """Bring the learned forms up to date with what was released since. Does nothing when nothing changed."""
+        if self.cfg.agents.reading == "economy":
+            for dt in self.cfg.document_types:
+                self.reader.refresh(dt)
+
     def cleanup(self, now: datetime | None = None) -> dict[str, int]:
         """Apply the retention policy (storage.keep_documents_days / keep_data_days)."""
         now = now or utcnow()
@@ -743,6 +769,7 @@ class Runner:
         while not self.stop.is_set():
             try:
                 self.p.retry_due()
+                self.p.learn_forms()
                 last = self.p.jobs.get_meta("last_cleanup")
                 if not last or utcnow() - datetime.fromisoformat(last) > timedelta(hours=12):
                     self.p.cleanup()

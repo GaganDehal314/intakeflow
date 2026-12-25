@@ -480,18 +480,6 @@ class Sample:
     words: DocumentWords
     document: ExtractedDocument
     key: str = ""
-    at: str = ""
-
-    def dump(self) -> dict[str, Any]:
-        return {"key": self.key, "at": self.at, "source": self.words.source, "pages": self.words.pages,
-                "lines": [[ln.segments, [[w.text, round(w.x0, 1), round(w.y0, 1), round(w.x1, 1), round(w.y1, 1), w.page] for w in ln.words]]
-                          for ln in self.words.lines],
-                "document": self.document.model_dump(mode="json", include={"document_type", "header", "lines"})}
-
-    @classmethod
-    def load(cls, d: dict[str, Any]) -> Sample:
-        lines = [Line([Word(*w) for w in ws], [tuple(s) for s in segs]) for segs, ws in d["lines"]]
-        return cls(DocumentWords(lines, d["source"], d["pages"]), ExtractedDocument.model_validate(d["document"]), d["key"], d["at"])
 
 
 class Declined(Exception):
