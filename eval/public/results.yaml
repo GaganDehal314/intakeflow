@@ -1,5 +1,12 @@
 # Results on documents published by others, as shown on the demo pages. Details: docs/ACCURACY.md
 # Every figure is from a live run of claude-opus-5-6 on 25 December 2026, with the labels corrected as README.md says.
+orders:
+  title: Then on real contracts of 4 to 95 pages
+  text: >-
+    Seventeen files from US public bodies, two of them made harder to read, with the order lines hidden between forms and clauses.
+    In the first run one contract went through with its old total, because a later change sat in the same file. Such files now stop
+    for a person, and in the second run, shown here, nothing went through wrong.
+  facts: [[Documents, "17"], [Pages, "576"], [Values read correctly, "1,017 of 1,017"], [Sent with a wrong value, "0"]]
 invoices:
   title: Then on longer invoices that others published
   text: >-
@@ -16,5 +23,5 @@ shop_orders:
   title: Then on real orders from public bodies
   text: >-
     Twelve order files in Spanish, Italian and English for food, cleaning, school and laboratory goods, up to 133 lines. Two orders
-    with a tax row went through without the warning they needed. A check was added for that.
-  facts: [[Documents, "12"], [Pages, "51"], [Values read correctly, "2,068 of 2,068"]]
+    with a tax row went through without the warning they needed. A check was added, and the same readings now stop both.
+  facts: [[Documents, "12"], [Pages, "51"], [Values read correctly, "2,068 of 2,068"], [Sent with a wrong value, "0"]]

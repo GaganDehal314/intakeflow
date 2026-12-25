@@ -36,7 +36,8 @@ The documents belong to their publishers. Use them to test, not in anything hand
   times its total. The total check has to stop both, and the labels say so.
 - When a run shows that a label is wrong, the correction goes into `fetch.py` with its reason, and the result is reported
   before and after. After the first run (25 December 2026): 23 rows of one contract carry no item number, which the script had
-  turned into the word "None"; and the total of `gov_clin_schedule_0005` is printed in box 20, where the data set has none.
+  turned into the word "None"; and the data set has no total for `gov_clin_schedule_0005`, where page 1 prints $48,870,000.00 and the modification on
+  page 33 raises it to $49,364,708.61. The later one is the label.
 - `modified` and the flag `later_modification` were added after the first run, from the pages of the four files concerned.
 - The model's answers are not committed: they repeat text of documents that belong to others.
 - Lines are paired by item number (`line_key`), so one missed line counts once and not for every line below it.

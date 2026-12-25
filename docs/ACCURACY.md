@@ -48,6 +48,39 @@ readings with that change. Nothing wrong had been sent: all three had been held 
 
 These sets are clean compared with real mail. That is what the public documents below are for.
 
+## Long and difficult public documents
+
+50 files with 810 pages that others published, read live by `claude-opus-5-6` on 25 December 2026. Sources, licences and
+label rules: [eval/public](../eval/public/README.md). The last two sets carry no licence to pass them on, so they are not
+in this repository. Reading only: the companies and items are in no sample table.
+
+| Set | Files / pages | Values right, labels as first written | Values right, labels corrected | Sent though it should have been held | Cost per file |
+|---|---|---|---|---|---|
+| US public contracts and orders | 17 / 576 | 952/1023 | 999/1000 | 1 | $0.51 |
+| Long invoices, five of them synthetic | 13 / 162 | 3375/3375 | 3375/3375 | 0 | $0.49 |
+| Bills of lading | 6 / 8 | 206/207 | 206/207 | 0 | $0.11 |
+| Spanish, Italian and Texas orders | 12 / 51 | 1941/2077 | 2068/2068 | 2 | $0.33 |
+| German invoices, vendor samples | 2 / 13 | 153/153 | 153/153 | 0 | $0.27 |
+
+What went wrong, and what changed:
+
+- **A contract with a later modification in the same file** was sent with its first total, $23,200, not the amended
+  $6,305,320. The orders set now reads the latest total and holds every such file. In a second live run all four files with a
+  modification were held, no other was held for that reason, and all 1,017 values were right.
+- **Two orders with a tax row** were sent although their lines add up to less than the total. A total check was missing in
+  that configuration. On the same readings it now stops both.
+- **Long lists.** A 140-line invoice used 49,813 of the 64,000 tokens then allowed for an answer. The limit is now 128,000. An
+  order of 250 lines on 15 pages came out right (2514/2514 checks) with 111,000 tokens, in 11 minutes, for $2.48. Near 285
+  lines a document of that kind fails with an error; it is never cut short in silence.
+- **Label mistakes** were found by looking at the page for every miss. They are listed in the README of the set.
+
+The second run came after changes made because of the first, on the same documents. It proves the fixes, not the accuracy on new ones.
+
+**Repeated readings.** Two invoices read three times gave the same 1,559 values each time. On three poor scans 5 of 221
+values differed: a blurred street number, marked as unsure, and the pieces of four rows that the instructions had left open.
+
+**Cost follows lines more than pages:** a 95-page contract with 70 lines cost $1.92, a 49-page invoice with 140 lines $1.72.
+
 ## Public sample documents, not made by us
 
 Ten sample documents that software vendors and public bodies publish, listed with links in
