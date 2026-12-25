@@ -81,7 +81,8 @@ def test_eval_pairs_lines_by_key():
     from intakeflow.models import Job
 
     read = [{"item_no": "0001", "quantity": 5}, {"item_no": "0003", "quantity": 7}, {"item_no": "0003", "quantity": 8}]
-    job = Job(tenant="t", source="folder", message_id="m", document_type="order", status="exported", extracted={"header": {}, "lines": read})
+    job = Job(tenant="t", source="folder", message_id="m", document_type="order", status="exported",
+              document={"document_type": "order", "header": {}, "lines": [{k: {"value": v} for k, v in r.items()} for r in read]})
     want = [{"item_no": "0001", "quantity": 5}, {"item_no": "0002", "quantity": 6}, {"item_no": "0003", "quantity": 7}, {"item_no": "0003", "quantity": 8}]
 
     def wrong(expect):
