@@ -1,0 +1,48 @@
+# SAP S/4HANA: customer orders become sales orders through the standard service API_SALES_ORDER_SRV
+#
+# Use it with `apply_presets: [sap_sales_order]` in a config whose document type is purchase_order, or paste and edit.
+# Written from the published interface and tested against simulated answers only. Try it in a test client first.
+#
+# Before the first run:
+#   1. In SAP, create a communication user (or a technical user on premise) allowed to use API_SALES_ORDER_SRV.
+#   2. Set SAP_ODATA_URL to the service, e.g. https://host/sap/opu/odata/sap/API_SALES_ORDER_SRV, the user and the password.
+#   3. Set the sales area and order type below as your order desk uses them.
+#   4. Unit codes: the unit in reference/uom.csv has to be the ISO code SAP expects (PCE, CT ...).
+# On ECC without this service, use the import file or your middleware (`middleware_sales_order`).
+connections:
+  sap:
+    type: rest
+    base_url: "${SAP_ODATA_URL}"
+    username: "${SAP_USER}"
+    password: "${SAP_PASSWORD}"
+    csrf: true
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: SAP sales order
+        connection: sap
+        url: A_SalesOrder
+        # SAP does not know our idempotency key, so look for the customer's order number first.
+        find: "A_SalesOrder?$top=1&$select=SalesOrder&$filter=SoldToParty eq '{resolved.customer_id}' and PurchaseOrderByCustomer eq '{header.po_number}'"
+        result_id: d.SalesOrder
+        result_number: d.SalesOrder
+        body:
+          SalesOrderType: "${SAP_ORDER_TYPE:-OR}"
+          SalesOrganization: "${SAP_SALES_ORG:-1010}"
+          DistributionChannel: "${SAP_CHANNEL:-10}"
+          OrganizationDivision: "${SAP_DIVISION:-00}"
+          SoldToParty: "$resolved.customer_id"
+          PurchaseOrderByCustomer: "$header.po_number|truncate:35"
+          TransactionCurrency: "$header.currency"
+          CustomerPurchaseOrderDate: "$header.po_date|date:%Y-%m-%dT00:00:00"
+          RequestedDeliveryDate: "$header.requested_delivery_date|date:%Y-%m-%dT00:00:00"
+          to_Partner:
+            - {PartnerFunction: SH, Customer: "$resolved.ship_to_id"}
+          to_Item:
+            - $each: lines
+              Material: "$line.resolved.item_number"
+              MaterialByCustomer: "$line.customer_part_number"
+              RequestedQuantity: "$line.quantity|str"
+              RequestedQuantityUnit: "$line.resolved.uom_code"

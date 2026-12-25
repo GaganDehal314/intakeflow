@@ -298,6 +298,8 @@ class Rest(_Client):
     def __init__(self, cfg: RestConnection, transport: httpx.BaseTransport | None = None):
         super().__init__(transport)
         self.cfg = cfg
+        self._csrf_token = ""
+        self._csrf_lock = threading.Lock()
 
     def _fetch_token(self) -> tuple[str, float]:
         data = {"grant_type": "client_credentials", "client_id": self.cfg.client_id, "client_secret": self.cfg.client_secret}
@@ -314,9 +316,34 @@ class Rest(_Client):
             kw["auth"] = (self.cfg.username, self.cfg.password or "")
         return self.check(self._send(method, url, headers=h, **kw))
 
+    def _csrf(self, fresh: bool = False) -> dict[str, str]:
+        """The token of this session; the client keeps the cookies it belongs to."""
+        if not self.cfg.csrf:
+            return {}
+        with self._csrf_lock:
+            if fresh or not self._csrf_token:
+                r = self.request("GET", self.cfg.base_url.rstrip("/") + "/", headers={"X-CSRF-Token": "Fetch", "Accept": "application/json"})
+                self._csrf_token = r.headers.get("x-csrf-token", "")
+            return {"X-CSRF-Token": self._csrf_token}
+
+    def find(self, query: str) -> dict[str, Any] | None:
+        """The first record a query returns: a plain list, or the envelopes of OData 2 and 4."""
+        d = self.request("GET", f"{self.cfg.base_url.rstrip('/')}/{query.lstrip('/')}", headers={"Accept": "application/json"}).json()
+        if isinstance(d, dict):
+            d = d.get("value", d.get("d", d))
+        if isinstance(d, dict):
+            d = d.get("results", [])
+        return d[0] if d else None
+
     def send(self, method: str, path: str, body: dict[str, Any], key: str) -> Any:
-        r = self.request(method, f"{self.cfg.base_url.rstrip('/')}/{path.lstrip('/')}", json=body,
-                         headers={"Idempotency-Key": key})
+        url = f"{self.cfg.base_url.rstrip('/')}/{path.lstrip('/')}"
+        headers = {"Idempotency-Key": key, "Accept": "application/json"}
+        try:
+            r = self.request(method, url, json=body, headers={**headers, **self._csrf()})
+        except DeliveryError as e:
+            if not (self.cfg.csrf and "(403)" in str(e)):  # the session behind the token ended: a new one, once
+                raise
+            r = self.request(method, url, json=body, headers={**headers, **self._csrf(fresh=True)})
         try:
             return r.json()
         except ValueError:

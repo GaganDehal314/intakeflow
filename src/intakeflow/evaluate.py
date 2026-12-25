@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -152,6 +152,7 @@ def evaluate_case(pipeline: Any, case: dict, base: Path) -> CaseResult:
     try:
         jobs = pipeline.process_message(InboundMessage(
             source="upload", message_id=res.id, sender=case.get("sender", ""), subject=case.get("subject", "") or files[0].name,
+            received_at=datetime.combine(pipeline.ctx.as_of or date.today(), datetime.min.time(), UTC),  # the same prompt on every run
             body=case.get("body", ""), attachments=[Attachment.from_path(f) for f in files]))
     except Exception as e:  # pragma: no cover - surfaced in the report
         res.error = f"{type(e).__name__}: {e}"

@@ -1,0 +1,43 @@
+# Microsoft Dynamics 365 Business Central: customer orders become open sales orders through its standard API 2.0
+#
+# Use it with `apply_presets: [business_central_sales_order]` in a config whose document type is purchase_order.
+# Written from the published interface and tested against simulated answers only. Try it in a sandbox company first.
+# Navision and Business Central on premise before version 18 do not have API 2.0: use the import file there.
+#
+# Before the first run:
+#   1. In Entra ID, register an application with the permission API.ReadWrite.All for Dynamics 365 Business Central,
+#      and add it in Business Central under "Microsoft Entra Applications" with the right to create sales orders.
+#   2. Set the BC_ variables. BC_COMPANY_ID is the id that .../api/v2.0/companies shows.
+connections:
+  business_central:
+    type: rest
+    base_url: "https://api.businesscentral.dynamics.com/v2.0/${BC_ENVIRONMENT:-sandbox}/api/v2.0/companies(${BC_COMPANY_ID})"
+    token_url: "https://login.microsoftonline.com/${BC_TENANT_ID}/oauth2/v2.0/token"
+    client_id: "${BC_CLIENT_ID}"
+    client_secret: "${BC_CLIENT_SECRET}"
+    scope: "https://api.businesscentral.dynamics.com/.default"
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: Business Central sales order
+        connection: business_central
+        url: salesOrders
+        find: "salesOrders?$top=1&$filter=customerNumber eq '{resolved.customer_id}' and externalDocumentNumber eq '{header.po_number}'"
+        result_id: id
+        result_number: number
+        body:
+          customerNumber: "$resolved.customer_id"
+          externalDocumentNumber: "$header.po_number|truncate:35"
+          orderDate: "$header.po_date|date"
+          requestedDeliveryDate: "$header.requested_delivery_date|date"
+          currencyCode: "$resolved.currency_code"          # empty for the company's own currency
+          salesOrderLines:
+            - $each: lines
+              lineType: Item
+              lineObjectNumber: "$line.resolved.item_number"
+              quantity: "$line.quantity|number"
+              unitOfMeasureCode: "$line.resolved.uom_code"
+              unitPrice: "$line.unit_price|number"
+              discountPercent: "$line.discount_pct|number"

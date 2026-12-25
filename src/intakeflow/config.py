@@ -133,6 +133,8 @@ class RestConnection(_Base):
     client_id: str | None = None
     client_secret: str | None = None
     scope: str | None = None
+    # SAP Gateway: a write needs a token that a read of the service hands out first.
+    csrf: bool = False
 
 
 ConnectionConfig = Annotated[
@@ -390,6 +392,11 @@ class Destination(_Base):
     result_id: str | None = None
     result_number: str | None = None
     result_url: str | None = None
+    # rest: a query that finds an order already entered, for systems that do not know the
+    # idempotency key. `{...}` holds document paths; `result_id` and `result_number` are read
+    # from the first record of the answer. Found on the first try: nothing is sent and a person
+    # decides. Found on a retry: our own earlier attempt had worked, so it is taken as delivered.
+    find: str | None = None
     include_file: bool = False  # webhook: send the original PDF (base64) too
     path: str | None = None
     host: str | None = None

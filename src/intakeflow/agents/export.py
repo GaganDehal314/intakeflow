@@ -27,6 +27,7 @@ import string
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from ..config import Destination, OutputColumn, OutputConfig
 from ..erp import DeliveryError, render_body
@@ -293,7 +294,7 @@ class ExportAgent:
         body = self.ctx.transform("before_create", body, job, self.ctx.cfg)
         key = d.idempotency_key.format(job_id=job.id)
         if d.type == "rest":
-            answer = client.send(d.method, d.url or "", body, key)
+            answer = self._already_there(d, client, ctx, rec) or client.send(d.method, d.url or "", body, key)
             dig = lambda p: get_path(answer, p) if p and isinstance(answer, dict) else None  # noqa: E731
             text = lambda v: None if v is None else str(v)  # noqa: E731
             rec.external_id, rec.external_number = text(dig(d.result_id)), text(dig(d.result_number))
@@ -302,6 +303,21 @@ class ExportAgent:
             made = client.create(d.record_type, body, key)
             rec.external_id, rec.external_number, rec.url = made.id, made.number, made.url
         rec.location = d.connection
+
+    def _already_there(self, d: Destination, client: Any, ctx: dict[str, Any], rec: Delivery) -> dict[str, Any] | None:
+        if not d.find:
+            return None
+        quoted = re.sub(r"\{([^{}]+)\}", lambda m: quote(str(get_path(ctx, m[1]) or "").replace("'", "''"), safe=""), d.find)
+        found = client.find(quoted)
+        if found is None:
+            return None
+        if rec.attempts > 1:  # an earlier try got through, only its answer was lost
+            prefix = (d.result_id or "").rpartition(".")[0]
+            for part in reversed(prefix.split(".") if prefix else []):
+                found = {part: found}
+            return found
+        number = get_path(found, (d.result_number or d.result_id or "").rpartition(".")[2]) or ""
+        raise DeliveryError(f"{self.label(d)} already has this order{f' as {number}' if number else ''}. Nothing was sent")
 
     @staticmethod
     def _sftp(d: Destination, files: list[tuple[str, bytes]]) -> None:
