@@ -19,7 +19,7 @@ from typing import Any
 from ..config import Matcher
 from ..llm import nullable, strict_object, text_block
 from ..models import ExtractedDocument, Flag, get_path, is_empty
-from ..reference import Candidate, MatchResult, enrich, norm_code, norm_text, run_matcher
+from ..reference import Candidate, MatchResult, applies, enrich, norm_code, norm_text, run_matcher
 from .base import AgentContext
 
 SYSTEM = """You reconcile values read from business documents with a company's ERP
@@ -184,7 +184,7 @@ class MatchingAgent:
             line = self._line(doc, i) if i is not None else None
             inputs = {}
             for s in m.strategies:
-                for k in s.keys:
+                for k in s.keys if applies(s, ctx, line) else []:
                     v = get_path(ctx, k.field, line)
                     if not is_empty(v):
                         inputs[k.field] = v

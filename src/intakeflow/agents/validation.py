@@ -124,9 +124,9 @@ class ValidationAgent:
         for r in self.ctx.cfg.rules:
             paths += [p for p in (r.field, r.other_field, r.a, r.b, r.result, r.reference, r.scope_field) if p]
             paths += list(r.fields)
-            if r.expression:
-                paths += [f"header.{n}" for n in re.findall(r"header\.get\('([a-z0-9_]+)'", r.expression)]
-                paths += [f"line.{n}" for n in re.findall(r"line\.get\('([a-z0-9_]+)'", r.expression)]
+            for source in (*r.values.values(), r.expression or ""):
+                paths += [f"header.{n}" for n in re.findall(r"header\.get\('([a-z0-9_]+)'", source)]
+                paths += [f"line.{n}" for n in re.findall(r"line\.get\('([a-z0-9_]+)'", source)]
         return {".".join(p.split(".")[:2]) for p in paths if p.split(".")[0] in ("header", "line")}
 
     def _builtin(self, dt: DocumentType, doc: ExtractedDocument) -> list[Flag]:
@@ -247,11 +247,14 @@ class ValidationAgent:
             return self._packet_compare(r, ctx, flag)
         if r.type == "expression":
             env = {"header": ctx["header"], "lines": ctx["lines"], "resolved": ctx["resolved"], "line": line, "meta": ctx.get("meta", {})}
+            values: dict[str, Any] = {}
             try:
-                ok = bool(safe_eval(r.expression or "True", env))
+                for name, source in r.values.items():
+                    values[name] = safe_eval(source, {**env, **values})
+                ok = bool(safe_eval(r.expression or "True", {**env, **values}))
             except Exception as e:  # missing values etc. -> don't fail the document, report the rule
                 return [Flag(code=r.id, severity="info", message=f"rule could not be evaluated: {e}", agent=self.name)]
-            return [] if ok else flag(r.field, f"Rule {r.id} failed")
+            return [] if ok else flag(r.field, f"Rule {r.id} failed", **values)
         return []
 
     @staticmethod

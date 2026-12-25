@@ -212,6 +212,9 @@ class MatchStrategy(_Base):
     scope: dict[str, str] = Field(default_factory=dict)
     # Columns copied from the matched row into the resolved namespace.
     set: dict[str, str] = Field(default_factory=dict)
+    # Use this strategy only when the expression is true, e.g. the party that pays
+    # depends on the terms: "header.get('payment_terms') == 'collect'".
+    when: str | None = None
 
 
 class Enrichment(_Base):
@@ -331,6 +334,9 @@ class Rule(_Base):
     tolerance_pct: float = 0.5
     scope_field: str | None = None
     expression: str | None = None
+    # Values worked out first, in order, with the same language as `expression`. Later
+    # values, `expression` and `message` ({density}) can use them by name.
+    values: dict[str, str] = Field(default_factory=dict)
     document_types: list[str] | None = None
     other_document: str | None = None
     table: str | None = None
@@ -535,6 +541,13 @@ class TenantConfig(_Base):
             for s in m.strategies:
                 if s.table not in self.reference.tables:
                     raise ValueError(f"matcher {m.name}/{s.name}: unknown table {s.table!r}")
+                if s.when:
+                    from .safe_eval import check_expression
+
+                    try:
+                        check_expression(s.when)
+                    except ValueError as e:
+                        raise ValueError(f"matcher {m.name}/{s.name}: {e}") from e
             for e in m.enrich:
                 if e.table not in self.reference.tables:
                     raise ValueError(f"matcher {m.name}: enrich uses unknown table {e.table!r}")
@@ -558,7 +571,8 @@ class TenantConfig(_Base):
                 from .safe_eval import check_expression
 
                 try:
-                    check_expression(r.expression or "True")
+                    for source in [*r.values.values(), r.expression or "True"]:
+                        check_expression(source)
                 except ValueError as e:
                     raise ValueError(f"rule {r.id}: {e}") from e
         return self

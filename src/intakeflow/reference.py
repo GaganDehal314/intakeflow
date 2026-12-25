@@ -23,6 +23,7 @@ from rapidfuzz import fuzz
 
 from .config import Matcher, MatchKey, MatchStrategy, TableSource, TenantConfig
 from .models import get_path, is_empty
+from .safe_eval import safe_eval
 
 log = logging.getLogger(__name__)
 
@@ -285,12 +286,27 @@ def _scoped_rows(store: ReferenceStore, strat: MatchStrategy, ctx: dict, line: d
     return rows
 
 
+def applies(strat: MatchStrategy, ctx: dict, line: dict | None = None) -> bool:
+    """Whether the strategy's `when` condition holds for this document."""
+    if not strat.when:
+        return True
+    env = {"header": ctx.get("header", {}), "resolved": ctx.get("resolved", {}), "meta": ctx.get("meta", {}), "line": line}
+    try:
+        return bool(safe_eval(strat.when, env))
+    except Exception:  # it compares a value the document does not have
+        return False
+
+
 def score_strategy(
     store: ReferenceStore, strat: MatchStrategy, ctx: dict, line: dict | None, top_k: int = 5
 ) -> list[Candidate] | None:
-    """None when none of the strategy's input fields are present on the document."""
+    """None when the strategy does not apply, or none of its input fields are on the document."""
+    if not applies(strat, ctx, line):
+        return None
     present = [(k, get_path(ctx, k.field, line)) for k in strat.keys]
-    present = [(k, v) for k, v in present if not is_empty(v)]
+    # A party with a name but no address is matched on its name, not marked down for the missing address.
+    present = [(k, v) for k, v in present if not is_empty(v) and not (k.method == "address" and not any(
+        _as_address(v)[p] for p in ("line1", "city", "state", "postal_code")))]
     if not present:
         return None
     total_w = sum(k.weight for k, _ in present)
