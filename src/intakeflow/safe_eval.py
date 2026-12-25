@@ -13,9 +13,12 @@ import operator
 from functools import lru_cache
 from typing import Any
 
+from .check_digits import check_digit
+
 FUNCTIONS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "round": round, "float": float,
              "int": int, "str": str, "bool": bool, "any": any, "all": all, "sorted": sorted, "list": list,
-             "set": set, "digits": lambda v: "".join(c for c in str(v or "") if c.isdigit())}
+             "set": set, "digits": lambda v: "".join(c for c in str(v or "") if c.isdigit()),
+             "check_digit": check_digit}
 METHODS = {
     dict: {"get", "values", "keys", "items"},
     str: {"strip", "lower", "upper", "startswith", "endswith", "split", "isdigit"},

@@ -1,0 +1,192 @@
+# Made by eval/make_poc_sets.py: change it there.
+# intakeflow eval -c src/intakeflow/templates/invoice_matching/config.yaml --cases eval/packs/invoice_matching/cases.yaml
+as_of: '2026-12-18'
+cases:
+- id: rheintal-1
+  file: docs/rheintal_1.pdf
+  expect:
+    document_type: vendor_invoice
+    status: exported
+    fields: {header.invoice_number: RV-261204, header.invoice_date: '2026-12-08', header.delivery_note: L-55810, header.supplier_vat_id: DE814429060, header.po_number: '4500871120', header.net_total: 6012.0,
+      header.vat_pct: 19, header.vat_amount: 1142.28, header.total_due: 7154.28, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-40012, quantity: 6000, unit_price: 84.5, price_unit: 100, amount: 5070.0}
+    - {item_number: V-41100, quantity: 120, unit_price: 7.85, price_unit: 1, amount: 942.0}
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: rheintal-2
+  file: docs/rheintal_2.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: RV-261211, header.invoice_date: '2026-12-09', header.delivery_note: L-55834, header.supplier_vat_id: DE814429060, header.po_number: '4500871188', header.net_total: 6795.0,
+      header.vat_pct: 19, header.vat_amount: 1291.05, header.total_due: 8086.05, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-40018, quantity: 4000, unit_price: 146.0, price_unit: 100, amount: 5840.0}
+    - {item_number: V-41250, quantity: 2500, unit_price: 38.2, price_unit: 100, amount: 955.0}
+    flags_include: [billed_more_than_received]
+    flags_exclude: [cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain, price_above_order, vat_amount_wrong,
+      vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: rheintal-3
+  file: docs/rheintal_3.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: RV-261219, header.invoice_date: '2026-12-10', header.delivery_note: L-55851, header.supplier_vat_id: DE814429060, header.po_number: '4500871240', header.net_total: 7587.0,
+      header.vat_pct: 19, header.vat_amount: 1441.53, header.total_due: 9028.53, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-41310, quantity: 20000, unit_price: 21.9, price_unit: 100, amount: 4380.0}
+    - {item_number: V-40012, quantity: 3000, unit_price: 91.2, price_unit: 100, amount: 2736.0}
+    - {item_number: V-41100, quantity: 60, unit_price: 7.85, price_unit: 1, amount: 471.0}
+    flags_include: [price_above_order]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: rheintal-4
+  file: docs/rheintal_4.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: RV-261226, header.invoice_date: '2026-12-14', header.delivery_note: L-55877, header.supplier_vat_id: DE814429006, header.po_number: '4500871301', header.net_total: 2920.0,
+      header.vat_pct: 19, header.vat_amount: 554.8, header.total_due: 3474.8, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-40018, quantity: 2000, unit_price: 146.0, price_unit: 100, amount: 2920.0}
+    flags_include: [vat_number_wrong]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: rheintal-5
+  file: docs/rheintal_5.pdf
+  expect:
+    document_type: vendor_invoice
+    status: exported
+    fields: {header.invoice_number: RV-261233, header.invoice_date: '2026-12-15', header.delivery_note: L-55902, header.supplier_vat_id: DE814429060, header.po_number: '4500871355', header.net_total: 10427.0,
+      header.vat_pct: 19, header.vat_amount: 1981.13, header.total_due: 12408.13, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-40012, quantity: 8000, unit_price: 84.5, price_unit: 100, amount: 6760.0}
+    - {item_number: V-40018, quantity: 1500, unit_price: 146.0, price_unit: 100, amount: 2190.0}
+    - {item_number: V-41250, quantity: 1000, unit_price: 38.2, price_unit: 100, amount: 382.0}
+    - {item_number: V-41310, quantity: 5000, unit_price: 21.9, price_unit: 100, amount: 1095.0}
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: keller-1
+  file: docs/keller_1.pdf
+  expect:
+    document_type: vendor_invoice
+    status: exported
+    fields: {header.invoice_number: 2026-4417, header.invoice_date: '2026-12-08', header.delivery_note: '88120', header.supplier_vat_id: DE260937182, header.po_number: '4500870988', header.net_total: 3514.8,
+      header.vat_pct: 19, header.vat_amount: 667.81, header.total_due: 4182.61, header.cash_discount_pct: 3, header.cash_discount_days: 10, header.net_days: 30, resolved.vendor_id: '100317'}
+    lines:
+    - {item_number: I-70551, quantity: 240, unit_price: 11.4, price_unit: 1, amount: 2736.0}
+    - {item_number: I-70620, quantity: 12, unit_price: 64.9, price_unit: 1, amount: 778.8}
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: keller-2
+  file: docs/keller_2.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: 2026-4431, header.invoice_date: '2026-12-10', header.delivery_note: '88143', header.supplier_vat_id: DE260937182, header.po_number: '4500871015', header.net_total: 1807.5,
+      header.vat_pct: 19, header.vat_amount: 343.43, header.total_due: 2150.93, header.cash_discount_pct: 3, header.cash_discount_days: 10, header.net_days: 30, resolved.vendor_id: '100317'}
+    lines:
+    - {item_number: I-71004, quantity: 30, unit_price: 58.75, price_unit: 1, amount: 1762.5}
+    - {item_number: null, quantity: 1, unit_price: 45.0, price_unit: 1, amount: 45.0}
+    flags_include: [order_line_not_found]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_uncertain, price_above_order,
+      vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: keller-3
+  file: docs/keller_3.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: 2026-4440, header.invoice_date: '2026-12-14', header.delivery_note: '88167', header.supplier_vat_id: DE260937182, header.po_number: '4500871077', header.net_total: 2829.0,
+      header.vat_pct: 19, header.vat_amount: 537.51, header.total_due: 3366.51, header.cash_discount_pct: 3, header.cash_discount_days: 10, header.net_days: 30, resolved.vendor_id: '100317'}
+    lines:
+    - {item_number: I-71130, quantity: 150, unit_price: 14.3, price_unit: 1, amount: 2145.0}
+    - {item_number: I-70551, quantity: 60, unit_price: 11.4, price_unit: 1, amount: 684.0}
+    flags_include: [billed_more_than_received]
+    flags_exclude: [cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain, price_above_order, vat_amount_wrong,
+      vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: keller-4
+  file: docs/keller_4.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: 2026-4452, header.invoice_date: '2026-12-16', header.delivery_note: '88190', header.supplier_vat_id: DE260937182, header.po_number: '4500871096', header.net_total: 1885.5,
+      header.vat_pct: 19, header.vat_amount: 358.25, header.total_due: 2243.75, header.cash_discount_pct: 2, header.cash_discount_days: 10, header.net_days: 30, resolved.vendor_id: '100317'}
+    lines:
+    - {item_number: I-70620, quantity: 20, unit_price: 64.9, price_unit: 1, amount: 1298.0}
+    - {item_number: I-71004, quantity: 10, unit_price: 58.75, price_unit: 1, amount: 587.5}
+    flags_include: [cash_discount_lost]
+    flags_exclude: [billed_more_than_received, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain, price_above_order,
+      vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: borough-1
+  file: docs/borough_1.pdf
+  expect:
+    document_type: vendor_invoice
+    status: exported
+    fields: {header.invoice_number: BR/11872, header.invoice_date: '2026-12-07', header.delivery_note: DN 40118, header.supplier_vat_id: GB 000 7716 38, header.po_number: '4500870850', header.net_total: 33432.0,
+      header.vat_pct: 0, header.vat_amount: 0.0, header.total_due: 33432.0, header.cash_discount_pct: null, header.cash_discount_days: null, header.net_days: 45, resolved.vendor_id: '100588'}
+    lines:
+    - {item_number: R-90010, quantity: 4800, unit_price: 6.45, price_unit: 1, amount: 30960.0}
+    - {item_number: R-90044, quantity: 60, unit_price: 41.2, price_unit: 1, amount: 2472.0}
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: borough-2
+  file: docs/borough_2.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: BR/11890, header.invoice_date: '2026-12-11', header.delivery_note: DN 40131, header.supplier_vat_id: GB 000 7716 38, header.po_number: '4500870902', header.net_total: 3312.0,
+      header.vat_pct: 20, header.vat_amount: 662.4, header.total_due: 3974.4, header.cash_discount_pct: null, header.cash_discount_days: null, header.net_days: 45, resolved.vendor_id: '100588'}
+    lines:
+    - {item_number: R-90112, quantity: 45, unit_price: 73.6, price_unit: 1, amount: 3312.0}
+    flags_include: [vat_rate]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      price_above_order, vat_amount_wrong, vat_number_wrong, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: borough-3
+  file: docs/borough_3.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: BR/11904, header.invoice_date: '2026-12-15', header.delivery_note: DN 40152, header.supplier_vat_id: GB 000 7716 38, header.po_number: '4500870941', header.net_total: 15570.0,
+      header.vat_pct: 0, header.vat_amount: 0.0, header.total_due: 15570.0, header.cash_discount_pct: null, header.cash_discount_days: null, header.net_days: 45, resolved.vendor_id: '100588'}
+    lines:
+    - {item_number: R-90010, quantity: 2400, unit_price: 6.45, price_unit: 1, amount: 15480.0}
+    flags_include: [net_total_wrong]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain, price_above_order,
+      vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: rheintal-1-second-copy
+  file: docs/rheintal_1_again.pdf
+  expect:
+    document_type: vendor_invoice
+    status: needs_review
+    fields: {header.invoice_number: RV-261204, header.invoice_date: '2026-12-08', header.delivery_note: L-55810, header.supplier_vat_id: DE814429060, header.po_number: '4500871120', header.net_total: 6012.0,
+      header.vat_pct: 19, header.vat_amount: 1142.28, header.total_due: 7154.28, header.cash_discount_pct: 2, header.cash_discount_days: 14, header.net_days: 30, resolved.vendor_id: '100204'}
+    lines:
+    - {item_number: V-40012, quantity: 6000, unit_price: 84.5, price_unit: 100, amount: 5070.0}
+    - {item_number: V-41100, quantity: 120, unit_price: 7.85, price_unit: 1, amount: 942.0}
+    flags_include: [duplicate_invoice]
+    flags_exclude: [billed_more_than_received, cash_discount_lost, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain, price_above_order,
+      vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: batch-of-two
+  file: docs/batch_of_two.pdf
+  expect:
+    documents:
+    - document_type: vendor_invoice
+      status: exported
+      fields: {header.invoice_number: 2026-4460, header.invoice_date: '2026-12-17', header.delivery_note: '88203', header.supplier_vat_id: DE260937182, header.po_number: '4500871102', header.net_total: 912.0,
+        header.vat_pct: 19, header.vat_amount: 173.28, header.total_due: 1085.28, header.cash_discount_pct: 3, header.cash_discount_days: 10, header.net_days: 30, resolved.vendor_id: '100317'}
+      lines:
+      - {item_number: I-70551, quantity: 80, unit_price: 11.4, price_unit: 1, amount: 912.0}
+      flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+        price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+    - document_type: vendor_invoice
+      status: exported
+      fields: {header.invoice_number: BR/11911, header.invoice_date: '2026-12-17', header.delivery_note: DN 40160, header.supplier_vat_id: GB 000 7716 38, header.po_number: '4500870977', header.net_total: 1030.0,
+        header.vat_pct: 0, header.vat_amount: 0.0, header.total_due: 1030.0, header.cash_discount_pct: null, header.cash_discount_days: null, header.net_days: 45, resolved.vendor_id: '100588'}
+      lines:
+      - {item_number: R-90044, quantity: 25, unit_price: 41.2, price_unit: 1, amount: 1030.0}
+      flags_exclude: [billed_more_than_received, cash_discount_lost, duplicate_invoice, line_amount, net_total_wrong, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+        price_above_order, vat_amount_wrong, vat_number_wrong, vat_rate, vendor_lookup_failed, vendor_missing, vendor_not_found, vendor_uncertain]
+- id: payment-reminder
+  file: docs/payment_reminder.pdf
+  expect: {status: ignored}

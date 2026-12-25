@@ -1,0 +1,238 @@
+# Made by eval/make_poc_sets.py: change it there.
+# intakeflow eval -c src/intakeflow/templates/food_orders/config.yaml --cases eval/packs/food_orders/cases.yaml
+as_of: '2026-12-18'
+cases:
+- id: sol-1
+  file: docs/sol_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: '4500118203', header.po_date: '2026-12-14', header.requested_delivery_date: '2026-12-21', header.tax_id: A41903378, header.promotion: null, resolved.customer_id: '0001000412',
+      resolved.ship_to_id: '0001000413', header.ship_to.line1: Calle Torre de los Herberos 14, header.ship_to.city: Dos Hermanas, header.ship_to.postal_code: '41703', header.order_total: 130810.75}
+    lines:
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 60, uom: cajas, resolved.uom_code: CT, unit_price: 58.8, discount_pct: 8, amount: 3245.76}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 1200, uom: cajas, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 8, amount: 115920.0}
+    - {ean: '8410099001048', resolved.item_number: AO-SU-1L, quantity: 80, uom: cajas, resolved.uom_code: CT, unit_price: 85.2, discount_pct: 8, amount: 6270.72}
+    - {ean: '8410099001055', resolved.item_number: AO-SU-5L, quantity: 48, uom: cajas, resolved.uom_code: CT, unit_price: 100.2, discount_pct: 8, amount: 4424.83}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 40, uom: cajas, resolved.uom_code: CT, unit_price: 25.8, discount_pct: 8, amount: 949.44}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: sol-2
+  file: docs/sol_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: '4500118261', header.po_date: '2026-12-15', header.requested_delivery_date: '2026-12-22', header.tax_id: A41903378, header.promotion: null, resolved.customer_id: '0001000412',
+      resolved.ship_to_id: '0001000413', header.ship_to.line1: Calle Torre de los Herberos 14, header.ship_to.city: Dos Hermanas, header.ship_to.postal_code: '41703', header.order_total: 17484.82}
+    lines:
+    - {ean: '8410099001017', resolved.item_number: AO-EV-250, quantity: 40, uom: cajas, resolved.uom_code: CT, unit_price: 35.4, discount_pct: 12, amount: 1246.08}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 150, uom: cajas, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 8, amount: 14490.0}
+    - {ean: '8410099001062', resolved.item_number: AO-BI-500, quantity: 48, uom: cajas, resolved.uom_code: CT, unit_price: 39.6, discount_pct: 8, amount: 1748.74}
+    flags_include: [discount_too_high]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount,
+      not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found, ship_to_uncertain,
+      tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: sol-3
+  file: docs/sol_3.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: '4500118307', header.po_date: '2026-12-16', header.requested_delivery_date: '2026-12-23', header.tax_id: A41903378, header.promotion: OTOÑO26, resolved.customer_id: '0001000412',
+      resolved.ship_to_id: '0001000413', header.ship_to.line1: Calle Torre de los Herberos 14, header.ship_to.city: Dos Hermanas, header.ship_to.postal_code: '41703', header.order_total: 20353.34}
+    lines:
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 200, uom: cajas, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 8, amount: 19320.0}
+    - {ean: '8410099001079', resolved.item_number: AO-SP-200, quantity: 36, uom: cajas, resolved.uom_code: CT, unit_price: 31.2, discount_pct: 8, amount: 1033.34}
+    flags_include: [promotion_over]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found,
+      ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: sol-4
+  file: docs/sol_4.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: '4500118344', header.po_date: '2026-12-17', header.requested_delivery_date: '2026-12-28', header.tax_id: A41903378, header.promotion: null, resolved.customer_id: '0001000412',
+      resolved.ship_to_id: '0001000413', header.ship_to.line1: Calle Torre de los Herberos 14, header.ship_to.city: Dos Hermanas, header.ship_to.postal_code: '41703', header.order_total: 24246.6}
+    lines:
+    - {ean: '8410099001017', resolved.item_number: AO-EV-250, quantity: 60, uom: cajas, resolved.uom_code: CT, unit_price: 35.4, discount_pct: 8, amount: 1954.08}
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 45, uom: cajas, resolved.uom_code: CT, unit_price: 58.8, discount_pct: 8, amount: 2434.32}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 90, uom: cajas, resolved.uom_code: CT, unit_price: 102.9, discount_pct: 8, amount: 8520.12}
+    - {ean: '8410099001048', resolved.item_number: AO-SU-1L, quantity: 100, uom: cajas, resolved.uom_code: CT, unit_price: 85.2, discount_pct: 8, amount: 7838.4}
+    - {ean: '8410099001055', resolved.item_number: AO-SU-5L, quantity: 16, uom: cajas, resolved.uom_code: CT, unit_price: 100.2, discount_pct: 8, amount: 1474.94}
+    - {ean: '8410099001079', resolved.item_number: AO-SP-200, quantity: 54, uom: cajas, resolved.uom_code: CT, unit_price: 31.2, discount_pct: 8, amount: 1550.02}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 20, uom: cajas, resolved.uom_code: CT, unit_price: 25.8, discount_pct: 8, amount: 474.72}
+    flags_include: [price_differs]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found,
+      ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: norte-1
+  file: docs/norte_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: 26/0988, header.po_date: '2026-12-14', header.requested_delivery_date: '2026-12-22', header.tax_id: B48722102, header.promotion: null, resolved.customer_id: 0001000587, resolved.ship_to_id: 0001000587,
+      header.ship_to.line1: Polígono Ugaldeguren 22, header.ship_to.city: Zamudio, header.ship_to.postal_code: '48170', header.order_total: 9792.6}
+    lines:
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 60, uom: cajas, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 5, amount: 5985.0}
+    - {ean: '8410099001055', resolved.item_number: AO-SU-5L, quantity: 40, uom: cajas, resolved.uom_code: CT, unit_price: 100.2, discount_pct: 5, amount: 3807.6}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: norte-2
+  file: docs/norte_2.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: 26/0991, header.po_date: '2026-12-15', header.requested_delivery_date: '2026-12-23', header.tax_id: B48722102, header.promotion: null, resolved.customer_id: 0001000587, resolved.ship_to_id: 0001000587,
+      header.ship_to.line1: Polígono Ugaldeguren 22, header.ship_to.city: Zamudio, header.ship_to.postal_code: '48170', header.order_total: 4946.46}
+    lines:
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 45, uom: cajas, resolved.uom_code: CT, unit_price: 58.8, discount_pct: 5, amount: 2513.7}
+    - {ean: '8410099001048', resolved.item_number: AO-SU-1L, quantity: 24, uom: cajas, resolved.uom_code: CT, unit_price: 85.2, discount_pct: 5, amount: 1942.56}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 20, uom: cajas, resolved.uom_code: CT, unit_price: 25.8, discount_pct: 5, amount: 490.2}
+    flags_include: [not_full_layers]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found,
+      ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: norte-3
+  file: docs/norte_3.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: 26/0997, header.po_date: '2026-12-16', header.requested_delivery_date: '2026-12-28', header.tax_id: B48722102, header.promotion: null, resolved.customer_id: 0001000587, resolved.ship_to_id: 0001000587,
+      header.ship_to.line1: Polígono Ugaldeguren 22, header.ship_to.city: Zamudio, header.ship_to.postal_code: '48170', header.order_total: 4523.52}
+    lines:
+    - {ean: '8410099101031', resolved.item_number: AO-EV-1L, quantity: 40, uom: cajas, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 5, amount: 3990.0}
+    - {ean: '8410099001079', resolved.item_number: AO-SP-200, quantity: 18, uom: cajas, resolved.uom_code: CT, unit_price: 31.2, discount_pct: 5, amount: 533.52}
+    flags_include: [barcode_wrong]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_uncertain,
+      line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found,
+      ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: norte-4
+  file: docs/norte_4.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: 26/1002, header.po_date: '2026-12-17', header.requested_delivery_date: '2026-12-29', header.tax_id: B48722102, header.promotion: NAVIDAD26, resolved.customer_id: 0001000587,
+      resolved.ship_to_id: 0001000587, header.ship_to.line1: Polígono Ugaldeguren 22, header.ship_to.city: Zamudio, header.ship_to.postal_code: '48170', header.order_total: 44279.88}
+    lines:
+    - {ean: '8410099001017', resolved.item_number: AO-EV-250, quantity: 1240, uom: cajas, resolved.uom_code: CT, unit_price: 35.4, discount_pct: 5, amount: 41701.2}
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 30, uom: cajas, resolved.uom_code: CT, unit_price: 58.8, discount_pct: 5, amount: 1675.8}
+    - {ean: '8410099001062', resolved.item_number: AO-BI-500, quantity: 24, uom: cajas, resolved.uom_code: CT, unit_price: 39.6, discount_pct: 5, amount: 902.88}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: lago-1
+  file: docs/lago_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: OA-2026-7714, header.po_date: '2026-12-14', header.requested_delivery_date: '2026-12-23', header.tax_id: IT03188450161, header.promotion: null, resolved.customer_id: '0002000031',
+      resolved.ship_to_id: '0002000032', header.ship_to.line1: Via dell'Artigianato 47, header.ship_to.city: Rovato, header.ship_to.postal_code: '25038', header.order_total: 16225.92}
+    lines:
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 720, uom: bottiglie, resolved.uom_code: UD, unit_price: 4.9, discount_pct: 10, amount: 3175.2}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 1440, uom: bottiglie, resolved.uom_code: UD, unit_price: 8.75, discount_pct: 10, amount: 11340.0}
+    - {ean: '8410099001062', resolved.item_number: AO-BI-500, quantity: 288, uom: bottiglie, resolved.uom_code: UD, unit_price: 6.6, discount_pct: 10, amount: 1710.72}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: lago-2
+  file: docs/lago_2.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: OA-2026-7731, header.po_date: '2026-12-15', header.requested_delivery_date: '2026-12-24', header.tax_id: IT03188450161, header.promotion: null, resolved.customer_id: '0002000031',
+      resolved.ship_to_id: '0002000032', header.ship_to.line1: Via dell'Artigianato 47, header.ship_to.city: Rovato, header.ship_to.postal_code: '25038', header.order_total: 9769.5}
+    lines:
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 1200, uom: bottiglie, resolved.uom_code: UD, unit_price: 8.75, discount_pct: 10, amount: 9450.0}
+    - {ean: '8410099001048', resolved.item_number: AO-SU-1L, quantity: 50, uom: cartoni, resolved.uom_code: CT, unit_price: 7.1, discount_pct: 10, amount: 319.5}
+    flags_include: [uom_lookup_failed]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_missing, uom_not_found, uom_uncertain]
+- id: lago-3
+  file: docs/lago_3.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: OA-2026-7755, header.po_date: '2026-12-16', header.requested_delivery_date: '2026-12-28', header.tax_id: IT03188450161, header.promotion: null, resolved.customer_id: '0002000031',
+      resolved.ship_to_id: '0002000032', header.ship_to.line1: Via dell'Artigianato 47, header.ship_to.city: Rovato, header.ship_to.postal_code: '25038', header.order_total: 5050.08}
+    lines:
+    - {ean: '8410099001017', resolved.item_number: AO-EV-250, quantity: 960, uom: bottiglie, resolved.uom_code: UD, unit_price: 2.95, discount_pct: 10, amount: 2548.8}
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 360, uom: bottiglie, resolved.uom_code: UD, unit_price: 4.6, discount_pct: 10, amount: 1490.4}
+    - {ean: '8410099001079', resolved.item_number: AO-SP-200, quantity: 432, uom: bottiglie, resolved.uom_code: UD, unit_price: 2.6, discount_pct: 10, amount: 1010.88}
+    flags_include: [price_differs]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found,
+      ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: lago-4
+  file: docs/lago_4.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: OA-2026-7768, header.po_date: '2026-12-17', header.requested_delivery_date: '2026-12-30', header.tax_id: IT03188450161, header.promotion: NAVIDAD26, resolved.customer_id: '0002000031',
+      resolved.ship_to_id: '0002000032', header.ship_to.line1: Via dell'Artigianato 47, header.ship_to.city: Rovato, header.ship_to.postal_code: '25038', header.order_total: 29235.6}
+    lines:
+    - {ean: '8410099001017', resolved.item_number: AO-EV-250, quantity: 480, uom: bottiglie, resolved.uom_code: UD, unit_price: 2.95, discount_pct: 10, amount: 1274.4}
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 1080, uom: bottiglie, resolved.uom_code: UD, unit_price: 4.9, discount_pct: 10, amount: 4762.8}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 2400, uom: bottiglie, resolved.uom_code: UD, unit_price: 8.75, discount_pct: 10, amount: 18900.0}
+    - {ean: '8410099001048', resolved.item_number: AO-SU-1L, quantity: 600, uom: bottiglie, resolved.uom_code: UD, unit_price: 7.1, discount_pct: 10, amount: 3834.0}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 240, uom: bottiglie, resolved.uom_code: UD, unit_price: 2.15, discount_pct: 10, amount: 464.4}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: borgo-1
+  file: docs/borgo_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: '1187', header.po_date: '2026-12-15', header.requested_delivery_date: '2026-12-29', header.tax_id: IT02744190352, header.promotion: null, resolved.customer_id: 0002000058,
+      resolved.ship_to_id: 0002000058, header.ship_to.line1: Via Emilia Ovest 212, header.ship_to.city: Parma, header.ship_to.postal_code: '43126', header.order_total: 4324.61}
+    lines:
+    - {ean: '8410099001055', resolved.item_number: AO-SU-5L, quantity: 72, uom: bottiglie, resolved.uom_code: UD, unit_price: 33.4, discount_pct: 4, amount: 2308.61}
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 240, uom: bottiglie, resolved.uom_code: UD, unit_price: 8.75, discount_pct: 4, amount: 2016.0}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: borgo-2
+  file: docs/borgo_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: '1192', header.po_date: '2026-12-17', header.requested_delivery_date: '2026-12-30', header.tax_id: IT02744190532, header.promotion: null, resolved.customer_id: 0002000058,
+      resolved.ship_to_id: 0002000058, header.ship_to.line1: Via Emilia Ovest 212, header.ship_to.city: Parma, header.ship_to.postal_code: '43126', header.order_total: 1094.4}
+    lines:
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 180, uom: bottiglie, resolved.uom_code: UD, unit_price: 4.9, discount_pct: 4, amount: 846.72}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 120, uom: bottiglie, resolved.uom_code: UD, unit_price: 2.15, discount_pct: 4, amount: 247.68}
+    flags_include: [tax_number_wrong]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: fenland-1
+  file: docs/fenland_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: FFF-20418, header.po_date: '2026-12-14', header.requested_delivery_date: '2027-01-06', header.tax_id: GB 000 5541 72, header.promotion: null, resolved.customer_id: 0003000019,
+      resolved.ship_to_id: 0003000019, header.ship_to.line1: Unit 6 Sluice Road, header.ship_to.city: Ely, header.ship_to.postal_code: CB7 4EX, header.order_total: 3079.44}
+    lines:
+    - {ean: '8410099001024', resolved.item_number: AO-EV-500, quantity: 30, uom: cases, resolved.uom_code: CT, unit_price: 58.8, discount_pct: 6, amount: 1658.16}
+    - {ean: '8410099001062', resolved.item_number: AO-BI-500, quantity: 24, uom: cases, resolved.uom_code: CT, unit_price: 39.6, discount_pct: 6, amount: 893.38}
+    - {ean: '8410099001079', resolved.item_number: AO-SP-200, quantity: 18, uom: cases, resolved.uom_code: CT, unit_price: 31.2, discount_pct: 6, amount: 527.9}
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discount_too_high, duplicate_order, item_lookup_failed, item_missing, item_not_found,
+      item_uncertain, line_amount, not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing,
+      ship_to_not_found, ship_to_uncertain, tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]
+- id: fenland-2
+  file: docs/fenland_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: FFF-20431, header.po_date: '2026-12-17', header.requested_delivery_date: '2027-01-08', header.tax_id: GB 000 5541 72, header.promotion: null, resolved.customer_id: 0003000019,
+      resolved.ship_to_id: 0003000019, header.ship_to.line1: Unit 6 Sluice Road, header.ship_to.city: Ely, header.ship_to.postal_code: CB7 4EX, header.order_total: 104099.4}
+    lines:
+    - {ean: '8410099001031', resolved.item_number: AO-EV-1L, quantity: 1050, uom: cases, resolved.uom_code: CT, unit_price: 105.0, discount_pct: 6, amount: 103635.0}
+    - {ean: '8410099001086', resolved.item_number: VI-JE-250, quantity: 20, uom: cases, resolved.uom_code: CT, unit_price: 25.8, discount_pct: 10, amount: 464.4}
+    flags_include: [discount_too_high]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount,
+      not_full_layers, price_differs, promotion_lookup_failed, promotion_missing, promotion_not_found, promotion_over, promotion_uncertain, ship_to_lookup_failed, ship_to_missing, ship_to_not_found, ship_to_uncertain,
+      tax_number_wrong, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain]

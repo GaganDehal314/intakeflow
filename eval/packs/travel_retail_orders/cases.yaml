@@ -1,0 +1,183 @@
+# Made by eval/make_poc_sets.py: change it there.
+# intakeflow eval -c src/intakeflow/templates/travel_retail_orders/config.yaml --cases eval/packs/travel_retail_orders/cases.yaml
+as_of: '2026-12-18'
+cases:
+- id: gulf-1
+  file: docs/gulf_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: GGDF-55810, header.po_date: '2026-12-14', header.requested_delivery_date: '2027-01-11', header.currency: USD, header.order_total: 7948.32, resolved.customer_id: TR-0107, resolved.ship_to_id: GG-T1}
+    lines:
+    - {barcode: '5412345002109', resolved.item_number: PF-1180, quantity: 48, resolved.uom_code: PCS, unit_price: 43.12, amount: 2069.76}
+    - {barcode: '5412345002116', resolved.item_number: PF-1185, quantity: 24, resolved.uom_code: PCS, unit_price: 63.84, amount: 1532.16}
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 100, resolved.uom_code: PCS, unit_price: 10.98, amount: 1098.0}
+    - {barcode: '5412345002178', resolved.item_number: CF-3310, quantity: 100, resolved.uom_code: PCS, unit_price: 10.98, amount: 1098.0}
+    - {barcode: '5412345002192', resolved.item_number: AC-4100, quantity: 40, resolved.uom_code: PCS, unit_price: 53.76, amount: 2150.4}
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain, wrong_currency]
+- id: gulf-2
+  file: docs/gulf_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: GGDF-55823, header.po_date: '2026-12-15', header.requested_delivery_date: '2027-01-12', header.currency: USD, header.order_total: 3103.32, resolved.customer_id: TR-0107, resolved.ship_to_id: GG-T1}
+    lines:
+    - {barcode: '5412345001216', resolved.item_number: PF-1185, quantity: 18, resolved.uom_code: PCS, unit_price: 63.84, amount: 1149.12}
+    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 24, resolved.uom_code: PCS, unit_price: 49.5, amount: 1188.0}
+    - {barcode: '5412345002185', resolved.item_number: CF-3355, quantity: 60, resolved.uom_code: PCS, unit_price: 12.77, amount: 766.2}
+    flags_include: [barcode_wrong]
+    flags_exclude: [broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced, item_uncertain,
+      line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain, wrong_currency]
+- id: gulf-3
+  file: docs/gulf_3.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: GGDF-55831, header.po_date: '2026-12-16', header.requested_delivery_date: '2027-01-15', header.currency: USD, header.order_total: 3399.2, resolved.customer_id: TR-0107, resolved.ship_to_id: GG-T1}
+    lines:
+    - {barcode: '5412345002130', resolved.item_number: PF-1010, quantity: 24, resolved.uom_code: PCS, unit_price: 39.2, amount: 940.8}
+    - {barcode: '5412345002154', resolved.item_number: GS-2201, quantity: 20, resolved.uom_code: PCS, unit_price: 69.16, amount: 1383.2}
+    - {barcode: '5412345002208', resolved.item_number: AC-4120, quantity: 20, resolved.uom_code: PCS, unit_price: 53.76, amount: 1075.2}
+    flags_include: [item_replaced]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_uncertain,
+      line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain, wrong_currency]
+- id: gulf-4
+  file: docs/gulf_4.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: GGDF-55840, header.po_date: '2026-12-16', header.requested_delivery_date: '2027-01-15', header.currency: USD, header.order_total: 2255.52, resolved.customer_id: TR-0107, resolved.ship_to_id: GG-T1}
+    lines:
+    - {barcode: '5412345002109', resolved.item_number: PF-1180, quantity: 24, resolved.uom_code: PCS, unit_price: 34.12, amount: 818.88}
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 50, resolved.uom_code: PCS, unit_price: 10.98, amount: 549.0}
+    - {barcode: '5412345002178', resolved.item_number: CF-3310, quantity: 50, resolved.uom_code: PCS, unit_price: 10.98, amount: 549.0}
+    - {barcode: '5412345002215', resolved.item_number: AC-4305, quantity: 24, resolved.uom_code: PCS, unit_price: 14.11, amount: 338.64}
+    flags_include: [price_differs]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain,
+      wrong_currency]
+- id: gulf-5-reminder
+  file: docs/gulf_5_reminder.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: GGDF-55810, header.po_date: '2026-12-14', header.requested_delivery_date: '2027-01-11', header.currency: USD, header.order_total: 7948.32, resolved.customer_id: TR-0107, resolved.ship_to_id: GG-T1}
+    lines:
+    - {barcode: '5412345002109', resolved.item_number: PF-1180, quantity: 48, resolved.uom_code: PCS, unit_price: 43.12, amount: 2069.76}
+    - {barcode: '5412345002116', resolved.item_number: PF-1185, quantity: 24, resolved.uom_code: PCS, unit_price: 63.84, amount: 1532.16}
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 100, resolved.uom_code: PCS, unit_price: 10.98, amount: 1098.0}
+    - {barcode: '5412345002178', resolved.item_number: CF-3310, quantity: 100, resolved.uom_code: PCS, unit_price: 10.98, amount: 1098.0}
+    - {barcode: '5412345002192', resolved.item_number: AC-4100, quantity: 40, resolved.uom_code: PCS, unit_price: 53.76, amount: 2150.4}
+    flags_include: [duplicate_order]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, item_lookup_failed, item_missing, item_not_found, item_replaced, item_uncertain,
+      line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain, wrong_currency]
+- id: atoll-1
+  file: docs/atoll_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: AIS/26/311, header.po_date: '2026-12-14', header.requested_delivery_date: '2027-01-08', header.currency: USD, header.order_total: 3505.92, resolved.customer_id: TR-0119, resolved.ship_to_id: AT-01}
+    lines:
+    - {barcode: '5412345002109', resolved.item_number: PF-1180, quantity: 36, resolved.uom_code: PCS, unit_price: 43.12, amount: 1552.32}
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 80, resolved.uom_code: PCS, unit_price: 10.98, amount: 878.4}
+    - {barcode: '5412345002192', resolved.item_number: AC-4100, quantity: 20, resolved.uom_code: PCS, unit_price: 53.76, amount: 1075.2}
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain, wrong_currency]
+- id: atoll-2
+  file: docs/atoll_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: AIS/26/314, header.po_date: '2026-12-15', header.requested_delivery_date: '2027-01-08', header.currency: USD, header.order_total: 2286.48, resolved.customer_id: TR-0119, resolved.ship_to_id: AT-01}
+    lines:
+    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 40, resolved.uom_code: PCS, unit_price: 49.5, amount: 1980.0}
+    - {barcode: '5412345002185', resolved.item_number: CF-3355, quantity: 24, resolved.uom_code: PCS, unit_price: 12.77, amount: 306.48}
+    flags_include: [broken_case]
+    flags_exclude: [barcode_wrong, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced, item_uncertain,
+      line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain, wrong_currency]
+- id: atoll-3-pen
+  file: docs/atoll_3_pen.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: AIS/26/318, header.po_date: '2026-12-16', header.requested_delivery_date: '2027-01-15', header.currency: USD, header.order_total: 2311.84, resolved.customer_id: TR-0119, resolved.ship_to_id: AT-01}
+    lines:
+    - {barcode: '5412345002116', resolved.item_number: PF-1185, quantity: 12, resolved.uom_code: PCS, unit_price: 63.84, amount: 766.08}
+    - {barcode: '5412345002178', resolved.item_number: CF-3310, quantity: 90, resolved.uom_code: PCS, unit_price: 10.98, amount: 439.2}
+    - {barcode: '5412345002154', resolved.item_number: GS-2201, quantity: 16, resolved.uom_code: PCS, unit_price: 69.16, amount: 1106.56}
+    flags_include: [line_amount]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain,
+      wrong_currency]
+- id: atoll-4
+  file: docs/atoll_4.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: AIS/26/322, header.po_date: '2026-12-17', header.requested_delivery_date: '2027-01-15', header.currency: USD, header.order_total: 2976.0, resolved.customer_id: TR-0119, resolved.ship_to_id: AT-01}
+    lines:
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 60, resolved.uom_code: PCS, unit_price: 10.98, amount: 658.8}
+    - {barcode: '5412345002147', resolved.item_number: PF-1012, quantity: 24, resolved.uom_code: PCS, unit_price: 40.88, amount: 981.12}
+    - {barcode: '5412345002215', resolved.item_number: AC-4305, quantity: 48, resolved.uom_code: PCS, unit_price: 14.11, amount: 677.28}
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 60, resolved.uom_code: PCS, unit_price: 10.98, amount: 658.8}
+    flags_include: [ordered_twice]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain,
+      wrong_currency]
+- id: savanna-1
+  file: docs/savanna_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: SAR-7098, header.po_date: '2026-12-14', header.requested_delivery_date: '2027-01-11', header.currency: EUR, header.order_total: 5892.0, resolved.customer_id: TR-0142, resolved.ship_to_id: SV-02}
+    lines:
+    - {barcode: '5412345002109', resolved.item_number: PF-1180, quantity: 6, resolved.uom_code: CASE, unit_price: 462.0, amount: 2772.0}
+    - {barcode: '5412345002147', resolved.item_number: PF-1012, quantity: 4, resolved.uom_code: CASE, unit_price: 438.0, amount: 1752.0}
+    - {barcode: '5412345002185', resolved.item_number: CF-3355, quantity: 10, resolved.uom_code: CASE, unit_price: 136.8, amount: 1368.0}
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain, wrong_currency]
+- id: savanna-2
+  file: docs/savanna_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: SAR-7105, header.po_date: '2026-12-15', header.requested_delivery_date: '2027-01-12', header.currency: USD, header.order_total: 4300.8, resolved.customer_id: TR-0142, resolved.ship_to_id: SV-02}
+    lines:
+    - {barcode: '5412345002192', resolved.item_number: AC-4100, quantity: 40, resolved.uom_code: PCS, unit_price: 53.76, amount: 2150.4}
+    - {barcode: '5412345002208', resolved.item_number: AC-4120, quantity: 40, resolved.uom_code: PCS, unit_price: 53.76, amount: 2150.4}
+    flags_include: [wrong_currency]
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain]
+- id: savanna-3
+  file: docs/savanna_3.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: SAR-7111, header.po_date: '2026-12-16', header.requested_delivery_date: '2027-01-18', header.currency: EUR, header.order_total: 3779.0, resolved.customer_id: TR-0142, resolved.ship_to_id: SV-02}
+    lines:
+    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 30, resolved.uom_code: PCS, unit_price: 44.2, amount: 1326.0}
+    - {barcode: '5412345002116', resolved.item_number: PF-1185, quantity: 18, resolved.uom_code: PCS, unit_price: 57.0, amount: 1026.0}
+    - {barcode: '5412345002154', resolved.item_number: GS-2201, quantity: 12, resolved.uom_code: PCS, unit_price: 61.75, amount: 741.0}
+    - {barcode: '5412345002178', resolved.item_number: CF-3310, quantity: 70, resolved.uom_code: PCS, unit_price: 9.8, amount: 686.0}
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain, wrong_currency]
+- id: savanna-4-excel
+  file: docs/savanna_4.xlsx
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: SAR-7120, header.po_date: '2026-12-17', header.requested_delivery_date: '2027-01-18', header.currency: EUR, header.order_total: 2535.6, resolved.customer_id: TR-0142, resolved.ship_to_id: SV-02}
+    lines:
+    - {barcode: '5412345002161', resolved.item_number: CF-3300, quantity: 60, resolved.uom_code: PCS, unit_price: 9.8, amount: 588.0}
+    - {barcode: '5412345002185', resolved.item_number: CF-3355, quantity: 48, resolved.uom_code: PCS, unit_price: 11.4, amount: 547.2}
+    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 18, resolved.uom_code: PCS, unit_price: 44.2, amount: 795.6}
+    - {barcode: '5412345002215', resolved.item_number: AC-4305, quantity: 48, resolved.uom_code: PCS, unit_price: 12.6, amount: 604.8}
+    flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
+      item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
+      uom_uncertain, wrong_currency]

@@ -1,0 +1,17 @@
+item_number,description,list_price,fabrics,finishes,status
+CH-410,"Task chair, mid back, adjustable arms",689.00,F210|F214|F330|F338|F402,E01|E05|E12,active
+CH-450,"Task chair, high back, headrest",842.00,F210|F214|F330|F338|F402,E01|E05|E12,active
+CH-220,"Guest chair, sled base",412.00,F210|F214|F330|F338,E01|E05|E12,active
+CH-120,"Stacking chair, poly shell",198.00,,E01|E05|E12,active
+LG-300,"Lounge chair, single seat",1265.00,F210|F214|F330|F338|F402,W20|W24|W31,active
+LG-320,"Lounge sofa, two seat",2140.00,F210|F214|F330|F338|F402,W20|W24|W31,active
+DK-6030,Height adjustable desk 60 x 30,1184.00,,W20|W24|W31|E01|E05|E12,active
+DK-7230,Height adjustable desk 72 x 30,1296.00,,W20|W24|W31|E01|E05|E12,active
+TB-4896,"Conference table 48 x 96, boat shape",2380.00,,W20|W24|W31,active
+TB-36R,"Round table 36, pedestal base",624.00,,W20|W24|W31|E01|E05|E12,active
+ST-1530,"Mobile pedestal, box/file",356.00,,E01|E05|E12,active
+ST-3650,"Lateral file 36 wide, 4 drawer",1048.00,,E01|E05|E12,active
+PN-4260,"Panel 42 x 60, tackable",388.00,F210|F214|F330|F338|F402,E01|E05|E12,active
+PN-4860,"Panel 48 x 60, tackable",421.00,F210|F214|F330|F338|F402,E01|E05|E12,active
+SC-2460,Desk screen 24 x 60,246.00,F210|F214|F330,,active
+CH-405,"Task chair, former model",655.00,F210|F214|F330|F338|F402,E01|E05|E12,discontinued

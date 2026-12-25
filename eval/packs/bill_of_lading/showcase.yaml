@@ -1,0 +1,46 @@
+# Words and figures for the buyer-facing page: intakeflow showcase --pack bill_of_lading
+page_title: Bills of lading, checked
+title: The bill of lading, entered and checked before the truck is unloaded
+intro: >-
+  Drivers bring paper from every shipper in a different layout. IntakeFlow reads it, works out who pays, tests the
+  freight class and the counts, and hands your billing system a finished shipment. What it doubts, it shows to a person.
+documents: bills of lading
+document: bill of lading
+sender: shipper
+system: your billing system
+colors: {field: "#9c2a1c", field_dark: "#5e1a12", accent: "#ffd23f", accent_ink: "#2b1a00"}
+# Shown first, in this order. The rest follow.
+featured:
+  prairie-6: The driver signed for fewer pallets than the shipper printed
+  lakeshore-2: The class on the bill is too low for the density
+  driver-photo: A phone picture taken at the dock
+  handwritten: Filled in with a pen
+  northlane-4: The party that pays is on credit hold
+  prairie-2: Hazardous material without an emergency phone
+  corvid-2: Six lines, scanned, nothing to correct
+# What each stop is worth to the reader
+stops:
+  density_class: {title: Class too low for the density, why: "Billed as printed, the carrier moves the freight for less than its tariff. Finding it later means a corrected bill and a dispute."}
+  class_differs: {title: Class does not fit the item, why: "The item has one fixed class. The bill printed another."}
+  driver_count: {title: Driver and shipper disagree on the count, why: "Settled today it is a phone call. Settled at delivery it is a shortage claim."}
+  hazmat_phone: {title: No emergency phone for hazardous material, why: "The freight should not move until the paper is right."}
+  hazmat_details: {title: UN number or hazard class missing, why: "The driver needs both on the paper, and so does the inspector."}
+  weight_total: {title: Weights do not add up, why: "Two digits swapped in a total change the charge."}
+  customer_on_hold: {title: Payer on credit hold, why: "Better known at pickup than after delivery."}
+  payer_not_found: {title: Payer not in the customer file, why: "A bill with nobody to send it to waits for weeks."}
+  delivery_terminal_not_found: {title: Outside the delivery area, why: "The shipment needs a partner carrier before it leaves the dock."}
+  duplicate_bol: {title: Same bill entered twice, why: "A second scan becomes a second invoice."}
+summary: [bol_number, pro_number, ship_date, shipper, consignee, payment_terms, bill_to, po_numbers, total_units, driver_units, total_weight_lb, emergency_phone, cod_amount, special_instructions]
+resolved: {payer_name: Pays the freight, payer_account: Customer account, terminal: Delivery terminal}
+line_columns: [units, unit_type, description, weight_lb, length_in, width_in, height_in, nmfc_item, nmfc_sub, freight_class, un_number]
+calculator:
+  volume: 20000
+  minutes_typing: 4
+  hourly_cost: 26
+  share_reviewed: 25
+  minutes_review: 1
+notes:
+  - The companies, people and item numbers are invented, and the pages were made for this demonstration. They are cleaner than a real week of paper.
+  - The class check uses the 13-step density scale in force since 19 July 2025. Item numbers come from your own licensed classification table.
+  - Credit status, customers and delivery area come from your system. Here they are sample tables.
+pilot: Send 100 of last month's bills with the shipments your team entered from them. You get back the same comparison on your own paper, value by value.
