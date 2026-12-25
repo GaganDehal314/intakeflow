@@ -1,0 +1,3465 @@
+{
+ "batch-of-two": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "2b230175a09a4917be57",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    169,
+    1190,
+    2428
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "document",
+      "impact": "minor",
+      "issue": "The email subject/file name is 'batch_of_two.pdf', which suggests two documents, but only one page with one invoice (2026-4460) was received here. Check that the second document was processed separately or is not missing."
+     }
+    ],
+    "document_notes": "Single-page scanned invoice, slightly skewed with speckle noise but fully legible. Line amount, net total, VAT and total due are arithmetically consistent. No order line position is printed.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 10
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 3
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 1.085,28 EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein 88203",
+      "page": 1,
+      "value": "88203"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "vom 17.12.2026",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "RECHNUNG Nr. 2026-4460",
+      "page": 1,
+      "value": "2026-4460"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "sonst 30 Tage netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Warenwert netto 912,00 EUR",
+      "page": 1,
+      "value": 912
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Bestell-Nr. 4500871102",
+      "page": 1,
+      "value": "4500871102"
+     },
+     "supplier_name": {
+      "confidence": 0.98,
+      "evidence": "KELLER INDUSTRIEBEDARF KG",
+      "page": 1,
+      "value": "KELLER INDUSTRIEBEDARF KG"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "USt-IdNr. DE260937182",
+      "page": 1,
+      "value": "DE260937182"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 1.085,28 EUR",
+      "page": 1,
+      "value": 1085.28
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "19 % Mehrwertsteuer 173,28 EUR",
+      "page": 1,
+      "value": 173.28
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "zzgl. 19 % Mehrwertsteuer",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "912,00",
+       "page": 1,
+       "value": 912
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Schnittschutzhandschuh Gr. 9",
+       "page": 1,
+       "value": "Schnittschutzhandschuh Gr. 9"
+      },
+      "item_number": {
+       "confidence": 0.93,
+       "evidence": "Mat. I-70551",
+       "page": 1,
+       "value": "I-70551"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis 11,40",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "80",
+       "page": 1,
+       "value": 80
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "11,40",
+       "page": 1,
+       "value": 11.4
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "Paar",
+       "page": 1,
+       "value": "Paar"
+      }
+     }
+    ]
+   },
+   "key": "6f5059f8a8338129f6cf",
+   "model": "claude-opus-5-6",
+   "part": 1,
+   "task": "extract",
+   "tokens": [
+    2,
+    1364,
+    5984,
+    3070
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "document",
+      "impact": "minor",
+      "issue": "The email subject/file name is 'batch_of_two.pdf', but only one page with one invoice (BR/11911) was received here. Check whether a second invoice is missing or was processed separately."
+     }
+    ],
+    "document_notes": "Single-page English-language scanned invoice, slightly skewed with speckle noise but fully legible. Addressed to Beispiel Spezialglas GmbH, Glashüttenweg 1, 55120 Mainz. VAT is 0% (export, zero rated). Payment within 45 days, no cash discount. Quantity x unit price agrees with the line amount and the totals.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "cash_discount_pct": {
+      "confidence": 0.93,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 1,030.00",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.93,
+      "evidence": "Delivery note DN 40160",
+      "page": 1,
+      "value": "DN 40160"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "Date 17 Dec 2026",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "INVOICE BR/11911",
+      "page": 1,
+      "value": "BR/11911"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "Payment within 45 days",
+      "page": 1,
+      "value": 45
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Net total EUR 1,030.00",
+      "page": 1,
+      "value": 1030
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Your order 4500870977",
+      "page": 1,
+      "value": "4500870977"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Borough Refractories Ltd",
+      "page": 1,
+      "value": "Borough Refractories Ltd"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.94,
+      "evidence": "VAT No. GB 000 7716 38",
+      "page": 1,
+      "value": "GB 000 7716 38"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 1,030.00",
+      "page": 1,
+      "value": 1030
+     },
+     "vat_amount": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     },
+     "vat_pct": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,030.00",
+       "page": 1,
+       "value": 1030
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Refractory mortar, 25 kg bag",
+       "page": 1,
+       "value": "Refractory mortar, 25 kg bag"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "R-90044",
+       "page": 1,
+       "value": "R-90044"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Unit price 41.20",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "25 bag",
+       "page": 1,
+       "value": 25
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "41.20",
+       "page": 1,
+       "value": 41.2
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "25 bag",
+       "page": 1,
+       "value": "bag"
+      }
+     }
+    ]
+   },
+   "key": "6f5059f8a8338129f6cf",
+   "model": "claude-opus-5-6",
+   "part": 2,
+   "task": "extract",
+   "tokens": [
+    2,
+    1441,
+    5984,
+    3070
+   ]
+  }
+ ],
+ "borough-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Supplier invoice BR/11872 from Borough Refractories Ltd addressed to Beispiel Spezialglas GmbH for goods (alumina brick, refractory mortar), with VAT number, line items, total due EUR 33,432.00 and payment terms. The order and delivery note numbers are only references."
+     }
+    ],
+    "email_summary": "Email with no body text, carrying one attachment: invoice BR/11872 dated 7 Dec 2026 from Borough Refractories Ltd for refractory materials under order 4500870850, total EUR 33,432.00, payable within 45 days without cash discount."
+   },
+   "key": "4ffcc245bb166a1ca1ba",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    309,
+    944,
+    1815
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "item_number",
+      "impact": "minor",
+      "issue": "The column is headed only \"Material\"; the document does not say whether R-90010 and R-90044 are our material numbers or the supplier's. Taken as our material numbers."
+     },
+     {
+      "field": "vat_pct",
+      "impact": "minor",
+      "issue": "Invoice is zero rated as an export from the United Kingdom; import VAT may need to be handled separately."
+     }
+    ],
+    "document_notes": "English-language invoice with English number format (comma as thousands separator). Line amounts match quantity x unit price and add up to the net total. Terms: payment within 45 days, no cash discount. VAT 0% (export, zero rated). No order line numbers and no freight or surcharge rows printed.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "cash_discount_pct": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 33,432.00",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.93,
+      "evidence": "Delivery note DN 40118",
+      "page": 1,
+      "value": "DN 40118"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Date 7 Dec 2026",
+      "page": 1,
+      "value": "2026-12-07"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "INVOICE BR/11872",
+      "page": 1,
+      "value": "BR/11872"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "Payment within 45 days",
+      "page": 1,
+      "value": 45
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Net total EUR 33,432.00",
+      "page": 1,
+      "value": 33432
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Your order 4500870850",
+      "page": 1,
+      "value": "4500870850"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Borough Refractories Ltd",
+      "page": 1,
+      "value": "Borough Refractories Ltd"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "VAT No. GB 000 7716 38",
+      "page": 1,
+      "value": "GB 000 7716 38"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 33,432.00",
+      "page": 1,
+      "value": 33432
+     },
+     "vat_amount": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     },
+     "vat_pct": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "30,960.00",
+       "page": 1,
+       "value": 30960
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Alumina brick 230 x 114 x 64, 90 %",
+       "page": 1,
+       "value": "Alumina brick 230 x 114 x 64, 90 %"
+      },
+      "item_number": {
+       "confidence": 0.93,
+       "evidence": "R-90010",
+       "page": 1,
+       "value": "R-90010"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "Unit price 6.45",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "4,800 pcs",
+       "page": 1,
+       "value": 4800
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "6.45",
+       "page": 1,
+       "value": 6.45
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "4,800 pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,472.00",
+       "page": 1,
+       "value": 2472
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Refractory mortar, 25 kg bag",
+       "page": 1,
+       "value": "Refractory mortar, 25 kg bag"
+      },
+      "item_number": {
+       "confidence": 0.93,
+       "evidence": "R-90044",
+       "page": 1,
+       "value": "R-90044"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "Unit price 41.20",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "60 bag",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "41.20",
+       "page": 1,
+       "value": 41.2
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "60 bag",
+       "page": 1,
+       "value": "bag"
+      }
+     }
+    ]
+   },
+   "key": "7620c6d17b9369b344ff",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1723,
+    5984,
+    3371
+   ]
+  }
+ ],
+ "borough-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Headed 'INVOICE BR/11890' from supplier Borough Refractories Ltd, addressed to Beispiel Spezialglas GmbH, for goods (45 rolls ceramic fibre blanket), with net total, VAT, total due EUR 3,974.40 and payment terms. The order and delivery note numbers are only references."
+     }
+    ],
+    "email_summary": "Email with no body text and one attachment: invoice BR/11890 dated 11 Dec 2026 from Borough Refractories Ltd for ceramic fibre blanket, order 4500870902, total due EUR 3,974.40, payable within 45 days."
+   },
+   "key": "d43e4dd49c45d32145c1",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    317,
+    944,
+    1765
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "vat_pct",
+      "impact": "minor",
+      "issue": "UK supplier charges 20% VAT (EUR 662.40) on goods invoiced to a German company. Goods exported from the UK to a German business are normally zero-rated, so have accounting check whether this VAT is correct and recoverable before payment."
+     },
+     {
+      "field": "supplier_vat_id",
+      "impact": "minor",
+      "issue": "The VAT number is printed as 'GB 000 7716 38'; the 000 prefix looks unusual, so verify it against the supplier master record."
+     },
+     {
+      "field": "item_number",
+      "impact": "minor",
+      "issue": "The column is headed only 'Material', without saying whether R-90112 is our material number or the supplier's. It was taken as ours; check against the purchase order."
+     }
+    ],
+    "document_notes": "Single-page, English-language, system-generated invoice in EUR with one line item. Numbers use the English format (comma for thousands, point for decimals). Line amount, net total, VAT and total due are arithmetically consistent. Payment within 45 days, no cash discount. No order line number is printed. The covering email had no sender or body text, only the subject 'borough_2.pdf'.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "cash_discount_pct": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 3,974.40",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.93,
+      "evidence": "Delivery note DN 40131",
+      "page": 1,
+      "value": "DN 40131"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Date 11 Dec 2026",
+      "page": 1,
+      "value": "2026-12-11"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "INVOICE BR/11890",
+      "page": 1,
+      "value": "BR/11890"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "Payment within 45 days",
+      "page": 1,
+      "value": 45
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Net total EUR 3,312.00",
+      "page": 1,
+      "value": 3312
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Your order 4500870902",
+      "page": 1,
+      "value": "4500870902"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Borough Refractories Ltd",
+      "page": 1,
+      "value": "Borough Refractories Ltd"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "VAT No. GB 000 7716 38",
+      "page": 1,
+      "value": "GB 000 7716 38"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 3,974.40",
+      "page": 1,
+      "value": 3974.4
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "VAT 20% EUR 662.40",
+      "page": 1,
+      "value": 662.4
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "VAT 20% EUR 662.40",
+      "page": 1,
+      "value": 20
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "3,312.00",
+       "page": 1,
+       "value": 3312
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Ceramic fibre blanket 25 mm, roll",
+       "page": 1,
+       "value": "Ceramic fibre blanket 25 mm, roll"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "R-90112",
+       "page": 1,
+       "value": "R-90112"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Unit price 73.60",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "45 roll",
+       "page": 1,
+       "value": 45
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "73.60",
+       "page": 1,
+       "value": 73.6
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "45 roll",
+       "page": 1,
+       "value": "roll"
+      }
+     }
+    ]
+   },
+   "key": "dc9b6d05b8e82f487331",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1507,
+    5984,
+    3321
+   ]
+  }
+ ],
+ "borough-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Supplier invoice BR/11904 from Borough Refractories Ltd to Beispiel Spezialglas GmbH for alumina bricks, with VAT number, total due and payment terms. Note: the line amount of 15,480.00 differs from the net total of 15,570.00 by EUR 90.00, with no explanation in the text."
+     }
+    ],
+    "email_summary": "Email with no body text and one attachment: invoice BR/11904 dated 15 Dec 2026 from Borough Refractories Ltd for EUR 15,570.00, against order 4500870941, payable within 45 days. The single visible line item totals EUR 15,480.00, leaving an unexplained EUR 90.00 difference to check."
+   },
+   "key": "002af63dfa95118a3ba6",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    342,
+    944,
+    1779
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "net_total",
+      "impact": "affects_order",
+      "issue": "The only line item is 15,480.00 EUR (2,400 x 6.45 = 15,480.00, consistent), but the printed net total and total due are 15,570.00 EUR. The 90.00 EUR difference is not explained on the invoice (possibly an unlisted freight, packaging or surcharge row, or a totals error). Values were extracted as printed; clarify with the supplier before payment."
+     }
+    ],
+    "document_notes": "English-language invoice from a UK supplier, using English number format (comma as thousands separator). VAT is zero rated as an export. Payment within 45 days, no cash discount. The printed net total exceeds the sum of the line items by 90.00 EUR with no explanation on the document.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "cash_discount_pct": {
+      "confidence": 0.95,
+      "evidence": "no cash discount",
+      "page": 1,
+      "value": null
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Total due EUR 15,570.00",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.93,
+      "evidence": "Delivery note DN 40152",
+      "page": 1,
+      "value": "DN 40152"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Date 15 Dec 2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "INVOICE BR/11904",
+      "page": 1,
+      "value": "BR/11904"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "Payment within 45 days",
+      "page": 1,
+      "value": 45
+     },
+     "net_total": {
+      "confidence": 0.9,
+      "evidence": "Net total EUR 15,570.00",
+      "page": 1,
+      "value": 15570
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Your order 4500870941",
+      "page": 1,
+      "value": "4500870941"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Borough Refractories Ltd",
+      "page": 1,
+      "value": "Borough Refractories Ltd"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "VAT No. GB 000 7716 38",
+      "page": 1,
+      "value": "GB 000 7716 38"
+     },
+     "total_due": {
+      "confidence": 0.92,
+      "evidence": "Total due EUR 15,570.00",
+      "page": 1,
+      "value": 15570
+     },
+     "vat_amount": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     },
+     "vat_pct": {
+      "confidence": 0.98,
+      "evidence": "VAT 0% EUR 0.00 (export, zero rated)",
+      "page": 1,
+      "value": 0
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "15,480.00",
+       "page": 1,
+       "value": 15480
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Alumina brick 230 x 114 x 64, 90 %",
+       "page": 1,
+       "value": "Alumina brick 230 x 114 x 64, 90 %"
+      },
+      "item_number": {
+       "confidence": 0.93,
+       "evidence": "R-90010",
+       "page": 1,
+       "value": "R-90010"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "6.45",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "2,400 pcs",
+       "page": 1,
+       "value": 2400
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "6.45",
+       "page": 1,
+       "value": 6.45
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "2,400 pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "8e425f05384c2dadd2eb",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1404,
+    5984,
+    3335
+   ]
+  }
+ ],
+ "keller-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "aee6c83b42f34ada149a",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    0,
+    3157
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "item_number",
+      "impact": "minor",
+      "issue": "The \"Mat.\" numbers (I-70551, I-70620) are not explicitly labelled as ours or the supplier's; they were taken as our material numbers."
+     }
+    ],
+    "document_notes": "Slightly skewed, speckled scan, but fully legible. Line amounts, net total, VAT and total due are arithmetically consistent. No order line positions, freight or surcharge rows are printed. The covering email has no sender or body text.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 10
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 3
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 4.182,61 EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein 88120",
+      "page": 1,
+      "value": "88120"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "vom 08.12.2026",
+      "page": 1,
+      "value": "2026-12-08"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "RECHNUNG Nr. 2026-4417",
+      "page": 1,
+      "value": "2026-4417"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "sonst 30 Tage netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Warenwert netto 3.514,80 EUR",
+      "page": 1,
+      "value": 3514.8
+     },
+     "po_number": {
+      "confidence": 0.96,
+      "evidence": "Bestell-Nr. 4500870988",
+      "page": 1,
+      "value": "4500870988"
+     },
+     "supplier_name": {
+      "confidence": 0.97,
+      "evidence": "KELLER INDUSTRIEBEDARF KG",
+      "page": 1,
+      "value": "Keller Industriebedarf KG"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "USt-IdNr. DE260937182",
+      "page": 1,
+      "value": "DE260937182"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 4.182,61 EUR",
+      "page": 1,
+      "value": 4182.61
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "19 % Mehrwertsteuer 667,81 EUR",
+      "page": 1,
+      "value": 667.81
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "zzgl. 19 % Mehrwertsteuer",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2.736,00",
+       "page": 1,
+       "value": 2736
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Schnittschutzhandschuh Gr. 9",
+       "page": 1,
+       "value": "Schnittschutzhandschuh Gr. 9"
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "Mat. I-70551",
+       "page": 1,
+       "value": "I-70551"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis 11,40",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "240",
+       "page": 1,
+       "value": 240
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "11,40",
+       "page": 1,
+       "value": 11.4
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "Paar",
+       "page": 1,
+       "value": "Paar"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "778,80",
+       "page": 1,
+       "value": 778.8
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Diamant-Trennscheibe 230 mm",
+       "page": 1,
+       "value": "Diamant-Trennscheibe 230 mm"
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "Mat. I-70620",
+       "page": 1,
+       "value": "I-70620"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis 64,90",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "64,90",
+       "page": 1,
+       "value": 64.9
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "St",
+       "page": 1,
+       "value": "St"
+      }
+     }
+    ]
+   },
+   "key": "4579f00ee5f4f6c5110b",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1697,
+    5984,
+    3068
+   ]
+  }
+ ],
+ "keller-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "841a4995d1233ab2ca09",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1967
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].item_number",
+      "impact": "minor",
+      "issue": "The number is printed only as \"Mat. I-71004\", without stating whether it is our material number or the supplier's. It was taken as ours. The first character is read as a capital I, which looks similar to 1 or l in this scan."
+     },
+     {
+      "field": "line_items[1]",
+      "impact": "minor",
+      "issue": "Hazardous goods surcharge (Gefahrgutzuschlag) of 45.00 EUR is billed as a separate flat-rate row with no order line. Check that it was agreed in the purchase order."
+     }
+    ],
+    "document_notes": "Single-page, slightly skewed scan of a German invoice, clearly legible. Line amounts, net total, VAT and total due are arithmetically consistent. No order line numbers are printed. The covering email has no sender or further instructions.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 10
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 3
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 2.150,93 EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein 88143",
+      "page": 1,
+      "value": "88143"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "vom 10.12.2026",
+      "page": 1,
+      "value": "2026-12-10"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "RECHNUNG Nr. 2026-4431",
+      "page": 1,
+      "value": "2026-4431"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "sonst 30 Tage netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.98,
+      "evidence": "Warenwert netto 1.807,50 EUR",
+      "page": 1,
+      "value": 1807.5
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Bestell-Nr. 4500871015",
+      "page": 1,
+      "value": "4500871015"
+     },
+     "supplier_name": {
+      "confidence": 0.97,
+      "evidence": "KELLER INDUSTRIEBEDARF KG",
+      "page": 1,
+      "value": "Keller Industriebedarf KG"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "USt-IdNr. DE260937182",
+      "page": 1,
+      "value": "DE260937182"
+     },
+     "total_due": {
+      "confidence": 0.98,
+      "evidence": "Zu zahlen 2.150,93 EUR",
+      "page": 1,
+      "value": 2150.93
+     },
+     "vat_amount": {
+      "confidence": 0.98,
+      "evidence": "19 % Mehrwertsteuer 343,43 EUR",
+      "page": 1,
+      "value": 343.43
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "zzgl. 19 % Mehrwertsteuer",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "1.762,50",
+       "page": 1,
+       "value": 1762.5
+      },
+      "description": {
+       "confidence": 0.92,
+       "evidence": "Hydrauliköl HLP 46, 20 l",
+       "page": 1,
+       "value": "Hydrauliköl HLP 46, 20 l"
+      },
+      "item_number": {
+       "confidence": 0.93,
+       "evidence": "Mat. I-71004",
+       "page": 1,
+       "value": "I-71004"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis 58,75",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "30",
+       "page": 1,
+       "value": 30
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "58,75",
+       "page": 1,
+       "value": 58.75
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "Kanister",
+       "page": 1,
+       "value": "Kanister"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "45,00",
+       "page": 1,
+       "value": 45
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Gefahrgutzuschlag",
+       "page": 1,
+       "value": "Gefahrgutzuschlag"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "order_line": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis 45,00",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "1",
+       "page": 1,
+       "value": 1
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "45,00",
+       "page": 1,
+       "value": 45
+      },
+      "uom": {
+       "confidence": 0.96,
+       "evidence": "psch",
+       "page": 1,
+       "value": "psch"
+      }
+     }
+    ]
+   },
+   "key": "dae7643a9f6a12f4b86e",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1794,
+    5984,
+    3068
+   ]
+  }
+ ],
+ "keller-3": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "5c9bff00342dd8dfe20d",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1941
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items.order_line",
+      "impact": "minor",
+      "issue": "The invoice prints no order line numbers (Pos.); lines must be matched to PO 4500871077 by material number."
+     }
+    ],
+    "document_notes": "Single-page scanned invoice, slightly skewed with speckle noise but fully legible. Line amounts, net total, VAT and total due are arithmetically consistent. No freight, packaging or surcharge rows.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 10
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 3 % Skonto",
+      "page": 1,
+      "value": 3
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 3.366,51 EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein 88167",
+      "page": 1,
+      "value": "88167"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "vom 14.12.2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "RECHNUNG Nr. 2026-4440",
+      "page": 1,
+      "value": "2026-4440"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "sonst 30 Tage netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Warenwert netto 2.829,00 EUR",
+      "page": 1,
+      "value": 2829
+     },
+     "po_number": {
+      "confidence": 0.96,
+      "evidence": "Bestell-Nr. 4500871077",
+      "page": 1,
+      "value": "4500871077"
+     },
+     "supplier_name": {
+      "confidence": 0.98,
+      "evidence": "KELLER INDUSTRIEBEDARF KG",
+      "page": 1,
+      "value": "KELLER INDUSTRIEBEDARF KG"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "USt-IdNr. DE260937182",
+      "page": 1,
+      "value": "DE260937182"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 3.366,51 EUR",
+      "page": 1,
+      "value": 3366.51
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "19 % Mehrwertsteuer 537,51 EUR",
+      "page": 1,
+      "value": 537.51
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "zzgl. 19 % Mehrwertsteuer",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2.145,00",
+       "page": 1,
+       "value": 2145
+      },
+      "description": {
+       "confidence": 0.96,
+       "evidence": "Absaugschlauch 100 mm, Meterware",
+       "page": 1,
+       "value": "Absaugschlauch 100 mm, Meterware"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "Mat. I-71130",
+       "page": 1,
+       "value": "I-71130"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "Einzelpreis 14,30",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "150",
+       "page": 1,
+       "value": 150
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "14,30",
+       "page": 1,
+       "value": 14.3
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "m",
+       "page": 1,
+       "value": "m"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "684,00",
+       "page": 1,
+       "value": 684
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Schnittschutzhandschuh Gr. 9",
+       "page": 1,
+       "value": "Schnittschutzhandschuh Gr. 9"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "Mat. I-70551",
+       "page": 1,
+       "value": "I-70551"
+      },
+      "order_line": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "Einzelpreis 11,40",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "11,40",
+       "page": 1,
+       "value": 11.4
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "Paar",
+       "page": 1,
+       "value": "Paar"
+      }
+     }
+    ]
+   },
+   "key": "4eba4d3fe233155edbba",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1695,
+    5984,
+    3068
+   ]
+  }
+ ],
+ "keller-4": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "224f7e347e52c3d9afc6",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1967
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items.item_number",
+      "impact": "minor",
+      "issue": "The numbers are labelled only \"Mat.\", without saying whether they are our material numbers or the supplier's. They were taken as ours."
+     }
+    ],
+    "document_notes": "Slightly skewed, speckled one-page scan, clearly legible. Line amounts, net total, VAT and total are arithmetically consistent. No order line numbers are printed. The covering email has no content beyond the subject.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Bei Zahlung binnen 10 Tagen 2 % Skonto",
+      "page": 1,
+      "value": 10
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "binnen 10 Tagen 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 2.243,75 EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein 88190",
+      "page": 1,
+      "value": "88190"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "vom 16.12.2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "invoice_number": {
+      "confidence": 0.98,
+      "evidence": "RECHNUNG Nr. 2026-4452",
+      "page": 1,
+      "value": "2026-4452"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "sonst 30 Tage netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Warenwert netto 1.885,50 EUR",
+      "page": 1,
+      "value": 1885.5
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Bestell-Nr. 4500871096",
+      "page": 1,
+      "value": "4500871096"
+     },
+     "supplier_name": {
+      "confidence": 0.97,
+      "evidence": "KELLER INDUSTRIEBEDARF KG",
+      "page": 1,
+      "value": "Keller Industriebedarf KG"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "USt-IdNr. DE260937182",
+      "page": 1,
+      "value": "DE260937182"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Zu zahlen 2.243,75 EUR",
+      "page": 1,
+      "value": 2243.75
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "19 % Mehrwertsteuer 358,25 EUR",
+      "page": 1,
+      "value": 358.25
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "zzgl. 19 % Mehrwertsteuer",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1.298,00",
+       "page": 1,
+       "value": 1298
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Diamant-Trennscheibe 230 mm",
+       "page": 1,
+       "value": "Diamant-Trennscheibe 230 mm"
+      },
+      "item_number": {
+       "confidence": 0.92,
+       "evidence": "Mat. I-70620",
+       "page": 1,
+       "value": "I-70620"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "64,90",
+       "page": 1,
+       "value": 64.9
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "587,50",
+       "page": 1,
+       "value": 587.5
+      },
+      "description": {
+       "confidence": 0.95,
+       "evidence": "Hydrauliköl HLP 46, 20 l",
+       "page": 1,
+       "value": "Hydrauliköl HLP 46, 20 l"
+      },
+      "item_number": {
+       "confidence": 0.92,
+       "evidence": "Mat. I-71004",
+       "page": 1,
+       "value": "I-71004"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "price_unit": {
+       "confidence": 0.95,
+       "evidence": "Einzelpreis",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "58,75",
+       "page": 1,
+       "value": 58.75
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "Kanister",
+       "page": 1,
+       "value": "Kanister"
+      }
+     }
+    ]
+   },
+   "key": "676100b687cce15fc58a",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1801,
+    5984,
+    3068
+   ]
+  }
+ ],
+ "payment-reminder": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "none",
+      "index": 0,
+      "is_target": false,
+      "reason": "Payment reminder (Zahlungserinnerung) from Rheintal Verpackungen GmbH for open invoice RV-260871; it states 'Dies ist keine neue Rechnung' and is not itself an invoice."
+     }
+    ],
+    "email_summary": "Payment reminder from Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for open invoice RV-260871 dated 02.11.2026, due 02.12.2026, with EUR 1,204.28 outstanding. No new invoice is attached."
+   },
+   "key": "44f44350af12f14a5d0d",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    282,
+    944,
+    1692
+   ]
+  }
+ ],
+ "rheintal-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'Rechnung' with invoice number RV-261204, issued by supplier Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for goods (cartons, stretch film), with net amount, 19% MwSt., total EUR 7,154.28 and Skonto payment terms. The delivery note and order numbers are only references."
+     }
+    ],
+    "email_summary": "Email with no body text and one attached PDF: supplier invoice RV-261204 dated 08.12.2026 from Rheintal Verpackungen GmbH for packaging materials, total EUR 7,154.28, referencing order 4500871120."
+   },
+   "key": "0333e39cf164d1001530",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    321,
+    0,
+    2924
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "order_line",
+      "impact": "minor",
+      "issue": "The column is headed only 'Pos.'; the values 10 and 20 are taken as our order lines, but the invoice does not say explicitly that they are the positions of order 4500871120."
+     }
+    ],
+    "document_notes": "Clean, system-generated one-page German invoice. Line amounts, net total, VAT and invoice total are arithmetically consistent. No freight, packaging or surcharge rows. The covering email has no sender or body text.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 7.154,28",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.99,
+      "evidence": "Lieferschein L-55810",
+      "page": 1,
+      "value": "L-55810"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsdatum 08.12.2026",
+      "page": 1,
+      "value": "2026-12-08"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsnummer RV-261204",
+      "page": 1,
+      "value": "RV-261204"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 6.012,00",
+      "page": 1,
+      "value": 6012
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Ihre Bestellung 4500871120",
+      "page": 1,
+      "value": "4500871120"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.99,
+      "evidence": "Unsere USt-IdNr. DE814429060",
+      "page": 1,
+      "value": "DE814429060"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 7.154,28",
+      "page": 1,
+      "value": 7154.28
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.142,28",
+      "page": 1,
+      "value": 1142.28
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.142,28",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "5.070,00",
+       "page": 1,
+       "value": 5070
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 400 x 300 x 200, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 400 x 300 x 200, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40012",
+       "page": 1,
+       "value": "V-40012"
+      },
+      "order_line": {
+       "confidence": 0.93,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "6.000 St",
+       "page": 1,
+       "value": 6000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 84.5
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "6.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "942,00",
+       "page": 1,
+       "value": 942
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Stretchfolie 500 mm, 23 my",
+       "page": 1,
+       "value": "Stretchfolie 500 mm, 23 my"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41100",
+       "page": 1,
+       "value": "V-41100"
+      },
+      "order_line": {
+       "confidence": 0.93,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "120 Rolle",
+       "page": 1,
+       "value": 120
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 7.85
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "120 Rolle",
+       "page": 1,
+       "value": "Rolle"
+      }
+     }
+    ]
+   },
+   "key": "c1f2a690ccf19a60cca7",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1729,
+    5984,
+    3534
+   ]
+  }
+ ],
+ "rheintal-1-second-copy": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "a4a6883392636c9549f5",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1971
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "invoice_number",
+      "impact": "minor",
+      "issue": "The email subject/file name 'rheintal_1_again.pdf' suggests this invoice may have been sent before. Check that RV-261204 has not already been posted."
+     }
+    ],
+    "document_notes": "One-page scanned invoice in German, slightly skewed with speckle noise but fully legible. Line amounts, net total, VAT and invoice total are arithmetically consistent. The covering email has no sender or body text. No freight, packaging or surcharge rows are printed.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.98,
+      "evidence": "Zahlbar innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.98,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 7.154,28",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.97,
+      "evidence": "Lieferschein L-55810",
+      "page": 1,
+      "value": "L-55810"
+     },
+     "invoice_date": {
+      "confidence": 0.98,
+      "evidence": "Rechnungsdatum 08.12.2026",
+      "page": 1,
+      "value": "2026-12-08"
+     },
+     "invoice_number": {
+      "confidence": 0.97,
+      "evidence": "Rechnungsnummer RV-261204",
+      "page": 1,
+      "value": "RV-261204"
+     },
+     "net_days": {
+      "confidence": 0.98,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 6.012,00",
+      "page": 1,
+      "value": 6012
+     },
+     "po_number": {
+      "confidence": 0.97,
+      "evidence": "Ihre Bestellung 4500871120",
+      "page": 1,
+      "value": "4500871120"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.96,
+      "evidence": "Unsere USt-IdNr. DE814429060",
+      "page": 1,
+      "value": "DE814429060"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 7.154,28",
+      "page": 1,
+      "value": 7154.28
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.142,28",
+      "page": 1,
+      "value": 1142.28
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.142,28",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "5.070,00",
+       "page": 1,
+       "value": 5070
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Faltkarton 400 x 300 x 200, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 400 x 300 x 200, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.97,
+       "evidence": "V-40012",
+       "page": 1,
+       "value": "V-40012"
+      },
+      "order_line": {
+       "confidence": 0.96,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "6.000 St",
+       "page": 1,
+       "value": 6000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 84.5
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "6.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "942,00",
+       "page": 1,
+       "value": 942
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Stretchfolie 500 mm, 23 my",
+       "page": 1,
+       "value": "Stretchfolie 500 mm, 23 my"
+      },
+      "item_number": {
+       "confidence": 0.97,
+       "evidence": "V-41100",
+       "page": 1,
+       "value": "V-41100"
+      },
+      "order_line": {
+       "confidence": 0.96,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "price_unit": {
+       "confidence": 0.96,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "120 Rolle",
+       "page": 1,
+       "value": 120
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 7.85
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "120 Rolle",
+       "page": 1,
+       "value": "Rolle"
+      }
+     }
+    ]
+   },
+   "key": "c8ecbe882077a0f74956",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1748,
+    5984,
+    3072
+   ]
+  }
+ ],
+ "rheintal-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'Rechnung' with invoice number RV-261211, issued by supplier Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for goods (cartons, edge protectors), with VAT, total of EUR 8.086,05 and Skonto payment terms. Not a reminder, credit note, delivery note or statement."
+     }
+    ],
+    "email_summary": "Email with no body text, carrying one attachment: supplier invoice RV-261211 dated 09.12.2026 from Rheintal Verpackungen GmbH for packaging materials, referencing order 4500871188, total EUR 8.086,05."
+   },
+   "key": "0bf7a389cdae80079f57",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    321,
+    0,
+    2933
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "order_line",
+      "impact": "minor",
+      "issue": "The column is headed only \"Pos.\", not explicitly \"Pos. der Bestellung\"; 10 and 20 were taken as our order line numbers."
+     }
+    ],
+    "document_notes": "Single-page, system-generated German invoice. Line amounts, net total, VAT and total are arithmetically consistent. No freight, packaging or surcharge rows. Covering email has no sender or body text.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 8.086,05",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.99,
+      "evidence": "Lieferschein L-55834",
+      "page": 1,
+      "value": "L-55834"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsdatum 09.12.2026",
+      "page": 1,
+      "value": "2026-12-09"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsnummer RV-261211",
+      "page": 1,
+      "value": "RV-261211"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 6.795,00",
+      "page": 1,
+      "value": 6795
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Ihre Bestellung 4500871188",
+      "page": 1,
+      "value": "4500871188"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.99,
+      "evidence": "Unsere USt-IdNr. DE814429060",
+      "page": 1,
+      "value": "DE814429060"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 8.086,05",
+      "page": 1,
+      "value": 8086.05
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.291,05",
+      "page": 1,
+      "value": 1291.05
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.291,05",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "5.840,00",
+       "page": 1,
+       "value": 5840
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 600 x 400 x 300, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 600 x 400 x 300, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40018",
+       "page": 1,
+       "value": "V-40018"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "4.000 St",
+       "page": 1,
+       "value": 4000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 146
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "4.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "955,00",
+       "page": 1,
+       "value": 955
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Kantenschutzleiste 45 x 45 x 1200",
+       "page": 1,
+       "value": "Kantenschutzleiste 45 x 45 x 1200"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41250",
+       "page": 1,
+       "value": "V-41250"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "38,20 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "2.500 St",
+       "page": 1,
+       "value": 2500
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "38,20 / 100 St",
+       "page": 1,
+       "value": 38.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "2.500 St",
+       "page": 1,
+       "value": "St"
+      }
+     }
+    ]
+   },
+   "key": "180c90e5eed684bc3ad2",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1734,
+    0,
+    9527
+   ]
+  }
+ ],
+ "rheintal-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'Rechnung' with invoice number RV-261219, issued by supplier Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for goods (packaging materials), with line items, 19% MwSt., total EUR 9,028.53 and Skonto payment terms. The delivery note and order number are only references."
+     }
+    ],
+    "email_summary": "Email with no body text and one attachment: invoice RV-261219 dated 10.12.2026 from Rheintal Verpackungen GmbH for packaging materials, order 4500871240, total EUR 9,028.53 gross, payable within 14 days with 2% Skonto or 30 days net."
+   },
+   "key": "e94dfee32fe22d43a7d6",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    332,
+    944,
+    2025
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [],
+    "document_notes": "Clean, system-generated single-page German invoice. Line amounts, net total, VAT and invoice total are arithmetically consistent. No freight, packaging or surcharge rows.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 9.028,53",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.99,
+      "evidence": "Lieferschein L-55851",
+      "page": 1,
+      "value": "L-55851"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsdatum 10.12.2026",
+      "page": 1,
+      "value": "2026-12-10"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsnummer RV-261219",
+      "page": 1,
+      "value": "RV-261219"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 7.587,00",
+      "page": 1,
+      "value": 7587
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Ihre Bestellung 4500871240",
+      "page": 1,
+      "value": "4500871240"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.99,
+      "evidence": "Unsere USt-IdNr. DE814429060",
+      "page": 1,
+      "value": "DE814429060"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 9.028,53",
+      "page": 1,
+      "value": 9028.53
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.441,53",
+      "page": 1,
+      "value": 1441.53
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.441,53",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "4.380,00",
+       "page": 1,
+       "value": 4380
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Trockenmittelbeutel 50 g",
+       "page": 1,
+       "value": "Trockenmittelbeutel 50 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41310",
+       "page": 1,
+       "value": "V-41310"
+      },
+      "order_line": {
+       "confidence": 0.96,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "21,90 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "20.000 St",
+       "page": 1,
+       "value": 20000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "21,90 / 100 St",
+       "page": 1,
+       "value": 21.9
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "20.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2.736,00",
+       "page": 1,
+       "value": 2736
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 400 x 300 x 200, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 400 x 300 x 200, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40012",
+       "page": 1,
+       "value": "V-40012"
+      },
+      "order_line": {
+       "confidence": 0.96,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "91,20 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "3.000 St",
+       "page": 1,
+       "value": 3000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "91,20 / 100 St",
+       "page": 1,
+       "value": 91.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "3.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "471,00",
+       "page": 1,
+       "value": 471
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Stretchfolie 500 mm, 23 my",
+       "page": 1,
+       "value": "Stretchfolie 500 mm, 23 my"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41100",
+       "page": 1,
+       "value": "V-41100"
+      },
+      "order_line": {
+       "confidence": 0.96,
+       "evidence": "30",
+       "page": 1,
+       "value": 30
+      },
+      "price_unit": {
+       "confidence": 0.97,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 1
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "60 Rolle",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "7,85",
+       "page": 1,
+       "value": 7.85
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "60 Rolle",
+       "page": 1,
+       "value": "Rolle"
+      }
+     }
+    ]
+   },
+   "key": "4d84a49a4e528fb58052",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1977,
+    5984,
+    3579
+   ]
+  }
+ ],
+ "rheintal-4": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'Rechnung' from supplier Rheintal Verpackungen GmbH, addressed to Beispiel Spezialglas GmbH, with invoice number RV-261226, goods line item, 19% MwSt., total EUR 3,474.80 and Skonto payment terms. Not a reminder, credit note, delivery note or statement."
+     }
+    ],
+    "email_summary": "Email with no body text or sender, carrying one PDF: invoice RV-261226 dated 14.12.2026 from Rheintal Verpackungen GmbH for 2,000 folding cartons (our order 4500871301), total EUR 3,474.80 gross, payable within 14 days with 2% Skonto or 30 days net."
+   },
+   "key": "0316349424d634815dd4",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    345,
+    944,
+    1938
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [],
+    "document_notes": "Single-page, system-generated German invoice with one line item. Line amount, net total, VAT and total due are arithmetically consistent. No freight or surcharge rows. The covering email has no sender or body text.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 3.474,80",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.99,
+      "evidence": "Lieferschein L-55877",
+      "page": 1,
+      "value": "L-55877"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsdatum 14.12.2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsnummer RV-261226",
+      "page": 1,
+      "value": "RV-261226"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 2.920,00",
+      "page": 1,
+      "value": 2920
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Ihre Bestellung 4500871301",
+      "page": 1,
+      "value": "4500871301"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.99,
+      "evidence": "Unsere USt-IdNr. DE814429006",
+      "page": 1,
+      "value": "DE814429006"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 3.474,80",
+      "page": 1,
+      "value": 3474.8
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 554,80",
+      "page": 1,
+      "value": 554.8
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 554,80",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2.920,00",
+       "page": 1,
+       "value": 2920
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 600 x 400 x 300, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 600 x 400 x 300, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40018",
+       "page": 1,
+       "value": "V-40018"
+      },
+      "order_line": {
+       "confidence": 0.95,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "2.000 St",
+       "page": 1,
+       "value": 2000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 146
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "2.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     }
+    ]
+   },
+   "key": "6f95b34063d9341040b6",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1306,
+    5984,
+    3492
+   ]
+  }
+ ],
+ "rheintal-5": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'Rechnung' with invoice number RV-261233, issued by supplier Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for goods (packaging materials), with line items, 19% MwSt., total of EUR 12,408.13 and Skonto payment terms. Not a reminder, credit note, delivery note or statement."
+     }
+    ],
+    "email_summary": "Email with no body text and one attached PDF: supplier invoice RV-261233 dated 15.12.2026 from Rheintal Verpackungen GmbH for packaging materials, referencing order 4500871355, total EUR 12,408.13 gross, 2% Skonto within 14 days, 30 days net."
+   },
+   "key": "c2912974302c17eeaba0",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    345,
+    944,
+    2087
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "order_line",
+      "impact": "minor",
+      "issue": "The column is headed only \"Pos.\", not explicitly as the position of our order. The values 10/20/30/40 were taken as our order lines."
+     }
+    ],
+    "document_notes": "Clean one-page system-generated invoice. Line amounts, net total, VAT and invoice total are arithmetically consistent. No freight or surcharge rows. The covering email has no sender or body text.",
+    "header": {
+     "cash_discount_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 14
+     },
+     "cash_discount_pct": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 14 Tagen mit 2 % Skonto",
+      "page": 1,
+      "value": 2
+     },
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 12.408,13",
+      "page": 1,
+      "value": "EUR"
+     },
+     "delivery_note": {
+      "confidence": 0.99,
+      "evidence": "Lieferschein L-55902",
+      "page": 1,
+      "value": "L-55902"
+     },
+     "invoice_date": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsdatum 15.12.2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "invoice_number": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsnummer RV-261233",
+      "page": 1,
+      "value": "RV-261233"
+     },
+     "net_days": {
+      "confidence": 0.99,
+      "evidence": "innerhalb 30 Tagen netto",
+      "page": 1,
+      "value": 30
+     },
+     "net_total": {
+      "confidence": 0.99,
+      "evidence": "Nettobetrag EUR 10.427,00",
+      "page": 1,
+      "value": 10427
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Ihre Bestellung 4500871355",
+      "page": 1,
+      "value": "4500871355"
+     },
+     "supplier_name": {
+      "confidence": 0.99,
+      "evidence": "Rheintal Verpackungen GmbH",
+      "page": 1,
+      "value": "Rheintal Verpackungen GmbH"
+     },
+     "supplier_vat_id": {
+      "confidence": 0.99,
+      "evidence": "Unsere USt-IdNr. DE814429060",
+      "page": 1,
+      "value": "DE814429060"
+     },
+     "total_due": {
+      "confidence": 0.99,
+      "evidence": "Rechnungsbetrag EUR 12.408,13",
+      "page": 1,
+      "value": 12408.13
+     },
+     "vat_amount": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.981,13",
+      "page": 1,
+      "value": 1981.13
+     },
+     "vat_pct": {
+      "confidence": 0.99,
+      "evidence": "MwSt. 19 % EUR 1.981,13",
+      "page": 1,
+      "value": 19
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "6.760,00",
+       "page": 1,
+       "value": 6760
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 400 x 300 x 200, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 400 x 300 x 200, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40012",
+       "page": 1,
+       "value": "V-40012"
+      },
+      "order_line": {
+       "confidence": 0.9,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "8.000 St",
+       "page": 1,
+       "value": 8000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "84,50 / 100 St",
+       "page": 1,
+       "value": 84.5
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "8.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2.190,00",
+       "page": 1,
+       "value": 2190
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Faltkarton 600 x 400 x 300, 2-wellig",
+       "page": 1,
+       "value": "Faltkarton 600 x 400 x 300, 2-wellig"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-40018",
+       "page": 1,
+       "value": "V-40018"
+      },
+      "order_line": {
+       "confidence": 0.9,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "1.500 St",
+       "page": 1,
+       "value": 1500
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "146,00 / 100 St",
+       "page": 1,
+       "value": 146
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "1.500 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "382,00",
+       "page": 1,
+       "value": 382
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Kantenschutzleiste 45 x 45 x 1200",
+       "page": 1,
+       "value": "Kantenschutzleiste 45 x 45 x 1200"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41250",
+       "page": 1,
+       "value": "V-41250"
+      },
+      "order_line": {
+       "confidence": 0.9,
+       "evidence": "30",
+       "page": 1,
+       "value": 30
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "38,20 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "1.000 St",
+       "page": 1,
+       "value": 1000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "38,20 / 100 St",
+       "page": 1,
+       "value": 38.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "1.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1.095,00",
+       "page": 1,
+       "value": 1095
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Trockenmittelbeutel 50 g",
+       "page": 1,
+       "value": "Trockenmittelbeutel 50 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "V-41310",
+       "page": 1,
+       "value": "V-41310"
+      },
+      "order_line": {
+       "confidence": 0.9,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "price_unit": {
+       "confidence": 0.99,
+       "evidence": "21,90 / 100 St",
+       "page": 1,
+       "value": 100
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "5.000 St",
+       "page": 1,
+       "value": 5000
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "21,90 / 100 St",
+       "page": 1,
+       "value": 21.9
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "5.000 St",
+       "page": 1,
+       "value": "St"
+      }
+     }
+    ]
+   },
+   "key": "200aea85f83d2fd4bf67",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2546,
+    5984,
+    3641
+   ]
+  }
+ ]
+}

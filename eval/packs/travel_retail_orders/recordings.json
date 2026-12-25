@@ -1,0 +1,3574 @@
+{
+ "atoll-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "7fa84e7c1114facf0a62",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    109,
+    0,
+    3146
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "requested_delivery_date",
+      "impact": "minor",
+      "issue": "The date 08/01/2027 is a vessel cut-off, not an arrival date. It was read as 8 January 2027 (DD/MM/YYYY), consistent with the order date 14/12/2026."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The ship-to line gives no country. The letterhead shows the customer in Addu City, Maldives; country was left null."
+     }
+    ],
+    "document_notes": "Scanned, slightly skewed one-page order form. Ship-to is a bonded warehouse. Signed 'Approved by Ibrahim N.' No outlet code, supplier item codes or carrier are stated. No handwritten changes to quantities. Line amounts and order total agree arithmetically.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "All prices USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.97,
+      "evidence": "ATOLL ISLAND SHOPS PVT LTD",
+      "page": 1,
+      "value": "Atoll Island Shops Pvt Ltd"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Order value USD 3,505.92",
+      "page": 1,
+      "value": 3505.92
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.98,
+      "evidence": "14/12/2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "ORDER FORM AIS/26/311",
+      "page": 1,
+      "value": "AIS/26/311"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.94,
+      "evidence": "Cut-off for vessel: 08/01/2027",
+      "page": 1,
+      "value": "2027-01-08"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Ship to: Atoll Island Shops, bonded warehouse, Hithaadhoo Port Road 3, Addu City",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Addu City",
+       "country": null,
+       "line1": "Hithaadhoo Port Road 3",
+       "line2": "Bonded warehouse",
+       "name": "Atoll Island Shops",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,552.32",
+       "page": 1,
+       "value": 1552.32
+      },
+      "barcode": {
+       "confidence": 0.98,
+       "evidence": "5412345002109",
+       "page": 1,
+       "value": "5412345002109"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Eau de parfum Amber Dusk 50 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 50 ml"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "36",
+       "page": 1,
+       "value": 36
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "43.12",
+       "page": 1,
+       "value": 43.12
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "878.40",
+       "page": 1,
+       "value": 878.4
+      },
+      "barcode": {
+       "confidence": 0.98,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "80",
+       "page": 1,
+       "value": 80
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,075.20",
+       "page": 1,
+       "value": 1075.2
+      },
+      "barcode": {
+       "confidence": 0.98,
+       "evidence": "5412345002192",
+       "page": 1,
+       "value": "5412345002192"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Sunglasses Riva, black",
+       "page": 1,
+       "value": "Sunglasses Riva, black"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "5c453c65754836048908",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2214,
+    5022,
+    3067
+   ]
+  }
+ ],
+ "atoll-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "56db25d06e1d4045a6bf",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    109,
+    1178,
+    1968
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "requested_delivery_date",
+      "impact": "minor",
+      "issue": "08/01/2027 is the vessel cut-off date, read as day/month (8 January 2027) because the order date 15/12/2026 uses that format."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The ship-to line gives no country. The customer's letterhead shows Addu City, Maldives."
+     }
+    ],
+    "document_notes": "Scanned, slightly skewed one-page order form addressed to Example Travel Retail Supply. Terms: all prices USD, FCA Antwerp. Vessel cut-off 08/01/2027. Handwritten approval signature: \"Ibrahim N.\" No handwritten changes to quantities. No carrier or vessel name is given.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "All prices USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.98,
+      "evidence": "ATOLL ISLAND SHOPS PVT LTD",
+      "page": 1,
+      "value": "ATOLL ISLAND SHOPS PVT LTD"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.98,
+      "evidence": "Order value USD 2,286.48",
+      "page": 1,
+      "value": 2286.48
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.98,
+      "evidence": "15/12/2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "ORDER FORM AIS/26/314",
+      "page": 1,
+      "value": "AIS/26/314"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.95,
+      "evidence": "Cut-off for vessel: 08/01/2027",
+      "page": 1,
+      "value": "2027-01-08"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Ship to: Atoll Island Shops, bonded warehouse, Hithaadhoo Port Road 3, Addu City",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Addu City",
+       "country": null,
+       "line1": "Hithaadhoo Port Road 3",
+       "line2": "bonded warehouse",
+       "name": "Atoll Island Shops",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "1,980.00",
+       "page": 1,
+       "value": 1980
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002123",
+       "page": 1,
+       "value": "5412345002123"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Eau de toilette Sea Cedar 100 ml",
+       "page": 1,
+       "value": "Eau de toilette Sea Cedar 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "49.50",
+       "page": 1,
+       "value": 49.5
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "306.48",
+       "page": 1,
+       "value": 306.48
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002185",
+       "page": 1,
+       "value": "5412345002185"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Date and pistachio pralines 250 g",
+       "page": 1,
+       "value": "Date and pistachio pralines 250 g"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "12.77",
+       "page": 1,
+       "value": 12.77
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "d8ebc9c9f994e7260942",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1817,
+    5022,
+    3067
+   ]
+  }
+ ],
+ "atoll-3-pen": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "a5fcab115597392cafbe",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    109,
+    1178,
+    1945
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[1].quantity",
+      "impact": "affects_order",
+      "issue": "Printed quantity 40 for Milk chocolate selection 400 g (5412345002178) is struck through and replaced by a handwritten figure read as 90. The handwritten quantity was used; the change is not initialled beside it. Confirm 90 pcs with the customer."
+     },
+     {
+      "field": "line_items[1].amount",
+      "impact": "minor",
+      "issue": "The printed line value 439.20 and order value USD 2,311.84 still reflect the original quantity of 40 and were not updated for the handwritten change. Both are left as printed."
+     },
+     {
+      "field": "header.ship_to",
+      "impact": "minor",
+      "issue": "The ship-to line does not state a country; Maldives is taken from the customer's letterhead address (Hithaadhoo, Addu City, Maldives)."
+     }
+    ],
+    "document_notes": "Scanned, slightly skewed one-page order form addressed to Example Travel Retail Supply. The requested delivery date is the vessel cut-off date (15/01/2027). Approved by (signature): Ibrahim N. No supplier item codes or outlet code are shown.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "All prices USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.97,
+      "evidence": "ATOLL ISLAND SHOPS PVT LTD",
+      "page": 1,
+      "value": "Atoll Island Shops Pvt Ltd"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.97,
+      "evidence": "Order value USD 2,311.84",
+      "page": 1,
+      "value": 2311.84
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.97,
+      "evidence": "16/12/2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "ORDER FORM AIS/26/318",
+      "page": 1,
+      "value": "AIS/26/318"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.97,
+      "evidence": "Cut-off for vessel: 15/01/2027",
+      "page": 1,
+      "value": "2027-01-15"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Ship to: Atoll Island Shops, bonded warehouse, Hithaadhoo Port Road 3, Addu City",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Addu City",
+       "country": "Maldives",
+       "line1": "Bonded warehouse",
+       "line2": "Hithaadhoo Port Road 3",
+       "name": "Atoll Island Shops",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "766.08",
+       "page": 1,
+       "value": 766.08
+      },
+      "barcode": {
+       "confidence": 0.97,
+       "evidence": "5412345002116",
+       "page": 1,
+       "value": "5412345002116"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Eau de parfum Amber Dusk 100 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "63.84",
+       "page": 1,
+       "value": 63.84
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.96,
+       "evidence": "439.20",
+       "page": 1,
+       "value": 439.2
+      },
+      "barcode": {
+       "confidence": 0.97,
+       "evidence": "5412345002178",
+       "page": 1,
+       "value": "5412345002178"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Milk chocolate selection 400 g",
+       "page": 1,
+       "value": "Milk chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.75,
+       "evidence": "40 (struck through) 90 (handwritten)",
+       "page": 1,
+       "value": 90
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.97,
+       "evidence": "1,106.56",
+       "page": 1,
+       "value": 1106.56
+      },
+      "barcode": {
+       "confidence": 0.97,
+       "evidence": "5412345002154",
+       "page": 1,
+       "value": "5412345002154"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Gift set Amber Dusk travel",
+       "page": 1,
+       "value": "Gift set Amber Dusk travel"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "69.16",
+       "page": 1,
+       "value": 69.16
+      },
+      "uom": {
+       "confidence": 0.97,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "0aa06d7e252251695301",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1911,
+    5022,
+    3070
+   ]
+  }
+ ],
+ "atoll-4": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "46fb3f75c9286f4dca07",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    113,
+    1178,
+    1968
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[3]",
+      "impact": "affects_order",
+      "issue": "Lines 1 and 4 are identical: barcode 5412345002161, Dark chocolate selection 400 g, 60 pcs at 10.98. The printed order total of 2,976.00 includes both, so both were extracted, but it may be an accidental duplicate. Confirm with the customer whether 60 or 120 pcs are wanted."
+     },
+     {
+      "field": "line_items[1].description",
+      "impact": "affects_order",
+      "issue": "The description says \"new bottle\". Check that barcode 5412345002147 is the new-bottle version and not the previous one."
+     },
+     {
+      "field": "ship_to.country",
+      "impact": "minor",
+      "issue": "The ship-to line gives no country. The letterhead shows Addu City, Maldives; country was left null."
+     }
+    ],
+    "document_notes": "One-page scanned order form, slightly skewed with speckle but legible. Addressed to Example Travel Retail Supply. The requested delivery date is the vessel cut-off (15/01/2027). Line amounts add up to the printed total. No outlet code or supplier item codes are shown. Signed \"Approved by Ibrahim N.\" No handwritten changes to quantities. The covering email has no instructions, only the subject \"atoll_4.pdf\".",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "All prices USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.98,
+      "evidence": "ATOLL ISLAND SHOPS PVT LTD",
+      "page": 1,
+      "value": "ATOLL ISLAND SHOPS PVT LTD"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.98,
+      "evidence": "Order value USD 2,976.00",
+      "page": 1,
+      "value": 2976
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "po_date": {
+      "confidence": 0.98,
+      "evidence": "17/12/2026",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "ORDER FORM AIS/26/322",
+      "page": 1,
+      "value": "AIS/26/322"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.97,
+      "evidence": "Cut-off for vessel: 15/01/2027",
+      "page": 1,
+      "value": "2027-01-15"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Ship to: Atoll Island Shops, bonded warehouse, Hithaadhoo Port Road 3, Addu City",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Addu City",
+       "country": null,
+       "line1": "Hithaadhoo Port Road 3",
+       "line2": "bonded warehouse",
+       "name": "Atoll Island Shops",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "658.80",
+       "page": 1,
+       "value": 658.8
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.97,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "981.12",
+       "page": 1,
+       "value": 981.12
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002147",
+       "page": 1,
+       "value": "5412345002147"
+      },
+      "description": {
+       "confidence": 0.97,
+       "evidence": "Eau de parfum First Light 50 ml, new bottle",
+       "page": 1,
+       "value": "Eau de parfum First Light 50 ml, new bottle"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "40.88",
+       "page": 1,
+       "value": 40.88
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "677.28",
+       "page": 1,
+       "value": 677.28
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002215",
+       "page": 1,
+       "value": "5412345002215"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Travel adapter, 4 plugs",
+       "page": 1,
+       "value": "Travel adapter, 4 plugs"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "48",
+       "page": 1,
+       "value": 48
+      },
+      "unit_price": {
+       "confidence": 0.97,
+       "evidence": "14.11",
+       "page": 1,
+       "value": 14.11
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.98,
+       "evidence": "658.80",
+       "page": 1,
+       "value": 658.8
+      },
+      "barcode": {
+       "confidence": 0.96,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.96,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.98,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "cc712fbeaffb896b5e6e",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2695,
+    5022,
+    3067
+   ]
+  }
+ ],
+ "gulf-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled PURCHASE ORDER, No. GGDF-55810, issued by Gulf Gate Duty Free LLC to Example Travel Retail Supply, with barcoded perfume, confectionery and accessory lines, quantities, prices, delivery address and required date."
+     }
+    ],
+    "email_summary": "Email with no body text carrying one attachment: purchase order GGDF-55810 dated 14 Dec 2026 from Gulf Gate Duty Free LLC (Muscat), 5 lines totalling USD 7,948.32, FCA Antwerp, required 11 Jan 2027."
+   },
+   "key": "f87fb80feb6b5bb29215",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    306,
+    914,
+    1938
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The delivery address does not print a country; it was left empty. The customer's letterhead address is Muscat, Oman."
+     },
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No separate outlet code is printed; the outlet was taken from the delivery name 'Terminal 1 stores'."
+     }
+    ],
+    "document_notes": "Single-page, system-generated purchase order addressed to Example Travel Retail Supply, Dubai desk. Line amounts and the order total agree arithmetically. No handwritten changes. The covering email has no sender or instructions.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Gulf Gate Duty Free LLC",
+      "page": 1,
+      "value": "Gulf Gate Duty Free LLC"
+     },
+     "incoterm": {
+      "confidence": 0.99,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total USD 7,948.32",
+      "page": 1,
+      "value": 7948.32
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": "Gulf Gate Duty Free, Terminal 1 stores",
+      "page": 1,
+      "value": "Terminal 1 stores"
+     },
+     "po_date": {
+      "confidence": 0.99,
+      "evidence": "Date 14 Dec 2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "No. GGDF-55810",
+      "page": 1,
+      "value": "GGDF-55810"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "Required 11 Jan 2027",
+      "page": 1,
+      "value": "2027-01-11"
+     },
+     "ship_to": {
+      "confidence": 0.93,
+      "evidence": "Deliver to Gulf Gate Duty Free, Terminal 1 stores Cargo Village Gate 7 Muscat",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Muscat",
+       "country": null,
+       "line1": "Cargo Village Gate 7",
+       "line2": null,
+       "name": "Gulf Gate Duty Free, Terminal 1 stores",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,069.76",
+       "page": 1,
+       "value": 2069.76
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002109",
+       "page": 1,
+       "value": "5412345002109"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 50 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 50 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1180",
+       "page": 1,
+       "value": "PF-1180"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "48",
+       "page": 1,
+       "value": 48
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "43.12",
+       "page": 1,
+       "value": 43.12
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,532.16",
+       "page": 1,
+       "value": 1532.16
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002116",
+       "page": 1,
+       "value": "5412345002116"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 100 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1185",
+       "page": 1,
+       "value": "PF-1185"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "63.84",
+       "page": 1,
+       "value": 63.84
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,098.00",
+       "page": 1,
+       "value": 1098
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3300",
+       "page": 1,
+       "value": "CF-3300"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,098.00",
+       "page": 1,
+       "value": 1098
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002178",
+       "page": 1,
+       "value": "5412345002178"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Milk chocolate selection 400 g",
+       "page": 1,
+       "value": "Milk chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3310",
+       "page": 1,
+       "value": "CF-3310"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,150.40",
+       "page": 1,
+       "value": 2150.4
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002192",
+       "page": 1,
+       "value": "5412345002192"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Sunglasses Riva, black",
+       "page": 1,
+       "value": "Sunglasses Riva, black"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "AC-4100",
+       "page": 1,
+       "value": "AC-4100"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "9e6c32698f3b593ec02b",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2545,
+    5022,
+    3491
+   ]
+  }
+ ],
+ "gulf-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled PURCHASE ORDER, No. GGDF-55823, issued by Gulf Gate Duty Free LLC to Example Travel Retail Supply, with delivery address, required date, and barcoded perfume and confectionery lines with quantities and prices."
+     }
+    ],
+    "email_summary": "Email with no body text, carrying one attachment: purchase order GGDF-55823 dated 15 Dec 2026 from Gulf Gate Duty Free LLC (Muscat) for three perfume and confectionery lines totalling USD 3,103.32, required 12 Jan 2027, FCA Antwerp."
+   },
+   "key": "78340b03ccc4e11b57fe",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    311,
+    0,
+    2765
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[0].barcode",
+      "impact": "affects_order",
+      "issue": "Barcode 5412345001216 on line 1 (PF-1185) fails the EAN-13 check digit: the first 12 digits give 8, but 6 is printed. Copied as printed; confirm the item against code PF-1185 and the description, as the customer may have mistyped the barcode."
+     },
+     {
+      "field": "ship_to.country",
+      "impact": "minor",
+      "issue": "The deliver-to block gives only 'Muscat' with no country. Oman appears only in the customer's PO Box address in the letterhead, so country was left null."
+     },
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No outlet code is printed; 'Terminal 1 stores' was taken from the deliver-to name."
+     }
+    ],
+    "document_notes": "Single-page system-generated purchase order addressed to the supplier's Dubai desk. No handwritten changes. Line amounts and the order total agree arithmetically. No carrier or freight account details are given. The covering email has no body text.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Gulf Gate Duty Free LLC",
+      "page": 1,
+      "value": "Gulf Gate Duty Free LLC"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total USD 3,103.32",
+      "page": 1,
+      "value": 3103.32
+     },
+     "outlet": {
+      "confidence": 0.8,
+      "evidence": "Gulf Gate Duty Free, Terminal 1 stores",
+      "page": 1,
+      "value": "Terminal 1 stores"
+     },
+     "po_date": {
+      "confidence": 0.99,
+      "evidence": "Date 15 Dec 2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "No. GGDF-55823",
+      "page": 1,
+      "value": "GGDF-55823"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "Required 12 Jan 2027",
+      "page": 1,
+      "value": "2027-01-12"
+     },
+     "ship_to": {
+      "confidence": 0.92,
+      "evidence": "Deliver to Gulf Gate Duty Free, Terminal 1 stores Cargo Village Gate 7 Muscat",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Muscat",
+       "country": null,
+       "line1": "Cargo Village Gate 7",
+       "line2": null,
+       "name": "Gulf Gate Duty Free, Terminal 1 stores",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,149.12",
+       "page": 1,
+       "value": 1149.12
+      },
+      "barcode": {
+       "confidence": 0.95,
+       "evidence": "5412345001216",
+       "page": 1,
+       "value": "5412345001216"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 100 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1185",
+       "page": 1,
+       "value": "PF-1185"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "18",
+       "page": 1,
+       "value": 18
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "63.84",
+       "page": 1,
+       "value": 63.84
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,188.00",
+       "page": 1,
+       "value": 1188
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002123",
+       "page": 1,
+       "value": "5412345002123"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de toilette Sea Cedar 100 ml",
+       "page": 1,
+       "value": "Eau de toilette Sea Cedar 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1240",
+       "page": 1,
+       "value": "PF-1240"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "49.50",
+       "page": 1,
+       "value": 49.5
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "766.20",
+       "page": 1,
+       "value": 766.2
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002185",
+       "page": 1,
+       "value": "5412345002185"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Date and pistachio pralines 250 g",
+       "page": 1,
+       "value": "Date and pistachio pralines 250 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3355",
+       "page": 1,
+       "value": "CF-3355"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "12.77",
+       "page": 1,
+       "value": 12.77
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "9a0f51fd8b4e4791ec2d",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2419,
+    0,
+    8426
+   ]
+  }
+ ],
+ "gulf-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled PURCHASE ORDER, No. GGDF-55831, issued by Gulf Gate Duty Free LLC to Example Travel Retail Supply, with delivery details, required date, barcodes, quantities and prices for perfume, gift sets and accessories."
+     }
+    ],
+    "email_summary": "Email with no body text carrying one attachment: purchase order GGDF-55831 dated 16 Dec 2026 from Gulf Gate Duty Free LLC (Muscat), 3 lines totalling USD 3,399.20, required 15 Jan 2027, FCA Antwerp."
+   },
+   "key": "b0f25a6145c9019e98de",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    305,
+    914,
+    1841
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No separate outlet or shop code is printed; 'Terminal 1 stores' was taken from the deliver-to name."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The deliver-to block gives no country; Oman appears only in the customer's letterhead address (PO Box 1190, Muscat, Oman), so country was left empty."
+     }
+    ],
+    "document_notes": "Single-page, system-generated purchase order addressed to the supplier's Dubai desk. Line amounts and the order total agree arithmetically. No handwritten changes. The covering email had no sender or body text, only the subject 'gulf_3.pdf'.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Gulf Gate Duty Free LLC",
+      "page": 1,
+      "value": "Gulf Gate Duty Free LLC"
+     },
+     "incoterm": {
+      "confidence": 0.99,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total USD 3,399.20",
+      "page": 1,
+      "value": 3399.2
+     },
+     "outlet": {
+      "confidence": 0.8,
+      "evidence": "Gulf Gate Duty Free, Terminal 1 stores",
+      "page": 1,
+      "value": "Terminal 1 stores"
+     },
+     "po_date": {
+      "confidence": 0.99,
+      "evidence": "Date 16 Dec 2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "No. GGDF-55831",
+      "page": 1,
+      "value": "GGDF-55831"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.99,
+      "evidence": "Required 15 Jan 2027",
+      "page": 1,
+      "value": "2027-01-15"
+     },
+     "ship_to": {
+      "confidence": 0.93,
+      "evidence": "Deliver to Gulf Gate Duty Free, Terminal 1 stores Cargo Village Gate 7 Muscat",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Muscat",
+       "country": null,
+       "line1": "Cargo Village Gate 7",
+       "line2": null,
+       "name": "Gulf Gate Duty Free, Terminal 1 stores",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "940.80",
+       "page": 1,
+       "value": 940.8
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002130",
+       "page": 1,
+       "value": "5412345002130"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum First Light 50 ml",
+       "page": 1,
+       "value": "Eau de parfum First Light 50 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1010",
+       "page": 1,
+       "value": "PF-1010"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "39.20",
+       "page": 1,
+       "value": 39.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,383.20",
+       "page": 1,
+       "value": 1383.2
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002154",
+       "page": 1,
+       "value": "5412345002154"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Gift set Amber Dusk travel",
+       "page": 1,
+       "value": "Gift set Amber Dusk travel"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "GS-2201",
+       "page": 1,
+       "value": "GS-2201"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "69.16",
+       "page": 1,
+       "value": 69.16
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,075.20",
+       "page": 1,
+       "value": 1075.2
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002208",
+       "page": 1,
+       "value": "5412345002208"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Sunglasses Riva, tortoise",
+       "page": 1,
+       "value": "Sunglasses Riva, tortoise"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "AC-4120",
+       "page": 1,
+       "value": "AC-4120"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "20",
+       "page": 1,
+       "value": 20
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "69c887156f3e864d8e52",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1911,
+    5022,
+    3394
+   ]
+  }
+ ],
+ "gulf-4": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.99,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled PURCHASE ORDER No. GGDF-55840 from Gulf Gate Duty Free LLC to Example Travel Retail Supply, with barcodes, item codes, quantities, prices, delivery address and required date for perfume, confectionery and accessories."
+     }
+    ],
+    "email_summary": "Email with no body text, carrying one attachment: purchase order GGDF-55840 dated 16 Dec 2026 from Gulf Gate Duty Free LLC (Muscat) for 4 lines totalling USD 2,255.52, required 15 Jan 2027, FCA Antwerp."
+   },
+   "key": "aceef69f91e1e85d0582",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    308,
+    914,
+    1882
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No separate outlet or shop code is printed; 'Terminal 1 stores' was taken from the deliver-to name."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The deliver-to block gives no country. The letterhead address is in Muscat, Oman, but country was left null because it is not stated in the delivery address."
+     }
+    ],
+    "document_notes": "Single-page, system-generated purchase order addressed to Example Travel Retail Supply, Dubai desk. Customer letterhead address: PO Box 1190, Muscat, Oman. Line amounts and the printed total agree. No handwritten changes. The covering email has no body text, only the subject 'gulf_4.pdf'.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Gulf Gate Duty Free LLC",
+      "page": 1,
+      "value": "Gulf Gate Duty Free LLC"
+     },
+     "incoterm": {
+      "confidence": 0.99,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total USD 2,255.52",
+      "page": 1,
+      "value": 2255.52
+     },
+     "outlet": {
+      "confidence": 0.8,
+      "evidence": "Gulf Gate Duty Free, Terminal 1 stores",
+      "page": 1,
+      "value": "Terminal 1 stores"
+     },
+     "po_date": {
+      "confidence": 0.99,
+      "evidence": "Date 16 Dec 2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "No. GGDF-55840",
+      "page": 1,
+      "value": "GGDF-55840"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "Required 15 Jan 2027",
+      "page": 1,
+      "value": "2027-01-15"
+     },
+     "ship_to": {
+      "confidence": 0.93,
+      "evidence": "Deliver to Gulf Gate Duty Free, Terminal 1 stores Cargo Village Gate 7 Muscat",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Muscat",
+       "country": null,
+       "line1": "Cargo Village Gate 7",
+       "line2": null,
+       "name": "Gulf Gate Duty Free, Terminal 1 stores",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "818.88",
+       "page": 1,
+       "value": 818.88
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002109",
+       "page": 1,
+       "value": "5412345002109"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 50 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 50 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1180",
+       "page": 1,
+       "value": "PF-1180"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "34.12",
+       "page": 1,
+       "value": 34.12
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "549.00",
+       "page": 1,
+       "value": 549
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3300",
+       "page": 1,
+       "value": "CF-3300"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "50",
+       "page": 1,
+       "value": 50
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "549.00",
+       "page": 1,
+       "value": 549
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002178",
+       "page": 1,
+       "value": "5412345002178"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Milk chocolate selection 400 g",
+       "page": 1,
+       "value": "Milk chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3310",
+       "page": 1,
+       "value": "CF-3310"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "50",
+       "page": 1,
+       "value": 50
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "338.64",
+       "page": 1,
+       "value": 338.64
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002215",
+       "page": 1,
+       "value": "5412345002215"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Travel adapter, 4 plugs",
+       "page": 1,
+       "value": "Travel adapter, 4 plugs"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "AC-4305",
+       "page": 1,
+       "value": "AC-4305"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "14.11",
+       "page": 1,
+       "value": 14.11
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "acf309593d0d8533003e",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2263,
+    5022,
+    3435
+   ]
+  }
+ ],
+ "gulf-5-reminder": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.95,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Order reminder No. GGDF-55810 from Gulf Gate Duty Free LLC to Example Travel Retail Supply that repeats the order in full: barcodes, item codes, quantities, unit prices, delivery address, required date and total of USD 7,948.32. A reminder repeating a full order counts as a purchase order."
+     }
+    ],
+    "email_summary": "Gulf Gate Duty Free LLC (Muscat) sent a reminder dated 14 Dec 2026 for order GGDF-55810, covering 5 lines of perfume, chocolate and sunglasses totalling USD 7,948.32, FCA Antwerp, required 11 Jan 2027. The email has no sender or body text. As a reminder, it may duplicate an order already received."
+   },
+   "key": "ab91cb98041cec0f3c49",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    357,
+    914,
+    1945
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "po_number",
+      "impact": "affects_order",
+      "issue": "Document is titled ORDER REMINDER and repeats an order in full. Check whether GGDF-55810 has already been entered, to avoid a duplicate order, and whether anything differs from the original."
+     },
+     {
+      "field": "po_date",
+      "impact": "minor",
+      "issue": "The printed date (14 Dec 2026) may be the date of the reminder rather than of the original order; no other date is shown."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The delivery address does not state a country; the customer's letterhead address is in Muscat, Oman."
+     }
+    ],
+    "document_notes": "Order reminder from Gulf Gate Duty Free LLC (PO Box 1190, Muscat, Oman), addressed to the supplier's Dubai desk. Five lines; the line amounts agree with quantity x price and add up to the printed total. No handwritten changes. No carrier or freight account is given.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.98,
+      "evidence": "Gulf Gate Duty Free LLC",
+      "page": 1,
+      "value": "Gulf Gate Duty Free LLC"
+     },
+     "incoterm": {
+      "confidence": 0.98,
+      "evidence": "FCA Antwerp",
+      "page": 1,
+      "value": "FCA Antwerp"
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total USD 7,948.32",
+      "page": 1,
+      "value": 7948.32
+     },
+     "outlet": {
+      "confidence": 0.8,
+      "evidence": "Gulf Gate Duty Free, Terminal 1 stores",
+      "page": 1,
+      "value": "Terminal 1 stores"
+     },
+     "po_date": {
+      "confidence": 0.88,
+      "evidence": "Date 14 Dec 2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "po_number": {
+      "confidence": 0.98,
+      "evidence": "No. GGDF-55810",
+      "page": 1,
+      "value": "GGDF-55810"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "Required 11 Jan 2027",
+      "page": 1,
+      "value": "2027-01-11"
+     },
+     "ship_to": {
+      "confidence": 0.9,
+      "evidence": "Deliver to Gulf Gate Duty Free, Terminal 1 stores Cargo Village Gate 7 Muscat",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Muscat",
+       "country": null,
+       "line1": "Cargo Village Gate 7",
+       "line2": null,
+       "name": "Gulf Gate Duty Free, Terminal 1 stores",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,069.76",
+       "page": 1,
+       "value": 2069.76
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002109",
+       "page": 1,
+       "value": "5412345002109"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 50 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 50 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1180",
+       "page": 1,
+       "value": "PF-1180"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "48",
+       "page": 1,
+       "value": 48
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "43.12",
+       "page": 1,
+       "value": 43.12
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,532.16",
+       "page": 1,
+       "value": 1532.16
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002116",
+       "page": 1,
+       "value": "5412345002116"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de parfum Amber Dusk 100 ml",
+       "page": 1,
+       "value": "Eau de parfum Amber Dusk 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1185",
+       "page": 1,
+       "value": "PF-1185"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "24",
+       "page": 1,
+       "value": 24
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "63.84",
+       "page": 1,
+       "value": 63.84
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,098.00",
+       "page": 1,
+       "value": 1098
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3300",
+       "page": 1,
+       "value": "CF-3300"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,098.00",
+       "page": 1,
+       "value": 1098
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002178",
+       "page": 1,
+       "value": "5412345002178"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Milk chocolate selection 400 g",
+       "page": 1,
+       "value": "Milk chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3310",
+       "page": 1,
+       "value": "CF-3310"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "100",
+       "page": 1,
+       "value": 100
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "10.98",
+       "page": 1,
+       "value": 10.98
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,150.40",
+       "page": 1,
+       "value": 2150.4
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002192",
+       "page": 1,
+       "value": "5412345002192"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Sunglasses Riva, black",
+       "page": 1,
+       "value": "Sunglasses Riva, black"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "AC-4100",
+       "page": 1,
+       "value": "AC-4100"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "a0d430cf2d641b4a7155",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2662,
+    5022,
+    3494
+   ]
+  }
+ ],
+ "savanna-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled Purchase Order SAR-7098 from Savanna Airport Retail Ltd, with delivery date, ship-to airside store, barcodes, case quantities, unit prices and a total for perfume and confectionery."
+     }
+    ],
+    "email_summary": "Email with no body text carrying one attachment: purchase order SAR-7098 from Savanna Airport Retail Ltd (Nairobi), dated 14/12/2026, for delivery 11/01/2027, with three perfume and confectionery lines totalling EUR 5,892.00."
+   },
+   "key": "c03da3e2ade72aad3aa8",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    286,
+    914,
+    1855
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[1].item_number",
+      "impact": "affects_order",
+      "issue": "The description for PF-1012 specifies \"NEW BOTTLE\". Check that item code PF-1012 and barcode 5412345002147 refer to the new bottle version and not an earlier one."
+     }
+    ],
+    "document_notes": "One-page typed purchase order with no handwritten changes. Prices are per case. Line amounts and the order total agree arithmetically. No incoterm, carrier or freight terms are stated, and the ship-to gives no country or postal code.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "CURRENCY EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "SAVANNA AIRPORT RETAIL LTD",
+      "page": 1,
+      "value": "SAVANNA AIRPORT RETAIL LTD"
+     },
+     "incoterm": {
+      "confidence": 0.97,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "TOTAL EUR 5,892.00",
+      "page": 1,
+      "value": 5892
+     },
+     "outlet": {
+      "confidence": 0.85,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE",
+      "page": 1,
+      "value": "AIRSIDE STORE"
+     },
+     "po_date": {
+      "confidence": 0.98,
+      "evidence": "14/12/2026",
+      "page": 1,
+      "value": "2026-12-14"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "PURCHASE ORDER SAR-7098",
+      "page": 1,
+      "value": "SAR-7098"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.95,
+      "evidence": "DELIVERY 11/01/2027",
+      "page": 1,
+      "value": "2027-01-11"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE, AIRPORT NORTH ROAD 12, NAIROBI",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "NAIROBI",
+       "country": null,
+       "line1": "AIRSIDE STORE",
+       "line2": "AIRPORT NORTH ROAD 12",
+       "name": "SAVANNA AIRPORT RETAIL",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,772.00",
+       "page": 1,
+       "value": 2772
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002109",
+       "page": 1,
+       "value": "5412345002109"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "EAU DE PARFUM AMBER DUSK 50 ML",
+       "page": 1,
+       "value": "EAU DE PARFUM AMBER DUSK 50 ML"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "PF-1180",
+       "page": 1,
+       "value": "PF-1180"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "6",
+       "page": 1,
+       "value": 6
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "462.00",
+       "page": 1,
+       "value": 462
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "CASE",
+       "page": 1,
+       "value": "CASE"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,752.00",
+       "page": 1,
+       "value": 1752
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002147",
+       "page": 1,
+       "value": "5412345002147"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "EAU DE PARFUM FIRST LIGHT 50 ML, NEW BOTTLE",
+       "page": 1,
+       "value": "EAU DE PARFUM FIRST LIGHT 50 ML, NEW BOTTLE"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "PF-1012",
+       "page": 1,
+       "value": "PF-1012"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "438.00",
+       "page": 1,
+       "value": 438
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "CASE",
+       "page": 1,
+       "value": "CASE"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,368.00",
+       "page": 1,
+       "value": 1368
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002185",
+       "page": 1,
+       "value": "5412345002185"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "DATE AND PISTACHIO PRALINES 250 G",
+       "page": 1,
+       "value": "DATE AND PISTACHIO PRALINES 250 G"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CF-3355",
+       "page": 1,
+       "value": "CF-3355"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "136.80",
+       "page": 1,
+       "value": 136.8
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "CASE",
+       "page": 1,
+       "value": "CASE"
+      }
+     }
+    ]
+   },
+   "key": "258c52636c79727a8f93",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2137,
+    5022,
+    3409
+   ]
+  }
+ ],
+ "savanna-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled Purchase Order SAR-7105 from Savanna Airport Retail Ltd, with delivery date, ship-to airside store, item barcodes, quantities, unit prices and total for sunglasses (accessories)."
+     }
+    ],
+    "email_summary": "Email with no body text carrying one attachment: purchase order SAR-7105 dated 15/12/2026 from Savanna Airport Retail Ltd (Nairobi) for 80 sunglasses, total USD 4,300.80, delivery 12/01/2027."
+   },
+   "key": "836f4536796b9015a484",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    281,
+    914,
+    1782
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "requested_delivery_date",
+      "impact": "minor",
+      "issue": "Delivery date is printed as 12/01/2027. Read as day/month (12 January 2027) because the order date on the same line, 15/12/2026, can only be day/month."
+     },
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No separate outlet or shop code is printed; 'AIRSIDE STORE' was taken from the ship-to line as the shop name."
+     }
+    ],
+    "document_notes": "One-page, system-generated purchase order with two lines. Line amounts and the total agree with the printed quantities and prices. No incoterm, carrier or freight terms are stated, and the ship-to shows no postal code or country. The covering email has no sender or instructions, only the subject 'savanna_2.pdf'.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "CURRENCY USD",
+      "page": 1,
+      "value": "USD"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "SAVANNA AIRPORT RETAIL LTD",
+      "page": 1,
+      "value": "SAVANNA AIRPORT RETAIL LTD"
+     },
+     "incoterm": {
+      "confidence": 0.97,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "TOTAL USD 4,300.80",
+      "page": 1,
+      "value": 4300.8
+     },
+     "outlet": {
+      "confidence": 0.8,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE",
+      "page": 1,
+      "value": "AIRSIDE STORE"
+     },
+     "po_date": {
+      "confidence": 0.98,
+      "evidence": "15/12/2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "PURCHASE ORDER SAR-7105",
+      "page": 1,
+      "value": "SAR-7105"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.94,
+      "evidence": "DELIVERY 12/01/2027",
+      "page": 1,
+      "value": "2027-01-12"
+     },
+     "ship_to": {
+      "confidence": 0.9,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE, AIRPORT NORTH ROAD 12, NAIROBI",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "NAIROBI",
+       "country": null,
+       "line1": "AIRSIDE STORE",
+       "line2": "AIRPORT NORTH ROAD 12",
+       "name": "SAVANNA AIRPORT RETAIL",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,150.40",
+       "page": 1,
+       "value": 2150.4
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002192",
+       "page": 1,
+       "value": "5412345002192"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "SUNGLASSES RIVA, BLACK",
+       "page": 1,
+       "value": "SUNGLASSES RIVA, BLACK"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "AC-4100",
+       "page": 1,
+       "value": "AC-4100"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "2,150.40",
+       "page": 1,
+       "value": 2150.4
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002208",
+       "page": 1,
+       "value": "5412345002208"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "SUNGLASSES RIVA, TORTOISE",
+       "page": 1,
+       "value": "SUNGLASSES RIVA, TORTOISE"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "AC-4120",
+       "page": 1,
+       "value": "AC-4120"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "40",
+       "page": 1,
+       "value": 40
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "53.76",
+       "page": 1,
+       "value": 53.76
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     }
+    ]
+   },
+   "key": "2cb13f413adf13401c9e",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1593,
+    5022,
+    3336
+   ]
+  }
+ ],
+ "savanna-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Headed 'Purchase Order SAR-7111' from Savanna Airport Retail Ltd, with delivery date, ship-to airside store, and barcoded perfume, gift set and confectionery lines with quantities, unit prices and a EUR total."
+     }
+    ],
+    "email_summary": "Email with no subject text beyond the filename and an empty body, carrying one attachment: purchase order SAR-7111 dated 16/12/2026 from Savanna Airport Retail Ltd (Nairobi) for 4 lines totalling EUR 3,779.00, delivery 18/01/2027."
+   },
+   "key": "0637d83285351eab326f",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    302,
+    914,
+    1889
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No separate outlet or shop code is printed; 'AIRSIDE STORE' was taken from the ship-to line as the shop name."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The ship-to address gives no country or postal code; both were left empty."
+     }
+    ],
+    "document_notes": "Single-page, clearly printed purchase order with no handwritten changes. Line amounts match quantity x price and add up to the printed total of EUR 3,779.00. No incoterm, carrier or freight terms are stated. The covering email has no sender or body text, only the subject 'savanna_3.pdf'.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "CURRENCY EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "SAVANNA AIRPORT RETAIL LTD",
+      "page": 1,
+      "value": "SAVANNA AIRPORT RETAIL LTD"
+     },
+     "incoterm": {
+      "confidence": 0.97,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "TOTAL EUR 3,779.00",
+      "page": 1,
+      "value": 3779
+     },
+     "outlet": {
+      "confidence": 0.78,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE",
+      "page": 1,
+      "value": "AIRSIDE STORE"
+     },
+     "po_date": {
+      "confidence": 0.97,
+      "evidence": "PURCHASE ORDER SAR-7111 16/12/2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "PURCHASE ORDER SAR-7111",
+      "page": 1,
+      "value": "SAR-7111"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "DELIVERY 18/01/2027",
+      "page": 1,
+      "value": "2027-01-18"
+     },
+     "ship_to": {
+      "confidence": 0.9,
+      "evidence": "SHIP TO: SAVANNA AIRPORT RETAIL, AIRSIDE STORE, AIRPORT NORTH ROAD 12, NAIROBI",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "NAIROBI",
+       "country": null,
+       "line1": "AIRPORT NORTH ROAD 12",
+       "line2": "AIRSIDE STORE",
+       "name": "SAVANNA AIRPORT RETAIL",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,326.00",
+       "page": 1,
+       "value": 1326
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002123",
+       "page": 1,
+       "value": "5412345002123"
+      },
+      "description": {
+       "confidence": 0.98,
+       "evidence": "EAU DE TOILETTE SEA CEDAR 100 ML",
+       "page": 1,
+       "value": "EAU DE TOILETTE SEA CEDAR 100 ML"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "PF-1240",
+       "page": 1,
+       "value": "PF-1240"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "30 PCS",
+       "page": 1,
+       "value": 30
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "44.20",
+       "page": 1,
+       "value": 44.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "30 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "1,026.00",
+       "page": 1,
+       "value": 1026
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002116",
+       "page": 1,
+       "value": "5412345002116"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "EAU DE PARFUM AMBER DUSK 100 ML",
+       "page": 1,
+       "value": "EAU DE PARFUM AMBER DUSK 100 ML"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "PF-1185",
+       "page": 1,
+       "value": "PF-1185"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "18 PCS",
+       "page": 1,
+       "value": 18
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "57.00",
+       "page": 1,
+       "value": 57
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "18 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "741.00",
+       "page": 1,
+       "value": 741
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002154",
+       "page": 1,
+       "value": "5412345002154"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "GIFT SET AMBER DUSK TRAVEL",
+       "page": 1,
+       "value": "GIFT SET AMBER DUSK TRAVEL"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "GS-2201",
+       "page": 1,
+       "value": "GS-2201"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "12 PCS",
+       "page": 1,
+       "value": 12
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "61.75",
+       "page": 1,
+       "value": 61.75
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "12 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "686.00",
+       "page": 1,
+       "value": 686
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002178",
+       "page": 1,
+       "value": "5412345002178"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "MILK CHOCOLATE SELECTION 400 G",
+       "page": 1,
+       "value": "MILK CHOCOLATE SELECTION 400 G"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "CF-3310",
+       "page": 1,
+       "value": "CF-3310"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "70 PCS",
+       "page": 1,
+       "value": 70
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "9.80",
+       "page": 1,
+       "value": 9.8
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "70 PCS",
+       "page": 1,
+       "value": "PCS"
+      }
+     }
+    ]
+   },
+   "key": "f2204856db8ca87ca717",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2427,
+    5022,
+    3443
+   ]
+  }
+ ],
+ "savanna-4-excel": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.98,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Headed 'Purchase order SAR-7120' from Savanna Airport Retail Ltd, with delivery date, ship-to airside store, and line items with barcodes, quantities and prices for confectionery, perfume and accessories."
+     }
+    ],
+    "email_summary": "Email with no body text, carrying one spreadsheet: purchase order SAR-7120 from Savanna Airport Retail Ltd (Nairobi), dated 2026-12-17, delivery 2027-01-18, 4 lines, total EUR 2535.60."
+   },
+   "key": "eda6b47d35df16260d70",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    283,
+    914,
+    1801
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "outlet",
+      "impact": "minor",
+      "issue": "No outlet or shop code is printed; 'airside store' was taken from the ship-to line as the shop the goods are for."
+     },
+     {
+      "field": "ship_to",
+      "impact": "minor",
+      "issue": "The ship-to address gives no country or postal code; both were left empty."
+     }
+    ],
+    "document_notes": "Single-page purchase order exported from a spreadsheet (savanna_4.xlsx). Line amounts and the order total agree with the printed quantities and prices. No incoterm, carrier or freight terms are stated.",
+    "header": {
+     "currency": {
+      "confidence": 0.99,
+      "evidence": "Currency EUR",
+      "page": 1,
+      "value": "EUR"
+     },
+     "customer_name": {
+      "confidence": 0.98,
+      "evidence": "Savanna Airport Retail Ltd",
+      "page": 1,
+      "value": "Savanna Airport Retail Ltd"
+     },
+     "incoterm": {
+      "confidence": 0.97,
+      "evidence": null,
+      "page": null,
+      "value": null
+     },
+     "order_total": {
+      "confidence": 0.99,
+      "evidence": "Total 2535.6",
+      "page": 1,
+      "value": 2535.6
+     },
+     "outlet": {
+      "confidence": 0.7,
+      "evidence": "Savanna Airport Retail, airside store",
+      "page": 1,
+      "value": "airside store"
+     },
+     "po_date": {
+      "confidence": 0.99,
+      "evidence": "Date 2026-12-17",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "Purchase order SAR-7120",
+      "page": 1,
+      "value": "SAR-7120"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.98,
+      "evidence": "Delivery 2027-01-18",
+      "page": 1,
+      "value": "2027-01-18"
+     },
+     "ship_to": {
+      "confidence": 0.88,
+      "evidence": "Savanna Airport Retail, airside store, Airport North Road 12, Nairobi",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "Nairobi",
+       "country": null,
+       "line1": "Airport North Road 12",
+       "line2": "airside store",
+       "name": "Savanna Airport Retail",
+       "phone": null,
+       "postal_code": null,
+       "state": null
+      }
+     }
+    },
+    "line_items": [
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "588",
+       "page": 1,
+       "value": 588
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002161",
+       "page": 1,
+       "value": "5412345002161"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Dark chocolate selection 400 g",
+       "page": 1,
+       "value": "Dark chocolate selection 400 g"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "CF-3300",
+       "page": 1,
+       "value": "CF-3300"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "60",
+       "page": 1,
+       "value": 60
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "9.8",
+       "page": 1,
+       "value": 9.8
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "547.2",
+       "page": 1,
+       "value": 547.2
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002185",
+       "page": 1,
+       "value": "5412345002185"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Date and pistachio pralines 250 g",
+       "page": 1,
+       "value": "Date and pistachio pralines 250 g"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "CF-3355",
+       "page": 1,
+       "value": "CF-3355"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "48",
+       "page": 1,
+       "value": 48
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "11.4",
+       "page": 1,
+       "value": 11.4
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "795.6",
+       "page": 1,
+       "value": 795.6
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002123",
+       "page": 1,
+       "value": "5412345002123"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Eau de toilette Sea Cedar 100 ml",
+       "page": 1,
+       "value": "Eau de toilette Sea Cedar 100 ml"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "PF-1240",
+       "page": 1,
+       "value": "PF-1240"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "18",
+       "page": 1,
+       "value": 18
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "44.2",
+       "page": 1,
+       "value": 44.2
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     },
+     {
+      "amount": {
+       "confidence": 0.99,
+       "evidence": "604.8",
+       "page": 1,
+       "value": 604.8
+      },
+      "barcode": {
+       "confidence": 0.99,
+       "evidence": "5412345002215",
+       "page": 1,
+       "value": "5412345002215"
+      },
+      "description": {
+       "confidence": 0.99,
+       "evidence": "Travel adapter, 4 plugs",
+       "page": 1,
+       "value": "Travel adapter, 4 plugs"
+      },
+      "item_number": {
+       "confidence": 0.98,
+       "evidence": "AC-4305",
+       "page": 1,
+       "value": "AC-4305"
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "48",
+       "page": 1,
+       "value": 48
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "12.6",
+       "page": 1,
+       "value": 12.6
+      },
+      "uom": {
+       "confidence": 0.99,
+       "evidence": "pcs",
+       "page": 1,
+       "value": "pcs"
+      }
+     }
+    ]
+   },
+   "key": "437eb4fab0577725a25b",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    2086,
+    5022,
+    3332
+   ]
+  }
+ ]
+}
