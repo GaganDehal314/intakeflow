@@ -1,0 +1,6818 @@
+{
+ "cobalt-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     }
+    ]
+   },
+   "key": "093b745067e443042311",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    165,
+    1224,
+    2126
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "order_total": 84844.65,
+     "po_date": "2026-12-14",
+     "po_number": "C117-2208",
+     "project": "NORTHGATE COLLEGE LIBRARY",
+     "quote_number": "Q-87990",
+     "requested_delivery_date": "2027-04-05",
+     "ship_to": {
+      "attention": null,
+      "city": "BARRIE",
+      "country": null,
+      "line1": "75 CAMPUS WAY",
+      "line2": null,
+      "name": "NORTHGATE COLLEGE",
+      "phone": null,
+      "postal_code": "L4M 3X9",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 217.8,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 1,
+      "list_price": 198,
+      "quantity": 2,
+      "tag": "L101",
+      "unit_price": 108.9
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 135.3,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 2,
+      "list_price": 246,
+      "quantity": 1,
+      "tag": "L101",
+      "unit_price": 135.3
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 1082.4,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 3,
+      "list_price": 246,
+      "quantity": 8,
+      "tag": "L103",
+      "unit_price": 135.3
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1742.4,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 4,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "L106",
+      "unit_price": 108.9
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 6916.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 5,
+      "list_price": 1048,
+      "quantity": 12,
+      "tag": "L115",
+      "unit_price": 576.4
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 5566,
+      "fabric_code": "F330",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 6,
+      "list_price": 1265,
+      "quantity": 8,
+      "tag": "L114",
+      "unit_price": 695.75
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "F330",
+      "finish_code": "E01",
+      "item_number": "PN-4260",
+      "line_number": 7,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "L115",
+      "unit_price": 213.4
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1306.8,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 8,
+      "list_price": 198,
+      "quantity": 12,
+      "tag": "L118",
+      "unit_price": 108.9
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 5702.4,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-7230",
+      "line_number": 9,
+      "list_price": 1296,
+      "quantity": 8,
+      "tag": "L128",
+      "unit_price": 712.8
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 11404.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 10,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "L126",
+      "unit_price": 712.8
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 60 X 30",
+      "discount_pct": 45,
+      "extended_price": 651.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 11,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "L128",
+      "unit_price": 651.2
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 108.9,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 12,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "L123",
+      "unit_price": 108.9
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 1391.5,
+      "fabric_code": "F402",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 13,
+      "list_price": 1265,
+      "quantity": 2,
+      "tag": "L133",
+      "unit_price": 695.75
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 135.3,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 14,
+      "list_price": 246,
+      "quantity": 1,
+      "tag": "L137",
+      "unit_price": 135.3
+     },
+     {
+      "description": "TASK CHAIR, HIGH BACK, HEADREST",
+      "discount_pct": 45,
+      "extended_price": 5557.2,
+      "fabric_code": "F338",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 15,
+      "list_price": 842,
+      "quantity": 12,
+      "tag": "L135",
+      "unit_price": 463.1
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 270.6,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 16,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "L134",
+      "unit_price": 135.3
+     },
+     {
+      "description": "CONFERENCE TABLE 48 X 96, BOAT SHAPE",
+      "discount_pct": 45,
+      "extended_price": 2618,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 17,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "L146",
+      "unit_price": 1309
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 217.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "CH-120",
+      "line_number": 18,
+      "list_price": 198,
+      "quantity": 2,
+      "tag": "L145",
+      "unit_price": 108.9
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 1852.4,
+      "fabric_code": "F330",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 19,
+      "list_price": 421,
+      "quantity": 8,
+      "tag": "L148",
+      "unit_price": 231.55
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 3704.8,
+      "fabric_code": "F338",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 20,
+      "list_price": 421,
+      "quantity": 16,
+      "tag": "L145",
+      "unit_price": 231.55
+     },
+     {
+      "description": "GUEST CHAIR, SLED BASE",
+      "discount_pct": 45,
+      "extended_price": 2719.2,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 21,
+      "list_price": 412,
+      "quantity": 12,
+      "tag": "L158",
+      "unit_price": 226.6
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 60 X 30",
+      "discount_pct": 45,
+      "extended_price": 1302.4,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 22,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "L155",
+      "unit_price": 651.2
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 695.75,
+      "fabric_code": "F210",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 23,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "L158",
+      "unit_price": 695.75
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 11132,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 24,
+      "list_price": 1265,
+      "quantity": 16,
+      "tag": "L158",
+      "unit_price": 695.75
+     },
+     {
+      "description": "TASK CHAIR, MID BACK, ADJUSTABLE ARMS",
+      "discount_pct": 45,
+      "extended_price": 757.9,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 25,
+      "list_price": 689,
+      "quantity": 2,
+      "tag": "L168",
+      "unit_price": 378.95
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 5491.2,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 26,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "L164",
+      "unit_price": 343.2
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 1152.8,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-3650",
+      "line_number": 27,
+      "list_price": 1048,
+      "quantity": 2,
+      "tag": "L165",
+      "unit_price": 576.4
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 2745.6,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-36R",
+      "line_number": 28,
+      "list_price": 624,
+      "quantity": 8,
+      "tag": "L161",
+      "unit_price": 343.2
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 213.4,
+      "fabric_code": "F338",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 29,
+      "list_price": 388,
+      "quantity": 1,
+      "tag": "L176",
+      "unit_price": 213.4
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 5491.2,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "TB-36R",
+      "line_number": 30,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "L175",
+      "unit_price": 343.2
+     }
+    ],
+    "problems": [
+     "Ship-to country not printed",
+     "Covering email has no body text; only file name given",
+     "Line 24 fabric code F214 read from scan; verify"
+    ],
+    "unsure": [
+     "line_items[23].fabric_code"
+    ]
+   },
+   "key": "2ba0b01a721957c8af94",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    6809,
+    2539,
+    4325
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "order_total": 84844.65,
+     "po_date": "2026-12-14",
+     "po_number": "C117-2208",
+     "project": "NORTHGATE COLLEGE LIBRARY",
+     "quote_number": "Q-87990",
+     "requested_delivery_date": "2027-04-05",
+     "ship_to": {
+      "attention": null,
+      "city": "BARRIE",
+      "country": null,
+      "line1": "75 CAMPUS WAY",
+      "line2": null,
+      "name": "NORTHGATE COLLEGE",
+      "phone": null,
+      "postal_code": "L4M 3X9",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 217.8,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 1,
+      "list_price": 198,
+      "quantity": 2,
+      "tag": "L101",
+      "unit_price": 108.9
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 135.3,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 2,
+      "list_price": 246,
+      "quantity": 1,
+      "tag": "L101",
+      "unit_price": 135.3
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 1082.4,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 3,
+      "list_price": 246,
+      "quantity": 8,
+      "tag": "L103",
+      "unit_price": 135.3
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1742.4,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 4,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "L106",
+      "unit_price": 108.9
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 6916.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 5,
+      "list_price": 1048,
+      "quantity": 12,
+      "tag": "L115",
+      "unit_price": 576.4
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 5566,
+      "fabric_code": "F330",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 6,
+      "list_price": 1265,
+      "quantity": 8,
+      "tag": "L114",
+      "unit_price": 695.75
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "F330",
+      "finish_code": "E01",
+      "item_number": "PN-4260",
+      "line_number": 7,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "L115",
+      "unit_price": 213.4
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1306.8,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 8,
+      "list_price": 198,
+      "quantity": 12,
+      "tag": "L118",
+      "unit_price": 108.9
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 5702.4,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-7230",
+      "line_number": 9,
+      "list_price": 1296,
+      "quantity": 8,
+      "tag": "L128",
+      "unit_price": 712.8
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 11404.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 10,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "L126",
+      "unit_price": 712.8
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 60 X 30",
+      "discount_pct": 45,
+      "extended_price": 651.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 11,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "L128",
+      "unit_price": 651.2
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 108.9,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 12,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "L123",
+      "unit_price": 108.9
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 1391.5,
+      "fabric_code": "F402",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 13,
+      "list_price": 1265,
+      "quantity": 2,
+      "tag": "L133",
+      "unit_price": 695.75
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 135.3,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 14,
+      "list_price": 246,
+      "quantity": 1,
+      "tag": "L137",
+      "unit_price": 135.3
+     },
+     {
+      "description": "TASK CHAIR, HIGH BACK, HEADREST",
+      "discount_pct": 45,
+      "extended_price": 5557.2,
+      "fabric_code": "F338",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 15,
+      "list_price": 842,
+      "quantity": 12,
+      "tag": "L135",
+      "unit_price": 463.1
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 270.6,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 16,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "L134",
+      "unit_price": 135.3
+     },
+     {
+      "description": "CONFERENCE TABLE 48 X 96, BOAT SHAPE",
+      "discount_pct": 45,
+      "extended_price": 2618,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 17,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "L146",
+      "unit_price": 1309
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 217.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "CH-120",
+      "line_number": 18,
+      "list_price": 198,
+      "quantity": 2,
+      "tag": "L145",
+      "unit_price": 108.9
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 1852.4,
+      "fabric_code": "F330",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 19,
+      "list_price": 421,
+      "quantity": 8,
+      "tag": "L148",
+      "unit_price": 231.55
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 3704.8,
+      "fabric_code": "F338",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 20,
+      "list_price": 421,
+      "quantity": 16,
+      "tag": "L145",
+      "unit_price": 231.55
+     },
+     {
+      "description": "GUEST CHAIR, SLED BASE",
+      "discount_pct": 45,
+      "extended_price": 2719.2,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 21,
+      "list_price": 412,
+      "quantity": 12,
+      "tag": "L158",
+      "unit_price": 226.6
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 60 X 30",
+      "discount_pct": 45,
+      "extended_price": 1302.4,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 22,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "L155",
+      "unit_price": 651.2
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 695.75,
+      "fabric_code": "F210",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 23,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "L158",
+      "unit_price": 695.75
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 11132,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 24,
+      "list_price": 1265,
+      "quantity": 16,
+      "tag": "L158",
+      "unit_price": 695.75
+     },
+     {
+      "description": "TASK CHAIR, MID BACK, ADJUSTABLE ARMS",
+      "discount_pct": 45,
+      "extended_price": 757.9,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 25,
+      "list_price": 689,
+      "quantity": 2,
+      "tag": "L168",
+      "unit_price": 378.95
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 5491.2,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 26,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "L164",
+      "unit_price": 343.2
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 1152.8,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-3650",
+      "line_number": 27,
+      "list_price": 1048,
+      "quantity": 2,
+      "tag": "L165",
+      "unit_price": 576.4
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 2745.6,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-36R",
+      "line_number": 28,
+      "list_price": 624,
+      "quantity": 8,
+      "tag": "L161",
+      "unit_price": 343.2
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 213.4,
+      "fabric_code": "F338",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 29,
+      "list_price": 388,
+      "quantity": 1,
+      "tag": "L176",
+      "unit_price": 213.4
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 45,
+      "extended_price": 5491.2,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "TB-36R",
+      "line_number": 30,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "L175",
+      "unit_price": 343.2
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "2ba0b01a721957c8af94",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    4268,
+    2538,
+    4268
+   ]
+  }
+ ],
+ "cobalt-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "d99583cec282ffae9928",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    4,
+    234,
+    4101,
+    1854
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Cobalt Office Group Inc",
+     "order_total": 68243.2,
+     "po_date": "2026-12-16",
+     "po_number": "C117-2215",
+     "project": "Northgate College Staff Wing",
+     "quote_number": "Q-88012",
+     "requested_delivery_date": "2027-04-12",
+     "ship_to": {
+      "attention": null,
+      "city": "Barrie",
+      "country": null,
+      "line1": "75 Campus Way",
+      "line2": null,
+      "name": "Northgate College",
+      "phone": null,
+      "postal_code": "L4M 3X9",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "LOUNGE SOFA, TWO SEAT",
+      "discount_pct": 45,
+      "extended_price": 14124,
+      "fabric_code": "P338",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 1,
+      "list_price": 2140,
+      "quantity": 12,
+      "tag": "S105",
+      "unit_price": 1177
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1306.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "CH-120",
+      "line_number": 2,
+      "list_price": 198,
+      "quantity": 12,
+      "tag": "S101",
+      "unit_price": 108.9
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 231.55,
+      "fabric_code": "P330",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 3,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "S104",
+      "unit_price": 231.55
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 4174.5,
+      "fabric_code": "P330",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 4,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "S103",
+      "unit_price": 695.75
+     },
+     {
+      "description": "TASK CHAIR, FORMER MODEL",
+      "discount_pct": 45,
+      "extended_price": 360.25,
+      "fabric_code": "P214",
+      "finish_code": "E12",
+      "item_number": "CH-405",
+      "line_number": 5,
+      "list_price": 655,
+      "quantity": 1,
+      "tag": "S115",
+      "unit_price": 360.25
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 2164.8,
+      "fabric_code": "P210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 6,
+      "list_price": 246,
+      "quantity": 16,
+      "tag": "S111",
+      "unit_price": 135.3
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 2851.2,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 7,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "S115",
+      "unit_price": 712.8
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "P330",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 8,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "S115",
+      "unit_price": 213.4
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "P210",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 9,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "S128",
+      "unit_price": 213.4
+     },
+     {
+      "description": "CONFERENCE TABLE 48 X 96, BOAT SHAPE",
+      "discount_pct": 45,
+      "extended_price": 7854,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4836",
+      "line_number": 10,
+      "list_price": 2380,
+      "quantity": 6,
+      "tag": "S123",
+      "unit_price": 1309
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 50,
+      "extended_price": 624,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-36R",
+      "line_number": 11,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "S125",
+      "unit_price": 312
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 926.2,
+      "fabric_code": "P210",
+      "finish_code": "E12",
+      "item_number": "PN-4860",
+      "line_number": 12,
+      "list_price": 421,
+      "quantity": 4,
+      "tag": "S126",
+      "unit_price": 231.55
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 4276.8,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "DK-7230",
+      "line_number": 13,
+      "list_price": 1296,
+      "quantity": 6,
+      "tag": "S135",
+      "unit_price": 712.8
+     },
+     {
+      "description": "LOUNGE SOFA, TWO SEAT",
+      "discount_pct": 45,
+      "extended_price": 2354,
+      "fabric_code": "P338",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 14,
+      "list_price": 2140,
+      "quantity": 2,
+      "tag": "S132",
+      "unit_price": 1177
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 9222.4,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 15,
+      "list_price": 1048,
+      "quantity": 16,
+      "tag": "S131",
+      "unit_price": 576.4
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 463.1,
+      "fabric_code": "P338",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 16,
+      "list_price": 421,
+      "quantity": 2,
+      "tag": "S138",
+      "unit_price": 231.55
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 11404.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 17,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "S142",
+      "unit_price": 712.8
+     },
+     {
+      "description": "MOBILE PEDESTAL, BOX/FILE",
+      "discount_pct": 45,
+      "extended_price": 783.2,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 18,
+      "list_price": 356,
+      "quantity": 4,
+      "tag": "S143",
+      "unit_price": 195.8
+     }
+    ],
+    "problems": [
+     "Line 11 discount is 50.0 while other lines are 45.0; confirm the printed value",
+     "Ship-to country not printed; left null",
+     "Scan is low resolution; verify small print such as model SC-2460 on line 6"
+    ],
+    "unsure": [
+     "lines[5].item_number"
+    ]
+   },
+   "key": "ec038daa52a2a3fc9eed",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    5286,
+    2539,
+    2762
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "order_total": 68243.2,
+     "po_date": "2026-12-16",
+     "po_number": "C117-2215",
+     "project": "NORTHGATE COLLEGE STAFF WING",
+     "quote_number": "Q-88012",
+     "requested_delivery_date": "2027-04-12",
+     "ship_to": {
+      "attention": null,
+      "city": "BARRIE",
+      "country": null,
+      "line1": "75 CAMPUS WAY",
+      "line2": null,
+      "name": "NORTHGATE COLLEGE",
+      "phone": null,
+      "postal_code": "L4M 3X9",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "LOUNGE SOFA, TWO SEAT",
+      "discount_pct": 45,
+      "extended_price": 14124,
+      "fabric_code": "F338",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 1,
+      "list_price": 2140,
+      "quantity": 12,
+      "tag": "S105",
+      "unit_price": 1177
+     },
+     {
+      "description": "STACKING CHAIR, POLY SHELL",
+      "discount_pct": 45,
+      "extended_price": 1306.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "CH-120",
+      "line_number": 2,
+      "list_price": 198,
+      "quantity": 12,
+      "tag": "S101",
+      "unit_price": 108.9
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 231.55,
+      "fabric_code": "F330",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 3,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "S104",
+      "unit_price": 231.55
+     },
+     {
+      "description": "LOUNGE CHAIR, SINGLE SEAT",
+      "discount_pct": 45,
+      "extended_price": 4174.5,
+      "fabric_code": "F330",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 4,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "S103",
+      "unit_price": 695.75
+     },
+     {
+      "description": "TASK CHAIR, FORMER MODEL",
+      "discount_pct": 45,
+      "extended_price": 360.25,
+      "fabric_code": "F214",
+      "finish_code": "E12",
+      "item_number": "CH-405",
+      "line_number": 5,
+      "list_price": 655,
+      "quantity": 1,
+      "tag": "S115",
+      "unit_price": 360.25
+     },
+     {
+      "description": "DESK SCREEN 24 X 60",
+      "discount_pct": 45,
+      "extended_price": 2164.8,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 6,
+      "list_price": 246,
+      "quantity": 16,
+      "tag": "S111",
+      "unit_price": 135.3
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 2851.2,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 7,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "S115",
+      "unit_price": 712.8
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "F330",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 8,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "S115",
+      "unit_price": 213.4
+     },
+     {
+      "description": "PANEL 42 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 2560.8,
+      "fabric_code": "F210",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 9,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "S128",
+      "unit_price": 213.4
+     },
+     {
+      "description": "CONFERENCE TABLE 48 X 96, BOAT SHAPE",
+      "discount_pct": 45,
+      "extended_price": 7854,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 10,
+      "list_price": 2380,
+      "quantity": 6,
+      "tag": "S123",
+      "unit_price": 1309
+     },
+     {
+      "description": "ROUND TABLE 36, PEDESTAL BASE",
+      "discount_pct": 50,
+      "extended_price": 624,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-36R",
+      "line_number": 11,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "S125",
+      "unit_price": 312
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 926.2,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "PN-4860",
+      "line_number": 12,
+      "list_price": 421,
+      "quantity": 4,
+      "tag": "S126",
+      "unit_price": 231.55
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 4276.8,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "DK-7230",
+      "line_number": 13,
+      "list_price": 1296,
+      "quantity": 6,
+      "tag": "S135",
+      "unit_price": 712.8
+     },
+     {
+      "description": "LOUNGE SOFA, TWO SEAT",
+      "discount_pct": 45,
+      "extended_price": 2354,
+      "fabric_code": "F338",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 14,
+      "list_price": 2140,
+      "quantity": 2,
+      "tag": "S132",
+      "unit_price": 1177
+     },
+     {
+      "description": "LATERAL FILE 36 WIDE, 4 DRAWER",
+      "discount_pct": 45,
+      "extended_price": 9222.4,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 15,
+      "list_price": 1048,
+      "quantity": 16,
+      "tag": "S131",
+      "unit_price": 576.4
+     },
+     {
+      "description": "PANEL 48 X 60, TACKABLE",
+      "discount_pct": 45,
+      "extended_price": 463.1,
+      "fabric_code": "F338",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 16,
+      "list_price": 421,
+      "quantity": 2,
+      "tag": "S138",
+      "unit_price": 231.55
+     },
+     {
+      "description": "HEIGHT ADJUSTABLE DESK 72 X 30",
+      "discount_pct": 45,
+      "extended_price": 11404.8,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 17,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "S142",
+      "unit_price": 712.8
+     },
+     {
+      "description": "MOBILE PEDESTAL, BOX/FILE",
+      "discount_pct": 45,
+      "extended_price": 783.2,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 18,
+      "list_price": 356,
+      "quantity": 4,
+      "tag": "S143",
+      "unit_price": 195.8
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "ec038daa52a2a3fc9eed",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    2886,
+    2538,
+    2705
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[4].item_number",
+      "impact": "affects_order",
+      "issue": "Line 5 (CH-405) is described as \"TASK CHAIR, FORMER MODEL\", which suggests a discontinued or superseded model. Confirm it can still be ordered or whether a replacement is needed."
+     },
+     {
+      "field": "line_items[10].discount_pct",
+      "impact": "affects_order",
+      "issue": "Line 11 (TB-36R) is printed with a 50.0% discount while every other line is 45.0%. The net price and amount agree with 50%. Check against quote Q-88012."
+     }
+    ],
+    "document_notes": "One-page, slightly skewed and speckled scan with 18 lines. Order total is stated in CAD. The printed line amounts add up to the printed order total of 68,243.20, and each line's quantity x net matches its amount. No carrier, freight terms or shipping instructions are printed. The covering email has no sender or instructions, only the subject \\\"cobalt_2.pdf\\\".",
+    "header": {
+     "customer_name": {
+      "confidence": 0.98,
+      "evidence": "COBALT OFFICE GROUP INC",
+      "page": 1,
+      "value": "COBALT OFFICE GROUP INC"
+     },
+     "order_total": {
+      "confidence": 0.98,
+      "evidence": "ORDER TOTAL CAD 68,243.20",
+      "page": 1,
+      "value": 68243.2
+     },
+     "po_date": {
+      "confidence": 0.96,
+      "evidence": "DATE 16 DEC 2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "po_number": {
+      "confidence": 0.95,
+      "evidence": "P.O. C117-2215",
+      "page": 1,
+      "value": "C117-2215"
+     },
+     "project": {
+      "confidence": 0.96,
+      "evidence": "JOB NORTHGATE COLLEGE STAFF WING",
+      "page": 1,
+      "value": "NORTHGATE COLLEGE STAFF WING"
+     },
+     "quote_number": {
+      "confidence": 0.95,
+      "evidence": "QUOTE Q-88012",
+      "page": 1,
+      "value": "Q-88012"
+     },
+     "requested_delivery_date": {
+      "confidence": 0.95,
+      "evidence": "REQUIRED 12 APR 2027",
+      "page": 1,
+      "value": "2027-04-12"
+     },
+     "ship_to": {
+      "confidence": 0.94,
+      "evidence": "SHIP TO NORTHGATE COLLEGE 75 CAMPUS WAY BARRIE, ON L4M 3X9",
+      "page": 1,
+      "value": {
+       "attention": null,
+       "city": "BARRIE",
+       "country": null,
+       "line1": "75 CAMPUS WAY",
+       "line2": null,
+       "name": "NORTHGATE COLLEGE",
+       "phone": null,
+       "postal_code": "L4M 3X9",
+       "state": "ON"
+      }
+     }
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "LOUNGE SOFA, TWO SEAT",
+       "page": 1,
+       "value": "LOUNGE SOFA, TWO SEAT"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "14,124.00",
+       "page": 1,
+       "value": 14124
+      },
+      "fabric_code": {
+       "confidence": 0.92,
+       "evidence": "F338",
+       "page": 1,
+       "value": "F338"
+      },
+      "finish_code": {
+       "confidence": 0.94,
+       "evidence": "W24",
+       "page": 1,
+       "value": "W24"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "LG-320",
+       "page": 1,
+       "value": "LG-320"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "001",
+       "page": 1,
+       "value": 1
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "2,140.00",
+       "page": 1,
+       "value": 2140
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S105",
+       "page": 1,
+       "value": "S105"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "1,177.00",
+       "page": 1,
+       "value": 1177
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "STACKING CHAIR, POLY SHELL",
+       "page": 1,
+       "value": "STACKING CHAIR, POLY SHELL"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "1,306.80",
+       "page": 1,
+       "value": 1306.8
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "CH-120",
+       "page": 1,
+       "value": "CH-120"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "002",
+       "page": 1,
+       "value": 2
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "198.00",
+       "page": 1,
+       "value": 198
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "tag": {
+       "confidence": 0.94,
+       "evidence": "S101",
+       "page": 1,
+       "value": "S101"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "108.90",
+       "page": 1,
+       "value": 108.9
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "PANEL 48 X 60, TACKABLE",
+       "page": 1,
+       "value": "PANEL 48 X 60, TACKABLE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "231.55",
+       "page": 1,
+       "value": 231.55
+      },
+      "fabric_code": {
+       "confidence": 0.91,
+       "evidence": "F330",
+       "page": 1,
+       "value": "F330"
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E01",
+       "page": 1,
+       "value": "E01"
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "PN-4860",
+       "page": 1,
+       "value": "PN-4860"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "003",
+       "page": 1,
+       "value": 3
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "421.00",
+       "page": 1,
+       "value": 421
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "1",
+       "page": 1,
+       "value": 1
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S104",
+       "page": 1,
+       "value": "S104"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "231.55",
+       "page": 1,
+       "value": 231.55
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "LOUNGE CHAIR, SINGLE SEAT",
+       "page": 1,
+       "value": "LOUNGE CHAIR, SINGLE SEAT"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "4,174.50",
+       "page": 1,
+       "value": 4174.5
+      },
+      "fabric_code": {
+       "confidence": 0.91,
+       "evidence": "F330",
+       "page": 1,
+       "value": "F330"
+      },
+      "finish_code": {
+       "confidence": 0.94,
+       "evidence": "W24",
+       "page": 1,
+       "value": "W24"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "LG-300",
+       "page": 1,
+       "value": "LG-300"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "004",
+       "page": 1,
+       "value": 4
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "1,265.00",
+       "page": 1,
+       "value": 1265
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "6",
+       "page": 1,
+       "value": 6
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S103",
+       "page": 1,
+       "value": "S103"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "695.75",
+       "page": 1,
+       "value": 695.75
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "TASK CHAIR, FORMER MODEL",
+       "page": 1,
+       "value": "TASK CHAIR, FORMER MODEL"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "360.25",
+       "page": 1,
+       "value": 360.25
+      },
+      "fabric_code": {
+       "confidence": 0.88,
+       "evidence": "F214",
+       "page": 1,
+       "value": "F214"
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E12",
+       "page": 1,
+       "value": "E12"
+      },
+      "item_number": {
+       "confidence": 0.87,
+       "evidence": "CH-405",
+       "page": 1,
+       "value": "CH-405"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "005",
+       "page": 1,
+       "value": 5
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "655.00",
+       "page": 1,
+       "value": 655
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "1",
+       "page": 1,
+       "value": 1
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S115",
+       "page": 1,
+       "value": "S115"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "360.25",
+       "page": 1,
+       "value": 360.25
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "DESK SCREEN 24 X 60",
+       "page": 1,
+       "value": "DESK SCREEN 24 X 60"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "2,164.80",
+       "page": 1,
+       "value": 2164.8
+      },
+      "fabric_code": {
+       "confidence": 0.91,
+       "evidence": "F210",
+       "page": 1,
+       "value": "F210"
+      },
+      "finish_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "SC-2460",
+       "page": 1,
+       "value": "SC-2460"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "006",
+       "page": 1,
+       "value": 6
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "246.00",
+       "page": 1,
+       "value": 246
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S111",
+       "page": 1,
+       "value": "S111"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "135.30",
+       "page": 1,
+       "value": 135.3
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "HEIGHT ADJUSTABLE DESK 72 X 30",
+       "page": 1,
+       "value": "HEIGHT ADJUSTABLE DESK 72 X 30"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "2,851.20",
+       "page": 1,
+       "value": 2851.2
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "DK-7230",
+       "page": 1,
+       "value": "DK-7230"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "007",
+       "page": 1,
+       "value": 7
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "1,296.00",
+       "page": 1,
+       "value": 1296
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S115",
+       "page": 1,
+       "value": "S115"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "712.80",
+       "page": 1,
+       "value": 712.8
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "PANEL 42 X 60, TACKABLE",
+       "page": 1,
+       "value": "PANEL 42 X 60, TACKABLE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "2,560.80",
+       "page": 1,
+       "value": 2560.8
+      },
+      "fabric_code": {
+       "confidence": 0.91,
+       "evidence": "F330",
+       "page": 1,
+       "value": "F330"
+      },
+      "finish_code": {
+       "confidence": 0.92,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "PN-4260",
+       "page": 1,
+       "value": "PN-4260"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "008",
+       "page": 1,
+       "value": 8
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "388.00",
+       "page": 1,
+       "value": 388
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S115",
+       "page": 1,
+       "value": "S115"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "213.40",
+       "page": 1,
+       "value": 213.4
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "PANEL 42 X 60, TACKABLE",
+       "page": 1,
+       "value": "PANEL 42 X 60, TACKABLE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "2,560.80",
+       "page": 1,
+       "value": 2560.8
+      },
+      "fabric_code": {
+       "confidence": 0.91,
+       "evidence": "F210",
+       "page": 1,
+       "value": "F210"
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "PN-4260",
+       "page": 1,
+       "value": "PN-4260"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "009",
+       "page": 1,
+       "value": 9
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "388.00",
+       "page": 1,
+       "value": 388
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S128",
+       "page": 1,
+       "value": "S128"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "213.40",
+       "page": 1,
+       "value": 213.4
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "CONFERENCE TABLE 48 X 96, BOAT SHAPE",
+       "page": 1,
+       "value": "CONFERENCE TABLE 48 X 96, BOAT SHAPE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "7,854.00",
+       "page": 1,
+       "value": 7854
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.92,
+       "evidence": "W31",
+       "page": 1,
+       "value": "W31"
+      },
+      "item_number": {
+       "confidence": 0.92,
+       "evidence": "TB-4896",
+       "page": 1,
+       "value": "TB-4896"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "010",
+       "page": 1,
+       "value": 10
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "2,380.00",
+       "page": 1,
+       "value": 2380
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "6",
+       "page": 1,
+       "value": 6
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S123",
+       "page": 1,
+       "value": "S123"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "1,309.00",
+       "page": 1,
+       "value": 1309
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "ROUND TABLE 36, PEDESTAL BASE",
+       "page": 1,
+       "value": "ROUND TABLE 36, PEDESTAL BASE"
+      },
+      "discount_pct": {
+       "confidence": 0.96,
+       "evidence": "50.0",
+       "page": 1,
+       "value": 50
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "624.00",
+       "page": 1,
+       "value": 624
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.92,
+       "evidence": "W20",
+       "page": 1,
+       "value": "W20"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "TB-36R",
+       "page": 1,
+       "value": "TB-36R"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "011",
+       "page": 1,
+       "value": 11
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "624.00",
+       "page": 1,
+       "value": 624
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S125",
+       "page": 1,
+       "value": "S125"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "312.00",
+       "page": 1,
+       "value": 312
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "PANEL 48 X 60, TACKABLE",
+       "page": 1,
+       "value": "PANEL 48 X 60, TACKABLE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "926.20",
+       "page": 1,
+       "value": 926.2
+      },
+      "fabric_code": {
+       "confidence": 0.92,
+       "evidence": "F210",
+       "page": 1,
+       "value": "F210"
+      },
+      "finish_code": {
+       "confidence": 0.94,
+       "evidence": "E12",
+       "page": 1,
+       "value": "E12"
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "PN-4860",
+       "page": 1,
+       "value": "PN-4860"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "012",
+       "page": 1,
+       "value": 12
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "421.00",
+       "page": 1,
+       "value": 421
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S126",
+       "page": 1,
+       "value": "S126"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "231.55",
+       "page": 1,
+       "value": 231.55
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "HEIGHT ADJUSTABLE DESK 72 X 30",
+       "page": 1,
+       "value": "HEIGHT ADJUSTABLE DESK 72 X 30"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "4,276.80",
+       "page": 1,
+       "value": 4276.8
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.94,
+       "evidence": "W24",
+       "page": 1,
+       "value": "W24"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "DK-7230",
+       "page": 1,
+       "value": "DK-7230"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "013",
+       "page": 1,
+       "value": 13
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "1,296.00",
+       "page": 1,
+       "value": 1296
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "6",
+       "page": 1,
+       "value": 6
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S135",
+       "page": 1,
+       "value": "S135"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "712.80",
+       "page": 1,
+       "value": 712.8
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "LOUNGE SOFA, TWO SEAT",
+       "page": 1,
+       "value": "LOUNGE SOFA, TWO SEAT"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "2,354.00",
+       "page": 1,
+       "value": 2354
+      },
+      "fabric_code": {
+       "confidence": 0.92,
+       "evidence": "F338",
+       "page": 1,
+       "value": "F338"
+      },
+      "finish_code": {
+       "confidence": 0.94,
+       "evidence": "W24",
+       "page": 1,
+       "value": "W24"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "LG-320",
+       "page": 1,
+       "value": "LG-320"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "014",
+       "page": 1,
+       "value": 14
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "2,140.00",
+       "page": 1,
+       "value": 2140
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S132",
+       "page": 1,
+       "value": "S132"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "1,177.00",
+       "page": 1,
+       "value": 1177
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.95,
+       "evidence": "LATERAL FILE 36 WIDE, 4 DRAWER",
+       "page": 1,
+       "value": "LATERAL FILE 36 WIDE, 4 DRAWER"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "9,222.40",
+       "page": 1,
+       "value": 9222.4
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "ST-3650",
+       "page": 1,
+       "value": "ST-3650"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "015",
+       "page": 1,
+       "value": 15
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "1,048.00",
+       "page": 1,
+       "value": 1048
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S131",
+       "page": 1,
+       "value": "S131"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "576.40",
+       "page": 1,
+       "value": 576.4
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96,
+       "evidence": "PANEL 48 X 60, TACKABLE",
+       "page": 1,
+       "value": "PANEL 48 X 60, TACKABLE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "463.10",
+       "page": 1,
+       "value": 463.1
+      },
+      "fabric_code": {
+       "confidence": 0.92,
+       "evidence": "F338",
+       "page": 1,
+       "value": "F338"
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E01",
+       "page": 1,
+       "value": "E01"
+      },
+      "item_number": {
+       "confidence": 0.94,
+       "evidence": "PN-4860",
+       "page": 1,
+       "value": "PN-4860"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "016",
+       "page": 1,
+       "value": 16
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "421.00",
+       "page": 1,
+       "value": 421
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "tag": {
+       "confidence": 0.92,
+       "evidence": "S138",
+       "page": 1,
+       "value": "S138"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "231.55",
+       "page": 1,
+       "value": 231.55
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "HEIGHT ADJUSTABLE DESK 72 X 30",
+       "page": 1,
+       "value": "HEIGHT ADJUSTABLE DESK 72 X 30"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "11,404.80",
+       "page": 1,
+       "value": 11404.8
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E05",
+       "page": 1,
+       "value": "E05"
+      },
+      "item_number": {
+       "confidence": 0.96,
+       "evidence": "DK-7230",
+       "page": 1,
+       "value": "DK-7230"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "017",
+       "page": 1,
+       "value": 17
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "1,296.00",
+       "page": 1,
+       "value": 1296
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S142",
+       "page": 1,
+       "value": "S142"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "712.80",
+       "page": 1,
+       "value": 712.8
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97,
+       "evidence": "MOBILE PEDESTAL, BOX/FILE",
+       "page": 1,
+       "value": "MOBILE PEDESTAL, BOX/FILE"
+      },
+      "discount_pct": {
+       "confidence": 0.97,
+       "evidence": "45.0",
+       "page": 1,
+       "value": 45
+      },
+      "extended_price": {
+       "confidence": 0.98,
+       "evidence": "783.20",
+       "page": 1,
+       "value": 783.2
+      },
+      "fabric_code": {
+       "confidence": 0.95,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.93,
+       "evidence": "E01",
+       "page": 1,
+       "value": "E01"
+      },
+      "item_number": {
+       "confidence": 0.95,
+       "evidence": "ST-1530",
+       "page": 1,
+       "value": "ST-1530"
+      },
+      "line_number": {
+       "confidence": 0.98,
+       "evidence": "018",
+       "page": 1,
+       "value": 18
+      },
+      "list_price": {
+       "confidence": 0.97,
+       "evidence": "356.00",
+       "page": 1,
+       "value": 356
+      },
+      "quantity": {
+       "confidence": 0.98,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "tag": {
+       "confidence": 0.93,
+       "evidence": "S143",
+       "page": 1,
+       "value": "S143"
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": "195.80",
+       "page": 1,
+       "value": 195.8
+      }
+     }
+    ]
+   },
+   "key": "87b4f1dea79e690cbebd",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    9658,
+    5577,
+    2720
+   ]
+  }
+ ],
+ "cobalt-change-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "order_change",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "2784b69de066f79d695e",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    190,
+    1224,
+    1655
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "change_date": "2026-12-15",
+     "change_number": "1",
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "po_number": "C117-2190",
+     "reason": "FINISH OUT OF STEP WITH THE MILLWORK"
+    },
+    "line_items": [
+     {
+      "action": "change",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-36R",
+      "line_number": 1,
+      "old_quantity": 6,
+      "quantity": 6,
+      "unit_price": null
+     },
+     {
+      "action": "cancel",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "ST-3650",
+      "line_number": 6,
+      "old_quantity": 3,
+      "quantity": 0,
+      "unit_price": null
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "765da57084a590caecdf",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    666,
+    0,
+    4727
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "change_date": "2026-12-15",
+     "change_number": "1",
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "po_number": "C117-2190",
+     "reason": "FINISH OUT OF STEP WITH THE MILLWORK"
+    },
+    "line_items": [
+     {
+      "action": "change",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-36R",
+      "line_number": 1,
+      "old_quantity": 6,
+      "quantity": 6,
+      "unit_price": null
+     },
+     {
+      "action": "cancel",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "ST-3650",
+      "line_number": 6,
+      "old_quantity": 3,
+      "quantity": 0,
+      "unit_price": null
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "765da57084a590caecdf",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    355,
+    0,
+    4669
+   ]
+  }
+ ],
+ "cobalt-change-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "order_change",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "d5fcbf14cd263bcce3c9",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    176,
+    1224,
+    1655
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "change_date": "2026-12-17",
+     "change_number": "2",
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "po_number": "C117-2190",
+     "reason": "MORE SCREENS"
+    },
+    "line_items": [
+     {
+      "action": "change",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 3,
+      "old_quantity": 10,
+      "quantity": 14,
+      "unit_price": null
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "87314ab970351ba3ccd4",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    602,
+    1965,
+    2762
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "change_date": "2026-12-17",
+     "change_number": "2",
+     "customer_name": "COBALT OFFICE GROUP INC",
+     "po_number": "C117-2190",
+     "reason": "MORE SCREENS"
+    },
+    "line_items": [
+     {
+      "action": "change",
+      "delivery_date": null,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 3,
+      "old_quantity": 10,
+      "quantity": 14,
+      "unit_price": null
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "87314ab970351ba3ccd4",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    263,
+    1964,
+    2705
+   ]
+  }
+ ],
+ "ridgeline-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     }
+    ]
+   },
+   "key": "09ac8dc299ea8125b163",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    254,
+    0,
+    3731
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 77957.88,
+     "po_date": "2026-12-14",
+     "po_number": "RWI-30417",
+     "project": "Harbour Law, floor 31",
+     "quote_number": "Q-88120",
+     "requested_delivery_date": "2027-03-08",
+     "ship_to": {
+      "attention": null,
+      "city": "Toronto",
+      "country": null,
+      "line1": "200 Bay St Fl 31",
+      "line2": null,
+      "name": "Harbour Law LLP",
+      "phone": null,
+      "postal_code": "M5J 2J5",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 1,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "R108",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 2475.2,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 2,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "R104",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 403.52,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 3,
+      "list_price": 388,
+      "quantity": 2,
+      "tag": "R103",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 4,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R103",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 14851.2,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 5,
+      "list_price": 2380,
+      "quantity": 12,
+      "tag": "R111",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 673.92,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 6,
+      "list_price": 1296,
+      "quantity": 1,
+      "tag": "R113",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 7,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R111",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 1647.36,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 8,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "R111",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 4451.2,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 9,
+      "list_price": 2140,
+      "quantity": 4,
+      "tag": "R124",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 185.12,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 10,
+      "list_price": 356,
+      "quantity": 1,
+      "tag": "R128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 1110.72,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 11,
+      "list_price": 356,
+      "quantity": 6,
+      "tag": "R128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 3694.08,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-6030",
+      "line_number": 12,
+      "list_price": 1184,
+      "quantity": 6,
+      "tag": "R122",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F214",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 13,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R135",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "CH-450",
+      "line_number": 14,
+      "list_price": 842,
+      "quantity": 2,
+      "tag": "R137",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F330",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 15,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R132",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F210",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 16,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R134",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 8087.04,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 17,
+      "list_price": 1296,
+      "quantity": 12,
+      "tag": "R147",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 2627.04,
+      "fabric_code": "F402",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 18,
+      "list_price": 842,
+      "quantity": 6,
+      "tag": "R144",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F210",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 19,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R146",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 2462.72,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 4,
+      "tag": "R143",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 544.96,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-3650",
+      "line_number": 21,
+      "list_price": 1048,
+      "quantity": 1,
+      "tag": "R151",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 2695.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 22,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "R153",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 23,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R154",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 1231.36,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-6030",
+      "line_number": 24,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "R157",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 615.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 25,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 2631.2,
+      "fabric_code": "F402",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 26,
+      "list_price": 1265,
+      "quantity": 4,
+      "tag": "R161",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F338",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 27,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R162",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F214",
+      "finish_code": "E05",
+      "item_number": "CH-220",
+      "line_number": 28,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R165",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 2421.12,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 29,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "R175",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 1751.36,
+      "fabric_code": "F210",
+      "finish_code": "E01",
+      "item_number": "CH-450",
+      "line_number": 30,
+      "list_price": 842,
+      "quantity": 4,
+      "tag": "R174",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 5732.48,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "CH-410",
+      "line_number": 31,
+      "list_price": 689,
+      "quantity": 16,
+      "tag": "R176",
+      "unit_price": 358.28
+     }
+    ],
+    "problems": [
+     "Ship-to country not printed",
+     "Ship-to phone not printed"
+    ],
+    "unsure": []
+   },
+   "key": "9f806807ed40c41ee7b1",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    5945,
+    0,
+    5830
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 77957.88,
+     "po_date": "2026-12-14",
+     "po_number": "RWI-30417",
+     "project": "Harbour Law, floor 31",
+     "quote_number": "Q-88120",
+     "requested_delivery_date": "2027-03-08",
+     "ship_to": {
+      "attention": null,
+      "city": "Toronto",
+      "country": null,
+      "line1": "200 Bay St Fl 31",
+      "line2": null,
+      "name": "Harbour Law LLP",
+      "phone": null,
+      "postal_code": "M5J 2J5",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 1,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "R108",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 2475.2,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 2,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "R104",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 403.52,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 3,
+      "list_price": 388,
+      "quantity": 2,
+      "tag": "R103",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 4,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R103",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 14851.2,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 5,
+      "list_price": 2380,
+      "quantity": 12,
+      "tag": "R111",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 673.92,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 6,
+      "list_price": 1296,
+      "quantity": 1,
+      "tag": "R113",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 7,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R111",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 1647.36,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "CH-120",
+      "line_number": 8,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "R111",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 4451.2,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 9,
+      "list_price": 2140,
+      "quantity": 4,
+      "tag": "R124",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 185.12,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 10,
+      "list_price": 356,
+      "quantity": 1,
+      "tag": "R128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 1110.72,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 11,
+      "list_price": 356,
+      "quantity": 6,
+      "tag": "R128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 3694.08,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-6030",
+      "line_number": 12,
+      "list_price": 1184,
+      "quantity": 6,
+      "tag": "R122",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F214",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 13,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R135",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F402",
+      "finish_code": "E01",
+      "item_number": "CH-450",
+      "line_number": 14,
+      "list_price": 842,
+      "quantity": 2,
+      "tag": "R137",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F330",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 15,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R132",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 218.92,
+      "fabric_code": "F210",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 16,
+      "list_price": 421,
+      "quantity": 1,
+      "tag": "R134",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 8087.04,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 17,
+      "list_price": 1296,
+      "quantity": 12,
+      "tag": "R147",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 2627.04,
+      "fabric_code": "F402",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 18,
+      "list_price": 842,
+      "quantity": 6,
+      "tag": "R144",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F210",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 19,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R146",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 2462.72,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 4,
+      "tag": "R143",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 544.96,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-3650",
+      "line_number": 21,
+      "list_price": 1048,
+      "quantity": 1,
+      "tag": "R151",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 2695.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 22,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "R153",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "DK-7230",
+      "line_number": 23,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R154",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 1231.36,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-6030",
+      "line_number": 24,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "R157",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 615.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 25,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 2631.2,
+      "fabric_code": "F402",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 26,
+      "list_price": 1265,
+      "quantity": 4,
+      "tag": "R161",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F338",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 27,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R162",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F214",
+      "finish_code": "E05",
+      "item_number": "CH-220",
+      "line_number": 28,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R165",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 2421.12,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4260",
+      "line_number": 29,
+      "list_price": 388,
+      "quantity": 12,
+      "tag": "R175",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 1751.36,
+      "fabric_code": "F210",
+      "finish_code": "E01",
+      "item_number": "CH-450",
+      "line_number": 30,
+      "list_price": 842,
+      "quantity": 4,
+      "tag": "R174",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 5732.48,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "CH-410",
+      "line_number": 31,
+      "list_price": 689,
+      "quantity": 16,
+      "tag": "R176",
+      "unit_price": 358.28
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "9f806807ed40c41ee7b1",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    3951,
+    0,
+    5772
+   ]
+  }
+ ],
+ "ridgeline-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 3,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     }
+    ]
+   },
+   "key": "540f141848cb2d4c40f3",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    388,
+    1224,
+    3107
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 102293.36,
+     "po_date": "2026-12-15",
+     "po_number": "RWI-30422",
+     "project": "Harbour Law, floor 32",
+     "quote_number": "Q-88134",
+     "requested_delivery_date": "2027-03-22",
+     "ship_to": {
+      "attention": null,
+      "city": "Toronto",
+      "country": null,
+      "line1": "200 Bay St Fl 31",
+      "line2": null,
+      "name": "Harbour Law LLP",
+      "phone": null,
+      "postal_code": "M5J 2J5",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 1,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R106",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 9850.88,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 2,
+      "list_price": 1184,
+      "quantity": 16,
+      "tag": "R106",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 657.8,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 3,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "R104",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 4,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "R103",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 5,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R114",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 2595.84,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "TB-36R",
+      "line_number": 6,
+      "list_price": 624,
+      "quantity": 8,
+      "tag": "R112",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 185.12,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 7,
+      "list_price": 356,
+      "quantity": 1,
+      "tag": "R112",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 8,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "R114",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 7388.16,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 9,
+      "list_price": 1184,
+      "quantity": 12,
+      "tag": "R122",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F330",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 10,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R123",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 14851.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-4896",
+      "line_number": 11,
+      "list_price": 2380,
+      "quantity": 12,
+      "tag": "R122",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 5191.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 12,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "R128",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 13,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "R131",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 823.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 14,
+      "list_price": 198,
+      "quantity": 8,
+      "tag": "R135",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 2225.6,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 15,
+      "list_price": 2140,
+      "quantity": 2,
+      "tag": "R135",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 5262.4,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 16,
+      "list_price": 1265,
+      "quantity": 8,
+      "tag": "R136",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "CH-220",
+      "line_number": 17,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R143",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 615.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 18,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "R141",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 102.96,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 19,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "R147",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 2462.72,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 4,
+      "tag": "R142",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 21,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R155",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 4925.44,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-6030",
+      "line_number": 22,
+      "list_price": 1184,
+      "quantity": 8,
+      "tag": "R158",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 5191.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "TB-36R",
+      "line_number": 23,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "R151",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 17804.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 24,
+      "list_price": 2140,
+      "quantity": 16,
+      "tag": "R155",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 2695.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 25,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "R168",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 1231.36,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "DK-6030",
+      "line_number": 26,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "R166",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 102.96,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 27,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 657.8,
+      "fabric_code": "F330",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 28,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 2475.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-4896",
+      "line_number": 29,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "R174",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F402",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 30,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R173",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F214",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 31,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "R175",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 1647.36,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 32,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "R178",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 33,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "R185",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 2046.72,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 34,
+      "list_price": 246,
+      "quantity": 16,
+      "tag": "R183",
+      "unit_price": 127.92
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "c933f753ec55955485f9",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    7539,
+    2539,
+    3401
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 102293.36,
+     "po_date": "2026-12-15",
+     "po_number": "RWI-30422",
+     "project": "Harbour Law, floor 32",
+     "quote_number": "Q-88134",
+     "requested_delivery_date": "2027-03-22",
+     "ship_to": {
+      "attention": null,
+      "city": "Toronto",
+      "country": null,
+      "line1": "200 Bay St Fl 31",
+      "line2": null,
+      "name": "Harbour Law LLP",
+      "phone": null,
+      "postal_code": "M5J 2J5",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 1347.84,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 1,
+      "list_price": 1296,
+      "quantity": 2,
+      "tag": "R106",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 9850.88,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "DK-6030",
+      "line_number": 2,
+      "list_price": 1184,
+      "quantity": 16,
+      "tag": "R106",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 657.8,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 3,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "R104",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 4,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "R103",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 5,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R114",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 2595.84,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "TB-36R",
+      "line_number": 6,
+      "list_price": 624,
+      "quantity": 8,
+      "tag": "R112",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 185.12,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 7,
+      "list_price": 356,
+      "quantity": 1,
+      "tag": "R112",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F210",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 8,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "R114",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 7388.16,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 9,
+      "list_price": 1184,
+      "quantity": 12,
+      "tag": "R122",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F330",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 10,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R123",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 14851.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-4896",
+      "line_number": 11,
+      "list_price": 2380,
+      "quantity": 12,
+      "tag": "R122",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 5191.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 12,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "R128",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "TB-36R",
+      "line_number": 13,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "R131",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 823.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 14,
+      "list_price": 198,
+      "quantity": 8,
+      "tag": "R135",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 2225.6,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 15,
+      "list_price": 2140,
+      "quantity": 2,
+      "tag": "R135",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 5262.4,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 16,
+      "list_price": 1265,
+      "quantity": 8,
+      "tag": "R136",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "CH-220",
+      "line_number": 17,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R143",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 615.68,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 18,
+      "list_price": 1184,
+      "quantity": 1,
+      "tag": "R141",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 102.96,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 19,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "R147",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 2462.72,
+      "fabric_code": null,
+      "finish_code": "W24",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 4,
+      "tag": "R142",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 214.24,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 21,
+      "list_price": 412,
+      "quantity": 1,
+      "tag": "R155",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 4925.44,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-6030",
+      "line_number": 22,
+      "list_price": 1184,
+      "quantity": 8,
+      "tag": "R158",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 5191.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "TB-36R",
+      "line_number": 23,
+      "list_price": 624,
+      "quantity": 16,
+      "tag": "R151",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 17804.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 24,
+      "list_price": 2140,
+      "quantity": 16,
+      "tag": "R155",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 2695.68,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 25,
+      "list_price": 1296,
+      "quantity": 4,
+      "tag": "R168",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 1231.36,
+      "fabric_code": null,
+      "finish_code": null,
+      "item_number": "DK-6030",
+      "line_number": 26,
+      "list_price": 1184,
+      "quantity": 2,
+      "tag": "R166",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 102.96,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 27,
+      "list_price": 198,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 657.8,
+      "fabric_code": "F330",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 28,
+      "list_price": 1265,
+      "quantity": 1,
+      "tag": "R164",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 2475.2,
+      "fabric_code": null,
+      "finish_code": "W20",
+      "item_number": "TB-4896",
+      "line_number": 29,
+      "list_price": 2380,
+      "quantity": 2,
+      "tag": "R174",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 1112.8,
+      "fabric_code": "F402",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 30,
+      "list_price": 2140,
+      "quantity": 1,
+      "tag": "R173",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F214",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 31,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "R175",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Stacking chair, poly shell",
+      "discount_pct": 48,
+      "extended_price": 1647.36,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "CH-120",
+      "line_number": 32,
+      "list_price": 198,
+      "quantity": 16,
+      "tag": "R178",
+      "unit_price": 102.96
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 33,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "R185",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 2046.72,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 34,
+      "list_price": 246,
+      "quantity": 16,
+      "tag": "R183",
+      "unit_price": 127.92
+     }
+    ],
+    "problems": [
+     "Project says floor 32; ship-to says Fl 31",
+     "Line 26 (DK-6030 desk): no finish code printed"
+    ],
+    "unsure": []
+   },
+   "key": "c933f753ec55955485f9",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    4552,
+    2538,
+    3344
+   ]
+  }
+ ],
+ "ridgeline-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "purchase_order",
+      "index": 0,
+      "is_target": true,
+      "reason": "Single-page document titled 'PURCHASE ORDER RWI-30431' from Ridgeline Workplace Interiors to Example Office Furniture, with a 12-line item table (product tags, fabric/finish specs, quantities, net and extended prices) and a total of CAD 64,290.72. It references quote Q-88151 and is not described as a change, revision, or amendment to an earlier order, so it matches the purchase_order type."
+     }
+    ],
+    "email_summary": "The email has one attachment, ridgeline_3.pdf. It is a new purchase order (RWI-30431) from Ridgeline Workplace Interiors for the Lakeview Family Clinic refresh, with 12 made-to-order lines, a total of CAD 64,290.72, and a requested delivery date of 02/26/2027. It is not a change order. It is classified as a purchase_order with high confidence."
+   },
+   "key": "2a8b326975f2f4605703",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    392,
+    0,
+    3128
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 64290.72,
+     "po_date": "2026-12-16",
+     "po_number": "RWI-30431",
+     "project": "Lakeview clinic refresh",
+     "quote_number": "Q-88151",
+     "requested_delivery_date": "2027-02-26",
+     "ship_to": {
+      "attention": null,
+      "city": "Mississauga",
+      "country": null,
+      "line1": "1440 Lakeshore Rd E",
+      "line2": null,
+      "name": "Lakeview Family Clinic",
+      "phone": null,
+      "postal_code": "L5E 1G4",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 2631.2,
+      "fabric_code": "F330",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 1,
+      "list_price": 1265,
+      "quantity": 4,
+      "tag": "C103",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 2,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C104",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 1285.44,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 3,
+      "list_price": 412,
+      "quantity": 6,
+      "tag": "C104",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 2149.68,
+      "fabric_code": "F338",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 4,
+      "list_price": 689,
+      "quantity": 6,
+      "tag": "C101",
+      "unit_price": 358.28
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 3502.72,
+      "fabric_code": "F214",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 5,
+      "list_price": 421,
+      "quantity": 16,
+      "tag": "C115",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 3269.76,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 6,
+      "list_price": 1048,
+      "quantity": 6,
+      "tag": "C113",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 8902.4,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 7,
+      "list_price": 2140,
+      "quantity": 8,
+      "tag": "C117",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F214",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 8,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "C116",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 17804.8,
+      "fabric_code": "F402",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 9,
+      "list_price": 2140,
+      "quantity": 16,
+      "tag": "C125",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 19801.6,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 10,
+      "list_price": 2380,
+      "quantity": 16,
+      "tag": "C123",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 11,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 3946.8,
+      "fabric_code": "F214",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 12,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "C126",
+      "unit_price": 657.8
+     }
+    ],
+    "problems": [
+     "Ship-to country not printed; left null",
+     "Ship-to phone not printed; left null"
+    ],
+    "unsure": []
+   },
+   "key": "6306f196d23fca92c357",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    2802,
+    2539,
+    2169
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 64290.72,
+     "po_date": "2026-12-16",
+     "po_number": "RWI-30431",
+     "project": "Lakeview clinic refresh",
+     "quote_number": "Q-88151",
+     "requested_delivery_date": "2027-02-26",
+     "ship_to": {
+      "attention": null,
+      "city": "Mississauga",
+      "country": null,
+      "line1": "1440 Lakeshore Rd E",
+      "line2": null,
+      "name": "Lakeview Family Clinic",
+      "phone": null,
+      "postal_code": "L5E 1G4",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 2631.2,
+      "fabric_code": "F330",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 1,
+      "list_price": 1265,
+      "quantity": 4,
+      "tag": "C103",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "ST-1530",
+      "line_number": 2,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C104",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 1285.44,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 3,
+      "list_price": 412,
+      "quantity": 6,
+      "tag": "C104",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 2149.68,
+      "fabric_code": "F338",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 4,
+      "list_price": 689,
+      "quantity": 6,
+      "tag": "C101",
+      "unit_price": 358.28
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 3502.72,
+      "fabric_code": "F214",
+      "finish_code": "E01",
+      "item_number": "PN-4860",
+      "line_number": 5,
+      "list_price": 421,
+      "quantity": 16,
+      "tag": "C115",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 3269.76,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 6,
+      "list_price": 1048,
+      "quantity": 6,
+      "tag": "C113",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 8902.4,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-320",
+      "line_number": 7,
+      "list_price": 2140,
+      "quantity": 8,
+      "tag": "C117",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F214",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 8,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "C116",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 17804.8,
+      "fabric_code": "F402",
+      "finish_code": "W31",
+      "item_number": "LG-320",
+      "line_number": 9,
+      "list_price": 2140,
+      "quantity": 16,
+      "tag": "C125",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Conference table 48 x 96, boat shape",
+      "discount_pct": 48,
+      "extended_price": 19801.6,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-4896",
+      "line_number": 10,
+      "list_price": 2380,
+      "quantity": 16,
+      "tag": "C123",
+      "unit_price": 1237.6
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 11,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C128",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 3946.8,
+      "fabric_code": "F214",
+      "finish_code": "W20",
+      "item_number": "LG-300",
+      "line_number": 12,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "C126",
+      "unit_price": 657.8
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "6306f196d23fca92c357",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1872,
+    2538,
+    2112
+   ]
+  }
+ ],
+ "ridgeline-4": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "purchase_order",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": false
+     }
+    ]
+   },
+   "key": "a07039ea71ab52510108",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    273,
+    1224,
+    2500
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 74539.92,
+     "po_date": "2026-12-17",
+     "po_number": "RWI-30436",
+     "project": "Lakeview clinic, phase 2",
+     "quote_number": "Q-88160",
+     "requested_delivery_date": "2027-03-15",
+     "ship_to": {
+      "attention": null,
+      "city": "Mississauga",
+      "country": null,
+      "line1": "1440 Lakeshore Rd E",
+      "line2": null,
+      "name": "Lakeview Family Clinic",
+      "phone": null,
+      "postal_code": "L5E 1G4",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 2627.04,
+      "fabric_code": "F402",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 1,
+      "list_price": 842,
+      "quantity": 6,
+      "tag": "C104",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 1089.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 2,
+      "list_price": 1048,
+      "quantity": 2,
+      "tag": "C105",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 3,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "C105",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 4,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C107",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 3946.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 5,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "C116",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 6676.8,
+      "fabric_code": "F402",
+      "finish_code": "W20",
+      "item_number": "LG-320",
+      "line_number": 6,
+      "list_price": 2140,
+      "quantity": 6,
+      "tag": "C113",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 428.48,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 7,
+      "list_price": 412,
+      "quantity": 2,
+      "tag": "C112",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-36R",
+      "line_number": 8,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "C111",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 5482.88,
+      "fabric_code": "F330",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 9,
+      "list_price": 659,
+      "quantity": 16,
+      "tag": "C127",
+      "unit_price": 342.68
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 10,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "C122",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "TB-36R",
+      "line_number": 11,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "C126",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "PN-4860",
+      "line_number": 12,
+      "list_price": 421,
+      "quantity": 4,
+      "tag": "C128",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 10524.8,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 13,
+      "list_price": 1265,
+      "quantity": 16,
+      "tag": "C134",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 403.52,
+      "fabric_code": "F330",
+      "finish_code": "E12",
+      "item_number": "PN-4260",
+      "line_number": 14,
+      "list_price": 388,
+      "quantity": 2,
+      "tag": "C135",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F210",
+      "finish_code": "E05",
+      "item_number": "CH-450",
+      "line_number": 15,
+      "list_price": 842,
+      "quantity": 2,
+      "tag": "C135",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 716.56,
+      "fabric_code": "F214",
+      "finish_code": "E12",
+      "item_number": "CH-410",
+      "line_number": 16,
+      "list_price": 689,
+      "quantity": 2,
+      "tag": "C137",
+      "unit_price": 358.28
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2221.44,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 17,
+      "list_price": 356,
+      "quantity": 12,
+      "tag": "C142",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 8087.04,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 18,
+      "list_price": 1296,
+      "quantity": 12,
+      "tag": "C143",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 19,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "C148",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 3694.08,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 6,
+      "tag": "C142",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 21,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "C154",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 437.84,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 22,
+      "list_price": 421,
+      "quantity": 2,
+      "tag": "C152",
+      "unit_price": 218.92
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "c0a442df0b54074b8b26",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    4899,
+    2539,
+    2759
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "customer_name": "Ridgeline Workplace Interiors",
+     "order_total": 74539.92,
+     "po_date": "2026-12-17",
+     "po_number": "RWI-30436",
+     "project": "Lakeview clinic, phase 2",
+     "quote_number": "Q-88160",
+     "requested_delivery_date": "2027-03-15",
+     "ship_to": {
+      "attention": null,
+      "city": "Mississauga",
+      "country": null,
+      "line1": "1440 Lakeshore Rd E",
+      "line2": null,
+      "name": "Lakeview Family Clinic",
+      "phone": null,
+      "postal_code": "L5E 1G4",
+      "state": "ON"
+     }
+    },
+    "line_items": [
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 2627.04,
+      "fabric_code": "F402",
+      "finish_code": "E12",
+      "item_number": "CH-450",
+      "line_number": 1,
+      "list_price": 842,
+      "quantity": 6,
+      "tag": "C104",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Lateral file 36 wide, 4 drawer",
+      "discount_pct": 48,
+      "extended_price": 1089.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-3650",
+      "line_number": 2,
+      "list_price": 1048,
+      "quantity": 2,
+      "tag": "C105",
+      "unit_price": 544.96
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2961.92,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 3,
+      "list_price": 356,
+      "quantity": 16,
+      "tag": "C105",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 370.24,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "ST-1530",
+      "line_number": 4,
+      "list_price": 356,
+      "quantity": 2,
+      "tag": "C107",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 3946.8,
+      "fabric_code": "F214",
+      "finish_code": "W24",
+      "item_number": "LG-300",
+      "line_number": 5,
+      "list_price": 1265,
+      "quantity": 6,
+      "tag": "C116",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Lounge sofa, two seat",
+      "discount_pct": 48,
+      "extended_price": 6676.8,
+      "fabric_code": "F402",
+      "finish_code": "W20",
+      "item_number": "LG-320",
+      "line_number": 6,
+      "list_price": 2140,
+      "quantity": 6,
+      "tag": "C113",
+      "unit_price": 1112.8
+     },
+     {
+      "description": "Guest chair, sled base",
+      "discount_pct": 48,
+      "extended_price": 428.48,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "CH-220",
+      "line_number": 7,
+      "list_price": 412,
+      "quantity": 2,
+      "tag": "C112",
+      "unit_price": 214.24
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "TB-36R",
+      "line_number": 8,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "C111",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 5482.88,
+      "fabric_code": "F330",
+      "finish_code": "E01",
+      "item_number": "CH-410",
+      "line_number": 9,
+      "list_price": 659,
+      "quantity": 16,
+      "tag": "C127",
+      "unit_price": 342.68
+     },
+     {
+      "description": "Desk screen 24 x 60",
+      "discount_pct": 48,
+      "extended_price": 255.84,
+      "fabric_code": "F330",
+      "finish_code": null,
+      "item_number": "SC-2460",
+      "line_number": 10,
+      "list_price": 246,
+      "quantity": 2,
+      "tag": "C122",
+      "unit_price": 127.92
+     },
+     {
+      "description": "Round table 36, pedestal base",
+      "discount_pct": 48,
+      "extended_price": 648.96,
+      "fabric_code": null,
+      "finish_code": "E05",
+      "item_number": "TB-36R",
+      "line_number": 11,
+      "list_price": 624,
+      "quantity": 2,
+      "tag": "C126",
+      "unit_price": 324.48
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F210",
+      "finish_code": "E12",
+      "item_number": "PN-4860",
+      "line_number": 12,
+      "list_price": 421,
+      "quantity": 4,
+      "tag": "C128",
+      "unit_price": 218.92
+     },
+     {
+      "description": "Lounge chair, single seat",
+      "discount_pct": 48,
+      "extended_price": 10524.8,
+      "fabric_code": "F338",
+      "finish_code": "W31",
+      "item_number": "LG-300",
+      "line_number": 13,
+      "list_price": 1265,
+      "quantity": 16,
+      "tag": "C134",
+      "unit_price": 657.8
+     },
+     {
+      "description": "Panel 42 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 403.52,
+      "fabric_code": "F330",
+      "finish_code": "E12",
+      "item_number": "PN-4260",
+      "line_number": 14,
+      "list_price": 388,
+      "quantity": 2,
+      "tag": "C135",
+      "unit_price": 201.76
+     },
+     {
+      "description": "Task chair, high back, headrest",
+      "discount_pct": 48,
+      "extended_price": 875.68,
+      "fabric_code": "F210",
+      "finish_code": "E05",
+      "item_number": "CH-450",
+      "line_number": 15,
+      "list_price": 842,
+      "quantity": 2,
+      "tag": "C135",
+      "unit_price": 437.84
+     },
+     {
+      "description": "Task chair, mid back, adjustable arms",
+      "discount_pct": 48,
+      "extended_price": 716.56,
+      "fabric_code": "F214",
+      "finish_code": "E12",
+      "item_number": "CH-410",
+      "line_number": 16,
+      "list_price": 689,
+      "quantity": 2,
+      "tag": "C137",
+      "unit_price": 358.28
+     },
+     {
+      "description": "Mobile pedestal, box/file",
+      "discount_pct": 48,
+      "extended_price": 2221.44,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "ST-1530",
+      "line_number": 17,
+      "list_price": 356,
+      "quantity": 12,
+      "tag": "C142",
+      "unit_price": 185.12
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 8087.04,
+      "fabric_code": null,
+      "finish_code": "E12",
+      "item_number": "DK-7230",
+      "line_number": 18,
+      "list_price": 1296,
+      "quantity": 12,
+      "tag": "C143",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "W31",
+      "item_number": "DK-7230",
+      "line_number": 19,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "C148",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Height adjustable desk 60 x 30",
+      "discount_pct": 48,
+      "extended_price": 3694.08,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-6030",
+      "line_number": 20,
+      "list_price": 1184,
+      "quantity": 6,
+      "tag": "C142",
+      "unit_price": 615.68
+     },
+     {
+      "description": "Height adjustable desk 72 x 30",
+      "discount_pct": 48,
+      "extended_price": 10782.72,
+      "fabric_code": null,
+      "finish_code": "E01",
+      "item_number": "DK-7230",
+      "line_number": 21,
+      "list_price": 1296,
+      "quantity": 16,
+      "tag": "C154",
+      "unit_price": 673.92
+     },
+     {
+      "description": "Panel 48 x 60, tackable",
+      "discount_pct": 48,
+      "extended_price": 437.84,
+      "fabric_code": "F402",
+      "finish_code": "E05",
+      "item_number": "PN-4860",
+      "line_number": 22,
+      "list_price": 421,
+      "quantity": 2,
+      "tag": "C152",
+      "unit_price": 218.92
+     }
+    ],
+    "problems": [
+     "CH-410 list price differs: line 9 is 659.00, line 16 is 689.00"
+    ],
+    "unsure": []
+   },
+   "key": "c0a442df0b54074b8b26",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    3054,
+    2538,
+    2702
+   ]
+  }
+ ],
+ "ridgeline-change-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "order_change",
+      "index": 0,
+      "is_target": true,
+      "reason": "The document is titled 'CHANGE ORDER 1' and states it amends earlier purchase order RWI-30388. It lists order lines with Was/Now values (quantity change on line 4, cancellation of line 7, new line 21). This is a change to a previously sent order, not a new purchase order."
+     }
+    ],
+    "email_summary": "One PDF attachment, ridgeline_change_1.pdf, from Ridgeline Workplace Interiors. It is Change Order 1 to purchase order RWI-30388, dated 12/15/2026. It changes line 4 quantity from 12 to 8, cancels line 7, and adds new line 21 (TB-4896, finish W24, net price 1,237.60). The sender asks for written confirmation. Classified as order_change with high confidence, so it is flagged as a target document."
+   },
+   "key": "210b02bd0ea1a0ddfb99",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    671,
+    972,
+    1426
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "line_items[2].delivery_date",
+      "impact": "minor",
+      "issue": "No delivery date is given for new line 21 (TB-4896). Confirm whether it ships with the rest of the order."
+     }
+    ],
+    "document_notes": "Customer states all other lines stay as ordered and asks for written confirmation of the change.",
+    "header": {
+     "change_date": {
+      "confidence": 0.99,
+      "evidence": "Date 12/15/2026",
+      "page": 1,
+      "value": "2026-12-15"
+     },
+     "change_number": {
+      "confidence": 0.99,
+      "evidence": "CHANGE ORDER 1",
+      "page": 1,
+      "value": "1"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Ridgeline Workplace Interiors",
+      "page": 1,
+      "value": "Ridgeline Workplace Interiors"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "to purchase order RWI-30388",
+      "page": 1,
+      "value": "RWI-30388"
+     },
+     "reason": {
+      "confidence": 0.99,
+      "evidence": "Reason: Two offices became one meeting room",
+      "page": 1,
+      "value": "Two offices became one meeting room"
+     }
+    },
+    "line_items": [
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Quantity change",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CH-410",
+       "page": 1,
+       "value": "CH-410"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "12",
+       "page": 1,
+       "value": 12
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "8",
+       "page": 1,
+       "value": 8
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Cancel this line",
+       "page": 1,
+       "value": "cancel"
+      },
+      "delivery_date": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "DK-6030",
+       "page": 1,
+       "value": "DK-6030"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "7",
+       "page": 1,
+       "value": 7
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "0",
+       "page": 1,
+       "value": 0
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "New line: finish W24, net price 1,237.60",
+       "page": 1,
+       "value": "add"
+      },
+      "delivery_date": {
+       "confidence": 0.97,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.99,
+       "evidence": "finish W24",
+       "page": 1,
+       "value": "W24"
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "TB-4896",
+       "page": 1,
+       "value": "TB-4896"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "21",
+       "page": 1,
+       "value": 21
+      },
+      "old_quantity": {
+       "confidence": 0.95,
+       "evidence": "-",
+       "page": 1,
+       "value": null
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "1",
+       "page": 1,
+       "value": 1
+      },
+      "unit_price": {
+       "confidence": 0.99,
+       "evidence": "net price 1,237.60",
+       "page": 1,
+       "value": 1237.6
+      }
+     }
+    ]
+   },
+   "key": "a422982e458e04fc20f1",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1459,
+    0,
+    7256
+   ]
+  }
+ ],
+ "ridgeline-change-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "order_change",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'CHANGE ORDER 3' and references an existing purchase order (RWI-30351). It lists lines with Was/Now quantities and a change note (fabric changed to F338), which matches the order_change definition. It is not a new purchase order."
+     }
+    ],
+    "email_summary": "Ridgeline Workplace Interiors sent ridgeline_change_2.pdf. The single attachment is Change Order 3 against purchase order RWI-30351, dated 12/16/2026. It changes the lounge fabric to F338 on lines 2 (LG-300) and 3 (LG-320), and asks for written confirmation. Classified as order_change with high confidence."
+   },
+   "key": "1d296e6fa2aa5dd7271f",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    519,
+    972,
+    1402
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "change_number",
+      "impact": "minor",
+      "issue": "The document is titled CHANGE ORDER 3, but the attached file is named ridgeline_change_2.pdf. The printed number 3 was used; check that no earlier change order is missing."
+     }
+    ],
+    "document_notes": "Fabric change only on lines 2 and 3; quantities are unchanged. All other lines stay as ordered. Customer asks for written confirmation.",
+    "header": {
+     "change_date": {
+      "confidence": 0.99,
+      "evidence": "Date 12/16/2026",
+      "page": 1,
+      "value": "2026-12-16"
+     },
+     "change_number": {
+      "confidence": 0.95,
+      "evidence": "CHANGE ORDER 3",
+      "page": 1,
+      "value": "3"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Ridgeline Workplace Interiors",
+      "page": 1,
+      "value": "Ridgeline Workplace Interiors"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "to purchase order RWI-30351",
+      "page": 1,
+      "value": "RWI-30351"
+     },
+     "reason": {
+      "confidence": 0.98,
+      "evidence": "Reason: Client changed the lounge fabric",
+      "page": 1,
+      "value": "Client changed the lounge fabric"
+     }
+    },
+    "line_items": [
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Change to fabric F338",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.99,
+       "evidence": "Change to fabric F338",
+       "page": 1,
+       "value": "F338"
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "LG-300",
+       "page": 1,
+       "value": "LG-300"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "2 LG-300 4 4 Change to fabric F338",
+       "page": 1,
+       "value": 2
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "Was 4",
+       "page": 1,
+       "value": 4
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "Now 4",
+       "page": 1,
+       "value": 4
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Change to fabric F338",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.99,
+       "evidence": "Change to fabric F338",
+       "page": 1,
+       "value": "F338"
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "LG-320",
+       "page": 1,
+       "value": "LG-320"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "3 LG-320 2 2 Change to fabric F338",
+       "page": 1,
+       "value": 3
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "Was 2",
+       "page": 1,
+       "value": 2
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "Now 2",
+       "page": 1,
+       "value": 2
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "472f74301de4ba835a03",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1219,
+    4363,
+    2869
+   ]
+  }
+ ],
+ "ridgeline-change-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "order_change",
+      "index": 0,
+      "is_target": true,
+      "reason": "The document is titled 'CHANGE ORDER 2' and references purchase order RWI-30388. Its one line (order line 9, CH-220) changes quantity from 4 to 10, and it states that all other lines stay as ordered. This is an amendment to an earlier order, not a new purchase order."
+     }
+    ],
+    "email_summary": "Ridgeline Workplace Interiors sent ridgeline_change_3.pdf, a one-page change order (Change Order 2) to purchase order RWI-30388, dated 12/17/2026. It raises the quantity on line 9 (CH-220) from 4 to 10 for extra guest seating, leaves all other lines unchanged, and asks for written confirmation. Classified as an order_change, which is a target document type."
+   },
+   "key": "e813566a6cdc0b0d6e9c",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    623,
+    972,
+    1375
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "change_number",
+      "impact": "minor",
+      "issue": "The email subject/file name says 'ridgeline_change_3.pdf' but the document is titled 'CHANGE ORDER 2'. The document's number was used; check that no other change order is missing or misnumbered."
+     }
+    ],
+    "document_notes": "All other lines stay as ordered. Customer asks for written confirmation of the change.",
+    "header": {
+     "change_date": {
+      "confidence": 0.99,
+      "evidence": "Date 12/17/2026",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "change_number": {
+      "confidence": 0.95,
+      "evidence": "CHANGE ORDER 2",
+      "page": 1,
+      "value": "2"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Ridgeline Workplace Interiors",
+      "page": 1,
+      "value": "Ridgeline Workplace Interiors"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "to purchase order RWI-30388",
+      "page": 1,
+      "value": "RWI-30388"
+     },
+     "reason": {
+      "confidence": 0.99,
+      "evidence": "Reason: Extra guest seating",
+      "page": 1,
+      "value": "Extra guest seating"
+     }
+    },
+    "line_items": [
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Quantity change",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "CH-220",
+       "page": 1,
+       "value": "CH-220"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "9",
+       "page": 1,
+       "value": 9
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "4",
+       "page": 1,
+       "value": 4
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "10",
+       "page": 1,
+       "value": 10
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "afb2a009c85b81f8b9bf",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    807,
+    4363,
+    2842
+   ]
+  }
+ ],
+ "ridgeline-change-4": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "order_change",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'CHANGE ORDER 1' and references an earlier purchase order (RWI-30402). It has Was/Now columns and lines altered (delivery date changed to 04/19/2027). It is a change to an existing order, not a new purchase order. Marked is_target true because order_change is one of the target document types."
+     }
+    ],
+    "email_summary": "One attachment, ridgeline_change_4.pdf from Ridgeline Workplace Interiors, is a change order (CHANGE ORDER 1) amending purchase order RWI-30402. It alters two lines (DK-7230 and ST-1530) by changing the delivery date to 04/19/2027 and keeps quantities at 16. The vendor asks for written confirmation. Classified as order_change with high confidence."
+   },
+   "key": "88082ba3795e55aedaef",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    744,
+    972,
+    1408
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [
+     {
+      "field": "change_number",
+      "impact": "minor",
+      "issue": "The attachment is named ridgeline_change_4.pdf, but the document itself is titled CHANGE ORDER 1. The document's number was used."
+     }
+    ],
+    "document_notes": "Delivery date change only for lines 1 and 2; quantities unchanged. All other lines stay as ordered. Customer asks for written confirmation.",
+    "header": {
+     "change_date": {
+      "confidence": 0.99,
+      "evidence": "Date 12/17/2026",
+      "page": 1,
+      "value": "2026-12-17"
+     },
+     "change_number": {
+      "confidence": 0.96,
+      "evidence": "CHANGE ORDER 1",
+      "page": 1,
+      "value": "1"
+     },
+     "customer_name": {
+      "confidence": 0.99,
+      "evidence": "Ridgeline Workplace Interiors",
+      "page": 1,
+      "value": "Ridgeline Workplace Interiors"
+     },
+     "po_number": {
+      "confidence": 0.99,
+      "evidence": "to purchase order RWI-30402",
+      "page": 1,
+      "value": "RWI-30402"
+     },
+     "reason": {
+      "confidence": 0.99,
+      "evidence": "Reason: Site not ready",
+      "page": 1,
+      "value": "Site not ready"
+     }
+    },
+    "line_items": [
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Change to deliver 04/19/2027",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.99,
+       "evidence": "Change to deliver 04/19/2027",
+       "page": 1,
+       "value": "2027-04-19"
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "DK-7230",
+       "page": 1,
+       "value": "DK-7230"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "1",
+       "page": 1,
+       "value": 1
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     },
+     {
+      "action": {
+       "confidence": 0.99,
+       "evidence": "Change to deliver 04/19/2027",
+       "page": 1,
+       "value": "change"
+      },
+      "delivery_date": {
+       "confidence": 0.99,
+       "evidence": "Change to deliver 04/19/2027",
+       "page": 1,
+       "value": "2027-04-19"
+      },
+      "fabric_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "finish_code": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      },
+      "item_number": {
+       "confidence": 0.99,
+       "evidence": "ST-1530",
+       "page": 1,
+       "value": "ST-1530"
+      },
+      "line_number": {
+       "confidence": 0.99,
+       "evidence": "2",
+       "page": 1,
+       "value": 2
+      },
+      "old_quantity": {
+       "confidence": 0.99,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "quantity": {
+       "confidence": 0.99,
+       "evidence": "16",
+       "page": 1,
+       "value": 16
+      },
+      "unit_price": {
+       "confidence": 0.98,
+       "evidence": null,
+       "page": null,
+       "value": null
+      }
+     }
+    ]
+   },
+   "key": "a4c1b350a780f0b5b089",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "extract",
+   "tokens": [
+    2,
+    1178,
+    4363,
+    2875
+   ]
+  }
+ ]
+}
