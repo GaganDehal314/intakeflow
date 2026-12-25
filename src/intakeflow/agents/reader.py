@@ -26,7 +26,7 @@ from .. import tagger as tagging
 from ..config import DocumentType, FieldDef
 from ..llm import nullable, pdf_block, strict_object, text_block
 from ..models import ExtractedDocument, FieldValue, InboundMessage, Job, PageInfo, is_empty
-from ..words import DocumentWords, as_text, document_words
+from ..words import WIDTH, DocumentWords, as_text, document_words
 from .base import AgentContext
 from .extraction import ADDRESS_PARTS, _describe
 
@@ -40,7 +40,7 @@ LEARN_FROM = 60  # newest documents of a type that are looked at
 
 # Words that change what a document means. The small model's remarks are too many to act on, so code looks for these, and the
 # full extractor, which can hold a document for a person, reads the page if a form never carried them before.
-NOTICE = re.compile(r"(?i)\b(duplicate|cancel\w*|void(?:ed)?|supersed\w*|amend(?:ed|ment|ments)|modification|change order|incomplete|on hold|do not (?:ship|pay|process)|storno|gutschrift|anulad[oa]|annul\w*)\b")
+NOTICE = re.compile(r"(?i)\b(duplicate|cancel\w*|void(?:ed)?|supersed\w*|amend(?:ed|ment|ments)|modification|change order|incomplete|on hold|do not (?:ship|pay|process)|summary of changes|storno|gutschrift|anulad[oa]|annul\w*)\b")
 
 SYSTEM = """You copy data from business documents into {tenant}'s ERP fields.
 
@@ -59,10 +59,11 @@ RULES
 - Dates as YYYY-MM-DD. Numbers without currency signs or thousands separators. Units and item numbers exactly as printed.
 - Join descriptions that wrap over several printed lines. Subtotal, tax, freight and discount rows are not line items
   unless a field or an instruction below asks for them.
-- unsure: the names of fields you could not read with certainty (header.po_number, lines[2].quantity). Empty if none.
+{yes_no}- unsure: the names of fields you could not read with certainty (header.po_number, lines[2].quantity). Empty if none.
 - problems: what a person must look at before this is used: values that contradict each other, corrections by hand,
   text you cannot read. A few words each. Empty if none; do not describe the document.
 {extra}"""
+YES_NO = "- A boolean field is false when nothing on the document marks it. Null only if its mark cannot be read.\n"
 
 
 def _value_schema(f: FieldDef) -> dict[str, Any]:
@@ -89,6 +90,7 @@ def short_schema(dt: DocumentType) -> dict[str, Any]:
 def short_system(tenant: str, dt: DocumentType) -> str:
     return SYSTEM.format(tenant=tenant, doc_name=dt.name, doc_description=dt.description, header_fields=_describe(dt.header_fields),
                          line_fields=_describe(dt.line_item_fields),
+                         yes_no=YES_NO if any(f.type == "boolean" for f in (*dt.header_fields, *dt.line_item_fields)) else "",
                          extra=("\nTENANT-SPECIFIC INSTRUCTIONS\n" + dt.extraction_instructions) if dt.extraction_instructions else "")
 
 
@@ -201,9 +203,66 @@ def missing(dt: DocumentType, doc: ExtractedDocument) -> list[str]:
     return out + [f"line {i + 1}: {f.name} is missing" for i, row in enumerate(doc.lines) for f in dt.line_item_fields if f.required and is_empty(row[f.name].value)]
 
 
-def unsettled(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument) -> list[str]:
+GENERIC = {"number", "no", "id", "code", "of", "the", "and"}  # say what kind of value it is, not which
+
+
+def left_out(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, samples: list[ly.Sample] = []) -> list[str]:  # noqa: B006
+    """Optional header fields that were read as empty although the page has their label with a value at it. Two small models
+    can both pass over the same box. Not counted where an earlier document of the form had the same and was right to be empty."""
+    out = []
+    earlier = [" ".join(ly.norm(ln.text()) for ln in s.words.lines) for s in samples]
+    for f in dt.header_fields:
+        if f.required or f.type not in ("string", "date", "number", "integer") or not is_empty(doc.header[f.name].value):
+            continue
+        value = _at_label(f, words, earlier)
+        if value and not any(is_empty((s.document.header.get(f.name) or FieldValue()).value) and _at_label(f, s.words) for s in samples):
+            out.append(f"{f.name} is empty, but the page has {value[:30]!r} at its label")
+    return out
+
+
+def _at_label(f: FieldDef, words: DocumentWords, earlier: list[str] = []) -> str | None:  # noqa: B006
+    """The first value that stands beside or under a label with this field's name or one of its aliases. What every earlier
+    document of the form carries as well is the next label, not a value."""
+    names = [set(re.findall(r"[a-z]+", n.lower())) - GENERIC for n in (f.name, *f.aliases)]
+    names = [n for n in names if n]
+    counted = bool(re.search(r"(^|_)(number|no)$", f.name))
+    for i, ln in enumerate(words.lines):
+        if ln.page > 1:  # labels of the whole document stand at its start; later pages are small print
+            break
+        for k, (a, b) in enumerate(ln.segments):
+            label, _, rest = ln.text(a, b).partition(":")
+            said = re.findall(r"[a-z]+", label.lower())
+            if len(said) > 8 or (counted and not re.search(r"(?i)\b(no|nos|num|number|nr)\b|#", label)) or not any(all(any(w.startswith(n[:5]) for w in said) for n in name) for name in names):
+                continue
+            beside = [rest] if rest.strip() else [ln.text(*ln.segments[k + 1])] if k + 1 < len(ln.segments) else []
+            under = []
+            if not rest.strip():
+                x0 = ln.words[a].x0 - 6
+                x1 = ln.words[ln.segments[k + 1][0]].x0 - 6 if k + 1 < len(ln.segments) else WIDTH
+                for below in words.lines[i + 1:i + 4]:
+                    if below.page == ln.page and below.y - ln.y < 3 * ln.height:
+                        under += [below.text(c, d) for c, d in below.segments if x0 <= below.words[c].x0 < x1]
+            for v in (*beside, *under):
+                if _fits(f, v) and not (earlier and all(ly.norm(v) in t for t in earlier)):
+                    return v.strip()
+    return None
+
+
+def _fits(f: FieldDef, text: str) -> bool:
+    """Could this be the value and not the next label?"""
+    text = text.strip()
+    if not text or text.endswith(":") or len(text.split()) > 8 or re.match(r"\d{1,2}[a-z]?\.\s", text) or not any(c.isalnum() for c in text):
+        return False
+    if f.type == "date":
+        return bool(ly.DATE.search(text))
+    if f.type in ("number", "integer"):
+        return bool(ly.numbers(text, False)) and sum(c.isalpha() for c in text) <= 3
+    return True
+
+
+def unsettled(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument, gaps: list[str] = []) -> list[str]:  # noqa: B006
     """What a second model's reading leaves open. That two models both found nothing does not mean that nothing is there."""
-    return differences(dt, a, b) or missing(dt, a)
+    return differences(dt, a, b) or missing(dt, a) or gaps
 
 
 def differences(dt: DocumentType, a: ExtractedDocument, b: ExtractedDocument) -> list[str]:
@@ -468,14 +527,15 @@ class EconomyReader:
         answer = self.ctx.llm.structured(agent=agents.reader, **ask)
         doc = to_document(dt, answer, words)
         second = known.tagger.read(dt, words) if known.tagger and form and words.source != "none" else None
-        found = doubts(dt, doc, words, answer, body, important, second)
+        gaps = left_out(dt, doc, words, form.samples if form else [])
+        found = doubts(dt, doc, words, answer, body, important, second) + gaps
         info["problems"] = _remarks(answer)
         if not found:
             return doc, {**info, "by": agents.reader.model}
         info["doubts"] = found[:20]
         if agents.confirmer:
             answer = self.ctx.llm.structured(agent=agents.confirmer, **ask)
-            unlike = unsettled(dt, doc, to_document(dt, answer, words))
+            unlike = unsettled(dt, doc, to_document(dt, answer, words), gaps)
             if not unlike:
                 info["problems"] = _remarks(answer)
                 return doc, {**info, "by": f"{agents.reader.model} and {agents.confirmer.model}"}

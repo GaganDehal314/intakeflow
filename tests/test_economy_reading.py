@@ -265,6 +265,35 @@ def test_a_notice_stands_on_its_own(dt):
     assert rd.notices(document_words(invoice(2, title="DUPLICATE INVOICE")[0]), [sample(dt, 1, title="DUPLICATE INVOICE")]) == []
 
 
+def test_a_contract_with_later_changes_is_noticed(dt):
+    assert rd.notices(document_words(invoice(2, title="SUMMARY OF CHANGES")[0]), []) == ["summary of changes"]
+
+
+def test_a_value_left_out_beside_its_label_is_noticed(dt):
+    """Two small models once both passed over a box that read "Various"."""
+    boxed = "2. ORDER NO.|3. DATE|4. PO REQ. NO.|5. PRIORITY\nN0017422|2022 JUL 29|{po}|DO-C9\nA page with enough words on it to count as text"
+    empty = rd.to_document(dt, {"header": {}, "line_items": []})
+    assert any("po_number is empty, but the page has 'Various'" in x for x in rd.left_out(dt, empty, document_words(text_pdf(boxed.format(po="Various")))))
+    values = {"header": {"po_number": "Various"}, "line_items": []}
+    assert not any("po_number" in x for x in rd.left_out(dt, rd.to_document(dt, values), document_words(text_pdf(boxed.format(po="Various")))))
+    next_label = document_words(text_pdf("PO Number:|Invoice Date:\nA page with enough words on it to count as text"))
+    assert not any("po_number" in x for x in rd.left_out(dt, empty, next_label))
+
+
+def test_a_gap_cannot_be_settled_by_two_models(dt):
+    _, values = invoice(78)
+    a, b = as_document(dt, values), as_document(dt, values)
+    assert rd.unsettled(dt, a, b) == [] and rd.unsettled(dt, a, b, ["po_number is empty"]) == ["po_number is empty"]
+
+
+def test_only_types_with_yes_no_fields_get_the_rule(dt):
+    from intakeflow.config import FieldDef
+
+    assert "boolean field is false" not in rd.short_system("Acme", dt)
+    with_mark = dt.model_copy(update={"line_item_fields": [*dt.line_item_fields, FieldDef(name="hazmat", type="boolean", description="Marked as hazardous")]})
+    assert "A boolean field is false when nothing on the document marks it" in rd.short_system("Acme", with_mark)
+
+
 # ----------------------------------------------------------------- embedded invoice data
 
 

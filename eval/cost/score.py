@@ -161,8 +161,12 @@ class Bench:
             new = rd.notices(self.words[k], form.samples if form else [])
             if new:  # the product goes straight to the full reading
                 return doc, usd, [FULL, *new]
-            why = rd.doubts(self.dt, doc, self.words[k], answer, form.body if form else None, IMPORTANT, second)
+            why = rd.doubts(self.dt, doc, self.words[k], answer, form.body if form else None, IMPORTANT, second) + self.gaps(k, doc)
         return doc, usd, why
+
+    def gaps(self, k: str, doc: ExtractedDocument) -> list[str]:
+        form = rd.recognize(self.known, self.words[k])
+        return rd.left_out(self.dt, doc, self.words[k], form.samples if form else [])
 
     def marks(self, k: str, doc: ExtractedDocument) -> M.Marks:
         return M.compare(self.dt, self.docs[k], doc, self.pages[k])
@@ -174,7 +178,7 @@ class Bench:
         for arm in steps:
             doc, price, why = self.read(arm, k, checked=len(steps) > 1 and arm == steps[0])
             usd += price
-            if before is not None and not rd.unsettled(self.dt, before, doc):
+            if before is not None and not rd.unsettled(self.dt, before, doc, self.gaps(k, before)):
                 doc = before  # settled: the first reading is the one that was compared with the page
                 break
             if arm == steps[-1] or (before is None and not why):
@@ -187,17 +191,18 @@ class Bench:
 
 
 FULL = "needs the full reading"
+# Opus sorts for every setup. Haiku sorts for $0.026 less a document, but split long contracts it should have left whole.
 SETUPS: list[tuple[str, str, tuple[str, ...]]] = [  # name, who sorts, who reads
     ("Opus, today's prompt", "opus", ("full.opus",)),
-    ("Sonnet, today's prompt", "haiku", ("full.sonnet",)),
-    ("Haiku, today's prompt", "haiku", ("full.haiku",)),
-    ("Opus, template + values only", "haiku", ("short.opus",)),
-    ("Sonnet, template + values only", "haiku", ("short.sonnet",)),
-    ("Haiku, template + values only", "haiku", ("short.haiku",)),
-    ("Hybrid: Haiku, checked, else Opus", "haiku", ("short.haiku", "full.opus")),
-    ("Hybrid: Haiku, Sonnet agrees, else Opus", "haiku", ("short.haiku", "short.sonnet", "full.opus")),
-    ("Hybrid: Haiku, Haiku agrees, else Opus", "haiku", ("short.haiku", "full.haiku", "full.opus")),
-    ("Hybrid: Haiku, Haiku agrees, else Sonnet", "haiku", ("short.haiku", "full.haiku", "full.sonnet")),
+    ("Sonnet, today's prompt", "opus", ("full.sonnet",)),
+    ("Haiku, today's prompt", "opus", ("full.haiku",)),
+    ("Opus, template + values only", "opus", ("short.opus",)),
+    ("Sonnet, template + values only", "opus", ("short.sonnet",)),
+    ("Haiku, template + values only", "opus", ("short.haiku",)),
+    ("Hybrid: Haiku, checked, else Opus", "opus", ("short.haiku", "full.opus")),
+    ("Hybrid: Haiku, Sonnet agrees, else Opus", "opus", ("short.haiku", "short.sonnet", "full.opus")),
+    ("Hybrid: Haiku, Haiku agrees, else Opus", "opus", ("short.haiku", "full.haiku", "full.opus")),
+    ("Hybrid: Haiku, Haiku agrees, else Sonnet", "opus", ("short.haiku", "full.haiku", "full.sonnet")),
 ]
 
 
