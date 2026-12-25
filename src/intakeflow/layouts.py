@@ -21,6 +21,7 @@ The document then goes to a model like any other.
 from __future__ import annotations
 
 import itertools
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
@@ -387,8 +388,9 @@ def _spans_of(doc: DocumentWords, f: FieldDef, value: Any, evidence: str | None)
                 if any(abs(v - float(value)) < 1e-6 for c in (False, True) for v in numbers(t, c)):
                     out.append((li, a, a + 1))
             elif f.type == "date":
+                year = str(value)[2:4]  # a date is printed with its year: skip words that cannot hold one
                 for n in (1, 2, 3):
-                    if a + n <= len(ln.words) and any(to_date(ln.text(a, a + n), x) == value for x in DATE_FORMATS):
+                    if a + n <= len(ln.words) and year in ln.words[a + n - 1].text and DATE.match(ln.text(a, a + n).lstrip("(")) and any(to_date(ln.text(a, a + n), x) == value for x in DATE_FORMATS):
                         out.append((li, a, a + n))
                         break
             elif want:
@@ -401,6 +403,71 @@ def _spans_of(doc: DocumentWords, f: FieldDef, value: Any, evidence: str | None)
                     if not want.startswith(got):
                         break
     return out
+
+
+def _wrapped(doc: DocumentWords, f: FieldDef, value: Any) -> list[Span]:
+    """Where a value is printed; for a text that wraps, where its first printed line is."""
+    out = _spans_of(doc, f, value, None)
+    words = str(value).split()
+    while not out and f.type == "string" and len(words) > 1:
+        words.pop()
+        out = _spans_of(doc, f, " ".join(words), None)
+    return out
+
+
+def row_spans(dt: DocumentType, doc: DocumentWords, known: ExtractedDocument) -> list[tuple[int, dict[str, Span]]]:
+    """Where the line items of a read document are printed: for each, the line it starts on and the spot of every value.
+
+    Works on nested tables too. Rows come in reading order, and a row starts on the first line, after the row before,
+    that holds most of its values. Rows that cannot be placed are left out.
+    """
+    out: list[tuple[int, dict[str, Span]]] = []
+    cache: dict[tuple[str, str], list[Span]] = {}
+
+    def spans(f: FieldDef, v: Any) -> list[Span]:
+        key = (f.type, str(v))
+        if key not in cache:
+            cache[key] = _wrapped(doc, f, v)
+        return cache[key]
+
+    after = -1
+    for row in known.lines:
+        spots: dict[str, list[Span]] = {}
+        for f in dt.line_item_fields:
+            v = row.get(f.name)
+            if v and not is_empty(v.value) and f.type not in ("enum", "boolean", "address"):
+                spots[f.name] = [s for s in spans(f, v.value) if s[0] > after]
+        best, anchor = 0.0, None
+        for li in sorted({s[0] for ss in spots.values() for s in ss})[:80]:
+            score = sum(1.0 if any(s[0] == li for s in ss) else 0.6 if any(li < s[0] <= li + 4 for s in ss) else 0.0 for ss in spots.values())
+            if score > best + 0.01:
+                best, anchor = score, li
+            if best >= len(spots) - 0.5:
+                break
+        if anchor is None or best < 0.5 * len(spots):
+            continue
+        taken: dict[str, Span] = {}
+        for name, ss in spots.items():
+            hit = next((s for s in ss if anchor <= s[0] <= anchor + 5 and s not in taken.values()), None)
+            if hit:
+                taken[name] = hit
+        out.append((anchor, taken))
+        after = anchor
+    return out
+
+
+def _example(dt: DocumentType, samples: list[Sample]) -> dict[str, Any] | None:
+    """Two printed line items of an earlier document and how they were read: the shortest way to explain a nested table."""
+    for s in samples:
+        if len(s.document.lines) < 2 or s.words.source == "none":
+            continue
+        rows = row_spans(dt, s.words, s.document)
+        if len(rows) != len(s.document.lines) or s.words.lines[rows[0][0]].page != s.words.lines[rows[1][0]].page:
+            continue
+        end = rows[2][0] if len(rows) > 2 else rows[1][0] + 4
+        lines = [ln for ln in s.words.lines[max(0, rows[0][0] - 2):min(end, rows[0][0] + 24)] if ln.page == s.words.lines[rows[0][0]].page]
+        return {"printed": "\n".join(ln.text() for ln in lines), "read": [{n: v.value for n, v in row.items()} for row in s.document.lines[:2]]}
+    return None
 
 
 # ----------------------------------------------------------------- samples and layouts
@@ -492,6 +559,7 @@ def learn(dt: DocumentType, samples: list[Sample]) -> dict[str, Any]:
         for i, s in enumerate(samples):
             _, spans = _run_header(f, rule, s.words)
             used[i] |= {(li, k) for li, a, b in spans for k in range(a, b)}
+    body["example"] = _example(dt, samples)
     if any(s.document.lines for s in samples):
         try:
             body["table"] = _learn_table(dt, samples, used, body["open"])
@@ -1075,4 +1143,7 @@ def hints(body: dict[str, Any] | None) -> str:
         out.append(f"- {name}: {where}{note}")
     if body["table"]:
         out.append(f"- line items: under the headings \"{body['table']['head']}\", ending before \"{' or '.join(body['table']['ends']) or 'the end'}\"")
+    if body.get("example"):
+        out.append("- line items of an earlier document, as printed:\n" + body["example"]["printed"])
+        out.append("  were read as: " + json.dumps(body["example"]["read"], ensure_ascii=False, default=str))
     return "\n".join(out)

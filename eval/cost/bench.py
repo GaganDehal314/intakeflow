@@ -56,7 +56,7 @@ def fetch() -> None:
         git("remote", "add", "origin", VRDU)
         git("config", "remote.origin.promisor", "true")
         git("config", "remote.origin.partialclonefilter", "blob:none")
-    names = [n for form in json.loads((ROOT / "vrdu.json").read_text()).values() for n in form]
+    names = [n for part in json.loads((ROOT / "vrdu.json").read_text()).values() for form in part.values() for n in form]
     git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", VRDU_COMMIT)
     git("checkout", "-q", VRDU_COMMIT, "--", "ad-buy-form/main/dataset.jsonl.gz", *[f"ad-buy-form/main/pdfs/{n}" for n in names])
     print(len(names), "public documents")
@@ -71,13 +71,15 @@ def _vrdu() -> dict[str, dict]:
     main = ROOT / "vrdu/ad-buy-form/main"
     if not main.exists():
         return {}
-    chosen = {n: (form, i) for form, ns in json.loads((ROOT / "vrdu.json").read_text()).items() for i, n in enumerate(ns)}
+    parts = json.loads((ROOT / "vrdu.json").read_text())
+    chosen = {n: (form, f"{form}_{i + 1}", "learn" if form != "long" and i < 3 else "test") for form, ns in parts["benchmark"].items() for i, n in enumerate(ns)}
+    chosen |= {n: (form, f"{form}_t{i + 1}", "tune") for form, ns in parts["tuning"].items() for i, n in enumerate(ns)}
     out = {}
     with gzip.open(main / "dataset.jsonl.gz", "rt") as f:
         for row in map(json.loads, f):
             if row["filename"] not in chosen:
                 continue
-            form, i = chosen[row["filename"]]
+            form, name_, part = chosen[row["filename"]]
             header, lines = {}, []
             for name, spans in row["annotations"]:
                 if isinstance(name, str):
@@ -87,13 +89,14 @@ def _vrdu() -> dict[str, dict]:
                     cells = group if isinstance(group[0], list) else [group]
                     lines.append({"at": min((c[1][0], c[1][2]) for c in cells), **{LABELS.get(n, n): c[0].strip() for n, c in zip(name, cells)}})
             lines.sort(key=lambda x: x["at"])
-            out[f"{form}_{i + 1}"] = {"file": f"vrdu/ad-buy-form/main/pdfs/{row['filename']}", "form": form, "document_type": "broadcast_order", "learn": form != "long" and i < 3,
+            out[name_] = {"file": f"vrdu/ad-buy-form/main/pdfs/{row['filename']}", "form": form, "document_type": "broadcast_order", "part": part,
                                       "pages": len(row["ocr"]["pages"]), "header": header, "lines": lines}
     return dict(sorted(out.items()))
 
 
-def documents() -> dict[str, dict]:
-    return _vrdu()
+def documents(*parts: str) -> dict[str, dict]:
+    """learn: templates come from these. test: the benchmark. tune: seen while the checks were written, never scored."""
+    return {k: d for k, d in _vrdu().items() if d["part"] in (parts or ("learn", "test"))}
 
 
 def types() -> dict[str, DocumentType]:
@@ -164,9 +167,9 @@ def ask_full() -> list[dict]:
             classify.run(message(name), [Attachment(filename=f"{name.split('_')[0]}.pdf", content_type="application/pdf", data=data)], [data])
         sort = llm.last
         for m in MODELS:
-            if m == "opus" or not d["learn"]:
+            if m == "opus" or d["part"] == "test":
                 out.append({"id": f"full.{m}/{name}", "model": MODELS[m], **read})
-            if m != "sonnet" and not d["learn"]:
+            if m != "sonnet" and d["part"] == "test":
                 out.append({"id": f"sort.{m}/{name}", "model": MODELS[m], **sort})
     return out
 

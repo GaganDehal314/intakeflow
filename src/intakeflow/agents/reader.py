@@ -211,9 +211,28 @@ def _against_rules(dt: DocumentType, doc: ExtractedDocument, words: DocumentWord
 
 
 def _against(dt: DocumentType, doc: ExtractedDocument, second: ExtractedDocument, important: set[str]) -> list[str]:
+    """Where a second reader found something else. Names and descriptions are left to the check that they are printed:
+    two readers often stop at a different word, and that is no reason to doubt either."""
+    care = lambda level, f: (f.required or f"{level}.{f.name}" in important) and f.type != "address"  # noqa: E731
     out = []
     for f in dt.header_fields:
-        b = second.header.get(f.name)
-        if b and not is_empty(b.value) and (f.required or f"header.{f.name}" in important) and not ly.same_value(f.type, doc.header[f.name].value, b.value):
-            out.append(f"{f.name}: a second reader says otherwise")
+        a, b = doc.header[f.name].value, second.header.get(f.name)
+        if care("header", f) and b and not is_empty(b.value) and not _agree(f, a, b.value):
+            out.append(f"{f.name}: a second reader says {str(b.value)[:30]!r}")
+    if not second.lines:
+        return out
+    if len(second.lines) != len(doc.lines):
+        out.append(f"{len(doc.lines)} lines read, a second reader found {len(second.lines)}")
+        return out
+    for i, (row, other) in enumerate(zip(doc.lines, second.lines)):
+        for f in dt.line_item_fields:
+            b = other.get(f.name)
+            if care("line", f) and b and not is_empty(b.value) and not _agree(f, row[f.name].value, b.value):
+                out.append(f"line {i + 1}: {f.name}: a second reader says {str(b.value)[:30]!r}")
     return out
+
+
+def _agree(f: FieldDef, a: Any, b: Any) -> bool:
+    if f.type == "string" and not (re.search(r"\d", str(b)) and " " not in str(b).strip()):
+        return True  # a name, not a number or code
+    return ly.same_value(f.type, a, b)

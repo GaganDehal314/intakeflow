@@ -89,12 +89,25 @@ def _group(words: list[Word]) -> list[Line]:
     return lines
 
 
-def _text_layer(pdf: bytes, max_pages: int) -> tuple[list[Word], list[int], int]:
-    """Words of every page with a text layer, and the pages without one."""
+def _is_picture(page: Any) -> bool:
+    """A scanned page: one image covers most of it. Text on such a page was put there by a scanner's own OCR."""
+    import pypdfium2.raw as raw
+
+    w, h = page.get_size()
+    for obj in page.get_objects(filter=[raw.FPDF_PAGEOBJ_IMAGE], max_depth=3):
+        x0, y0, x1, y1 = obj.get_bounds() if hasattr(obj, "get_bounds") else obj.get_pos()
+        if (x1 - x0) * (y1 - y0) > 0.7 * w * h:
+            return True
+    return False
+
+
+def _text_layer(pdf: bytes, max_pages: int) -> tuple[list[Word], list[int], int, bool]:
+    """Words of every page with a text layer, the pages without one, and whether a scanner guessed any of the text."""
     import pypdfium2 as pdfium
 
     words: list[Word] = []
     scans: list[int] = []
+    guessed = False
     with _PDFIUM:
         doc = pdfium.PdfDocument(pdf)
         try:
@@ -107,6 +120,7 @@ def _text_layer(pdf: bytes, max_pages: int) -> tuple[list[Word], list[int], int]
                 if len(text.strip()) < TEXT_LAYER_MIN_CHARS:
                     scans.append(p)
                     continue
+                guessed = guessed or _is_picture(page)
                 l0, b0, r0, t0 = page.get_cropbox()
                 turn = page.get_rotation() % 360
                 w, h = r0 - l0, t0 - b0
@@ -139,7 +153,7 @@ def _text_layer(pdf: bytes, max_pages: int) -> tuple[list[Word], list[int], int]
                         flush(cur)
                         cur = [ch, x0, y0, x1, y1]
                 flush(cur)
-            return words, scans, n
+            return words, scans, n, guessed
         finally:
             doc.close()
 
@@ -182,9 +196,9 @@ def _ocr(pdf: bytes, pages: list[int]) -> list[Word]:
 
 
 def document_words(pdf: bytes, ocr: bool = False, max_pages: int = 60) -> DocumentWords:
-    words, scans, n = _text_layer(pdf, max_pages)
+    words, scans, n, guessed = _text_layer(pdf, max_pages)
     if not scans:
-        return DocumentWords(_group(words), "text", n)
+        return DocumentWords(_group(words), "ocr" if guessed else "text", n)
     if ocr and ocr_available():
         return DocumentWords(_group(words + _ocr(pdf, scans)), "ocr", n)
     return DocumentWords(_group(words), "none", n)
