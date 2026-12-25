@@ -90,7 +90,8 @@ def _vrdu() -> dict[str, dict]:
                     lines.append({"at": min((c[1][0], c[1][2]) for c in cells), **{LABELS.get(n, n): c[0].strip() for n, c in zip(name, cells)}})
             lines.sort(key=lambda x: x["at"])
             out[name_] = {"file": f"vrdu/ad-buy-form/main/pdfs/{row['filename']}", "form": form, "document_type": "broadcast_order", "part": part,
-                                      "pages": len(row["ocr"]["pages"]), "header": header, "lines": lines}
+                                      "pages": len(row["ocr"]["pages"]),
+                          "tall": [q["dimension"]["height"] / q["dimension"]["width"] for q in row["ocr"]["pages"]], "header": header, "lines": lines}
     return dict(sorted(out.items()))
 
 

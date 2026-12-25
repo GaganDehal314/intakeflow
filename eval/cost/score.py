@@ -48,6 +48,14 @@ def all_words(docs: dict[str, dict]) -> dict[str, DocumentWords]:
     return {k: have[k] for k in docs}
 
 
+def marked(docs: dict[str, dict]) -> tuple[dict[str, dict], dict[str, DocumentWords]]:
+    """The documents with the marks to score against."""
+    words, fixes = all_words(docs), json.loads((ROOT / "corrections.json").read_text())
+    for k, d in docs.items():
+        M.printed_numbers(d, words[k])
+    return {k: M.correct(d, fixes.get(k)) for k, d in docs.items()}, words
+
+
 def full_reading(dt: Any, answer: dict) -> ExtractedDocument:
     """What the product's extractor makes of an answer."""
     doc = ExtractedDocument(document_type=dt.name, notes=answer.get("document_notes", ""))
@@ -98,6 +106,7 @@ def tagger(samples: dict[str, list[ly.Sample]]) -> Any:
 def main() -> None:
     dt, docs = B.types()["broadcast_order"], B.documents("test")
     full, short = answers("full"), answers("short")
+    docs, words = marked(docs)
     print(f"{'setup':22}{'docs':>5}{'$/doc':>9}{'values right':>14}{'all right':>10}{'lines missed':>13}{'extra':>6}")
     for arm in ("full.opus", "full.sonnet", "full.haiku", "short.opus", "short.sonnet", "short.haiku", "plain.haiku"):
         got = full if arm.startswith("full") else short
