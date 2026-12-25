@@ -444,7 +444,7 @@ class OutputConfig(_Base):
 class AgentModel(_Base):
     model: str = DEFAULT_MODEL
     effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
-    max_tokens: int = 64000
+    max_tokens: int = 128000  # the most the current models can write; about 350 lines of an order
 
 
 class AgentsConfig(_Base):

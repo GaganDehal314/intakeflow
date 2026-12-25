@@ -35,6 +35,10 @@ document_types:
       - {name: amount, type: number, description: "Line amount"}
 
 rules:
+  - {id: total_mismatch, type: expression, severity: error, field: header.order_total,
+     values: {lines_total: "round(sum([float(l.get('amount') or 0) for l in lines]), 2)", net: "header.get('net_total')", total: "header.get('order_total')"},
+     expression: "(net is None and total is None) or (net is not None and abs(float(net) - lines_total) <= 0.05) or (total is not None and abs(float(total) - lines_total) <= 0.05)",
+     message: "The lines add up to {lines_total}, the order says {net} before tax and {total} in all"}
   - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.5, severity: warning}
 
 outputs:

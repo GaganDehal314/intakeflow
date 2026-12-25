@@ -3,28 +3,31 @@ cases:
 - id: dd1155_schedule_continuation_0002
   file: ../docs/dd1155_schedule_continuation_0002.pdf
   expect:
-    fields: {header.contract_number: SPE4A7-17-P-5525, header.order_number: null, header.requisition_number: 0065228382, header.order_date: '2017-02-17', header.total_amount: null}
+    fields: {header.contract_number: SPE4A7-17-P-5525, header.order_number: null, header.requisition_number: 0065228382, header.order_date: '2017-02-17', header.total_amount: null, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 3.0, unit: EA, unit_price: null, amount: null}
+    flags_exclude: [later_modification]
 - id: dd1155_schedule_continuation_0007
   file: ../docs/dd1155_schedule_continuation_0007.pdf
   expect:
-    fields: {header.contract_number: FA868423DB074, header.order_number: FA868423FB061, header.requisition_number: A025532, header.order_date: null, header.total_amount: 1000.0}
+    fields: {header.contract_number: FA868423DB074, header.order_number: FA868423FB061, header.requisition_number: A025532, header.order_date: null, header.total_amount: 1000.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 1.0, unit: Each, unit_price: 1000.0, amount: 1000.0}
+    flags_exclude: [later_modification]
 - id: dd1155_schedule_continuation_0008
   file: ../docs/dd1155_schedule_continuation_0008.pdf
   expect:
-    fields: {header.contract_number: SPE4A4-14-V-7198, header.order_number: null, header.requisition_number: 0051978856, header.order_date: '2014-01-23', header.total_amount: null}
+    fields: {header.contract_number: SPE4A4-14-V-7198, header.order_number: null, header.requisition_number: 0051978856, header.order_date: '2014-01-23', header.total_amount: null, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 15.0, unit: EA, unit_price: null, amount: null}
+    flags_exclude: [later_modification]
 - id: dd1155_schedule_continuation_0011
   file: ../docs/dd1155_schedule_continuation_0011.pdf
   expect:
-    fields: {header.contract_number: N0017819D7712, header.order_number: N0017422F3007, header.requisition_number: Various, header.order_date: '2022-07-29', header.total_amount: 1772661.97}
+    fields: {header.contract_number: N0017819D7712, header.order_number: N0017422F3007, header.requisition_number: Various, header.order_date: '2022-07-29', header.total_amount: 1772661.97, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '2000', quantity: 21640.0, unit: Labor Hours, unit_price: null, amount: null}
@@ -47,10 +50,11 @@ cases:
     - {item_no: '7100', quantity: 1.0, unit: Lot, unit_price: null, amount: null}
     - {item_no: '8000', quantity: 1.0, unit: Lot, unit_price: null, amount: null}
     - {item_no: '8100', quantity: 1.0, unit: Lot, unit_price: null, amount: null}
+    flags_exclude: [later_modification]
 - id: dd1155_schedule_continuation_0012
   file: ../docs/dd1155_schedule_continuation_0012.pdf
   expect:
-    fields: {header.contract_number: H94003-04-D-0004, header.order_number: 0290, header.requisition_number: 4DF48001, header.order_date: '2014-10-23', header.total_amount: 31696101.0}
+    fields: {header.contract_number: H94003-04-D-0004, header.order_number: 0290, header.requisition_number: 4DF48001, header.order_date: '2014-10-23', header.total_amount: 31696101.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: null, unit_price: null, amount: null}
@@ -58,10 +62,11 @@ cases:
     - {item_no: '000201', quantity: null, unit: null, unit_price: null, amount: 0.0}
     - {item_no: '000202', quantity: null, unit: null, unit_price: null, amount: 0.0}
     - {item_no: '000203', quantity: null, unit: null, unit_price: null, amount: 0.0}
+    flags_exclude: [later_modification]
 - id: gov_clin_schedule_0005
   file: ../docs/gov_clin_schedule_0005.pdf
   expect:
-    fields: {header.contract_number: W911QY20D0017, header.order_date: '2020-05-11', header.total_amount: null}
+    fields: {header.contract_number: W911QY20D0017, header.order_date: '2020-05-11', header.total_amount: 48870000.0, header.modified: true}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: Each, unit_price: null, amount: 48870000.0}
@@ -77,10 +82,11 @@ cases:
     - {item_no: '0011', quantity: 1.0, unit: Each, unit_price: null, amount: null}
     - {item_no: '0012', quantity: null, unit: Each, unit_price: null, amount: 6769.46}
     - {item_no: '0013', quantity: null, unit: Each, unit_price: null, amount: 487939.15}
+    flags_include: [later_modification]
 - id: gov_clin_schedule_0031
   file: ../docs/gov_clin_schedule_0031.pdf
   expect:
-    fields: {header.contract_number: W911QY-18-D-0060, header.order_date: '2020-05-04', header.total_amount: 822780.0}
+    fields: {header.contract_number: W911QY-18-D-0060, header.order_date: '2020-05-04', header.total_amount: 822780.0, header.modified: true}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: null, unit_price: null, amount: 0.0}
@@ -107,10 +113,11 @@ cases:
     - {item_no: 0003AD, quantity: null, unit: null, unit_price: null, amount: null}
     - {item_no: 0003AE, quantity: null, unit: null, unit_price: null, amount: null}
     - {item_no: 0002AK, quantity: null, unit: null, unit_price: null, amount: null}
+    flags_include: [later_modification]
 - id: gov_clin_schedule_0033
   file: ../docs/gov_clin_schedule_0033.pdf
   expect:
-    fields: {header.contract_number: W911QY20C0047, header.order_date: '2020-04-17', header.total_amount: 6305320.0}
+    fields: {header.contract_number: W911QY20C0047, header.order_date: '2020-04-17', header.total_amount: 6305320.0, header.modified: true}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: Each, unit_price: null, amount: 11600.0}
@@ -122,17 +129,19 @@ cases:
     - {item_no: '0005', quantity: null, unit: Each, unit_price: null, amount: 1188997.5}
     - {item_no: '0006', quantity: null, unit: Each, unit_price: null, amount: 1952062.5}
     - {item_no: '0007', quantity: null, unit: Each, unit_price: null, amount: 1952062.5}
+    flags_include: [later_modification]
 - id: gov_clin_schedule_0035
   file: ../docs/gov_clin_schedule_0035.pdf
   expect:
-    fields: {header.contract_number: W911QY20P0195, header.order_date: '2020-06-12', header.total_amount: 148225.0}
+    fields: {header.contract_number: W911QY20P0195, header.order_date: '2020-06-12', header.total_amount: 148225.0, header.modified: true}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: Each, unit_price: null, amount: 148225.0}
+    flags_include: [later_modification]
 - id: gov_clin_schedule_0038
   file: ../docs/gov_clin_schedule_0038.pdf
   expect:
-    fields: {header.contract_number: W911QY20P0149, header.order_date: '2020-04-22', header.total_amount: 806646.82}
+    fields: {header.contract_number: W911QY20P0149, header.order_date: '2020-04-22', header.total_amount: 806646.82, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 5318.0, unit: Each, unit_price: 149.99, amount: 797646.82}
@@ -142,10 +151,11 @@ cases:
     - {item_no: '000104', quantity: null, unit: null, unit_price: null, amount: 0.0}
     - {item_no: '0002', quantity: 1.0, unit: Job, unit_price: null, amount: 9000.0}
     - {item_no: '000201', quantity: null, unit: null, unit_price: null, amount: 0.0}
+    flags_exclude: [later_modification]
 - id: sf1449_supplies_services_0003
   file: ../docs/sf1449_supplies_services_0003.pdf
   expect:
-    fields: {header.contract_number: null, header.solicitation_number: 36C26119Q1226, header.requisition_number: null, header.order_date: null, header.total_amount: null}
+    fields: {header.contract_number: null, header.solicitation_number: 36C26119Q1226, header.requisition_number: null, header.order_date: null, header.total_amount: null, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 6.0, unit: EA, unit_price: null, amount: null}
@@ -164,10 +174,11 @@ cases:
     - {item_no: '0014', quantity: 6.0, unit: EA, unit_price: null, amount: null}
     - {item_no: '0015', quantity: 1.0, unit: EA, unit_price: null, amount: null}
     - {item_no: '0016', quantity: 1.0, unit: EA, unit_price: null, amount: null}
+    flags_exclude: [later_modification]
 - id: sf1449_supplies_services_0042
   file: ../docs/sf1449_supplies_services_0042.pdf
   expect:
-    fields: {header.contract_number: TOFS-16-D-0004, header.solicitation_number: null, header.requisition_number: null, header.order_date: '2016-01-14', header.total_amount: 0.0}
+    fields: {header.contract_number: TOFS-16-D-0004, header.solicitation_number: null, header.requisition_number: null, header.order_date: '2016-01-14', header.total_amount: 0.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: null, unit: null, unit_price: null, amount: null}
@@ -175,10 +186,11 @@ cases:
     - {item_no: '0003', quantity: null, unit: null, unit_price: null, amount: 0.0}
     - {item_no: '0004', quantity: null, unit: null, unit_price: null, amount: 0.0}
     - {item_no: '0005', quantity: null, unit: null, unit_price: null, amount: 0.0}
+    flags_exclude: [later_modification]
 - id: sf1449_supplies_services_0059
   file: ../docs/sf1449_supplies_services_0059.pdf
   expect:
-    fields: {header.contract_number: null, header.solicitation_number: 36C10B19Q0176, header.requisition_number: null, header.order_date: '2019-03-01', header.total_amount: null}
+    fields: {header.contract_number: null, header.solicitation_number: 36C10B19Q0176, header.requisition_number: null, header.order_date: '2019-03-01', header.total_amount: null, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '0001', quantity: 1.0, unit: LO, unit_price: null, amount: null}
@@ -187,29 +199,29 @@ cases:
     - {item_no: 0001AC, quantity: 1.0, unit: LO, unit_price: null, amount: null}
     - {item_no: 0001AD, quantity: 1.0, unit: LO, unit_price: null, amount: null}
     - {item_no: 00XX, quantity: null, unit: EA, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
-    - {item_no: None, quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
+    - {quantity: 1.0, unit: LO, unit_price: null, amount: null}
     - {item_no: 00XX, quantity: 1.0, unit: Not-T0-Exceed (NTE), unit_price: null, amount: null}
     - {item_no: 00XX, quantity: 1.0, unit: NTE, unit_price: null, amount: null}
     - {item_no: 00XX, quantity: null, unit: EA, unit_price: null, amount: null}
@@ -251,41 +263,46 @@ cases:
     - {item_no: 00XX, quantity: null, unit: EA, unit_price: null, amount: null}
     - {item_no: 00XX, quantity: null, unit: EA, unit_price: null, amount: null}
     - {item_no: 00XX, quantity: null, unit: EA, unit_price: null, amount: null}
+    flags_exclude: [later_modification]
 - id: lancaster_county_ne_requisition_po_husker_steel
   file: ../docs/lancaster_county_ne_requisition_po_husker_steel.pdf
   expect:
-    fields: {header.order_number: null, header.requisition_number: null, header.order_date: '2025-10-29', header.total_amount: 39360.0}
+    fields: {header.order_number: null, header.requisition_number: null, header.order_date: '2025-10-29', header.total_amount: 39360.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '1', quantity: 75.0, unit: Each, unit_price: 128.0, amount: 9600.0}
     - {item_no: '2', quantity: 75.0, unit: Each, unit_price: 192.0, amount: 14400.0}
     - {item_no: '3', quantity: 60.0, unit: Each, unit_price: 256.0, amount: 15360.0}
+    flags_exclude: [later_modification]
 - id: lancaster_county_ne_requisition_po_husker_steel_corrupted
   file: ../docs/lancaster_county_ne_requisition_po_husker_steel_corrupted.pdf
   expect:
-    fields: {header.order_number: null, header.requisition_number: null, header.order_date: '2025-10-29', header.total_amount: 39360.0}
+    fields: {header.order_number: null, header.requisition_number: null, header.order_date: '2025-10-29', header.total_amount: 39360.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '1', quantity: 75.0, unit: Each, unit_price: 128.0, amount: 9600.0}
     - {item_no: '2', quantity: 75.0, unit: Each, unit_price: 192.0, amount: 14400.0}
     - {item_no: '3', quantity: 60.0, unit: Each, unit_price: 256.0, amount: 15360.0}
+    flags_exclude: [later_modification]
 - id: texas_facilities_commission_purchase_order_shelton-keller
   file: ../docs/texas_facilities_commission_purchase_order_shelton-keller.pdf
   expect:
-    fields: {header.order_number: 303-0-0317, header.requisition_number: 303-0-00473, header.order_date: '2019-11-07', header.total_amount: 2211.0}
+    fields: {header.order_number: 303-0-0317, header.requisition_number: 303-0-00473, header.order_date: '2019-11-07', header.total_amount: 2211.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '1', quantity: 2.0, unit: EACH, unit_price: 448.0, amount: 896.0}
     - {item_no: '2', quantity: 1.0, unit: EACH, unit_price: 540.0, amount: 540.0}
     - {item_no: '3', quantity: 1.0, unit: EACH, unit_price: 610.0, amount: 610.0}
     - {item_no: '4', quantity: 1.0, unit: FEE, unit_price: 165.0, amount: 165.0}
+    flags_exclude: [later_modification]
 - id: texas_facilities_commission_purchase_order_shelton-keller_corrupted
   file: ../docs/texas_facilities_commission_purchase_order_shelton-keller_corrupted.pdf
   expect:
-    fields: {header.order_number: 303-0-0317, header.requisition_number: 303-0-00473, header.order_date: '2019-11-07', header.total_amount: 2211.0}
+    fields: {header.order_number: 303-0-0317, header.requisition_number: 303-0-00473, header.order_date: '2019-11-07', header.total_amount: 2211.0, header.modified: false}
     line_key: item_no
     lines:
     - {item_no: '1', quantity: 2.0, unit: EACH, unit_price: 448.0, amount: 896.0}
     - {item_no: '2', quantity: 1.0, unit: EACH, unit_price: 540.0, amount: 540.0}
     - {item_no: '3', quantity: 1.0, unit: EACH, unit_price: 610.0, amount: 610.0}
     - {item_no: '4', quantity: 1.0, unit: FEE, unit_price: 165.0, amount: 165.0}
+    flags_exclude: [later_modification]

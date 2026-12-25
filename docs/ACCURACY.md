@@ -1,7 +1,7 @@
 # Accuracy and cost, measured
 
 Every figure here comes from running the whole product, from file to finished record, on labeled documents with
-`claude-opus-5-5`, on 22 December 2026. Nothing was tuned after the labels were written, except where said.
+`claude-opus-5-5`, on 22 December 2026, except where a section names another model and day. Nothing was tuned after the labels were written, except where said.
 
 **Read this first.** Most of these documents were generated for this project, and even the public ones are samples.
 They show that the product works across layouts, scans and document types. They do not predict accuracy on a
@@ -28,6 +28,25 @@ every value correctly too, but let one invoice with a differing duty code throug
 discounted lines. The rules and one faulty test document were fixed after that, and this is the run on the final code.
 
 A *silent error* is a document sent without a person that had a wrong value. It is the number to watch.
+
+## Five demos, made for this project
+
+91 files and 92 documents for the five buyer demos, read by `claude-opus-5-6` on 25 December 2026. About four in ten are
+noisy scans, and some are filled in by hand. The planted mistakes have to be stopped and everything else has to pass.
+
+| Set | Checks passed | Values right | Sent without a person | Silent errors | Model cost per document |
+|---|---|---|---|---|---|
+| Bills of lading | 2530/2530 | 1988/1988 | 23 of 36 | 0 | $0.085 |
+| Long orders and change orders | 2007/2007 | 1671/1671 | 6 of 12 | 0 | $0.179 |
+| Food orders in three languages | 1080/1080 | 584/584 | 9 of 16 | 0 | $0.084 |
+| Travel retail orders | 725/725 | 374/374 | 5 of 13 | 0 | $0.079 |
+| Invoices against order and receipt | 637/637 | 350/350 | 6 of 15 | 0 | $0.065 |
+
+The first run passed 718 of 725 checks on travel retail: three delivery addresses were read correctly but not found,
+because the street was on the second address line. Matching now looks at both lines, and the figures above are the same
+readings with that change. Nothing wrong had been sent: all three had been held for a person.
+
+These sets are clean compared with real mail. That is what the public documents below are for.
 
 ## Public sample documents, not made by us
 

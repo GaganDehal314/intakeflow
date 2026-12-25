@@ -31,6 +31,7 @@ labels: {uom: Unit, item_number: Material, vat_pct: VAT %, supplier_vat_id: Supp
 summary: [invoice_number, invoice_date, supplier_name, supplier_vat_id, po_number, delivery_note, net_total, vat_pct, vat_amount, total_due, currency, cash_discount_pct, cash_discount_days, net_days]
 resolved: {vendor_id: Supplier account}
 line_columns: [order_line, item_number, description, quantity, uom, unit_price, price_unit, amount]
+public: invoices  # eval/public/results.yaml
 calculator: {volume: 6000, minutes_typing: 6, hourly_cost: 38, share_reviewed: 35, minutes_review: 2}
 notes:
   - The companies, tax numbers, materials and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of mail.

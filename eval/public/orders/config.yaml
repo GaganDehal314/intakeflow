@@ -22,7 +22,9 @@ document_types:
         amount obligated under its accounting code.
       - contract_number is the number of the contract or agreement. order_number is the delivery, task or purchase order number.
         A form that is only an invitation to bid has a solicitation_number and no contract_number.
-      - total_amount is the total award amount in its box. Leave it null when the box is empty or blacked out.
+      - total_amount is the total award amount in its box. When the file also holds later modifications (form SF 30, "Summary
+        of Changes") and one states a new total, take the latest total that can be read. Leave it null when there is none.
+      - modified is true when the file holds a modification of the contract or order next to the contract itself, else false.
       - Leave a number null when its own box is empty. Never take it from another box, a page corner or a file name.
     header_fields:
       - {name: contract_number, type: string, description: "Contract, award or agreement number"}
@@ -30,7 +32,8 @@ document_types:
       - {name: solicitation_number, type: string, description: "Solicitation number"}
       - {name: requisition_number, type: string, description: "Requisition or purchase request number of the whole document"}
       - {name: order_date, type: date, description: "Date of the order or award, or the effective date; for a solicitation its issue date"}
-      - {name: total_amount, type: number, description: "Total award amount"}
+      - {name: total_amount, type: number, description: "Total award amount, after the latest modification in the file"}
+      - {name: modified, type: boolean, description: "The file also holds a later modification of this contract or order"}
     line_item_fields:
       - {name: item_no, type: string, required: true, description: "Line item number as printed"}
       - {name: description, type: string, description: "Short title of the supply or service, first line only"}
@@ -40,6 +43,9 @@ document_types:
       - {name: amount, type: number, description: "Amount"}
 
 rules:
+  # Which quantities and prices are in force after a change is a question for a person, however well both were read.
+  - {id: later_modification, type: expression, severity: error, field: header.modified, expression: "not header.get('modified')",
+     message: "The file also holds a later modification of this order: check which quantities and amounts are in force"}
   - {id: item_no_twice, type: expression, level: line, severity: error, field: line.item_no,
      expression: "len([1 for l in lines if l.get('item_no') == line.get('item_no')]) == 1", message: "Line {line}: the same item number appears twice"}
   - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.05, severity: warning}

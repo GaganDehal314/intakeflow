@@ -31,6 +31,7 @@ labels: {uom: Unit, item_number: Article, incoterm: Delivery terms}
 summary: [po_number, po_date, customer_name, outlet, ship_to, requested_delivery_date, currency, incoterm, order_total]
 resolved: {customer_id: Customer account, ship_to_id: Delivery address}
 line_columns: [barcode, item_number, description, quantity, uom, unit_price, amount]
+public: shop_orders  # eval/public/results.yaml
 calculator: {volume: 1200, minutes_typing: 12, hourly_cost: 22, share_reviewed: 40, minutes_review: 3}
 notes:
   - The companies, articles, barcodes and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.

@@ -123,10 +123,14 @@ def collect(pack: str) -> dict[str, Any]:
         d["story"] = (spec.get("featured") or {}).get(d["case"], "")
     stopped = Counter(code for d in docs if d["status"] == "needs_review" for code in {f["code"] for f in d["flags"] if f["severity"] == "error"})
     s = measured["summary"]["all"]
+    # Documents published by others, measured separately (eval/public/results.yaml). Absent from an installed package.
+    outside = cases.parents[2] / "public" / "results.yaml"
+    found = yaml.safe_load(outside.read_text(encoding="utf-8")) if outside.exists() else {}
     costs = [d["cost"] for d in docs if d["cost"] is not None]
     return {
         **{k: spec[k] for k in ("page_title", "title", "intro", "documents", "document", "sender", "system", "colors", "calculator", "notes", "pilot", "clear")},
         "currency": spec.get("currency", "$"),
+        "public": found.get(spec.get("public"), None),
         "docs": docs,
         "stops": [{"code": c, "count": n, **(spec["stops"].get(c) or {"title": label(c), "why": ""})} for c, n in stopped.most_common()],
         "totals": {"files": len({j.sha256 for j in jobs}), "documents": len(docs), "through": sum(d["status"] == "exported" for d in docs),

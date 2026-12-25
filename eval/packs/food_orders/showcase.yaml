@@ -29,6 +29,7 @@ labels: {ean: Barcode, uom: Unit, discount_pct: Discount %, item_number: Our ref
 summary: [po_number, po_date, customer_name, tax_id, ship_to, requested_delivery_date, promotion, currency, order_total, delivery_notes]
 resolved: {customer_id: Customer in SAP, ship_to_id: Delivery address in SAP}
 line_columns: [ean, item_number, customer_part_number, description, quantity, uom, unit_price, discount_pct, amount]
+public: shop_orders  # eval/public/results.yaml
 calculator: {volume: 4000, minutes_typing: 8, hourly_cost: 24, share_reviewed: 35, minutes_review: 2}
 notes:
   - The companies, articles, barcodes, tax numbers and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
