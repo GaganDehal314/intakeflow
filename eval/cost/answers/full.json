@@ -1,0 +1,3531 @@
+{
+"full.haiku/order_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items 22 and 26",
+"impact": "affects_order",
+"issue": "Lines 22 and 26 both show FBI, 2020-04-28, 9:00 PM-10:00 PM, $800.00, one spot. Possible duplicate booking. The printed total of $12,405.00 includes both."
+},
+{
+"field": "line_items 23 and 27",
+"impact": "affects_order",
+"issue": "Lines 23 and 27 both show FBI Most Wanted, 2020-04-28, 10:00 PM-11:00 PM, $700.00, one spot. Possible duplicate booking. The printed total of $12,405.00 includes both."
+},
+{
+"field": "line_items 25 program",
+"impact": "affects_order",
+"issue": "Line 25 is described as 'Wheel of Fortune' but the abbreviation printed beneath it reads 'JEOPARDY'. Program was taken as Wheel of Fortune; confirm the intended program."
+},
+{
+"field": "flight_start / flight_end and bill plan",
+"impact": "affects_order",
+"issue": "Flight dates and all line dates fall within 04/24/20-04/30/20, but the Bill Plan starts 03/30/20 and the Totals section shows 'May 2020' with 23 spots and $10,800.00. The bill plan dates conflict with the flight dates, and the flight could extend beyond 04/30."
+},
+{
+"field": "product",
+"impact": "minor",
+"issue": "'Product Desc' prints 'ORDR', which looks like an order-type code. The product code is 'Issues/Propositions'. Product was entered as ORDR as printed; confirm the intended product description."
+},
+{
+"field": "line_items 1-27 line_number",
+"impact": "minor",
+"issue": "The Ln column prints the line number with a leading 'N' status marker (e.g. 'N 1', 'N10'). Line numbers were recorded as 1-27 without the marker."
+},
+{
+"field": "line_items 14 and 26 program",
+"impact": "minor",
+"issue": "The inventory code and program description for these lines are split across pages 2-4, so the program was joined from the continuation rows. Line 14 is 'Major Crimes' and line 26 is 'FBI'. Both are inferred from the continuation text."
+},
+{
+"field": "line_items 26 channel",
+"impact": "minor",
+"issue": "Line 26 has no channel shown on the line itself; the channel was left null. Line 26 has an 'N26 WSEE' prefix on page 3 and was not checked further."
+},
+{
+"field": "line_items 15 program",
+"impact": "minor",
+"issue": "Inventory code reads 'Late News Sun' and the description beneath reads 'Erie News Now @ 11pm'. The description was used as the program."
+}
+],
+"document_notes": "Broadcast order 48142 from WSEE-DT1 (CBS) for America First Action Inc, placed through Del Ray Media LLC. Flight 04/24/20-04/30/20, 27 numbered lines totaling 30 spots. The sum of the line amounts ($12,405.00) matches the printed gross total. Net amount is $10,544.25 after 15% agency commission; the gross is used per schema. Alt Order # 26903389 and Estimate AMFAI/ORDR/380128 were not used as the contract number. Print date 05/19/20. The email covering the document had no extra instructions (no PO or ship date). Line 26 channel is null because no channel is printed on that line; the station WSEE is implied by the order but was not filled in.",
+"header": {
+"advertiser": {
+"confidence": 0.95,
+"evidence": "Advertiser: Name: America First Action Inc",
+"page": 1,
+"value": "America First Action Inc"
+},
+"agency": {
+"confidence": 0.93,
+"evidence": "Agency Name: Del Ray Media LLC",
+"page": 1,
+"value": "Del Ray Media LLC"
+},
+"contract_number": {
+"confidence": 0.95,
+"evidence": "Order / Rev: 48142",
+"page": 1,
+"value": "48142"
+},
+"flight_end": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-30"
+},
+"flight_start": {
+"confidence": 0.95,
+"evidence": "Flight Dates: 04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-24"
+},
+"gross_amount": {
+"confidence": 0.95,
+"evidence": "Totals 30 $12,405.00",
+"page": 4,
+"value": 12405
+},
+"product": {
+"confidence": 0.5,
+"evidence": "Product Desc: ORDR",
+"page": 1,
+"value": "ORDR"
+},
+"station": {
+"confidence": 0.85,
+"evidence": "WSEE-DT1 (station logo, Order Share WSEE-DT1)",
+"page": 1,
+"value": "WSEE-DT1"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $200.00 P-01.10.00 NM 1 $200.00",
+"page": 1,
+"value": 200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 1 WSEE",
+"page": 1,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 1 WSEE 04/28/20 04/28/20",
+"page": 1,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 1 WSEE 04/28/20 04/28/20",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "THE PRICE IS RIGHT / The Price is Right",
+"page": 1,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 1 WSEE 04/28/20 04/28/20",
+"page": 1,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $200.00 P-01.10.00 NM 1 $200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 2 WSEE 04/30/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 2 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 2 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 11a-12p The Price is Right",
+"page": 2,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 2 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 3 WSEE 04/24/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 3 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 3 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 1230p-130p Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 3 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 4 WSEE 04/27/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 4 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 4 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "4"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 1230p-130p Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 4 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 5 WSEE 04/28/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 5 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 5 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "5"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 1230p-130p Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 5 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 6 WSEE 04/29/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 6 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 6 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 1230p-130p Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 6 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 7 WSEE 04/30/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 7 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 7 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 1230p-130p Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 7 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 8 WSEE 04/24/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 8 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 8 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS / CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 8 WSEE 04/24/20 04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N 9 WSEE 04/27/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N 9 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N 9 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS / CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N 9 WSEE 04/27/20 04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N10 WSEE 04/28/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N10 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N10 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS / CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N10 WSEE 04/28/20 04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N11 WSEE 04/29/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N11 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N11 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS / CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N11 WSEE 04/29/20 04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N12 WSEE 04/30/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N12 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N12 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS / CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N12 WSEE 04/30/20 04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $100.00 P-01.10.00 NM 1 $100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N13 WSEE 04/26/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N13 WSEE 04/26/20 04/26/20",
+"page": 2,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N13 WSEE 04/26/20 04/26/20",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.88,
+"evidence": "CBS Sunday Morning / CBS Sunday Morning",
+"page": 2,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N13 WSEE 04/26/20 04/26/20",
+"page": 2,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "1 $55.00 P-01.10.00 NM 1 $55.00",
+"page": 2,
+"value": 55
+},
+"channel": {
+"confidence": 0.9,
+"evidence": "N14 WSEE 04/25/20",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N14 WSEE 04/25/20 04/25/20",
+"page": 2,
+"value": "2020-04-25"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N14 WSEE 04/25/20 04/25/20",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Sat 1130p-1230a / Major Crimes (11:35 PM-12:35 XM) / MAJOR CRIMES",
+"page": 3,
+"value": "Major Crimes"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N14 WSEE 04/25/20 04/25/20",
+"page": 2,
+"value": "2020-04-25"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $250.00 P-01.10.00 NM 1 $250.00",
+"page": 3,
+"value": 250
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N15 WSEE 04/26/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N15 WSEE 04/26/20 04/26/20",
+"page": 3,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N15 WSEE 04/26/20 04/26/20",
+"page": 3,
+"value": "15"
+},
+"program": {
+"confidence": 0.8,
+"evidence": "Late News Sun / Erie News Now @ 11pm",
+"page": 3,
+"value": "Erie News Now @ 11pm"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N15 WSEE 04/26/20 04/26/20",
+"page": 3,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $500.00 P-01.10.00 NM 1 $500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N16 WSEE 04/24/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N16 WSEE 04/24/20 04/24/20",
+"page": 3,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N16 WSEE 04/24/20 04/24/20",
+"page": 3,
+"value": "16"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 730p-8p Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N16 WSEE 04/24/20 04/24/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $500.00 P-01.10.00 NM 1 $500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N17 WSEE 04/27/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N17 WSEE 04/27/20 04/27/20",
+"page": 3,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N17 WSEE 04/27/20 04/27/20",
+"page": 3,
+"value": "17"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 730p-8p Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N17 WSEE 04/27/20 04/27/20",
+"page": 3,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $500.00 P-01.10.00 NM 1 $500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N18 WSEE 04/28/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N18 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N18 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 730p-8p Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N18 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $500.00 P-01.10.00 NM 1 $500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N19 WSEE 04/29/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N19 WSEE 04/29/20 04/29/20",
+"page": 3,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N19 WSEE 04/29/20 04/29/20",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 730p-8p Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N19 WSEE 04/29/20 04/29/20",
+"page": 3,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $500.00 P-01.10.00 NM 1 $500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N20 WSEE 04/30/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N20 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N20 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "M-F 730p-8p Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N20 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "2 $1,100.00 P-01.10.00 NM 2 $2,200.00",
+"page": 3,
+"value": 2200
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N21 WSEE 04/28/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N21 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N21 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Tuesday Prime Hr 1 / NCIS / NCIS-CBS",
+"page": 3,
+"value": "NCIS"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N21 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $800.00 P-01.10.00 NM 1 $800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N22 WSEE 04/28/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N22 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N22 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Tuesday Prime Hr 2 / FBI / FBI-CBS",
+"page": 3,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N22 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $700.00 P-01.10.00 NM 1 $700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N23 WSEE 04/28/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N23 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N23 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Tuesday Prime Hr 3 / FBI Most Wanted / FBI: MOST WANTED-CBS",
+"page": 3,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N23 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.95,
+"evidence": "1 $1,400.00 P-01.10.00 NM 1 $1,400.00",
+"page": 3,
+"value": 1400
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N24 WSEE 04/30/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N24 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N24 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Thursday Prime Hr 1 / Young Sheldon (8:00 PM-8:30 PM)",
+"page": 3,
+"value": "Young Sheldon"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N24 WSEE 04/30/20 04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "3 $500.00 P-01.10.00 NM 3 $1,500.00",
+"page": 3,
+"value": 1500
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N25 WSEE 04/24/20 04/30/20",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N25 WSEE 04/24/20 04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N25 WSEE 04/24/20 04/30/20",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.6,
+"evidence": "M-F 7p-730p / Wheel of Fortune / JEOPARDY",
+"page": 3,
+"value": "Wheel of Fortune"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N25 WSEE 04/24/20 04/30/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "1 $800.00 P-01.10.00 NM 1 $800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.5,
+"evidence": "N26 WSEE 04/28/20 04/28/20 CM 9:00 PM-10:00 PM",
+"page": 3,
+"value": null
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N26 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N26 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "Tuesday Prime Hr 2 / FBI / FBI-CBS",
+"page": 4,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N26 WSEE 04/28/20 04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.93,
+"evidence": "1 $700.00 P-01.10.00 NM 1 $700.00",
+"page": 4,
+"value": 700
+},
+"channel": {
+"confidence": 0.95,
+"evidence": "N27 WSEE 04/28/20",
+"page": 4,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.95,
+"evidence": "N27 WSEE 04/28/20 04/28/20",
+"page": 4,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.85,
+"evidence": "N27 WSEE 04/28/20 04/28/20",
+"page": 4,
+"value": "27"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Tuesday Prime Hr 3 / FBI Most Wanted / FBI: MOST WANTED-CBS",
+"page": 4,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.95,
+"evidence": "N27 WSEE 04/28/20 04/28/20",
+"page": 4,
+"value": "2020-04-28"
+}
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+17852,
+0,
+17797
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 63.8,
+"turns": [
+[
+2,
+6,
+0,
+17797
+]
+],
+"usage": [
+2,
+17852,
+0,
+17797
+]
+},
+"full.opus/order_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items[25].program",
+"impact": "affects_order",
+"issue": "Line 25 prints conflicting programs: inventory code M-F 7p-730p / Wheel of Fortune, but the comment below says JEOPARDY. Wheel of Fortune was used, as it matches the 7p-730p time slot."
+},
+{
+"field": "line_items[26], line_items[27]",
+"impact": "minor",
+"issue": "Lines 26 and 27 repeat lines 22 (FBI, 04/28/20, $800.00) and 23 (FBI Most Wanted, 04/28/20, $700.00) exactly. Both sets are included in the printed total of 30 spots / $12,405.00, so they appear to be additional spots rather than a print error."
+},
+{
+"field": "line_items.program",
+"impact": "minor",
+"issue": "Each line prints an inventory code/daypart (e.g. 'M-F 11a-12p'), a program name ('The Price is Right') and an uppercase comment ('THE PRICE IS RIGHT'). The program name was used."
+}
+],
+"document_notes": "WSEE-DT1 order print dated 05/19/20, 4 pages, 27 lines, 30 spots. Gross $12,405.00, net $10,544.25 after 15% agency commission; the line amounts add up to the printed gross total. Alt Order # 26903389; Estimate AMFAI/ORDR/380128; original date / rev 04/15/20 / 04/22/20. Lines are printed with an 'N' prefix before the number, which was left out of line_number. Lines 14 and 26 continue onto the next page and are reported once.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "America First Action Inc",
+"page": 1,
+"value": "America First Action Inc"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Del Ray Media LLC",
+"page": 1,
+"value": "Del Ray Media LLC"
+},
+"contract_number": {
+"confidence": 0.98,
+"evidence": "Order / Rev: 48142",
+"page": 1,
+"value": "48142"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-30"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-24"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 30 $12,405.00",
+"page": 1,
+"value": 12405
+},
+"product": {
+"confidence": 0.95,
+"evidence": "Product Desc: ORDR",
+"page": 1,
+"value": "ORDR"
+},
+"station": {
+"confidence": 0.94,
+"evidence": "WSEE-DT1",
+"page": 1,
+"value": "WSEE-DT1"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 1,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 1,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 1,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "The Price is Right",
+"page": 1,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 1,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 2",
+"page": 2,
+"value": "2"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "The Price is Right",
+"page": 2,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 3",
+"page": 2,
+"value": "3"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 4",
+"page": 2,
+"value": "4"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 5",
+"page": 2,
+"value": "5"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/26/20",
+"page": 2,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.85,
+"evidence": "CBS Sunday Morning",
+"page": 2,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/26/20",
+"page": 2,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$55.00",
+"page": 2,
+"value": 55
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/25/20",
+"page": 2,
+"value": "2020-04-25"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Major Crimes",
+"page": 3,
+"value": "Major Crimes"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/25/20",
+"page": 2,
+"value": "2020-04-25"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$250.00",
+"page": 3,
+"value": 250
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/26/20",
+"page": 3,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N15",
+"page": 3,
+"value": "15"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Erie News Now @ 11pm",
+"page": 3,
+"value": "Erie News Now @ 11pm"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/26/20",
+"page": 3,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N16",
+"page": 3,
+"value": "16"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 3,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N17",
+"page": 3,
+"value": "17"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/27/20",
+"page": 3,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 3,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/29/20",
+"page": 3,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$2,200.00",
+"page": 3,
+"value": 2200
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "NCIS",
+"page": 3,
+"value": "NCIS"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "FBI",
+"page": 3,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "FBI Most Wanted",
+"page": 3,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,400.00",
+"page": 3,
+"value": 1400
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "Young Sheldon",
+"page": 3,
+"value": "Young Sheldon"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$1,500.00",
+"page": 3,
+"value": 1500
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "Wheel of Fortune",
+"page": 3,
+"value": "Wheel of Fortune"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "FBI",
+"page": 4,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.98,
+"evidence": "$700.00",
+"page": 4,
+"value": 700
+},
+"channel": {
+"confidence": 0.98,
+"evidence": "WSEE",
+"page": 4,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 4,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.96,
+"evidence": "N27",
+"page": 4,
+"value": "27"
+},
+"program": {
+"confidence": 0.75,
+"evidence": "FBI Most Wanted",
+"page": 4,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.98,
+"evidence": "04/28/20",
+"page": 4,
+"value": "2020-04-28"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+8164,
+0,
+17737
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 53.9,
+"turns": [
+[
+2,
+10,
+0,
+17737
+]
+],
+"usage": [
+2,
+8164,
+0,
+17737
+]
+},
+"full.sonnet/order_4": {
+"answer": {
+"ambiguities": [
+{
+"field": "line_items[25].program",
+"impact": "affects_order",
+"issue": "Line 25 conflicts with itself: the description reads 'Wheel of Fortune' (M-F 7p-730p), but the text printed below it reads 'JEOPARDY'. 'Wheel of Fortune' was used. Confirm the program."
+},
+{
+"field": "line_items",
+"impact": "minor",
+"issue": "Line 26 repeats line 22 (FBI, 04/28, $800), and line 27 repeats line 23 (FBI Most Wanted, 04/28, $700). All four were kept because the printed totals (30 spots, $12,405.00) include them."
+}
+],
+"document_notes": "WSEE order 48142 (Alt Order # 26903389, Estimate AMFAI/ORDR/380128), 27 booked lines and 30 spots. The line amounts add up to the printed gross of $12,405.00. The printed net is $10,544.25 after 15% agency commission. Program names come from the description under the inventory code, not the upper-case text below it. Lines 14 and 26 continue onto the next page and are reported once each.",
+"header": {
+"advertiser": {
+"confidence": 0.99,
+"evidence": "America First Action Inc",
+"page": 1,
+"value": "America First Action Inc"
+},
+"agency": {
+"confidence": 0.99,
+"evidence": "Agency Name: Del Ray Media LLC",
+"page": 1,
+"value": "Del Ray Media LLC"
+},
+"contract_number": {
+"confidence": 0.98,
+"evidence": "Order / Rev: 48142",
+"page": 1,
+"value": "48142"
+},
+"flight_end": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-30"
+},
+"flight_start": {
+"confidence": 0.99,
+"evidence": "Flight Dates: 04/24/20 - 04/30/20",
+"page": 1,
+"value": "2020-04-24"
+},
+"gross_amount": {
+"confidence": 0.99,
+"evidence": "Totals 30 $12,405.00",
+"page": 4,
+"value": 12405
+},
+"product": {
+"confidence": 0.92,
+"evidence": "Product Desc: ORDR",
+"page": 1,
+"value": "ORDR"
+},
+"station": {
+"confidence": 0.97,
+"evidence": "WSEE-DT1",
+"page": 1,
+"value": "WSEE-DT1"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 1,
+"value": 200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 1,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 1,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 1",
+"page": 1,
+"value": "1"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The Price is Right",
+"page": 1,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 1,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$200.00",
+"page": 2,
+"value": 200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 2",
+"page": 2,
+"value": "2"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "The Price is Right",
+"page": 2,
+"value": "The Price is Right"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 3",
+"page": 2,
+"value": "3"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 4",
+"page": 2,
+"value": "4"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 5",
+"page": 2,
+"value": "5"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 6",
+"page": 2,
+"value": "6"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 7",
+"page": 2,
+"value": "7"
+},
+"program": {
+"confidence": 0.9,
+"evidence": "Young and the Restless",
+"page": 2,
+"value": "Young and the Restless"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 8",
+"page": 2,
+"value": "8"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 2,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N 9",
+"page": 2,
+"value": "9"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 2,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N10",
+"page": 2,
+"value": "10"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 2,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N11",
+"page": 2,
+"value": "11"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 2,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N12",
+"page": 2,
+"value": "12"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Soap ROS",
+"page": 2,
+"value": "CBS Soap ROS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 2,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$100.00",
+"page": 2,
+"value": 100
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/26/20",
+"page": 2,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N13",
+"page": 2,
+"value": "13"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "CBS Sunday Morning",
+"page": 2,
+"value": "CBS Sunday Morning"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/26/20",
+"page": 2,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$55.00",
+"page": 2,
+"value": 55
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 2,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/25/20",
+"page": 2,
+"value": "2020-04-25"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N14",
+"page": 2,
+"value": "14"
+},
+"program": {
+"confidence": 0.82,
+"evidence": "Major Crimes (11:35 PM-12:35 XM)",
+"page": 3,
+"value": "Major Crimes (11:35 PM-12:35 XM)"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/25/20",
+"page": 2,
+"value": "2020-04-25"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$250.00",
+"page": 3,
+"value": 250
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/26/20",
+"page": 3,
+"value": "2020-04-26"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N15",
+"page": 3,
+"value": "15"
+},
+"program": {
+"confidence": 0.91,
+"evidence": "Erie News Now @ 11pm",
+"page": 3,
+"value": "Erie News Now @ 11pm"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/26/20",
+"page": 3,
+"value": "2020-04-26"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N16",
+"page": 3,
+"value": "16"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 3,
+"value": "2020-04-27"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N17",
+"page": 3,
+"value": "17"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/27/20",
+"page": 3,
+"value": "2020-04-27"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N18",
+"page": 3,
+"value": "18"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 3,
+"value": "2020-04-29"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N19",
+"page": 3,
+"value": "19"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/29/20",
+"page": 3,
+"value": "2020-04-29"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$500.00",
+"page": 3,
+"value": 500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N20",
+"page": 3,
+"value": "20"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "Jeopardy",
+"page": 3,
+"value": "Jeopardy"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$2,200.00",
+"page": 3,
+"value": 2200
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N21",
+"page": 3,
+"value": "21"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "NCIS",
+"page": 3,
+"value": "NCIS"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N22",
+"page": 3,
+"value": "22"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "FBI",
+"page": 3,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 3,
+"value": 700
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N23",
+"page": 3,
+"value": "23"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "FBI Most Wanted",
+"page": 3,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,400.00",
+"page": 3,
+"value": 1400
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N24",
+"page": 3,
+"value": "24"
+},
+"program": {
+"confidence": 0.83,
+"evidence": "Young Sheldon (8:00 PM-8:30 PM)",
+"page": 3,
+"value": "Young Sheldon (8:00 PM-8:30 PM)"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$1,500.00",
+"page": 3,
+"value": 1500
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/30/20",
+"page": 3,
+"value": "2020-04-30"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N25",
+"page": 3,
+"value": "25"
+},
+"program": {
+"confidence": 0.7,
+"evidence": "Wheel of Fortune / JEOPARDY",
+"page": 3,
+"value": "Wheel of Fortune"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/24/20",
+"page": 3,
+"value": "2020-04-24"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$800.00",
+"page": 3,
+"value": 800
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 3,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N26",
+"page": 3,
+"value": "26"
+},
+"program": {
+"confidence": 0.92,
+"evidence": "FBI",
+"page": 4,
+"value": "FBI"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 3,
+"value": "2020-04-28"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "$700.00",
+"page": 4,
+"value": 700
+},
+"channel": {
+"confidence": 0.99,
+"evidence": "WSEE",
+"page": 4,
+"value": "WSEE"
+},
+"end_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 4,
+"value": "2020-04-28"
+},
+"line_number": {
+"confidence": 0.99,
+"evidence": "N27",
+"page": 4,
+"value": "27"
+},
+"program": {
+"confidence": 0.93,
+"evidence": "FBI Most Wanted",
+"page": 4,
+"value": "FBI Most Wanted"
+},
+"start_date": {
+"confidence": 0.99,
+"evidence": "04/28/20",
+"page": 4,
+"value": "2020-04-28"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+8944,
+0,
+17739
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 46.6,
+"turns": [
+[
+2,
+5,
+0,
+17739
+]
+],
+"usage": [
+2,
+8944,
+0,
+17739
+]
+},
+"sort.haiku/order_4": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 3,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 4,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-haiku-5-5": [
+2,
+494,
+0,
+5491
+]
+},
+"model": "claude-haiku-5-5",
+"seconds": 5.1,
+"turns": [
+[
+2,
+4,
+0,
+5491
+]
+],
+"usage": [
+2,
+494,
+0,
+5491
+]
+},
+"sort.opus/order_4": {
+"answer": {
+"pages": [
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 1,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": true
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 2,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 3,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+},
+{
+"document_type": "broadcast_order",
+"handwritten": false,
+"legible": true,
+"page": 4,
+"role": "order_content",
+"rotation_cw": 0,
+"starts_document": false
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+281,
+0,
+5431
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 5.9,
+"turns": [
+[
+2,
+24,
+0,
+5431
+]
+],
+"usage": [
+2,
+281,
+0,
+5431
+]
+}
+}
