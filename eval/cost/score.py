@@ -6,7 +6,7 @@ import json
 import pickle
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -116,13 +116,6 @@ def fresh_requests() -> list[dict]:
 IMPORTANT = {"header.gross_amount", "header.flight_start", "header.flight_end", "line.amount", "line.channel"}
 
 
-def tagger(samples: dict[str, list[ly.Sample]]) -> Any:
-    """The machine learning reader, trained on the same Opus readings the templates come from."""
-    from intakeflow.tagger import Tagger
-
-    return Tagger.train(B.types()["broadcast_order"], [(s.words, s.document) for ss in samples.values() for s in ss if s.words.source != "none"])
-
-
 @dataclass
 class Bench:
     """Everything a setup needs to be replayed."""
@@ -130,18 +123,18 @@ class Bench:
     dt: Any
     docs: dict[str, dict]
     words: dict[str, DocumentWords]
-    bodies: dict[str, dict]
-    tagger: Any
+    known: rd.Known
     full: dict[str, dict]
     short: dict[str, dict]
     pages: dict[str, Any]
+    seen: dict[tuple, tuple] = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> Bench:
-        dt, docs = B.types()["broadcast_order"], B.documents("learn", "test", "tune")
+        dt, docs = B.types()["broadcast_order"], B.documents("learn", "test", "tune", *(["fresh"] if answers("fresh") else []))
         docs, words = marked(docs)
-        bodies, samples = templates(docs, words)
-        return cls(dt, docs, words, bodies, tagger(samples), answers("full"), answers("short"), {k: rd._Finder(w) for k, w in words.items()})
+        fresh = answers("fresh")
+        return cls(dt, docs, words, known_forms(templates(docs, words)[1]), answers("full") | fresh, answers("short") | fresh, {k: rd._Finder(w) for k, w in words.items()})
 
     def of(self, part: str) -> list[str]:
         return [k for k, d in self.docs.items() if d["part"] == part]
@@ -152,15 +145,23 @@ class Bench:
 
     def read(self, arm: str, k: str, checked: bool = False) -> tuple[ExtractedDocument, float, list[str]]:
         """One reading, its cost and, if checked by code, the reasons to doubt it."""
+        if (arm, k, checked) not in self.seen:
+            self.seen[arm, k, checked] = self._read(arm, k, checked)
+        return self.seen[arm, k, checked]
+
+    def _read(self, arm: str, k: str, checked: bool) -> tuple[ExtractedDocument, float, list[str]]:
         answer, usd = self.answer(arm, k)
         if arm.startswith("full"):
             return full_reading(self.dt, answer), usd, []
         doc = rd.to_document(self.dt, answer, self.words[k] if checked or arm == "short.sonnet" else None)
         why = []
         if checked:
-            form = self.docs[k]["form"]
-            second = self.tagger.read(self.dt, self.words[k]) if self.words[k].source != "none" else None
-            why = rd.doubts(self.dt, doc, self.words[k], answer, self.bodies.get(form), IMPORTANT, second)
+            form = rd.recognize(self.known, self.words[k])
+            second = self.known.tagger.read(self.dt, self.words[k]) if form and self.words[k].source != "none" else None
+            new = rd.notices(self.words[k], form.samples if form else [])
+            if new:  # the product goes straight to the full reading
+                return doc, usd, [FULL, *new]
+            why = rd.doubts(self.dt, doc, self.words[k], answer, form.body if form else None, IMPORTANT, second)
         return doc, usd, why
 
     def marks(self, k: str, doc: ExtractedDocument) -> M.Marks:
@@ -178,10 +179,14 @@ class Bench:
                 break
             if arm == steps[-1] or (before is None and not why):
                 break
+            if FULL in why:
+                doc, price, _ = self.read(steps[-1], k)
+                return doc, price, steps[-1]  # decided from the words on the page, before any small reading
             before = doc
         return doc, usd, arm
 
 
+FULL = "needs the full reading"
 SETUPS: list[tuple[str, str, tuple[str, ...]]] = [  # name, who sorts, who reads
     ("Opus, today's prompt", "opus", ("full.opus",)),
     ("Sonnet, today's prompt", "haiku", ("full.sonnet",)),

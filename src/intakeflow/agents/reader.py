@@ -38,6 +38,10 @@ TAGGER_SAMPLES = 9  # documents of a type before the word reader is trained
 SURE = 0.9  # what the word reader has to be sure of before it raises a doubt
 LEARN_FROM = 60  # newest documents of a type that are looked at
 
+# Words that change what a document means. The small model's remarks are too many to act on, so code looks for these, and the
+# full extractor, which can hold a document for a person, reads the page if a form never carried them before.
+NOTICE = re.compile(r"(?i)\b(duplicate|cancel\w*|void(?:ed)?|supersed\w*|amend(?:ed|ment|ments)|modification|change order|incomplete|on hold|do not (?:ship|pay|process)|storno|gutschrift|anulad[oa]|annul\w*)\b")
+
 SYSTEM = """You copy data from business documents into {tenant}'s ERP fields.
 
 Document type: {doc_name}
@@ -207,6 +211,15 @@ def _same(f: FieldDef, a: Any, b: Any) -> bool:
     return f.type == "string" and not tagging.is_code(str(a)) and min(len(x), len(y)) >= 3 and (x in y or y in x)
 
 
+def notices(words: DocumentWords, samples: list[ly.Sample]) -> list[str]:
+    """Notices on this document that none of the earlier documents of its form carried. A notice stands on its own; the same
+    words within a sentence are the small print."""
+    def of(w: DocumentWords) -> set[str]:
+        return {m.lower() for ln in w.lines for a, b in ln.segments if b - a <= 5 for m in NOTICE.findall(ln.text(a, b))}
+
+    return sorted(of(words) - {n for s in samples for n in of(s.words)})
+
+
 def _is_time(text: str) -> bool:
     """11:35 PM-12:35 XM, 7-9a, 630p-7p, 9.50: figures with no word among them."""
     rest = re.sub(r"(?i)(?<![a-z])(?:[ap]|[apnx]m)(?![a-z])", "", text)
@@ -216,7 +229,8 @@ def _is_time(text: str) -> bool:
 def doubts(dt: DocumentType, doc: ExtractedDocument, words: DocumentWords, answer: dict[str, Any], body: dict[str, Any] | None,
            important: set[str], second: ExtractedDocument | None = None) -> list[str]:
     """Reasons not to trust a small model's reading. Empty: code could confirm it."""
-    out = [f"unsure: {u}" for u in answer.get("unsure") or [] if _matters(dt, str(u), important)]
+    out = [] if body else ["a form that was not learned yet"]
+    out += [f"unsure: {u}" for u in answer.get("unsure") or [] if _matters(dt, str(u), important)]
     at = _Finder(words)
     care = lambda level, f: f.required or f"{level}.{f.name}" in important  # noqa: E731
     out += [f"{f.name} is missing" for f in dt.header_fields if f.required and is_empty(doc.header[f.name].value)]
@@ -404,6 +418,16 @@ class EconomyReader:
     def run(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo], important: set[str],
             source: bytes | None = None) -> tuple[ExtractedDocument | None, dict[str, Any]]:
         """The document, or None with the reasons why it needs the full reading."""
+        doc, info = self._read(dt, clean_pdf, msg, pages, important, source)
+        if doc:  # page numbers of the original file, for the reviewer
+            at = [p.index + 1 for p in pdfu.kept_pages(pages)]
+            for v in [*doc.header.values(), *(v for row in doc.lines for v in row.values())]:
+                if v.page and v.page <= len(at):
+                    v.page = at[v.page - 1]
+        return doc, info
+
+    def _read(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo], important: set[str],
+              source: bytes | None) -> tuple[ExtractedDocument | None, dict[str, Any]]:
         if any(p.handwritten for p in pages):
             return None, {"doubts": ["handwriting"]}
         words = document_words(clean_pdf)
@@ -420,6 +444,9 @@ class EconomyReader:
         form = recognize(known, words)
         info: dict[str, Any] = {"form": form.name if form else None}
         body = form.body if form else None
+        new = notices(words, form.samples if form else [])
+        if new:
+            return None, {**info, "doubts": [f"the page says {w}" for w in new]}
         if form and len(form.samples) >= RULES_AFTER and ly.can_read(body):
             try:
                 return ly.read(dt, body, words).document, {**info, "by": "rules"}
@@ -429,19 +456,24 @@ class EconomyReader:
         ask: dict[str, Any] = dict(task="read", system=short_system(self.ctx.cfg.tenant, dt), schema=short_schema(dt), content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
         answer = self.ctx.llm.structured(agent=agents.reader, **ask)
         doc = to_document(dt, answer, words)
-        second = known.tagger.read(dt, words) if known.tagger and form else None
+        second = known.tagger.read(dt, words) if known.tagger and form and words.source != "none" else None
         found = doubts(dt, doc, words, answer, body, important, second)
-        info["problems"] = [str(p)[:200] for p in answer.get("problems") or []][:10]
+        info["problems"] = _remarks(answer)
         if not found:
             return doc, {**info, "by": agents.reader.model}
         info["doubts"] = found[:20]
         if agents.confirmer:
-            other = to_document(dt, self.ctx.llm.structured(agent=agents.confirmer, **ask), words)
-            unlike = differences(dt, doc, other)
+            answer = self.ctx.llm.structured(agent=agents.confirmer, **ask)
+            unlike = differences(dt, doc, to_document(dt, answer, words))
             if not unlike:
+                info["problems"] = _remarks(answer)
                 return doc, {**info, "by": f"{agents.reader.model} and {agents.confirmer.model}"}
             info["differences"] = unlike[:20]
         return None, info
+
+
+def _remarks(answer: dict[str, Any]) -> list[str]:
+    return [str(p)[:200] for p in answer.get("problems") or []][:10]
 
 
 def teaches(job: Job) -> bool:

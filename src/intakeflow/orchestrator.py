@@ -421,7 +421,8 @@ class Pipeline:
             log.warning("economy reading of %s failed: %s", job.id, e)
             doc, info = None, {"doubts": [f"error: {str(e)[:200]}"]}
         job.meta["reading"] = info
-        return doc, []
+        # The small model remarks on much that needs no action, and code has checked the values: remarks are shown, not acted on.
+        return doc, [Flag(code="extractor_note", severity="info", message=m, agent=self.reader.name) for m in info.pop("problems", []) if doc]
 
     def _match(self, job: Job) -> None:
         assert job.document is not None
