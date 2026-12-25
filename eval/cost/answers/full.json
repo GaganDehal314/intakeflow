@@ -277,6 +277,294 @@
 8530
 ]
 },
+"full.opus/delta_1": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labelled on the invoice. The only vendor address is the letterhead: Delta Industrial Supply, 4100 Harbor Fwy, Long Beach, CA 90810. Confirm the payment address against the vendor master."
+}
+],
+"document_notes": "Ship via: UPS Ground. Sales tax rate printed as 6.25%. Sold to: Example Manufacturing Co, 100 Factory Way, Peoria, IL 61602. Vendor letterhead address: 4100 Harbor Fwy, Long Beach, CA 90810.",
+"header": {
+"due_date": {
+"confidence": 0.99,
+"evidence": "Due: 11/27/2026",
+"page": 1,
+"value": "2026-11-27"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 142.50",
+"page": 1,
+"value": 142.5
+},
+"invoice_date": {
+"confidence": 0.99,
+"evidence": "Date: 10/28/2026",
+"page": 1,
+"value": "2026-10-28"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D212960",
+"page": 1,
+"value": "D212960"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4585316",
+"page": 1,
+"value": "4585316"
+},
+"remit_to": {
+"confidence": 0.7,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 16,989.28",
+"page": 1,
+"value": 16989.28
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 1,061.83",
+"page": 1,
+"value": 1061.83
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 18,193.61",
+"page": 1,
+"value": 18193.61
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "16,989.28",
+"page": 1,
+"value": 16989.28
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate",
+"page": 1,
+"value": "Limit switch, roller lever, IP67, with 2 m cable and mounting plate"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "394",
+"page": 1,
+"value": 394
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "43.12",
+"page": 1,
+"value": 43.12
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "SW-LIM-02",
+"page": 1,
+"value": "SW-LIM-02"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+1294,
+5127,
+3206
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 11.1,
+"turns": [
+[
+2,
+3,
+5127,
+3206
+]
+],
+"usage": [
+2,
+1294,
+5127,
+3206
+]
+},
+"full.opus/delta_3": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labelled on the invoice. Only the vendor's letterhead address is printed (4100 Harbor Fwy, Long Beach, CA 90810); confirm against the vendor master before payment."
+}
+],
+"document_notes": "Ship via: UPS Ground. Sold to: Example Manufacturing Co, 100 Factory Way, Peoria, IL 61602. Sales tax rate printed as 6.25%. Line extension, tax and total all reconcile. Dates read as MM/DD/YYYY, consistent with Net 30 terms.",
+"header": {
+"due_date": {
+"confidence": 0.97,
+"evidence": "Due: 12/07/2026",
+"page": 1,
+"value": "2026-12-07"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 142.50",
+"page": 1,
+"value": 142.5
+},
+"invoice_date": {
+"confidence": 0.97,
+"evidence": "Date: 11/07/2026",
+"page": 1,
+"value": "2026-11-07"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D210864",
+"page": 1,
+"value": "D210864"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4554450",
+"page": 1,
+"value": "4554450"
+},
+"remit_to": {
+"confidence": 0.75,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 16,319.32",
+"page": 1,
+"value": 16319.32
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 1,019.96",
+"page": 1,
+"value": 1019.96
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 17,481.78",
+"page": 1,
+"value": 17481.78
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "16,319.32",
+"page": 1,
+"value": 16319.32
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Ball bearing 6205-2RS",
+"page": 1,
+"value": "Ball bearing 6205-2RS"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "233",
+"page": 1,
+"value": 233
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "70.04",
+"page": 1,
+"value": 70.04
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "BRG-6205",
+"page": 1,
+"value": "BRG-6205"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+1264,
+5127,
+3188
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 11.1,
+"turns": [
+[
+2,
+8,
+5127,
+3188
+]
+],
+"usage": [
+2,
+1264,
+5127,
+3188
+]
+},
 "full.opus/delta_4": {
 "answer": {
 "ambiguities": [
@@ -533,6 +821,188 @@
 2156,
 0,
 8470
+]
+},
+"full.opus/delta_5": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is printed. The only vendor address is the letterhead: 4100 Harbor Fwy, Long Beach, CA 90810. Confirm against the vendor master before payment."
+}
+],
+"document_notes": "Ship via: Saia LTL. Sales tax rate printed as 6.25%. Sold to: Example Manufacturing Co, 100 Factory Way, Peoria, IL 61602. Vendor letterhead address: 4100 Harbor Fwy, Long Beach, CA 90810. Line extensions, subtotal, tax and total are arithmetically consistent.",
+"header": {
+"due_date": {
+"confidence": 0.99,
+"evidence": "Due: 10/27/2026",
+"page": 1,
+"value": "2026-10-27"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 142.50",
+"page": 1,
+"value": 142.5
+},
+"invoice_date": {
+"confidence": 0.99,
+"evidence": "Date: 09/27/2026",
+"page": 1,
+"value": "2026-09-27"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D215056",
+"page": 1,
+"value": "D215056"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4541999",
+"page": 1,
+"value": "4541999"
+},
+"remit_to": {
+"confidence": 0.7,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 1,824.77",
+"page": 1,
+"value": 1824.77
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 114.05",
+"page": 1,
+"value": 114.05
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 2,081.32",
+"page": 1,
+"value": 2081.32
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "43.33",
+"page": 1,
+"value": 43.33
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Cable 14 AWG 3 conductor, per foot",
+"page": 1,
+"value": "Cable 14 AWG 3 conductor, per foot"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "7",
+"page": 1,
+"value": 7
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "6.19",
+"page": 1,
+"value": 6.19
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "CB-14-3C",
+"page": 1,
+"value": "CB-14-3C"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "1,781.44",
+"page": 1,
+"value": 1781.44
+},
+"description": {
+"confidence": 0.98,
+"evidence": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted",
+"page": 1,
+"value": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted"
+},
+"discount_pct": {
+"confidence": 0.98,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "76",
+"page": 1,
+"value": 76
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "23.44",
+"page": 1,
+"value": 23.44
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "RM-STL-16GA",
+"page": 1,
+"value": "RM-STL-16GA"
+}
+}
+]
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+1542,
+5127,
+3254
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 12.6,
+"turns": [
+[
+2,
+9,
+5127,
+3254
+]
+],
+"usage": [
+2,
+1542,
+5127,
+3254
 ]
 },
 "full.sonnet/delta_4": {
@@ -793,6 +1263,188 @@
 8472
 ]
 },
+"full.sonnet/delta_5": {
+"answer": {
+"ambiguities": [
+{
+"field": "remit_to",
+"impact": "minor",
+"issue": "No remit-to address is labelled. The letterhead shows 4100 Harbor Fwy, Long Beach, CA 90810, but it was not used as remit-to; check the vendor master for the payment address."
+}
+],
+"document_notes": "Ship via: Saia LTL. The line amounts, merchandise total, 6.25% sales tax and amount due all reconcile. The covering email adds no instructions.",
+"header": {
+"due_date": {
+"confidence": 0.99,
+"evidence": "Due: 10/27/2026",
+"page": 1,
+"value": "2026-10-27"
+},
+"freight_amount": {
+"confidence": 0.99,
+"evidence": "Freight 142.50",
+"page": 1,
+"value": 142.5
+},
+"invoice_date": {
+"confidence": 0.99,
+"evidence": "Date: 09/27/2026",
+"page": 1,
+"value": "2026-09-27"
+},
+"invoice_number": {
+"confidence": 0.99,
+"evidence": "Number: D215056",
+"page": 1,
+"value": "D215056"
+},
+"payment_terms": {
+"confidence": 0.99,
+"evidence": "Terms: Net 30",
+"page": 1,
+"value": "Net 30"
+},
+"po_number": {
+"confidence": 0.99,
+"evidence": "Customer PO: 4541999",
+"page": 1,
+"value": "4541999"
+},
+"remit_to": {
+"confidence": 0.9,
+"evidence": null,
+"page": null,
+"value": null
+},
+"subtotal": {
+"confidence": 0.99,
+"evidence": "Merchandise total 1,824.77",
+"page": 1,
+"value": 1824.77
+},
+"tax_amount": {
+"confidence": 0.99,
+"evidence": "Sales tax 6.25% 114.05",
+"page": 1,
+"value": 114.05
+},
+"total_due": {
+"confidence": 0.99,
+"evidence": "Amount due 2,081.32",
+"page": 1,
+"value": 2081.32
+},
+"vendor_name": {
+"confidence": 0.99,
+"evidence": "Delta Industrial Supply",
+"page": 1,
+"value": "Delta Industrial Supply"
+}
+},
+"line_items": [
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "43.33",
+"page": 1,
+"value": 43.33
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Cable 14 AWG 3 conductor, per foot",
+"page": 1,
+"value": "Cable 14 AWG 3 conductor, per foot"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "7",
+"page": 1,
+"value": 7
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "6.19",
+"page": 1,
+"value": 6.19
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "CB-14-3C",
+"page": 1,
+"value": "CB-14-3C"
+}
+},
+{
+"amount": {
+"confidence": 0.99,
+"evidence": "1,781.44",
+"page": 1,
+"value": 1781.44
+},
+"description": {
+"confidence": 0.99,
+"evidence": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted",
+"page": 1,
+"value": "Cold rolled steel sheet 16ga 48 x 96, mill finish, lightly oiled, slip-sheeted"
+},
+"discount_pct": {
+"confidence": 0.99,
+"evidence": null,
+"page": null,
+"value": null
+},
+"quantity": {
+"confidence": 0.99,
+"evidence": "76",
+"page": 1,
+"value": 76
+},
+"unit_price": {
+"confidence": 0.99,
+"evidence": "23.44",
+"page": 1,
+"value": 23.44
+},
+"vendor_item_number": {
+"confidence": 0.98,
+"evidence": "RM-STL-16GA",
+"page": 1,
+"value": "RM-STL-16GA"
+}
+}
+]
+},
+"by_model": {
+"claude-sonnet-5-6": [
+2,
+1700,
+5127,
+3256
+]
+},
+"model": "claude-sonnet-5-6",
+"seconds": 11.3,
+"turns": [
+[
+2,
+3,
+5127,
+3256
+]
+],
+"usage": [
+2,
+1700,
+5127,
+3256
+]
+},
 "sort.haiku/delta_4": {
 "answer": {
 "attachments": [
@@ -867,6 +1519,44 @@
 286,
 0,
 3151
+]
+},
+"sort.opus/delta_5": {
+"answer": {
+"attachments": [
+{
+"confidence": 0.98,
+"document_type": "vendor_invoice",
+"index": 0,
+"is_target": true,
+"reason": "Invoice D215056 from Delta Industrial Supply billing Example Manufacturing Co for goods, with due date, Net 30 terms and amount due of 2,081.32. The customer PO number and Saia LTL freight line are only references, so it is not a purchase order or carrier freight bill."
+}
+],
+"email_summary": "Email with no body text and the subject 'Document attached', carrying one PDF: a Delta Industrial Supply vendor invoice (D215056, dated 09/27/2026, due 10/27/2026) for 2,081.32 against PO 4541999."
+},
+"by_model": {
+"claude-opus-5-6": [
+2,
+299,
+1345,
+1717
+]
+},
+"model": "claude-opus-5-6",
+"seconds": 5.0,
+"turns": [
+[
+2,
+24,
+1345,
+1717
+]
+],
+"usage": [
+2,
+299,
+1345,
+1717
 ]
 }
 }
