@@ -161,28 +161,48 @@
    "d55bb10d-bd95-3468-2ed8-a9f8152c5c25.pdf"
   ]
  },
- "confirm": {
-  "order": [
-   "415256-collect-files-72064-political-file-2012-federal.pdf",
-   "d1ba9225-5d0a-63a9-e0fe-859838e0a716.pdf",
+ "fresh": {
+  "any": [
+   "030f7df7-6d1d-b6c7-3a36-39edb0725603.pdf",
+   "035f7290-f161-1e4e-daae-0e1d37df6b33.pdf",
+   "05f4795c-be1c-1028-6c79-3e679b954976.pdf",
+   "22766562-f8b2-4a43-24b6-8c4bf65122fd.pdf",
+   "27b6613e-7a8a-2938-9805-3aff8e2e107e.pdf",
+   "28efc804-b5ce-2875-d0da-5b667b18903e.pdf",
+   "459720-dccc-1009-1015-35847-ord-13498313351402-_-pdf.pdf",
+   "45f3875f-2b24-42fe-ddb4-fa203f4eec30.pdf",
+   "463900-kovr-afscme-d-issue-ord33778-fed-natl-invoice.pdf",
+   "466182-libraries-yes-contract-859648-13492251103392-_-pdf.pdf",
+   "47dfefc7-8264-d100-c24d-db27e0063f93.pdf",
+   "482663-bera-963706-1-oct-16-21-inv-13510363868925-_-pdf.pdf",
+   "493496-315597-up-obama-10-30-12-13516185156783-_-pdf.pdf",
+   "5a4c757f-e169-f16f-362f-d2a50e9f0632.pdf",
+   "5d8e8c4f-86fb-51d0-c6f1-adee002055d8.pdf",
+   "5dad4456-7dae-0e81-8cd6-b782d72639a4.pdf",
+   "61b76c06-07b8-78be-714b-ede0a8976d9b.pdf",
+   "66806741-1e96-8a57-e8fb-9a33b0b22a11.pdf",
+   "6baa75f9-589d-1e56-d65e-ddbf53fb3989.pdf",
+   "6fa21456-9a31-77e1-666c-1b5d2854b9f5.pdf",
+   "7a8b6973-be56-db5c-6adb-918a45f5813a.pdf",
+   "7b9146bb-864c-c7e0-d889-55e408a50b8f.pdf",
+   "8df48c98-480e-9615-0424-37f396556148.pdf",
+   "8dfa0ca9-2457-2309-3c1c-8301ca6a6d14.pdf",
+   "9294d8b3-ad2a-b2ae-245d-417533ab01ce.pdf",
+   "99231788-a487-404b-aeba-3ea9dd2fe3b6.pdf",
+   "a21fa434-7344-7d98-8203-cd21e31ad4b5.pdf",
+   "a7d60614-8503-c149-eb0d-cf9869d0dd40.pdf",
+   "a8aaf9d5-22d3-eb99-08db-5145501e79f6.pdf",
+   "a8e33c91-50ea-0bfa-0ff4-9f0dcc12f82b.pdf",
+   "b6c73ddb-95c5-efd6-0f53-f34db2d5cffa.pdf",
+   "c706768b-8d21-846c-2e58-307afbd74b24.pdf",
+   "d297f399-d37d-4970-7701-9807995d4129.pdf",
+   "e0260276-4168-a69c-5c65-f78dd89207ed.pdf",
+   "e46e25b4-e2c7-83dd-cc00-c8df361039c8.pdf",
    "e5a6c68d-c013-d50e-d782-b79c84f26e73.pdf",
-   "f9472cd5-f76d-ad74-6c00-36cb43111d0f.pdf"
-  ],
-  "invoice_boxed_1": [],
-  "invoice_ruled_1": [
-   "ac6c1999-2149-55bd-23b9-36df7cbc1e99.pdf",
-   "b34fc957-b080-594f-589d-d923cc152a1b.pdf",
-   "d0af75ac-1258-3235-7f52-b3bf4fbaeb31.pdf",
-   "e0f80dc6-ea62-babb-44b7-9b71546f2618.pdf"
-  ],
-  "contract_grid": [],
-  "invoice_boxed_2": [],
-  "invoice_boxed_3": [
-   "dbd3ea93-a44a-4c42-df97-c4cfb6e33453.pdf"
-  ],
-  "contract_1": [],
-  "invoice_ruled_2": [],
-  "contract_2": [],
-  "contract_3": []
+   "e5e2f343-d307-1207-8671-f023d09b21ae.pdf",
+   "ee234d1a-3dcb-094c-ae17-582e68fa9b1d.pdf",
+   "fb4d8868-0de2-3017-686d-69051e7a14b1.pdf",
+   "fff6e43d-7dfc-1f3b-c980-34200cf9aa11.pdf"
+  ]
  }
 }

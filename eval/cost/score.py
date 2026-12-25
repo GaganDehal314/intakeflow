@@ -94,6 +94,25 @@ def short_requests() -> list[dict]:
     return out
 
 
+def known_forms(samples: dict[str, list[ly.Sample]]) -> rd.Known:
+    """What the product would know after reading the same 30 documents."""
+    return rd.build(B.types()["broadcast_order"], [s for ss in samples.values() for s in ss])
+
+
+def fresh_requests() -> list[dict]:
+    dt, docs = B.types()["broadcast_order"], B.documents("learn", "fresh")
+    words = all_words(docs)
+    known = known_forms(templates(docs, words)[1])
+    system, schema = rd.short_system(B.tenant().tenant, dt), rd.short_schema(dt)
+    out = []
+    for k, d in docs.items():
+        if d["part"] == "fresh":
+            form = rd.recognize(known, words[k])
+            content = rd.short_content(dt, B.pdf_of(d), words[k], B.message(k), ly.hints(form.body if form else None))
+            out += [{"id": f"short.{m}/{k}", "model": B.MODELS[m], "task": "read", "effort": "low", "system": system, "schema": schema, "content": content} for m in ("haiku", "sonnet")]
+    return out
+
+
 IMPORTANT = {"header.gross_amount", "header.flight_start", "header.flight_end", "line.amount", "line.channel"}
 
 

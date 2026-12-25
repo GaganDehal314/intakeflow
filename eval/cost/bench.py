@@ -5,6 +5,8 @@
     python eval/cost/bench.py run full           # answer them (needs a signed-in Claude Code, or --provider anthropic)
     python eval/cost/bench.py ask short          # needs the answers of `full`: templates are learned from them
     python eval/cost/bench.py run short
+    python eval/cost/bench.py ask fresh          # the 40 documents that were drawn after the checks were fixed
+    python eval/cost/bench.py run fresh
     python eval/cost/bench.py score              # no model needed: replays the kept answers
 
 Stages: `full` sends today's prompt (page images, evidence and confidence for every value) to each model.
@@ -74,6 +76,7 @@ def _vrdu() -> dict[str, dict]:
     parts = json.loads((ROOT / "vrdu.json").read_text())
     chosen = {n: (form, f"{form}_{i + 1}", "learn" if form != "long" and i < 3 else "test") for form, ns in parts["benchmark"].items() for i, n in enumerate(ns)}
     chosen |= {n: (form, f"{form}_t{i + 1}", "tune") for form, ns in parts["tuning"].items() for i, n in enumerate(ns)}
+    chosen |= {n: ("", f"fresh_{i + 1}", "fresh") for i, n in enumerate(parts["fresh"]["any"])}
     out = {}
     with gzip.open(main / "dataset.jsonl.gz", "rt") as f:
         for row in map(json.loads, f):
@@ -96,7 +99,8 @@ def _vrdu() -> dict[str, dict]:
 
 
 def documents(*parts: str) -> dict[str, dict]:
-    """learn: templates come from these. test: the benchmark. tune: seen while the checks were written, never scored."""
+    """learn: templates come from these. test: the benchmark. tune: seen while the checks were written, never scored.
+    fresh: 40 drawn at random after the checks were fixed, of whatever form."""
     return {k: d for k, d in _vrdu().items() if d["part"] in (parts or ("learn", "test"))}
 
 
@@ -152,12 +156,12 @@ def _keep(req: dict, blobs: Path) -> dict:
     return {**req, "content": out}
 
 
-def ask_full() -> list[dict]:
+def ask_full(*parts: str) -> list[dict]:
     llm = Capture()
     ctx = AgentContext(cfg=tenant(), llm=llm, refs=None)  # type: ignore[arg-type]
     extract, triage, classify = ExtractionAgent(ctx), TriageAgent(ctx), ClassifierAgent(ctx)
     out = []
-    for name, d in documents().items():
+    for name, d in documents(*parts).items():
         data = pdf_of(d)
         pages = inspect_pages(data)
         extract.run(ctx.cfg.doc_type(d["document_type"]), clean_pdf(data, pages), message(name), pages)
@@ -168,23 +172,23 @@ def ask_full() -> list[dict]:
             classify.run(message(name), [Attachment(filename=f"{name.split('_')[0]}.pdf", content_type="application/pdf", data=data)], [data])
         sort = llm.last
         for m in MODELS:
-            if m == "opus" or d["part"] == "test":
+            if m == "opus" or d["part"] == "test" or (d["part"] == "fresh" and m == "haiku"):
                 out.append({"id": f"full.{m}/{name}", "model": MODELS[m], **read})
-            if m != "sonnet" and d["part"] == "test":
+            if m != "sonnet" and d["part"] in ("test", "fresh"):
                 out.append({"id": f"sort.{m}/{name}", "model": MODELS[m], **sort})
     return out
 
 
-def ask_short() -> list[dict]:
-    from score import short_requests  # templates are learned from the kept answers
+def ask_short(fresh: bool = False) -> list[dict]:
+    from score import fresh_requests, short_requests  # templates are learned from the kept answers
 
-    return short_requests()
+    return fresh_requests() if fresh else short_requests()
 
 
 def ask(stage: str) -> None:
     blobs = ROOT / "requests/blobs"
     blobs.mkdir(parents=True, exist_ok=True)
-    reqs = [_keep(r, blobs) for r in (ask_full() if stage == "full" else ask_short())]
+    reqs = [_keep(r, blobs) for r in {"full": ask_full, "short": ask_short, "fresh": lambda: ask_full("fresh") + ask_short(fresh=True)}[stage]()]
     (ROOT / f"requests/{stage}.json").write_text(json.dumps(reqs))
     print(len(reqs), "requests")
 
