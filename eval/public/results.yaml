@@ -1,0 +1,20 @@
+# Results on documents published by others, as shown on the demo pages. Details: docs/ACCURACY.md
+# Every figure is from a live run of claude-opus-5-6 on 25 December 2026, with the labels corrected as README.md says.
+invoices:
+  title: Then on longer invoices that others published
+  text: >-
+    Eight real invoices of US suppliers and five customs invoices made by others to be difficult, up to 49 pages and 140 lines.
+    Two of the customs invoices do not add up, and both were stopped. This measures reading only: there was no order to compare with.
+  facts: [[Documents, "13"], [Pages, "162"], [Values read correctly, "3,375 of 3,375"], [Sent with a wrong value, "0"]]
+bills_of_lading:
+  title: Then on real bills of lading from public files
+  text: >-
+    Six files with eight bills from US accident investigations: three poor scans of papers from one trailer, rail cars with
+    hazardous goods, a warehouse transfer. A small test, and every one of the eight was held for a person, because the customers are not in the sample tables.
+  facts: [[Bills, "8"], [Values read correctly, "206 of 207"], [Sent with a wrong value, "0"]]
+shop_orders:
+  title: Then on real orders from public bodies
+  text: >-
+    Twelve order files in Spanish, Italian and English for food, cleaning, school and laboratory goods, up to 133 lines. Two orders
+    with a tax row went through without the warning they needed. A check was added for that.
+  facts: [[Documents, "12"], [Pages, "51"], [Values read correctly, "2,068 of 2,068"]]

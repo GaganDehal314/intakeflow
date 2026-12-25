@@ -34,6 +34,7 @@ stops:
 summary: [bol_number, pro_number, ship_date, shipper, consignee, payment_terms, bill_to, po_numbers, total_units, driver_units, total_weight_lb, emergency_phone, cod_amount, special_instructions]
 resolved: {payer_name: Pays the freight, payer_account: Customer account, terminal: Delivery terminal}
 line_columns: [units, unit_type, description, weight_lb, length_in, width_in, height_in, nmfc_item, nmfc_sub, freight_class, un_number]
+public: bills_of_lading  # eval/public/results.yaml
 calculator:
   volume: 20000
   minutes_typing: 4

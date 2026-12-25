@@ -32,6 +32,7 @@ labels: {unit_price: Net price, extended_price: Amount, discount_pct: Discount %
 summary: [po_number, po_date, change_number, change_date, quote_number, customer_name, project, ship_to, requested_delivery_date, reason, order_total]
 resolved: {customer_id: Customer account}
 line_columns: [line_number, action, item_number, description, fabric_code, finish_code, tag, old_quantity, quantity, list_price, discount_pct, unit_price, extended_price, delivery_date]
+public: orders  # eval/public/results.yaml
 calculator: {volume: 2500, minutes_typing: 25, hourly_cost: 30, share_reviewed: 40, minutes_review: 4}
 notes:
   - The companies, models, prices and orders are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.

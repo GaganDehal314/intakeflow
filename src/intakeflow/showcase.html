@@ -35,6 +35,7 @@ dl{display:grid;grid-template-columns:minmax(110px,34%) 1fr;margin:0;font-size:1
 .scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:13px}
 pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:12px 0 0}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}.figs b{display:block;font-size:clamp(34px,5vw,58px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.figs span{display:block;margin-top:8px;color:var(--mut);max-width:26ch}
+.pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,72px);border-top:3px solid var(--ink);padding-top:26px}.pub p{margin-top:12px;max-width:60ch}.pub dl{grid-template-columns:1fr auto;font-size:16px;align-content:start}.pub dd{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
 .stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px 32px;margin-top:26px}.stops p{color:var(--mut);margin-top:4px}
 .stops button{background:none;border:0;padding:0;min-height:32px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:4px}
 .save{background:var(--acc);color:var(--acc-ink)}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:24px;align-items:start}
@@ -43,7 +44,7 @@ pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.55 ui-mono
 .big{font-size:clamp(44px,8vw,92px);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}.bars{margin-top:24px;display:grid;gap:12px}.bars i{display:block;height:26px;background:var(--acc-ink);margin-top:4px;min-width:3px}.bars .after{background:var(--field)}
 .fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}.fine ul{padding-left:1.1em;margin:14px 0 0}.fine li{margin-bottom:8px}.fine p{margin-top:14px;max-width:60ch}
 [hidden]{display:none!important}
-@media(max-width:820px){.desk,.calc,.fine{grid-template-columns:minmax(0,1fr)}.paper{max-height:440px}.read{max-height:none}.scroll{max-height:440px;overflow:auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.desk,.calc,.fine,.pub{grid-template-columns:minmax(0,1fr)}.paper{max-height:440px}.read{max-height:none}.scroll{max-height:440px;overflow:auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -65,6 +66,11 @@ pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.55 ui-mono
 <section class="band"><div class="in">
 <h2 id="mh"></h2>
 <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band" id="public" style="padding-top:0" hidden><div class="in pub">
+<div><h2 id="ph"></h2><p id="pt"></p></div>
+<dl id="pd"></dl>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="in">
@@ -121,6 +127,7 @@ $('picks').append(...D.docs.map(d=>{const b=el('button',{type:'button',onclick:(
 const T=D.totals;
 $('mh').textContent=`${n0(T.right)} of ${n0(T.values)} values read correctly on ${T.documents} sample ${D.documents}`;
 $('figs').append(...[[T.through,'went through with nobody touching them'],[T.stopped,'stopped, each with the reason shown on the page'],[T.silent,'sent with a wrong value'],[T.scans,'were scans or photos, with no text in the file']].map(([b,s])=>el('div',{},el('b',{textContent:n0(b)}),el('span',{textContent:s}))));
+if(D.public){const P=D.public;$('public').hidden=false;$('ph').textContent=P.title;$('pt').textContent=P.text;$('pd').append(...P.facts.flatMap(([k,v])=>[el('dt',{textContent:k}),el('dd',{textContent:v})]))}
 $('stops').append(...D.stops.map(s=>{const d=D.docs.find(d=>held(d)&&d.flags.some(f=>f.code===s.code));return el('div',{},el('h3',{textContent:s.title}),el('p',{textContent:s.why}),el('button',{type:'button',textContent:'See it on the page',onclick:()=>{pick(d);show('read');$('picks').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))}));
 $('notes').append(...D.notes.map(t=>el('li',{textContent:t})),el('li',{textContent:`Every reading on this page was made by the ${T.model} model and is replayed here. Nothing was corrected by hand.`}));
 const C=D.calculator,F={volume:C.volume,typing:C.minutes_typing,hourly:C.hourly_cost,share:C.share_reviewed,review:C.minutes_review};
