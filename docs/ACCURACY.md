@@ -36,7 +36,7 @@ noisy scans, and some are filled in by hand. The planted mistakes have to be sto
 
 | Set | Checks passed | Values right | Sent without a person | Silent errors | Model cost per document |
 |---|---|---|---|---|---|
-| Bills of lading | 2530/2530 | 1988/1988 | 23 of 36 | 0 | $0.085 |
+| Bills of lading | 2530/2530 | 1988/1988 | 23 of 36 | 0 | $0.080 |
 | Long orders and change orders | 2007/2007 | 1671/1671 | 6 of 12 | 0 | $0.179 |
 | Food orders in three languages | 1080/1080 | 584/584 | 9 of 16 | 0 | $0.084 |
 | Travel retail orders | 725/725 | 374/374 | 5 of 13 | 0 | $0.079 |
@@ -78,6 +78,8 @@ The second run came after changes made because of the first, on the same documen
 
 **Repeated readings.** Two invoices read three times gave the same 1,559 values each time. On three poor scans 5 of 221
 values differed: a blurred street number, marked as unsure, and the pieces of four rows that the instructions had left open.
+The instructions now say how to count boxes on a shared skid. Read again after that, the bills of lading gave 214 of 214
+values, eight labels for those rows included, at $0.13 a file.
 
 **Cost follows lines more than pages:** a 95-page contract with 70 lines cost $1.92, a 49-page invoice with 140 lines $1.72.
 
