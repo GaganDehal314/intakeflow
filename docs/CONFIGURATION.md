@@ -251,6 +251,30 @@ content blocks and JSON schema as the API path. It is for development and evalua
 before an API key exists. Production deployments that serve clients must use `anthropic`
 (API key), `bedrock` or `vertex`.
 
+#### Economy reading
+
+```yaml
+agents:
+  reading: economy                                         # full (default) | economy
+  classifier: {model: claude-haiku-5-5, effort: low}       # sorting is easy work for the smallest model
+  triage: {model: claude-haiku-5-5, effort: low}
+  extractor: {model: claude-opus-5-6, effort: high}        # reads what the cheaper steps could not settle
+  # reader: {model: claude-haiku-5-5, effort: low}         # the first, cheap reading
+  # confirmer: {model: claude-sonnet-5-6, effort: low}     # settles a doubt if it agrees; null: every doubt goes to the extractor
+```
+
+Each document is read by the cheapest means that code can confirm: the invoice data embedded in a ZUGFeRD or Factur-X PDF, then
+the rules learned for the sender's form, then a small model that is told where things are on that form. Anything in doubt is read
+again by a second model, and by the extractor if the two differ. Rules, matching and review stay the same.
+[COST.md](COST.md) explains the checks and has the measurements.
+
+- Forms are learned from documents that were sent and that the extractor read, or that a person approved or corrected. A cheap
+  reading nobody looked at teaches nothing. With `serve` and `run` this happens in the background.
+- Install the `ml` extra (`pip install "intakeflow[ml]"`) for the word reader. Without it the other checks still run.
+- `job.meta.reading` says who read a document, and why it was read again.
+- Handwriting, and notices such as DUPLICATE or CANCELLED that a form did not carry before, always go to the extractor.
+- Start with `full` for the first weeks at a new company. Then run `intakeflow eval` with both settings on the same cases.
+
 ### Measuring accuracy: `intakeflow eval`
 
 ```bash
