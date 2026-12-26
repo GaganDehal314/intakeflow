@@ -22,27 +22,155 @@
     2,
     109,
     1185,
-    1968
+    1631
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "INGROSSO ALIMENTARI BORGO S.r.l.",
+     "delivery_notes": "Da consegnare entro il 29/12/2026 al nostro magazzino di Via Emilia Ovest 212, 43126 Parma (PR).",
+     "order_total": 4324.61,
+     "po_date": "2026-12-15",
+     "po_number": "1187",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-29",
+     "ship_to": {
+      "attention": null,
+      "city": "Parma",
+      "country": null,
+      "line1": "Via Emilia Ovest 212",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "43126",
+      "state": "PR"
+     },
+     "tax_id": "IT02744190352"
+    },
+    "line_items": [
+     {
+      "amount": 2308.61,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato tanica 5 L",
+      "discount_pct": 4,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 72,
+      "unit_price": 33.4,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 2016,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 4,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 240,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [
+     "Line 1 is described as a 5 L tanica but the unit is printed as bottiglie; confirm unit",
+     "Ship-to name not printed; only the address is given",
+     "Our item numbers are not printed on the order; item_number left empty"
+    ],
+    "unsure": []
+   },
+   "key": "81b4d391a825f6516225",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1797,
+    2690,
+    2772
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "INGROSSO ALIMENTARI BORGO S.r.l.",
+     "delivery_notes": null,
+     "order_total": 4324.61,
+     "po_date": "2026-12-15",
+     "po_number": "1187",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-29",
+     "ship_to": {
+      "attention": null,
+      "city": "Parma",
+      "country": null,
+      "line1": "Via Emilia Ovest 212",
+      "line2": null,
+      "name": "INGROSSO ALIMENTARI BORGO S.r.l.",
+      "phone": null,
+      "postal_code": "43126",
+      "state": "PR"
+     },
+     "tax_id": "IT02744190352"
+    },
+    "line_items": [
+     {
+      "amount": 2308.61,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato tanica 5 L",
+      "discount_pct": 4,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 72,
+      "unit_price": 33.4,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 2016,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 4,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 240,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "81b4d391a825f6516225",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    698,
+    2689,
+    2715
    ]
   },
   {
    "answer": {
     "ambiguities": [
      {
-      "field": "line_items[0].uom",
-      "impact": "minor",
-      "issue": "The item is described as a 5 L can (tanica) but the quantity is printed as \"72 bottiglie\"; read as 72 individual 5 L containers, which agrees with the unit price and line amount."
-     },
-     {
       "field": "requested_delivery_date",
       "impact": "minor",
-      "issue": "The date is a deadline (\"entro il 29/12/2026\", i.e. by that date), not a fixed delivery day."
+      "issue": "The date is a deadline ('entro il 29/12/2026', i.e. deliver by), not a fixed delivery day."
+     },
+     {
+      "field": "line_items[0].uom",
+      "impact": "minor",
+      "issue": "The article is described as a 5 L 'tanica' (can) but the quantity is printed as 'bottiglie'. Read as 72 single 5 L units, which agrees with the unit price and line total."
      }
     ],
-    "document_notes": "Single-page Italian purchase order, slightly skewed and speckled scan but fully legible. Line amounts (after 4% discount) and the order total are arithmetically consistent. Total excludes IVA. The covering email has no sender or instructions.",
+    "document_notes": "Italian purchase order, one page, slightly skewed and speckled scan but fully legible. Line amounts and the order total agree with the printed quantities, prices and 4% discounts. The total excludes IVA. The covering email has no sender or instructions.",
     "header": {
      "currency": {
-      "confidence": 0.97,
+      "confidence": 0.98,
       "evidence": "Totale ordine euro 4.324,61",
       "page": 1,
       "value": "EUR"
@@ -106,7 +234,7 @@
       }
      },
      "tax_id": {
-      "confidence": 0.95,
+      "confidence": 0.96,
       "evidence": "Partita IVA IT02744190352",
       "page": 1,
       "value": "IT02744190352"
@@ -233,9 +361,9 @@
    "task": "extract",
    "tokens": [
     2,
-    2057,
+    2166,
     5728,
-    3067
+    2730
    ]
   }
  ],
@@ -262,19 +390,140 @@
     2,
     109,
     1185,
-    1968
+    1631
    ]
   },
   {
    "answer": {
-    "ambiguities": [
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Ingrosso Alimentari Borgo S.r.l.",
+     "delivery_notes": "Da consegnare entro il 30/12/2026 al nostro magazzino di Via Emilia Ovest 212, 43126 Parma (PR).",
+     "order_total": 1094.4,
+     "po_date": "2026-12-17",
+     "po_number": "1192",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-30",
+     "ship_to": {
+      "attention": null,
+      "city": "Parma",
+      "country": null,
+      "line1": "Via Emilia Ovest 212",
+      "line2": null,
+      "name": "Ingrosso Alimentari Borgo S.r.l.",
+      "phone": null,
+      "postal_code": "43126",
+      "state": "PR"
+     },
+     "tax_id": "IT02744190532"
+    },
+    "line_items": [
      {
-      "field": "requested_delivery_date",
-      "impact": "minor",
-      "issue": "The date is a deadline (\"entro il 30/12/2026\" = by 30/12/2026), not a fixed delivery day."
+      "amount": 846.72,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 4,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 180,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 247.68,
+      "customer_part_number": null,
+      "description": "Aceto di Jerez 250 ml",
+      "discount_pct": 4,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 120,
+      "unit_price": 2.15,
+      "uom": "bottiglie"
      }
     ],
-    "document_notes": "Italian purchase order, one-page slightly skewed scan with speckle noise, fully legible. Line amounts agree with quantity, price and 4% discount, and add up to the printed order total of 1.094,40 euro, before IVA. The covering email has no sender or instructions.",
+    "problems": [
+     "Ship-to country not printed; ship-to name taken from the issuing company's warehouse address",
+     "Our item numbers not printed on the order"
+    ],
+    "unsure": []
+   },
+   "key": "9bc2cc76c1907b4357d3",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1688,
+    2690,
+    2772
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "INGROSSO ALIMENTARI BORGO S.r.l.",
+     "delivery_notes": null,
+     "order_total": 1094.4,
+     "po_date": "2026-12-17",
+     "po_number": "1192",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-30",
+     "ship_to": {
+      "attention": null,
+      "city": "Parma",
+      "country": null,
+      "line1": "Via Emilia Ovest 212",
+      "line2": null,
+      "name": "INGROSSO ALIMENTARI BORGO S.r.l.",
+      "phone": null,
+      "postal_code": "43126",
+      "state": "PR"
+     },
+     "tax_id": "IT02744190532"
+    },
+    "line_items": [
+     {
+      "amount": 846.72,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 4,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 180,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 247.68,
+      "customer_part_number": null,
+      "description": "Aceto di Jerez 250 ml",
+      "discount_pct": 4,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 120,
+      "unit_price": 2.15,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "9bc2cc76c1907b4357d3",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    664,
+    2689,
+    2715
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [],
+    "document_notes": "Single-page Italian purchase order, slightly skewed scan with speckle noise but fully legible. Line amounts agree with quantity x price less 4% discount, and their sum matches the printed order total (before IVA). Delivery is requested by (\"entro\") 30/12/2026.",
     "header": {
      "currency": {
       "confidence": 0.97,
@@ -325,7 +574,7 @@
       "value": "2026-12-30"
      },
      "ship_to": {
-      "confidence": 0.94,
+      "confidence": 0.93,
       "evidence": "al nostro magazzino di Via Emilia Ovest 212, 43126 Parma (PR)",
       "page": 1,
       "value": {
@@ -468,9 +717,9 @@
    "task": "extract",
    "tokens": [
     2,
-    1621,
+    1553,
     5728,
-    3067
+    2730
    ]
   }
  ],
@@ -479,36 +728,179 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'Purchase order FFF-20418', issued by customer Fenland Fine Foods Ltd to supplier Example Olive Oil Company, with delivery date, delivery address, and bottled oil lines with barcodes, case quantities, prices and an order total."
+      "reason": "Document is titled 'Purchase order FFF-20418' from Fenland Fine Foods Ltd, addressed to Example Olive Oil Company as supplier, with delivery address, barcodes (EAN), and line items for our bottled oils (AO-EV-500, AO-BI-500, AO-SP-200) in cases with an order total of EUR 3,079.44. This is a customer order, not an invoice or delivery note."
      }
     ],
-    "email_summary": "Email with no body text, carrying one attachment: purchase order FFF-20418 dated 14 Dec 2026 from Fenland Fine Foods Ltd for three olive oil products, total EUR 3,079.44, deliver by 6 Jan 2027."
+    "email_summary": "Single-attachment email containing fenland_1.pdf, a purchase order (FFF-20418, dated 14 Dec 2026) from Fenland Fine Foods Ltd to Example Olive Oil Company for three olive oil products totaling EUR 3,079.44, with delivery due by 6 Jan 2027. Classified as a purchase_order with high confidence."
    },
    "key": "dc913fd416daa13cfdf0",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    293,
-    936,
-    1841
+    381,
+    937,
+    1563
    ]
   },
   {
    "answer": {
-    "ambiguities": [
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Fenland Fine Foods Ltd",
+     "delivery_notes": null,
+     "order_total": 3079.44,
+     "po_date": "2026-12-14",
+     "po_number": "FFF-20418",
+     "promotion": null,
+     "requested_delivery_date": "2027-01-06",
+     "ship_to": {
+      "attention": null,
+      "city": "Ely",
+      "country": null,
+      "line1": "Unit 6 Sluice Road",
+      "line2": null,
+      "name": "Fenland Fine Foods Ltd",
+      "phone": null,
+      "postal_code": "CB7 4EX",
+      "state": null
+     },
+     "tax_id": "GB 000 5541 72"
+    },
+    "line_items": [
      {
-      "field": "ship_to.country",
-      "impact": "minor",
-      "issue": "No country is printed in the delivery address. The postcode and GB VAT prefix point to the United Kingdom; left null."
+      "amount": 1658.16,
+      "customer_part_number": "AO-EV-500",
+      "description": "Extra virgin olive oil 500 ml",
+      "discount_pct": 6,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 30,
+      "unit_price": 58.8,
+      "uom": "cases"
+     },
+     {
+      "amount": 893.38,
+      "customer_part_number": "AO-BI-500",
+      "description": "Organic extra virgin olive oil 500 ml",
+      "discount_pct": 6,
+      "ean": "8410099001062",
+      "item_number": null,
+      "quantity": 24,
+      "unit_price": 39.6,
+      "uom": "cases"
+     },
+     {
+      "amount": 527.9,
+      "customer_part_number": "AO-SP-200",
+      "description": "Olive oil spray 200 ml",
+      "discount_pct": 6,
+      "ean": "8410099001079",
+      "item_number": null,
+      "quantity": 18,
+      "unit_price": 31.2,
+      "uom": "cases"
      }
     ],
-    "document_notes": "Clean single-page, system-generated English purchase order. Line amounts agree with quantity x price less 6% discount, and they sum to the printed order total of EUR 3,079.44. 'Your code' is the supplier's (our) item reference; no customer part numbers are printed. The covering email has no body or extra instructions.",
+    "problems": [
+     "Our item number not printed; 'Your code' values entered as customer_part_number only",
+     "Ship-to country not printed"
+    ],
+    "unsure": []
+   },
+   "key": "85cfd4eaa0ae6ba43786",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1655,
+    2690,
+    1547
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Fenland Fine Foods Ltd",
+     "delivery_notes": null,
+     "order_total": 3079.44,
+     "po_date": "2026-12-14",
+     "po_number": "FFF-20418",
+     "promotion": null,
+     "requested_delivery_date": "2027-01-06",
+     "ship_to": {
+      "attention": null,
+      "city": "Ely",
+      "country": null,
+      "line1": "Unit 6 Sluice Road",
+      "line2": null,
+      "name": "Fenland Fine Foods Ltd",
+      "phone": null,
+      "postal_code": "CB7 4EX",
+      "state": null
+     },
+     "tax_id": "GB 000 5541 72"
+    },
+    "line_items": [
+     {
+      "amount": 1658.16,
+      "customer_part_number": null,
+      "description": "Extra virgin olive oil 500 ml",
+      "discount_pct": 6,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 30,
+      "unit_price": 58.8,
+      "uom": "cases"
+     },
+     {
+      "amount": 893.38,
+      "customer_part_number": null,
+      "description": "Organic extra virgin olive oil 500 ml",
+      "discount_pct": 6,
+      "ean": "8410099001062",
+      "item_number": "AO-BI-500",
+      "quantity": 24,
+      "unit_price": 39.6,
+      "uom": "cases"
+     },
+     {
+      "amount": 527.9,
+      "customer_part_number": null,
+      "description": "Olive oil spray 200 ml",
+      "discount_pct": 6,
+      "ean": "8410099001079",
+      "item_number": "AO-SP-200",
+      "quantity": 18,
+      "unit_price": 31.2,
+      "uom": "cases"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "85cfd4eaa0ae6ba43786",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    810,
+    2689,
+    1490
+   ]
+  },
+  {
+   "answer": {
+    "ambiguities": [],
+    "document_notes": "Clean, single-page, system-generated purchase order in English. Line amounts agree with quantity x price less 6% discount, and they sum to the printed order total. \"Your code\" is taken as our item number, since the document is addressed to us as supplier. No country is printed in the delivery address.",
     "header": {
      "currency": {
       "confidence": 0.99,
@@ -529,7 +921,7 @@
       "value": null
      },
      "order_total": {
-      "confidence": 0.99,
+      "confidence": 0.98,
       "evidence": "Order total EUR 3,079.44",
       "page": 1,
       "value": 3079.44
@@ -575,7 +967,7 @@
       }
      },
      "tax_id": {
-      "confidence": 0.96,
+      "confidence": 0.95,
       "evidence": "VAT GB 000 5541 72",
       "page": 1,
       "value": "GB 000 5541 72"
@@ -758,9 +1150,9 @@
    "task": "extract",
    "tokens": [
     2,
-    2378,
+    2089,
     5728,
-    3394
+    3057
    ]
   }
  ],
@@ -769,232 +1161,154 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.98,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'Purchase order FFF-20431', issued by customer Fenland Fine Foods Ltd to Example Olive Oil Company as supplier, with delivery date, barcodes, case quantities, prices and order total. The 1 L oil quantity is split across lines in the text ('1,05' / '0'), apparently 1,050 cases, which matches the line amount of EUR 103,635.00."
+      "reason": "Document is titled 'Purchase order FFF-20431' from Fenland Fine Foods Ltd, addressed to Example Olive Oil Company as supplier, with line items for our bottled oils (Extra virgin olive oil 1 L, EAN barcodes, quantities in cases) and an order total. This is a customer order, not an invoice or price request."
      }
     ],
-    "email_summary": "Email with no body text, carrying one attachment: purchase order FFF-20431 dated 17 Dec 2026 from Fenland Fine Foods Ltd for extra virgin olive oil 1 L (apparently 1,050 cases) and sherry vinegar 250 ml (20 cases), total EUR 104,099.40, deliver by 8 Jan 2027 to Ely, UK."
+    "email_summary": "Email with one attachment, fenland_2.pdf. It is a one-page purchase order (FFF-20431, dated 17 Dec 2026) from Fenland Fine Foods Ltd to Example Olive Oil Company, for 105 cases of 1 L extra virgin olive oil and 20 cases of 250 ml sherry vinegar, total EUR 104,099.40, delivery by 8 Jan 2027. Classified as a purchase_order with high confidence."
    },
    "key": "42458016ec02000b3484",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    382,
-    936,
-    1798
+    391,
+    937,
+    1520
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "line_items[0].quantity",
-      "impact": "affects_order",
-      "issue": "The quantity wraps inside its narrow column and prints as \"1,05\" over \"0\". Read as 1,050 cases, which agrees with the printed amount: 1,050 x 105.00 less 6% = 103,635.00."
-     }
-    ],
-    "document_notes": "One-page, system-generated purchase order in English with two lines. Both line amounts and the order total agree with the printed quantities, prices and discounts. The covering email has no sender or body text, only the subject \\\"fenland_2.pdf\\\". The delivery address does not print a country, so it is left null.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "Order total EUR 104,099.40",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.99,
-      "evidence": "Fenland Fine Foods Ltd",
-      "page": 1,
-      "value": "Fenland Fine Foods Ltd"
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "order_total": {
-      "confidence": 0.98,
-      "evidence": "Order total EUR 104,099.40",
-      "page": 1,
-      "value": 104099.4
-     },
-     "po_date": {
-      "confidence": 0.98,
-      "evidence": "17 Dec 2026",
-      "page": 1,
-      "value": "2026-12-17"
-     },
-     "po_number": {
-      "confidence": 0.99,
-      "evidence": "Purchase order FFF-20431",
-      "page": 1,
-      "value": "FFF-20431"
-     },
-     "promotion": {
-      "confidence": 0.97,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "requested_delivery_date": {
-      "confidence": 0.98,
-      "evidence": "Deliver by 8 Jan 2027",
-      "page": 1,
-      "value": "2027-01-08"
-     },
+     "currency": "EUR",
+     "customer_name": "Fenland Fine Foods Ltd",
+     "delivery_notes": null,
+     "order_total": 104099.4,
+     "po_date": "2026-12-17",
+     "po_number": "FFF-20431",
+     "promotion": null,
+     "requested_delivery_date": "2027-01-08",
      "ship_to": {
-      "confidence": 0.97,
-      "evidence": "Deliver to Fenland Fine Foods Ltd Unit 6 Sluice Road Ely CB7 4EX",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Ely",
-       "country": null,
-       "line1": "Unit 6 Sluice Road",
-       "line2": null,
-       "name": "Fenland Fine Foods Ltd",
-       "phone": null,
-       "postal_code": "CB7 4EX",
-       "state": null
-      }
+      "attention": null,
+      "city": "Ely",
+      "country": null,
+      "line1": "Unit 6 Sluice Road",
+      "line2": null,
+      "name": "Fenland Fine Foods Ltd",
+      "phone": null,
+      "postal_code": "CB7 4EX",
+      "state": null
      },
-     "tax_id": {
-      "confidence": 0.95,
-      "evidence": "VAT GB 000 5541 72",
-      "page": 1,
-      "value": "GB 000 5541 72"
-     }
+     "tax_id": "GB 000 5541 72"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "103,635.00",
-       "page": 1,
-       "value": 103635
-      },
-      "customer_part_number": {
-       "confidence": 0.96,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Extra virgin olive oil 1 L",
-       "page": 1,
-       "value": "Extra virgin olive oil 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "6%",
-       "page": 1,
-       "value": 6
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001031",
-       "page": 1,
-       "value": "8410099001031"
-      },
-      "item_number": {
-       "confidence": 0.98,
-       "evidence": "Your code AO-EV-1L",
-       "page": 1,
-       "value": "AO-EV-1L"
-      },
-      "quantity": {
-       "confidence": 0.96,
-       "evidence": "1,05 0",
-       "page": 1,
-       "value": 1050
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "105.00",
-       "page": 1,
-       "value": 105
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cases",
-       "page": 1,
-       "value": "cases"
-      }
+      "amount": 103635,
+      "customer_part_number": "AO-EV-1L",
+      "description": "Extra virgin olive oil 1 L",
+      "discount_pct": 6,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 1050,
+      "unit_price": 105,
+      "uom": "cases"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "464.40",
-       "page": 1,
-       "value": 464.4
-      },
-      "customer_part_number": {
-       "confidence": 0.96,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Sherry vinegar 250 ml",
-       "page": 1,
-       "value": "Sherry vinegar 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10%",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001086",
-       "page": 1,
-       "value": "8410099001086"
-      },
-      "item_number": {
-       "confidence": 0.98,
-       "evidence": "Your code VI-JE-250",
-       "page": 1,
-       "value": "VI-JE-250"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "20",
-       "page": 1,
-       "value": 20
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "25.80",
-       "page": 1,
-       "value": 25.8
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cases",
-       "page": 1,
-       "value": "cases"
-      }
+      "amount": 464.4,
+      "customer_part_number": "VI-JE-250",
+      "description": "Sherry vinegar 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cases"
      }
+    ],
+    "problems": [
+     "Line 1 quantity printed as '1,05' wrapped to '0'; read as 1050, which matches the amount check",
+     "Ship-to country not stated; left null",
+     "Our item numbers not printed; only customer codes given"
+    ],
+    "unsure": [
+     "lines[0].quantity"
     ]
    },
-   "key": "c4475b46ede4cea6a49d",
-   "model": "claude-opus-5-6",
+   "key": "39ce8f67933d71aa70d8",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    1802,
-    5728,
-    3351
+    1775,
+    2690,
+    1503
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Fenland Fine Foods Ltd",
+     "delivery_notes": null,
+     "order_total": 104099.4,
+     "po_date": "2026-12-17",
+     "po_number": "FFF-20431",
+     "promotion": null,
+     "requested_delivery_date": "2027-01-08",
+     "ship_to": {
+      "attention": null,
+      "city": "Ely",
+      "country": null,
+      "line1": "Unit 6 Sluice Road",
+      "line2": null,
+      "name": "Fenland Fine Foods Ltd",
+      "phone": null,
+      "postal_code": "CB7 4EX",
+      "state": null
+     },
+     "tax_id": "GB 000 5541 72"
+    },
+    "line_items": [
+     {
+      "amount": 103635,
+      "customer_part_number": "AO-EV-1L",
+      "description": "Extra virgin olive oil 1 L",
+      "discount_pct": 6,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 1050,
+      "unit_price": 105,
+      "uom": "cases"
+     },
+     {
+      "amount": 464.4,
+      "customer_part_number": "VI-JE-250",
+      "description": "Sherry vinegar 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cases"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "39ce8f67933d71aa70d8",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    755,
+    2689,
+    1446
    ]
   }
  ],
@@ -1003,24 +1317,172 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.98,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Italian 'Ordine d'acquisto OA-2026-7714' issued by Mercati del Lago S.p.A. to Example Olive Oil Company as supplier, with EAN codes, bottled oil lines, quantities, prices, requested delivery date and ship-to address."
+      "reason": "Titled 'Ordine d'acquisto OA-2026-7714' and issued by Mercati del Lago S.p.A. to Example Olive Oil Company. It lists EAN codes, our product codes (AO-EV-500, AO-EV-1L, AO-BI-500), quantities in bottles, unit prices and a delivery date. This is a customer order for our bottled oils, not an invoice or price request."
      }
     ],
-    "email_summary": "Email with no body text carrying one attachment: purchase order OA-2026-7714 dated 14/12/2026 from Mercati del Lago S.p.A. for three bottled olive oil products, total EUR 16,225.92 before tax, delivery requested 23/12/2026 to Rovato (BS)."
+    "email_summary": "One email with a single PDF attachment, lago_1.pdf. It is an Italian purchase order (Ordine d'acquisto OA-2026-7714, dated 14/12/2026) from Mercati del Lago S.p.A. to Example Olive Oil Company. It orders 720 x 500 ml extra virgin oil, 1,440 x 1 L extra virgin oil, and 288 x 500 ml organic extra virgin oil, for a total of EUR 16,225.92 net, with delivery requested by 23/12/2026 to Rovato (BS). Classified as a purchase order with high confidence."
    },
    "key": "58eb24070b8782fb1a58",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    311,
-    936,
-    1929
+    550,
+    937,
+    1651
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 16225.92,
+     "po_date": "2026-12-14",
+     "po_number": "OA-2026-7714",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-23",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 3175.2,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 720,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 11340,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 1440,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1710.72,
+      "customer_part_number": null,
+      "description": "Olio extra vergine biologico 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001062",
+      "item_number": "AO-BI-500",
+      "quantity": 288,
+      "unit_price": 6.6,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [
+     "ship_to country not printed"
+    ],
+    "unsure": []
+   },
+   "key": "0496257edb4c019ad7d5",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1794,
+    2690,
+    1634
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 16225.92,
+     "po_date": "2026-12-14",
+     "po_number": "OA-2026-7714",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-23",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 3175.2,
+      "customer_part_number": "AO-EV-500",
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 720,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 11340,
+      "customer_part_number": "AO-EV-1L",
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 1440,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1710.72,
+      "customer_part_number": "AO-BI-500",
+      "description": "Olio extra vergine biologico 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001062",
+      "item_number": null,
+      "quantity": 288,
+      "unit_price": 6.6,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "0496257edb4c019ad7d5",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    847,
+    2689,
+    1577
    ]
   },
   {
@@ -1029,7 +1491,7 @@
      {
       "field": "requested_delivery_date",
       "impact": "minor",
-      "issue": "The requested delivery date is clearly printed as 23/12/2026, but it had already passed when this document was processed (2026-12-25). Confirm a new delivery date with the customer if the order has not shipped."
+      "issue": "The requested delivery date is clearly printed as 23/12/2026, but that date has already passed as of processing (2026-12-26). Confirm a new delivery date with the customer if the order has not shipped."
      },
      {
       "field": "promotion",
@@ -1037,7 +1499,7 @@
       "issue": "The document prints 'Codice promozione: nessuno' (none), so promotion is null, yet every line carries a 10% discount. Check that the discount matches the customer's agreed terms."
      }
     ],
-    "document_notes": "Single-page, system-generated Italian purchase order with clear text. Line amounts match quantity x price less 10% discount, and they add up to the printed total before tax. Goods ship to the Rovato distribution centre, not the customer's Brescia address. The covering email has no sender or instructions; its subject is only the file name.",
+    "document_notes": "Single-page, system-generated Italian purchase order. Line amounts agree with quantity x price less 10% discount, and they sum to the printed total of EUR 16.225,92. Freight term: franco destino (delivered). The customer asks for the order number to be shown on the DDT. The covering email has no sender or instructions, only the subject 'lago_1.pdf'.",
     "header": {
      "currency": {
       "confidence": 0.99,
@@ -1076,7 +1538,7 @@
       "value": "OA-2026-7714"
      },
      "promotion": {
-      "confidence": 0.97,
+      "confidence": 0.96,
       "evidence": "Codice promozione: nessuno",
       "page": 1,
       "value": null
@@ -1287,9 +1749,9 @@
    "task": "extract",
    "tokens": [
     2,
-    2490,
+    2501,
     5728,
-    3484
+    3147
    ]
   }
  ],
@@ -1298,24 +1760,150 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.98,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Italian purchase order (Ordine d'acquisto OA-2026-7731) from Mercati del Lago S.p.A. addressed to Example Olive Oil Company as supplier, with EAN codes, quantities, prices, delivery address and requested delivery date for bottled olive oils."
+      "reason": "Document is titled 'Ordine d'acquisto OA-2026-7731' from Mercati del Lago S.p.A. addressed to Example Olive Oil Company as supplier, with delivery date, delivery destination, EAN codes, quantities (1,200 bottles and 50 cartons), unit prices and a total. This is a customer purchase order in Italian."
      }
     ],
-    "email_summary": "Email with no body text carrying one attachment: purchase order OA-2026-7731 dated 15/12/2026 from Mercati del Lago S.p.A. for two olive oil items, total EUR 9,769.50 net, with delivery requested by 24/12/2026 to Rovato (BS)."
+    "email_summary": "Email with a single attachment, lago_2.pdf. It is an Italian purchase order (Ordine d'acquisto OA-2026-7731, dated 15/12/2026) from Mercati del Lago S.p.A. to Example Olive Oil Company for 1,200 bottles of 1 L extra virgin olive oil and 50 cartons of 1 L delicate olive oil, total EUR 9,769.50, with delivery requested by 24/12/2026. Classified as a purchase_order with high confidence."
    },
    "key": "8f1b6299f97d5d121683",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    311,
-    936,
-    1870
+    407,
+    937,
+    1592
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 9769.5,
+     "po_date": "2026-12-15",
+     "po_number": "OA-2026-7731",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-24",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 9450,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 1200,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 319.5,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 50,
+      "unit_price": 7.1,
+      "uom": "cartoni"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "12e7ee43f367e923faec",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1439,
+    2690,
+    1575
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 9769.5,
+     "po_date": "2026-12-15",
+     "po_number": "OA-2026-7731",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-24",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 9450,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 1200,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 319.5,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 50,
+      "unit_price": 7.1,
+      "uom": "cartoni"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 2026-12-24 has already passed"
+    ],
+    "unsure": []
+   },
+   "key": "12e7ee43f367e923faec",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    861,
+    2689,
+    1518
    ]
   },
   {
@@ -1324,15 +1912,15 @@
      {
       "field": "line_items[1].uom",
       "impact": "affects_order",
-      "issue": "Line 2 (AO-SU-1L) orders 50 cartoni at 7,10, but 7,10 looks like a price per 1 L bottle, not per carton (line 1 is 8,75 per bottle). The line amount 319,50 is calculated as 50 x 7,10 less 10%. Confirm with the customer whether they want 50 cartons (in which case the price and amount are probably understated) or 50 bottles. The document does not state the number of bottles per carton."
+      "issue": "Line 2 (AO-SU-1L) orders 50 cartoni at 7,10 each, which looks like a price per 1 L bottle (line 1 is 8,75 per bottle). The line amount 319,50 is calculated as 50 x 7,10 less 10%. Confirm with the customer whether they want 50 cartons (price and amount would then be understated) or 50 bottles. No carton pack size is printed."
      },
      {
       "field": "requested_delivery_date",
-      "impact": "minor",
-      "issue": "The requested delivery date, 24/12/2026, is clearly printed but had already passed when this document was processed (25/12/2026). A new delivery date may need to be agreed with the customer."
+      "impact": "affects_order",
+      "issue": "The requested delivery date, 24/12/2026, has already passed as of the processing date (26/12/2026). Confirm a new delivery date with the customer."
      }
     ],
-    "document_notes": "Italian system-generated purchase order, one page, clearly legible. Line amounts and the total before tax agree with the printed quantities, prices and discounts. The promotion code is printed as \"nessuno\" (none), so it is returned as null. Freight terms: franco destino (delivered). The order number must be shown on the delivery note (DDT). The customer's head office (Via Garibaldi 3, 25100 Brescia) differs from the delivery address in Rovato. The covering email has no sender or instructions, only the subject \"lago_2.pdf\".",
+    "document_notes": "Clean, system-generated one-page purchase order in Italian. Line amounts and the total before tax are arithmetically consistent with the printed quantities, prices and discounts. The promotion code is printed as \"nessuno\" (none), so it is null. The delivery address differs from the customer's head office at Via Garibaldi 3, 25100 Brescia. The ship-to country is not printed. The covering email has no instructions.",
     "header": {
      "currency": {
       "confidence": 0.99,
@@ -1347,7 +1935,7 @@
       "value": "Mercati del Lago S.p.A."
      },
      "delivery_notes": {
-      "confidence": 0.96,
+      "confidence": 0.95,
       "evidence": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
       "page": 1,
       "value": "Merce franco destino. Indicare il numero d'ordine sul DDT."
@@ -1377,7 +1965,7 @@
       "value": null
      },
      "requested_delivery_date": {
-      "confidence": 0.99,
+      "confidence": 0.98,
       "evidence": "Consegna richiesta 24/12/2026",
       "page": 1,
       "value": "2026-12-24"
@@ -1444,7 +2032,7 @@
        "value": "AO-EV-1L"
       },
       "quantity": {
-       "confidence": 0.99,
+       "confidence": 0.98,
        "evidence": "1.200",
        "page": 1,
        "value": 1200
@@ -1506,13 +2094,13 @@
        "value": 50
       },
       "unit_price": {
-       "confidence": 0.97,
+       "confidence": 0.96,
        "evidence": "7,10",
        "page": 1,
        "value": 7.1
       },
       "uom": {
-       "confidence": 0.98,
+       "confidence": 0.97,
        "evidence": "cartoni",
        "page": 1,
        "value": "cartoni"
@@ -1526,9 +2114,9 @@
    "task": "extract",
    "tokens": [
     2,
-    2401,
+    2189,
     5728,
-    3425
+    3088
    ]
   }
  ],
@@ -1537,24 +2125,173 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Italian 'Ordine d'acquisto' OA-2026-7755 from Mercati del Lago S.p.A. to Example Olive Oil Company as supplier, with EAN codes, quantities, prices, requested delivery date and ship-to address for bottled oils."
+      "reason": "Titled 'Ordine d'acquisto OA-2026-7755' from Mercati del Lago S.p.A. addressed to Example Olive Oil Company, with EAN codes, quantities (960, 360, 432 bottles), unit prices, delivery date and destination. This is a customer purchase order for our bottled oils."
      }
     ],
-    "email_summary": "Email with no body text, carrying one attachment: purchase order OA-2026-7755 dated 16/12/2026 from Mercati del Lago S.p.A. for three bottled olive oil products, total EUR 5,050.08 before tax, delivery requested 28/12/2026 to Rovato (BS)."
+    "email_summary": "Email with one PDF attachment, lago_3.pdf. It is an Italian purchase order (Ordine d'acquisto OA-2026-7755, dated 16/12/2026) from Mercati del Lago S.p.A. to Example Olive Oil Company for three products: 960 x 250 ml extra virgin olive oil, 360 x 500 ml extra virgin olive oil, and 432 x 200 ml olive oil spray. Total net amount EUR 5,050.08, requested delivery 28/12/2026 to Rovato (BS). Classified as purchase_order with high confidence."
    },
    "key": "9e9d8907604819e99501",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    309,
-    936,
-    1926
+    423,
+    937,
+    1648
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 5050.08,
+     "po_date": "2026-12-16",
+     "po_number": "OA-2026-7755",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": "Italy",
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 2548.8,
+      "customer_part_number": "AO-EV-250",
+      "description": "Olio extra vergine di oliva 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 960,
+      "unit_price": 2.95,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1490.4,
+      "customer_part_number": "AO-EV-500",
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 360,
+      "unit_price": 4.6,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1010.88,
+      "customer_part_number": "AO-SP-200",
+      "description": "Olio di oliva spray 200 ml",
+      "discount_pct": 10,
+      "ean": "8410099001079",
+      "item_number": "AO-SP-200",
+      "quantity": 432,
+      "unit_price": 2.6,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [
+     "Vs. codice column printed once per line; item_number and customer_part_number both set to it, confirm which is ours",
+     "Customer ship-to postal city differs from registered address; verify ship-to"
+    ],
+    "unsure": []
+   },
+   "key": "00d7974d4bdf7e925986",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    778,
+    2690,
+    1630
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 5050.08,
+     "po_date": "2026-12-16",
+     "po_number": "OA-2026-7755",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 2548.8,
+      "customer_part_number": "AO-EV-250",
+      "description": "Olio extra vergine di oliva 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001017",
+      "item_number": null,
+      "quantity": 960,
+      "unit_price": 2.95,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1490.4,
+      "customer_part_number": "AO-EV-500",
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 360,
+      "unit_price": 4.6,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 1010.88,
+      "customer_part_number": "AO-SP-200",
+      "description": "Olio di oliva spray 200 ml",
+      "discount_pct": 10,
+      "ean": "8410099001079",
+      "item_number": null,
+      "quantity": 432,
+      "unit_price": 2.6,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "00d7974d4bdf7e925986",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    648,
+    2689,
+    1573
    ]
   },
   {
@@ -1563,10 +2300,10 @@
      {
       "field": "promotion",
       "impact": "minor",
-      "issue": "The document prints 'Codice promozione: nessuno' (none), yet every line carries a 10% discount. Promotion was left null; the discount may be a standing customer term."
+      "issue": "The document prints 'Codice promozione: nessuno' (none), yet every line carries a 10% discount. Promotion left null; check that the 10% matches the customer's agreed terms."
      }
     ],
-    "document_notes": "Single-page, system-generated Italian purchase order with clear text. Line amounts agree with quantity x price less 10% discount, and they add up to the printed total of EUR 5.050,08. The customer's registered address (Via Garibaldi 3, 25100 Brescia) differs from the delivery address in Rovato. Freight terms: franco destino (delivered). The order number must appear on the delivery note (DDT).",
+    "document_notes": "Single-page, system-generated Italian purchase order, fully legible. Line amounts agree with quantity x price less 10% discount, and they add up to the printed total of EUR 5.050,08. The ship-to (Rovato distribution centre) differs from the customer's registered address (Via Garibaldi 3, 25100 Brescia). Freight terms: franco destino (delivered). The ship-to country is not printed. The covering email has no sender or instructions, only the subject 'lago_3.pdf'.",
     "header": {
      "currency": {
       "confidence": 0.99,
@@ -1648,7 +2385,7 @@
        "value": 2548.8
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -1704,7 +2441,7 @@
        "value": 1490.4
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -1760,7 +2497,7 @@
        "value": 1010.88
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -1816,9 +2553,9 @@
    "task": "extract",
    "tokens": [
     2,
-    2273,
+    2350,
     5728,
-    3481
+    3144
    ]
   }
  ],
@@ -1827,394 +2564,214 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Italian 'Ordine d'acquisto' OA-2026-7768 issued by customer Mercati del Lago S.p.A. to Example Olive Oil Company as supplier, with EAN codes, quantities, prices, delivery address and requested delivery date."
+      "reason": "Titled 'Ordine d'acquisto OA-2026-7768' from Mercati del Lago S.p.A. addressed to Example Olive Oil Company, with EAN codes, quantities in bottles, unit prices, discounts and a delivery date. This is a customer order for our bottled oils and vinegar, not an invoice or delivery note."
      }
     ],
-    "email_summary": "Mercati del Lago S.p.A. sends purchase order OA-2026-7768 dated 17/12/2026 for bottled olive oils and sherry vinegar, total EUR 29,235.60 net, with delivery requested 30/12/2026 to Rovato (BS). The email has no body text or sender shown."
+    "email_summary": "Email with a single attachment, lago_4.pdf. It is an Italian purchase order (Ordine d'acquisto OA-2026-7768, dated 17/12/2026) from Mercati del Lago S.p.A. to Example Olive Oil Company. It lists five products by EAN with quantities, prices and discounts, for a total of EUR 29,235.60, with delivery requested by 30/12/2026. Classified as purchase_order."
    },
    "key": "fe7cf79e1b6aeca5c6f9",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    309,
-    936,
-    2036
+    378,
+    937,
+    1758
    ]
   },
   {
    "answer": {
-    "ambiguities": [],
-    "document_notes": "Italian system-generated purchase order, one page, clearly legible. Line amounts agree with quantity x price less 10% discount, and they add up to the printed total. Freight terms: franco destino (delivered). The order number must be shown on the delivery note (DDT). The ship-to country is not printed.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "Totale imponibile EUR 29.235,60",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.99,
-      "evidence": "Mercati del Lago S.p.A.",
-      "page": 1,
-      "value": "Mercati del Lago S.p.A."
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
-      "page": 1,
-      "value": "Merce franco destino. Indicare il numero d'ordine sul DDT."
-     },
-     "order_total": {
-      "confidence": 0.99,
-      "evidence": "Totale imponibile EUR 29.235,60",
-      "page": 1,
-      "value": 29235.6
-     },
-     "po_date": {
-      "confidence": 0.99,
-      "evidence": "del 17/12/2026",
-      "page": 1,
-      "value": "2026-12-17"
-     },
-     "po_number": {
-      "confidence": 0.99,
-      "evidence": "Ordine d'acquisto OA-2026-7768",
-      "page": 1,
-      "value": "OA-2026-7768"
-     },
-     "promotion": {
-      "confidence": 0.99,
-      "evidence": "Codice promozione: NAVIDAD26",
-      "page": 1,
-      "value": "NAVIDAD26"
-     },
-     "requested_delivery_date": {
-      "confidence": 0.99,
-      "evidence": "Consegna richiesta 30/12/2026",
-      "page": 1,
-      "value": "2026-12-30"
-     },
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 29235.6,
+     "po_date": "2026-12-17",
+     "po_number": "OA-2026-7768",
+     "promotion": "NAVIDAD26",
+     "requested_delivery_date": "2026-12-30",
      "ship_to": {
-      "confidence": 0.97,
-      "evidence": "Destinazione merce Centro Distribuzione Mercati del Lago Via dell'Artigianato 47 25038 Rovato (BS)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Rovato",
-       "country": null,
-       "line1": "Via dell'Artigianato 47",
-       "line2": null,
-       "name": "Centro Distribuzione Mercati del Lago",
-       "phone": null,
-       "postal_code": "25038",
-       "state": "BS"
-      }
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
      },
-     "tax_id": {
-      "confidence": 0.98,
-      "evidence": "P. IVA IT03188450161",
-      "page": 1,
-      "value": "IT03188450161"
-     }
+     "tax_id": "IT03188450161"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "1.274,40",
-       "page": 1,
-       "value": 1274.4
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Olio extra vergine di oliva 250 ml",
-       "page": 1,
-       "value": "Olio extra vergine di oliva 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10,0",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001017",
-       "page": 1,
-       "value": "8410099001017"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-250",
-       "page": 1,
-       "value": "AO-EV-250"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "480",
-       "page": 1,
-       "value": 480
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "2,95",
-       "page": 1,
-       "value": 2.95
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "bottiglie",
-       "page": 1,
-       "value": "bottiglie"
-      }
+      "amount": 1274.4,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 480,
+      "unit_price": 2.95,
+      "uom": "bottiglie"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "4.762,80",
-       "page": 1,
-       "value": 4762.8
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Olio extra vergine di oliva 500 ml",
-       "page": 1,
-       "value": "Olio extra vergine di oliva 500 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10,0",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001024",
-       "page": 1,
-       "value": "8410099001024"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-500",
-       "page": 1,
-       "value": "AO-EV-500"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "1.080",
-       "page": 1,
-       "value": 1080
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "4,90",
-       "page": 1,
-       "value": 4.9
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "bottiglie",
-       "page": 1,
-       "value": "bottiglie"
-      }
+      "amount": 4762.8,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 1080,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "18.900,00",
-       "page": 1,
-       "value": 18900
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Olio extra vergine di oliva 1 L",
-       "page": 1,
-       "value": "Olio extra vergine di oliva 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10,0",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001031",
-       "page": 1,
-       "value": "8410099001031"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-1L",
-       "page": 1,
-       "value": "AO-EV-1L"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "2.400",
-       "page": 1,
-       "value": 2400
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "8,75",
-       "page": 1,
-       "value": 8.75
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "bottiglie",
-       "page": 1,
-       "value": "bottiglie"
-      }
+      "amount": 18900,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 2400,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "3.834,00",
-       "page": 1,
-       "value": 3834
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Olio di oliva delicato 1 L",
-       "page": 1,
-       "value": "Olio di oliva delicato 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10,0",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001048",
-       "page": 1,
-       "value": "8410099001048"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-SU-1L",
-       "page": 1,
-       "value": "AO-SU-1L"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "600",
-       "page": 1,
-       "value": 600
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "7,10",
-       "page": 1,
-       "value": 7.1
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "bottiglie",
-       "page": 1,
-       "value": "bottiglie"
-      }
+      "amount": 3834,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 600,
+      "unit_price": 7.1,
+      "uom": "bottiglie"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "464,40",
-       "page": 1,
-       "value": 464.4
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceto di Jerez 250 ml",
-       "page": 1,
-       "value": "Aceto di Jerez 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "10,0",
-       "page": 1,
-       "value": 10
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001086",
-       "page": 1,
-       "value": "8410099001086"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "VI-JE-250",
-       "page": 1,
-       "value": "VI-JE-250"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "240",
-       "page": 1,
-       "value": 240
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "2,15",
-       "page": 1,
-       "value": 2.15
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "bottiglie",
-       "page": 1,
-       "value": "bottiglie"
-      }
+      "amount": 464.4,
+      "customer_part_number": null,
+      "description": "Aceto di Jerez 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001086",
+      "item_number": "VI-JE-250",
+      "quantity": 240,
+      "unit_price": 2.15,
+      "uom": "bottiglie"
      }
-    ]
+    ],
+    "problems": [],
+    "unsure": []
    },
-   "key": "059480e77396142591f3",
-   "model": "claude-opus-5-6",
+   "key": "4d2ad95203a58b15e3f8",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2970,
-    5728,
-    3591
+    1698,
+    2690,
+    1744
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Mercati del Lago S.p.A.",
+     "delivery_notes": "Merce franco destino. Indicare il numero d'ordine sul DDT.",
+     "order_total": 29235.6,
+     "po_date": "2026-12-17",
+     "po_number": "OA-2026-7768",
+     "promotion": "NAVIDAD26",
+     "requested_delivery_date": "2026-12-30",
+     "ship_to": {
+      "attention": null,
+      "city": "Rovato",
+      "country": null,
+      "line1": "Via dell'Artigianato 47",
+      "line2": null,
+      "name": "Centro Distribuzione Mercati del Lago",
+      "phone": null,
+      "postal_code": "25038",
+      "state": "BS"
+     },
+     "tax_id": "IT03188450161"
+    },
+    "line_items": [
+     {
+      "amount": 1274.4,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 480,
+      "unit_price": 2.95,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 4762.8,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 500 ml",
+      "discount_pct": 10,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 1080,
+      "unit_price": 4.9,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 18900,
+      "customer_part_number": null,
+      "description": "Olio extra vergine di oliva 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 2400,
+      "unit_price": 8.75,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 3834,
+      "customer_part_number": null,
+      "description": "Olio di oliva delicato 1 L",
+      "discount_pct": 10,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 600,
+      "unit_price": 7.1,
+      "uom": "bottiglie"
+     },
+     {
+      "amount": 464.4,
+      "customer_part_number": null,
+      "description": "Aceto di Jerez 250 ml",
+      "discount_pct": 10,
+      "ean": "8410099001086",
+      "item_number": "VI-JE-250",
+      "quantity": 240,
+      "unit_price": 2.15,
+      "uom": "bottiglie"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "4d2ad95203a58b15e3f8",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1153,
+    2689,
+    1687
    ]
   }
  ],
@@ -2241,215 +2798,136 @@
     2,
     109,
     708,
-    2444
+    2107
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "requested_delivery_date",
-      "impact": "minor",
-      "issue": "The requested delivery date (22/12/2026) is clearly printed but had already passed when this document was processed (2026-12-25). Confirm with the customer whether a new date is needed."
-     }
-    ],
-    "document_notes": "Spanish purchase order, one-page scan with speckle noise and slight skew, fully legible. Line amounts match quantity x price less 5% discount, and they add up to the printed total. The delivery address has no separate consignee name. The covering email has no sender or instructions.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "TOTAL EUR 9.792,60",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.98,
-      "evidence": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
-      "page": 1,
-      "value": "DISTRIBUCIONES NORTE ALIMENTACION S.L."
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "order_total": {
-      "confidence": 0.98,
-      "evidence": "TOTAL EUR 9.792,60",
-      "page": 1,
-      "value": 9792.6
-     },
-     "po_date": {
-      "confidence": 0.98,
-      "evidence": "FECHA 14/12/2026",
-      "page": 1,
-      "value": "2026-12-14"
-     },
-     "po_number": {
-      "confidence": 0.97,
-      "evidence": "PEDIDO 26/0988",
-      "page": 1,
-      "value": "26/0988"
-     },
-     "promotion": {
-      "confidence": 0.97,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "requested_delivery_date": {
-      "confidence": 0.98,
-      "evidence": "ENTREGA 22/12/2026",
-      "page": 1,
-      "value": "2026-12-22"
-     },
+     "currency": "EUR",
+     "customer_name": "Distribuciones Norte Alimentacion S.L.",
+     "delivery_notes": null,
+     "order_total": 9792.6,
+     "po_date": "2026-12-14",
+     "po_number": "26/0988",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-22",
      "ship_to": {
-      "confidence": 0.94,
-      "evidence": "ENTREGAR EN: Polígono Ugaldeguren 22, Zamudio 48170 (Bizkaia)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Zamudio",
-       "country": null,
-       "line1": "Polígono Ugaldeguren 22",
-       "line2": null,
-       "name": null,
-       "phone": null,
-       "postal_code": "48170",
-       "state": "Bizkaia"
-      }
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
      },
-     "tax_id": {
-      "confidence": 0.96,
-      "evidence": "NIF B48722102",
-      "page": 1,
-      "value": "B48722102"
-     }
+     "tax_id": "B48722102"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "5.985,00",
-       "page": 1,
-       "value": 5985
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.96,
-       "evidence": "Aceite de oliva virgen extra 1 L",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.97,
-       "evidence": "8410099001031",
-       "page": 1,
-       "value": "8410099001031"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "60",
-       "page": 1,
-       "value": 60
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "105,00",
-       "page": 1,
-       "value": 105
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 5985,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 5,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 60,
+      "unit_price": 105,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "3.807,60",
-       "page": 1,
-       "value": 3807.6
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva suave garrafa 5 L",
-       "page": 1,
-       "value": "Aceite de oliva suave garrafa 5 L"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.97,
-       "evidence": "8410099001055",
-       "page": 1,
-       "value": "8410099001055"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "40",
-       "page": 1,
-       "value": 40
-      },
-      "unit_price": {
-       "confidence": 0.97,
-       "evidence": "100,20",
-       "page": 1,
-       "value": 100.2
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 3807.6,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 5,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 40,
+      "unit_price": 100.2,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [
+     "Ship-to name not printed; only address given",
+     "Our item numbers not printed; left null"
+    ],
+    "unsure": []
    },
-   "key": "38b1fe86f5f51bbd2afa",
-   "model": "claude-opus-5-6",
+   "key": "daf071f46c98d94249b9",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2007,
-    5728,
-    3066
+    1391,
+    2690,
+    2771
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 9792.6,
+     "po_date": "2026-12-14",
+     "po_number": "26/0988",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-22",
+     "ship_to": {
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
+     },
+     "tax_id": "B48722102"
+    },
+    "line_items": [
+     {
+      "amount": 5985,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 5,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 60,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 3807.6,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 5,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 40,
+      "unit_price": 100.2,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 2026-12-22 is already past (today 2026-12-26)"
+    ],
+    "unsure": []
+   },
+   "key": "daf071f46c98d94249b9",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    537,
+    2689,
+    2714
    ]
   }
  ],
@@ -2476,271 +2954,158 @@
     2,
     109,
     1185,
-    1967
+    1630
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "requested_delivery_date",
-      "impact": "minor",
-      "issue": "The printed delivery date, 23/12/2026, is clear but had already passed when this document was processed (25/12/2026). Confirm a new date with the customer if the order has not shipped."
-     }
-    ],
-    "document_notes": "One-page Spanish purchase order, slightly skewed scan with speckle noise but fully legible. Line amounts agree with quantity x price less 5% discount, and they add up to the printed total. The delivery line gives an address without a recipient name; it matches the customer's letterhead address. The covering email has no order information beyond the file name.",
     "header": {
-     "currency": {
-      "confidence": 0.98,
-      "evidence": "TOTAL EUR 4.946,46",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.98,
-      "evidence": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
-      "page": 1,
-      "value": "DISTRIBUCIONES NORTE ALIMENTACION S.L."
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "order_total": {
-      "confidence": 0.97,
-      "evidence": "TOTAL EUR 4.946,46",
-      "page": 1,
-      "value": 4946.46
-     },
-     "po_date": {
-      "confidence": 0.97,
-      "evidence": "FECHA 15/12/2026",
-      "page": 1,
-      "value": "2026-12-15"
-     },
-     "po_number": {
-      "confidence": 0.96,
-      "evidence": "PEDIDO 26/0991",
-      "page": 1,
-      "value": "26/0991"
-     },
-     "promotion": {
-      "confidence": 0.97,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "requested_delivery_date": {
-      "confidence": 0.97,
-      "evidence": "ENTREGA 23/12/2026",
-      "page": 1,
-      "value": "2026-12-23"
-     },
+     "currency": "EUR",
+     "customer_name": "Distribuciones Norte Alimentacion S.L.",
+     "delivery_notes": null,
+     "order_total": 4946.46,
+     "po_date": "2026-12-15",
+     "po_number": "26/0991",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-23",
      "ship_to": {
-      "confidence": 0.93,
-      "evidence": "ENTREGAR EN: Polígono Ugaldeguren 22, Zamudio 48170 (Bizkaia)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Zamudio",
-       "country": null,
-       "line1": "Polígono Ugaldeguren 22",
-       "line2": null,
-       "name": null,
-       "phone": null,
-       "postal_code": "48170",
-       "state": "Bizkaia"
-      }
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
      },
-     "tax_id": {
-      "confidence": 0.95,
-      "evidence": "NIF B48722102",
-      "page": 1,
-      "value": "B48722102"
-     }
+     "tax_id": "B48722102"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "2.513,70",
-       "page": 1,
-       "value": 2513.7
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva virgen extra 500 ml",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 500 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.97,
-       "evidence": "8410099001024",
-       "page": 1,
-       "value": "8410099001024"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "45",
-       "page": 1,
-       "value": 45
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "58,80",
-       "page": 1,
-       "value": 58.8
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 2513.7,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 45,
+      "unit_price": 58.8,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "1.942,56",
-       "page": 1,
-       "value": 1942.56
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva suave 1 L",
-       "page": 1,
-       "value": "Aceite de oliva suave 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.97,
-       "evidence": "8410099001048",
-       "page": 1,
-       "value": "8410099001048"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "24",
-       "page": 1,
-       "value": 24
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "85,20",
-       "page": 1,
-       "value": 85.2
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 1942.56,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 5,
+      "ean": "8410099001048",
+      "item_number": null,
+      "quantity": 24,
+      "unit_price": 85.2,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "490,20",
-       "page": 1,
-       "value": 490.2
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Vinagre de Jerez 250 ml",
-       "page": 1,
-       "value": "Vinagre de Jerez 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.97,
-       "evidence": "8410099001086",
-       "page": 1,
-       "value": "8410099001086"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "20",
-       "page": 1,
-       "value": 20
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "25,80",
-       "page": 1,
-       "value": 25.8
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 490.2,
+      "customer_part_number": null,
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 5,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [
+     "Ship-to has no company name or country printed; left null",
+     "Our item numbers not printed; only EAN codes present"
+    ],
+    "unsure": []
    },
-   "key": "32826971ed182adee20d",
-   "model": "claude-opus-5-6",
+   "key": "2289d16ed985680d3fdd",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2458,
-    5728,
-    3066
+    1572,
+    2690,
+    2771
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 4946.46,
+     "po_date": "2026-12-15",
+     "po_number": "26/0991",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-23",
+     "ship_to": {
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
+     },
+     "tax_id": "B48722102"
+    },
+    "line_items": [
+     {
+      "amount": 2513.7,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 45,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1942.56,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 5,
+      "ean": "8410099001048",
+      "item_number": null,
+      "quantity": 24,
+      "unit_price": 85.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 490.2,
+      "customer_part_number": null,
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 5,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 2026-12-23 is already past"
+    ],
+    "unsure": []
+   },
+   "key": "2289d16ed985680d3fdd",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    613,
+    2689,
+    2714
    ]
   }
  ],
@@ -2767,215 +3132,131 @@
     2,
     109,
     1185,
-    1967
+    1630
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "line_items[0].ean",
-      "impact": "affects_order",
-      "issue": "The EAN reads 8410099101031, which fails the EAN-13 check digit (it should end in 8). 8410099001031 would be valid and matches the prefix of line 2, so a digit may be misprinted or misread. Confirm the product against the description 'Aceite de oliva virgen extra 1 L'."
-     }
-    ],
-    "document_notes": "Single-page Spanish purchase order, slightly skewed and speckled scan but legible. Line amounts agree with quantity, price and 5% discount, and they add up to the printed total. The covering email has no sender or further instructions.",
     "header": {
-     "currency": {
-      "confidence": 0.98,
-      "evidence": "TOTAL EUR 4.523,52",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.98,
-      "evidence": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
-      "page": 1,
-      "value": "DISTRIBUCIONES NORTE ALIMENTACION S.L."
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "order_total": {
-      "confidence": 0.98,
-      "evidence": "TOTAL EUR 4.523,52",
-      "page": 1,
-      "value": 4523.52
-     },
-     "po_date": {
-      "confidence": 0.97,
-      "evidence": "FECHA 16/12/2026",
-      "page": 1,
-      "value": "2026-12-16"
-     },
-     "po_number": {
-      "confidence": 0.97,
-      "evidence": "PEDIDO 26/0997",
-      "page": 1,
-      "value": "26/0997"
-     },
-     "promotion": {
-      "confidence": 0.97,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "requested_delivery_date": {
-      "confidence": 0.97,
-      "evidence": "ENTREGA 28/12/2026",
-      "page": 1,
-      "value": "2026-12-28"
-     },
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 4523.52,
+     "po_date": "2026-12-16",
+     "po_number": "26/0997",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
      "ship_to": {
-      "confidence": 0.93,
-      "evidence": "ENTREGAR EN: Polígono Ugaldeguren 22, Zamudio 48170 (Bizkaia)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Zamudio",
-       "country": null,
-       "line1": "Polígono Ugaldeguren 22",
-       "line2": null,
-       "name": null,
-       "phone": null,
-       "postal_code": "48170",
-       "state": "Bizkaia"
-      }
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
      },
-     "tax_id": {
-      "confidence": 0.94,
-      "evidence": "NIF B48722102",
-      "page": 1,
-      "value": "B48722102"
-     }
+     "tax_id": "B48722102"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "3.990,00",
-       "page": 1,
-       "value": 3990
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.96,
-       "evidence": "Aceite de oliva virgen extra 1 L",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.7,
-       "evidence": "8410099101031",
-       "page": 1,
-       "value": "8410099101031"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "40",
-       "page": 1,
-       "value": 40
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "105,00",
-       "page": 1,
-       "value": 105
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 3990,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 5,
+      "ean": "8410099101031",
+      "item_number": null,
+      "quantity": 40,
+      "unit_price": 105,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "533,52",
-       "page": 1,
-       "value": 533.52
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva en spray 200 ml",
-       "page": 1,
-       "value": "Aceite de oliva en spray 200 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.95,
-       "evidence": "8410099001079",
-       "page": 1,
-       "value": "8410099001079"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "18",
-       "page": 1,
-       "value": 18
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "31,20",
-       "page": 1,
-       "value": 31.2
-      },
-      "uom": {
-       "confidence": 0.98,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 533.52,
+      "customer_part_number": null,
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 5,
+      "ean": "8410099001079",
+      "item_number": null,
+      "quantity": 18,
+      "unit_price": 31.2,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [],
+    "unsure": []
    },
-   "key": "4796ad2ee9fde5f2bffe",
-   "model": "claude-opus-5-6",
+   "key": "a8847e5d84b095a40d89",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2047,
-    5728,
-    3079
+    1246,
+    2690,
+    2784
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 4523.52,
+     "po_date": "2026-12-16",
+     "po_number": "26/0997",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
+     "ship_to": {
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
+     },
+     "tax_id": "B48722102"
+    },
+    "line_items": [
+     {
+      "amount": 3990,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 5,
+      "ean": "8410099101031",
+      "item_number": null,
+      "quantity": 40,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 533.52,
+      "customer_part_number": null,
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 5,
+      "ean": "8410099001079",
+      "item_number": null,
+      "quantity": 18,
+      "unit_price": 31.2,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "a8847e5d84b095a40d89",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    653,
+    2689,
+    2727
    ]
   }
  ],
@@ -3002,271 +3283,156 @@
     2,
     109,
     1185,
-    1941
+    1604
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "line_items[0].quantity",
-      "impact": "minor",
-      "issue": "1.240 cajas is far larger than the other lines (30 and 24). It reads as 1240 in Spanish number format, and the printed line amount (41.701,20) and order total agree with that, so this is only a note about the unusual size."
-     }
-    ],
-    "document_notes": "Single-page Spanish purchase order, a slightly skewed and speckled scan but legible. All line amounts match quantity x price less 5% discount, and they add up to the printed total. The document does not say whether the total excludes tax, but no tax is shown and it equals the sum of the lines. The covering email has no sender or instructions, only the subject norte_4.pdf.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "TOTAL EUR 44.279,88",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.98,
-      "evidence": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
-      "page": 1,
-      "value": "DISTRIBUCIONES NORTE ALIMENTACION S.L."
-     },
-     "delivery_notes": {
-      "confidence": 0.95,
-      "evidence": null,
-      "page": null,
-      "value": null
-     },
-     "order_total": {
-      "confidence": 0.98,
-      "evidence": "TOTAL EUR 44.279,88",
-      "page": 1,
-      "value": 44279.88
-     },
-     "po_date": {
-      "confidence": 0.98,
-      "evidence": "FECHA 17/12/2026",
-      "page": 1,
-      "value": "2026-12-17"
-     },
-     "po_number": {
-      "confidence": 0.97,
-      "evidence": "PEDIDO 26/1002",
-      "page": 1,
-      "value": "26/1002"
-     },
-     "promotion": {
-      "confidence": 0.96,
-      "evidence": "CAMPANA: NAVIDAD26",
-      "page": 1,
-      "value": "NAVIDAD26"
-     },
-     "requested_delivery_date": {
-      "confidence": 0.97,
-      "evidence": "ENTREGA 29/12/2026",
-      "page": 1,
-      "value": "2026-12-29"
-     },
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 44279.88,
+     "po_date": "2026-12-17",
+     "po_number": "26/1002",
+     "promotion": "NAVIDAD26",
+     "requested_delivery_date": "2026-12-29",
      "ship_to": {
-      "confidence": 0.94,
-      "evidence": "ENTREGAR EN: Polígono Ugaldeguren 22, Zamudio 48170 (Bizkaia)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Zamudio",
-       "country": null,
-       "line1": "Polígono Ugaldeguren 22",
-       "line2": null,
-       "name": null,
-       "phone": null,
-       "postal_code": "48170",
-       "state": "Bizkaia"
-      }
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
      },
-     "tax_id": {
-      "confidence": 0.96,
-      "evidence": "NIF B48722102",
-      "page": 1,
-      "value": "B48722102"
-     }
+     "tax_id": "B48722102"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "41.701,20",
-       "page": 1,
-       "value": 41701.2
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva virgen extra 250 ml",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.96,
-       "evidence": "8410099001017",
-       "page": 1,
-       "value": "8410099001017"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.97,
-       "evidence": "1.240",
-       "page": 1,
-       "value": 1240
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "35,40",
-       "page": 1,
-       "value": 35.4
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 41701.2,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 5,
+      "ean": "8410099001017",
+      "item_number": null,
+      "quantity": 1240,
+      "unit_price": 35.4,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "1.675,80",
-       "page": 1,
-       "value": 1675.8
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite de oliva virgen extra 500 ml",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 500 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.96,
-       "evidence": "8410099001024",
-       "page": 1,
-       "value": "8410099001024"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "30",
-       "page": 1,
-       "value": 30
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "58,80",
-       "page": 1,
-       "value": 58.8
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 1675.8,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 30,
+      "unit_price": 58.8,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.98,
-       "evidence": "902,88",
-       "page": 1,
-       "value": 902.88
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.97,
-       "evidence": "Aceite virgen extra ecológico 500 ml",
-       "page": 1,
-       "value": "Aceite virgen extra ecológico 500 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.98,
-       "evidence": "5",
-       "page": 1,
-       "value": 5
-      },
-      "ean": {
-       "confidence": 0.96,
-       "evidence": "8410099001062",
-       "page": 1,
-       "value": "8410099001062"
-      },
-      "item_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "quantity": {
-       "confidence": 0.98,
-       "evidence": "24",
-       "page": 1,
-       "value": 24
-      },
-      "unit_price": {
-       "confidence": 0.98,
-       "evidence": "39,60",
-       "page": 1,
-       "value": 39.6
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 902.88,
+      "customer_part_number": null,
+      "description": "Aceite virgen extra ecológico 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001062",
+      "item_number": null,
+      "quantity": 24,
+      "unit_price": 39.6,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [
+     "Ship-to recipient name and country not printed",
+     "No item numbers or customer part numbers printed; only EANs"
+    ],
+    "unsure": []
    },
-   "key": "99378a93ff2e396a13d1",
-   "model": "claude-opus-5-6",
+   "key": "7fe6e9da9d7470298d60",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2257,
-    5728,
-    3066
+    1529,
+    2690,
+    2771
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "DISTRIBUCIONES NORTE ALIMENTACION S.L.",
+     "delivery_notes": null,
+     "order_total": 44279.88,
+     "po_date": "2026-12-17",
+     "po_number": "26/1002",
+     "promotion": "NAVIDAD26",
+     "requested_delivery_date": "2026-12-29",
+     "ship_to": {
+      "attention": null,
+      "city": "Zamudio",
+      "country": null,
+      "line1": "Polígono Ugaldeguren 22",
+      "line2": null,
+      "name": null,
+      "phone": null,
+      "postal_code": "48170",
+      "state": "Bizkaia"
+     },
+     "tax_id": "B48722102"
+    },
+    "line_items": [
+     {
+      "amount": 41701.2,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 5,
+      "ean": "8410099001017",
+      "item_number": null,
+      "quantity": 1240,
+      "unit_price": 35.4,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1675.8,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 30,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 902.88,
+      "customer_part_number": null,
+      "description": "Aceite virgen extra ecológico 500 ml",
+      "discount_pct": 5,
+      "ean": "8410099001062",
+      "item_number": null,
+      "quantity": 24,
+      "unit_price": 39.6,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "7fe6e9da9d7470298d60",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    786,
+    2689,
+    2714
    ]
   }
  ],
@@ -3275,41 +3441,234 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'PEDIDO DE COMPRA' no. 4500118203, issued by Supermercados Sol del Sur to Example Olive Oil Company as supplier, with EAN line items, case quantities, prices, delivery date and a request to confirm the order."
+      "reason": "Document is titled 'PEDIDO DE COMPRA' (Nº 4500118203) issued by Supermercados Sol del Sur S.A. to Example Olive Oil Company, with EAN codes, product lines in cajas, unit prices, discounts and totals. It is a customer order for bottled oils and vinegar, not an invoice or delivery note."
      }
     ],
-    "email_summary": "Email with no body text carrying one attachment: purchase order 4500118203 from Supermercados Sol del Sur S.A., dated 14/12/2026, for delivery 21/12/2026 to Dos Hermanas (Sevilla). It has 5 lines (olive oils and sherry vinegar) totalling 130,810.75 EUR excluding VAT. The customer asks for confirmation within 24 hours and delivery is by appointment. The 1 L extra virgin line is for 1,200 cases, far larger than the other lines (40-80 cases), so the quantity may merit a check."
+    "email_summary": "The email has a single attachment, sol_1.pdf, received 2026-12-18. It is a purchase order (PEDIDO DE COMPRA No. 4500118203, dated 14/12/2026, delivery 21/12/2026) from Supermercados Sol del Sur S.A. to Example Olive Oil Company. It lists five EAN-coded lines (extra virgin olive oil 500 ml and 1 L, soft olive oil 1 L and 5 L, Jerez vinegar 250 ml) with quantities in cajas, prices, 8% discounts, and a total of 130.810,75 EUR excluding VAT. It asks for order confirmation within 24 hours."
    },
    "key": "bddcad9dfd96e6e5c3d1",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    400,
+    462,
     0,
-    2986
+    2709
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
+     "order_total": 130810.75,
+     "po_date": "2026-12-14",
+     "po_number": "4500118203",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-21",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 3245.76,
+      "customer_part_number": "AO-EV-500",
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 60,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 115920,
+      "customer_part_number": "AO-EV-1L",
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 1200,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 6270.72,
+      "customer_part_number": "AO-SU-1L",
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001048",
+      "item_number": null,
+      "quantity": 80,
+      "unit_price": 85.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 4424.83,
+      "customer_part_number": "AO-SU-5L",
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 8,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 48,
+      "unit_price": 100.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 949.44,
+      "customer_part_number": "VI-JE-250",
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 40,
+      "unit_price": 25.8,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "4a433ab90363dc6a2f89",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1932,
+    0,
+    4450
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa.",
+     "order_total": 130810.75,
+     "po_date": "2026-12-14",
+     "po_number": "4500118203",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-21",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 3245.76,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 60,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 115920,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 1200,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 6270.72,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 80,
+      "unit_price": 85.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 4424.83,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 8,
+      "ean": "8410099001055",
+      "item_number": "AO-SU-5L",
+      "quantity": 48,
+      "unit_price": 100.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 949.44,
+      "customer_part_number": null,
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001086",
+      "item_number": "VI-JE-250",
+      "quantity": 40,
+      "unit_price": 25.8,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 21/12/2026 has already passed",
+     "Customer asks for order confirmation within 24 hours"
+    ],
+    "unsure": []
+   },
+   "key": "4a433ab90363dc6a2f89",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1276,
+    0,
+    4392
    ]
   },
   {
    "answer": {
     "ambiguities": [
      {
-      "field": "line_items[1].quantity",
-      "impact": "minor",
-      "issue": "1.200 cajas of AO-EV-1L is far larger than the other lines (40-80 cajas). The printed amount 115.920,00 confirms 1200 at 105,00 less 8%, so the reading is consistent, but the size of the line may be worth confirming with the customer."
-     },
-     {
       "field": "requested_delivery_date",
       "impact": "minor",
-      "issue": "The printed delivery date 21/12/2026 is clear but is already past as of processing (2026-12-25). A new date may need to be agreed with the customer."
+      "issue": "The printed delivery date (21/12/2026) is clear but had already passed when this document was processed (26/12/2026). Check whether the order was already handled or needs a new date."
+     },
+     {
+      "field": "line_items[1].quantity",
+      "impact": "minor",
+      "issue": "1.200 cajas of AO-EV-1L is far larger than the other lines (40-80 cajas). The printed amount (115.920,00) and order total confirm 1200, so the reading is consistent; noted only because of its size."
      }
     ],
-    "document_notes": "Clean one-page Spanish system-generated purchase order. All line amounts match quantity x price less 8% discount, and they add up to the printed total of 130.810,75 EUR before IVA. The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). Delivery is by prior appointment. The promotion box contains only a dash. The covering email has no sender or instructions.",
+    "document_notes": "System-generated Spanish purchase order, one page, clearly legible. Line amounts (after the 8% discount) and the total before VAT all reconcile. The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). Delivery is by prior appointment, but no contact or phone number is given for booking it. The covering email has no sender or further instructions.",
     "header": {
      "currency": {
       "confidence": 0.99,
@@ -3324,8 +3683,8 @@
       "value": "Supermercados Sol del Sur S.A."
      },
      "delivery_notes": {
-      "confidence": 0.88,
-      "evidence": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
+      "confidence": 0.92,
+      "evidence": "Entrega con cita previa.",
       "page": 1,
       "value": "Entrega con cita previa."
      },
@@ -3477,7 +3836,7 @@
        "value": "AO-EV-1L"
       },
       "quantity": {
-       "confidence": 0.98,
+       "confidence": 0.99,
        "evidence": "1.200",
        "page": 1,
        "value": 1200
@@ -3671,9 +4030,9 @@
    "task": "extract",
    "tokens": [
     2,
-    3387,
-    5728,
-    3604
+    3348,
+    0,
+    8995
    ]
   }
  ],
@@ -3682,293 +4041,172 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'PEDIDO DE COMPRA' No. 4500118261, issued by customer Supermercados Sol del Sur to Example Olive Oil Company as supplier, with EAN codes, case quantities, prices, delivery date and place for bottled olive oils."
+      "reason": "The document is titled 'PEDIDO DE COMPRA' (Nº 4500118261) issued by Supermercados Sol del Sur S.A. to Example Olive Oil Company as supplier. It has EAN codes, line items for our olive oils quantified in cajas, prices, delivery date and delivery location. This is a customer order, not an invoice or acknowledgement."
      }
     ],
-    "email_summary": "Email with no body text and one attachment: purchase order 4500118261 from Supermercados Sol del Sur S.A. dated 15/12/2026, for three bottled olive oil lines totalling 17,484.82 EUR excluding VAT, with delivery on 22/12/2026 to Dos Hermanas (Sevilla). The customer asks for order confirmation within 24 hours and delivery by prior appointment."
+    "email_summary": "One email with a single attachment, sol_2.pdf. It is a purchase order (PEDIDO DE COMPRA No. 4500118261) from Supermercados Sol del Sur S.A. to Example Olive Oil Company, dated 15/12/2026 with delivery on 22/12/2026 to the Dos Hermanas logistics platform. It lists three olive oil products by EAN, with quantities in cajas (40, 150 and 48) and a total of 17,484.82 EUR excluding VAT. The buyer asks for order confirmation within 24 hours. Classified as purchase_order with high confidence."
    },
    "key": "9ffd62b716d13c202576",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    346,
-    0,
-    2887
+    527,
+    937,
+    1673
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "requested_delivery_date",
-      "impact": "affects_order",
-      "issue": "The requested delivery date (22/12/2026) is clearly printed but had already passed when this document was processed (25/12/2026). Agree a new delivery date with the customer if the order has not already been handled."
-     },
-     {
-      "field": "delivery_notes",
-      "impact": "minor",
-      "issue": "The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). This is not a delivery instruction, so it was left out of delivery_notes."
-     }
-    ],
-    "document_notes": "Clean, system-generated one-page purchase order in Spanish. Line amounts match quantity x price less discount, and they add up to the printed total before VAT (17.484,82 EUR). The promotion box contains only a dash. Delivery is to a logistics platform, not the customer's head office address (Avda. de la Innovación 9, 41020 Sevilla). The covering email gives no sender or extra instructions.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "Total sin IVA: 17.484,82 EUR",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.99,
-      "evidence": "Supermercados Sol del Sur S.A.",
-      "page": 1,
-      "value": "Supermercados Sol del Sur S.A."
-     },
-     "delivery_notes": {
-      "confidence": 0.88,
-      "evidence": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
-      "page": 1,
-      "value": "Entrega con cita previa."
-     },
-     "order_total": {
-      "confidence": 0.99,
-      "evidence": "Total sin IVA: 17.484,82 EUR",
-      "page": 1,
-      "value": 17484.82
-     },
-     "po_date": {
-      "confidence": 0.99,
-      "evidence": "Fecha 15/12/2026",
-      "page": 1,
-      "value": "2026-12-15"
-     },
-     "po_number": {
-      "confidence": 0.99,
-      "evidence": "Nº 4500118261",
-      "page": 1,
-      "value": "4500118261"
-     },
-     "promotion": {
-      "confidence": 0.97,
-      "evidence": "Promoción -",
-      "page": 1,
-      "value": null
-     },
-     "requested_delivery_date": {
-      "confidence": 0.98,
-      "evidence": "Entrega 22/12/2026",
-      "page": 1,
-      "value": "2026-12-22"
-     },
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
+     "order_total": 17484.82,
+     "po_date": "2026-12-15",
+     "po_number": "4500118261",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-22",
      "ship_to": {
-      "confidence": 0.97,
-      "evidence": "Lugar de entrega Plataforma Logística Dos Hermanas Calle Torre de los Herberos 14 41703 Dos Hermanas (Sevilla)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Dos Hermanas",
-       "country": null,
-       "line1": "Calle Torre de los Herberos 14",
-       "line2": null,
-       "name": "Plataforma Logística Dos Hermanas",
-       "phone": null,
-       "postal_code": "41703",
-       "state": "Sevilla"
-      }
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
      },
-     "tax_id": {
-      "confidence": 0.99,
-      "evidence": "CIF A41903378",
-      "page": 1,
-      "value": "A41903378"
-     }
+     "tax_id": "A41903378"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "1.246,08",
-       "page": 1,
-       "value": 1246.08
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceite de oliva virgen extra 250 ml",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 250 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "12,0",
-       "page": 1,
-       "value": 12
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001017",
-       "page": 1,
-       "value": "8410099001017"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-250",
-       "page": 1,
-       "value": "AO-EV-250"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "40",
-       "page": 1,
-       "value": 40
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "35,40",
-       "page": 1,
-       "value": 35.4
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 1246.08,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 12,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 40,
+      "unit_price": 35.4,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "14.490,00",
-       "page": 1,
-       "value": 14490
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceite de oliva virgen extra 1 L",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "8,0",
-       "page": 1,
-       "value": 8
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001031",
-       "page": 1,
-       "value": "8410099001031"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-1L",
-       "page": 1,
-       "value": "AO-EV-1L"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "150",
-       "page": 1,
-       "value": 150
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "105,00",
-       "page": 1,
-       "value": 105
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 14490,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 150,
+      "unit_price": 105,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "1.748,74",
-       "page": 1,
-       "value": 1748.74
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceite virgen extra ecológico 500 ml",
-       "page": 1,
-       "value": "Aceite virgen extra ecológico 500 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "8,0",
-       "page": 1,
-       "value": 8
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001062",
-       "page": 1,
-       "value": "8410099001062"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-BI-500",
-       "page": 1,
-       "value": "AO-BI-500"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "48",
-       "page": 1,
-       "value": 48
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "39,60",
-       "page": 1,
-       "value": 39.6
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 1748.74,
+      "customer_part_number": null,
+      "description": "Aceite virgen extra ecológico 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001062",
+      "item_number": "AO-BI-500",
+      "quantity": 48,
+      "unit_price": 39.6,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [],
+    "unsure": []
    },
-   "key": "c63c806152b09ac29e84",
-   "model": "claude-opus-5-6",
+   "key": "61dbb1746d6aa17d072f",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2549,
-    0,
-    9233
+    1863,
+    2690,
+    1658
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa.",
+     "order_total": 17484.82,
+     "po_date": "2026-12-15",
+     "po_number": "4500118261",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-22",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 1246.08,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 12,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 40,
+      "unit_price": 35.4,
+      "uom": "cajas"
+     },
+     {
+      "amount": 14490,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 150,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1748.74,
+      "customer_part_number": null,
+      "description": "Aceite virgen extra ecológico 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001062",
+      "item_number": "AO-BI-500",
+      "quantity": 48,
+      "unit_price": 39.6,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 2026-12-22 is already past"
+    ],
+    "unsure": []
+   },
+   "key": "61dbb1746d6aa17d072f",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    953,
+    2689,
+    1601
    ]
   }
  ],
@@ -3977,232 +4215,151 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.97,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'PEDIDO DE COMPRA' No. 4500118307, issued by Supermercados Sol del Sur to Example Olive Oil Company as supplier, with EANs, quantities in cases, prices, delivery date and place, and a request to confirm the order."
+      "reason": "The document is headed 'PEDIDO DE COMPRA' (Spanish purchase order) from Supermercados Sol del Sur S.A. to Example Olive Oil Company. It lists EAN codes, product lines for our olive oils (1 L extra virgin and 200 ml spray), quantities in cajas, prices, a delivery date and totals. This is a customer order, not an invoice or quote."
      }
     ],
-    "email_summary": "Email with no body text and one attached PDF: purchase order 4500118307 from Supermercados Sol del Sur S.A., dated 16/12/2026, for delivery 23/12/2026 to Dos Hermanas (Sevilla). It covers 200 cases of extra virgin olive oil 1 L and 36 cases of olive oil spray 200 ml, totalling 20,353.34 EUR excluding VAT. The customer asks for confirmation within 24 hours and delivery is by appointment."
+    "email_summary": "The email has a single attachment, sol_3.pdf. It is a Spanish purchase order (PEDIDO DE COMPRA No. 4500118307, dated 16/12/2026) from Supermercados Sol del Sur S.A. to Example Olive Oil Company. It orders 200 cases of extra virgin olive oil 1 L and 36 cases of olive oil spray 200 ml, with delivery on 23/12/2026 to the Dos Hermanas logistics platform. The total is 20,353.34 EUR excluding VAT. The buyer asks for order confirmation within 24 hours."
    },
    "key": "364b1e78b41b4bad3f55",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    375,
-    936,
-    1902
+    450,
+    937,
+    1624
    ]
   },
   {
    "answer": {
-    "ambiguities": [
-     {
-      "field": "requested_delivery_date",
-      "impact": "affects_order",
-      "issue": "The requested delivery date (23/12/2026) is clearly printed but had already passed when this document was processed (25/12/2026). Confirm a new delivery date with the customer if the order has not already been handled."
-     }
-    ],
-    "document_notes": "Clean, system-generated one-page purchase order in Spanish. Line amounts and the total before tax agree with the printed quantities, prices and 8% discounts. The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). Delivery is by prior appointment. The covering email has no sender or additional instructions.",
     "header": {
-     "currency": {
-      "confidence": 0.99,
-      "evidence": "Total sin IVA: 20.353,34 EUR",
-      "page": 1,
-      "value": "EUR"
-     },
-     "customer_name": {
-      "confidence": 0.99,
-      "evidence": "Supermercados Sol del Sur S.A.",
-      "page": 1,
-      "value": "Supermercados Sol del Sur S.A."
-     },
-     "delivery_notes": {
-      "confidence": 0.9,
-      "evidence": "Entrega con cita previa.",
-      "page": 1,
-      "value": "Entrega con cita previa."
-     },
-     "order_total": {
-      "confidence": 0.99,
-      "evidence": "Total sin IVA: 20.353,34 EUR",
-      "page": 1,
-      "value": 20353.34
-     },
-     "po_date": {
-      "confidence": 0.99,
-      "evidence": "Fecha 16/12/2026",
-      "page": 1,
-      "value": "2026-12-16"
-     },
-     "po_number": {
-      "confidence": 0.99,
-      "evidence": "Nº 4500118307",
-      "page": 1,
-      "value": "4500118307"
-     },
-     "promotion": {
-      "confidence": 0.98,
-      "evidence": "Promoción OTOÑO26",
-      "page": 1,
-      "value": "OTOÑO26"
-     },
-     "requested_delivery_date": {
-      "confidence": 0.98,
-      "evidence": "Entrega 23/12/2026",
-      "page": 1,
-      "value": "2026-12-23"
-     },
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
+     "order_total": 20353.34,
+     "po_date": "2026-12-16",
+     "po_number": "4500118307",
+     "promotion": "OTOÑO26",
+     "requested_delivery_date": "2026-12-23",
      "ship_to": {
-      "confidence": 0.97,
-      "evidence": "Lugar de entrega Plataforma Logística Dos Hermanas Calle Torre de los Herberos 14 41703 Dos Hermanas (Sevilla)",
-      "page": 1,
-      "value": {
-       "attention": null,
-       "city": "Dos Hermanas",
-       "country": null,
-       "line1": "Calle Torre de los Herberos 14",
-       "line2": null,
-       "name": "Plataforma Logística Dos Hermanas",
-       "phone": null,
-       "postal_code": "41703",
-       "state": "Sevilla"
-      }
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
      },
-     "tax_id": {
-      "confidence": 0.99,
-      "evidence": "CIF A41903378",
-      "page": 1,
-      "value": "A41903378"
-     }
+     "tax_id": "A41903378"
     },
     "line_items": [
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "19.320,00",
-       "page": 1,
-       "value": 19320
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceite de oliva virgen extra 1 L",
-       "page": 1,
-       "value": "Aceite de oliva virgen extra 1 L"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "8,0",
-       "page": 1,
-       "value": 8
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001031",
-       "page": 1,
-       "value": "8410099001031"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-EV-1L",
-       "page": 1,
-       "value": "AO-EV-1L"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "200",
-       "page": 1,
-       "value": 200
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "105,00",
-       "page": 1,
-       "value": 105
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 19320,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 200,
+      "unit_price": 105,
+      "uom": "cajas"
      },
      {
-      "amount": {
-       "confidence": 0.99,
-       "evidence": "1.033,34",
-       "page": 1,
-       "value": 1033.34
-      },
-      "customer_part_number": {
-       "confidence": 0.97,
-       "evidence": null,
-       "page": null,
-       "value": null
-      },
-      "description": {
-       "confidence": 0.99,
-       "evidence": "Aceite de oliva en spray 200 ml",
-       "page": 1,
-       "value": "Aceite de oliva en spray 200 ml"
-      },
-      "discount_pct": {
-       "confidence": 0.99,
-       "evidence": "8,0",
-       "page": 1,
-       "value": 8
-      },
-      "ean": {
-       "confidence": 0.99,
-       "evidence": "8410099001079",
-       "page": 1,
-       "value": "8410099001079"
-      },
-      "item_number": {
-       "confidence": 0.99,
-       "evidence": "AO-SP-200",
-       "page": 1,
-       "value": "AO-SP-200"
-      },
-      "quantity": {
-       "confidence": 0.99,
-       "evidence": "36",
-       "page": 1,
-       "value": 36
-      },
-      "unit_price": {
-       "confidence": 0.99,
-       "evidence": "31,20",
-       "page": 1,
-       "value": 31.2
-      },
-      "uom": {
-       "confidence": 0.99,
-       "evidence": "cajas",
-       "page": 1,
-       "value": "cajas"
-      }
+      "amount": 1033.34,
+      "customer_part_number": null,
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 8,
+      "ean": "8410099001079",
+      "item_number": "AO-SP-200",
+      "quantity": 36,
+      "unit_price": 31.2,
+      "uom": "cajas"
      }
-    ]
+    ],
+    "problems": [],
+    "unsure": []
    },
-   "key": "ad01732c825b23b6cd30",
-   "model": "claude-opus-5-6",
+   "key": "eb9957dbc1664d60dab6",
+   "model": "claude-haiku-5-5",
    "part": 0,
-   "task": "extract",
+   "task": "read",
    "tokens": [
     2,
-    2101,
-    5728,
-    3456
+    1747,
+    2690,
+    1607
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa.",
+     "order_total": 20353.34,
+     "po_date": "2026-12-16",
+     "po_number": "4500118307",
+     "promotion": "OTOÑO26",
+     "requested_delivery_date": "2026-12-23",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 19320,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 200,
+      "unit_price": 105,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1033.34,
+      "customer_part_number": null,
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 8,
+      "ean": "8410099001079",
+      "item_number": "AO-SP-200",
+      "quantity": 36,
+      "unit_price": 31.2,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [
+     "Requested delivery date 23/12/2026 has already passed",
+     "Customer asks for order confirmation within 24 hours"
+    ],
+    "unsure": []
+   },
+   "key": "eb9957dbc1664d60dab6",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    955,
+    2689,
+    1550
    ]
   }
  ],
@@ -4211,24 +4368,258 @@
    "answer": {
     "attachments": [
      {
-      "confidence": 0.99,
+      "confidence": 0.98,
       "document_type": "purchase_order",
       "index": 0,
       "is_target": true,
-      "reason": "Titled 'PEDIDO DE COMPRA' Nº 4500118344, issued by Supermercados Sol del Sur to Example Olive Oil Company as supplier, with EAN line items, quantities in cajas, prices, delivery date and delivery address."
+      "reason": "Titled 'PEDIDO DE COMPRA' (Nº 4500118344) issued by Supermercados Sol del Sur to Example Olive Oil Company as supplier. It has line items with EAN codes, olive oil product descriptions, quantities in cajas, prices, discounts, and a delivery date and location. This is a customer order for bottled oils, not an invoice or price request."
      }
     ],
-    "email_summary": "Email with no body text, attaching a Spanish purchase order (Nº 4500118344, dated 17/12/2026) from Supermercados Sol del Sur S.A. for 7 lines totalling 24.246,60 EUR excluding VAT, with delivery on 28/12/2026 to Dos Hermanas (Sevilla). The customer asks for order confirmation within 24 hours and delivery by prior appointment."
+    "email_summary": "The email has one attachment, sol_4.pdf, a one-page Spanish purchase order (PEDIDO DE COMPRA No. 4500118344, dated 17/12/2026) from Supermercados Sol del Sur S.A. to Example Olive Oil Company. It orders seven olive oil and vinegar products by EAN, quantity in cases, and unit price, for a total of 24,246.60 EUR excluding VAT, with delivery to the Dos Hermanas logistics platform on 28/12/2026. The attachment is classified as a purchase_order with high confidence."
    },
    "key": "15a515bfc5d42ab03001",
-   "model": "claude-opus-5-6",
+   "model": "claude-haiku-5-5",
    "part": 0,
    "task": "classify",
    "tokens": [
     2,
-    345,
-    936,
-    2152
+    529,
+    937,
+    1874
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa. Rogamos confirmen el pedido en 24 horas.",
+     "order_total": 24246.6,
+     "po_date": "2026-12-17",
+     "po_number": "4500118344",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 1954.08,
+      "customer_part_number": "AO-EV-250",
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001017",
+      "item_number": null,
+      "quantity": 60,
+      "unit_price": 35.4,
+      "uom": "cajas"
+     },
+     {
+      "amount": 2434.32,
+      "customer_part_number": "AO-EV-500",
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001024",
+      "item_number": null,
+      "quantity": 45,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 8520.12,
+      "customer_part_number": "AO-EV-1L",
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": null,
+      "quantity": 90,
+      "unit_price": 102.9,
+      "uom": "cajas"
+     },
+     {
+      "amount": 7838.4,
+      "customer_part_number": "AO-SU-1L",
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001048",
+      "item_number": null,
+      "quantity": 100,
+      "unit_price": 85.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1474.94,
+      "customer_part_number": "AO-SU-5L",
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 8,
+      "ean": "8410099001055",
+      "item_number": null,
+      "quantity": 16,
+      "unit_price": 100.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1550.02,
+      "customer_part_number": "AO-SP-200",
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 8,
+      "ean": "8410099001079",
+      "item_number": null,
+      "quantity": 54,
+      "unit_price": 31.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 474.72,
+      "customer_part_number": "VI-JE-250",
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001086",
+      "item_number": null,
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "914eb56df3c0b8ef4341",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    2183,
+    2690,
+    1864
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "currency": "EUR",
+     "customer_name": "Supermercados Sol del Sur S.A.",
+     "delivery_notes": "Entrega con cita previa.",
+     "order_total": 24246.6,
+     "po_date": "2026-12-17",
+     "po_number": "4500118344",
+     "promotion": null,
+     "requested_delivery_date": "2026-12-28",
+     "ship_to": {
+      "attention": null,
+      "city": "Dos Hermanas",
+      "country": null,
+      "line1": "Calle Torre de los Herberos 14",
+      "line2": null,
+      "name": "Plataforma Logística Dos Hermanas",
+      "phone": null,
+      "postal_code": "41703",
+      "state": "Sevilla"
+     },
+     "tax_id": "A41903378"
+    },
+    "line_items": [
+     {
+      "amount": 1954.08,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001017",
+      "item_number": "AO-EV-250",
+      "quantity": 60,
+      "unit_price": 35.4,
+      "uom": "cajas"
+     },
+     {
+      "amount": 2434.32,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 500 ml",
+      "discount_pct": 8,
+      "ean": "8410099001024",
+      "item_number": "AO-EV-500",
+      "quantity": 45,
+      "unit_price": 58.8,
+      "uom": "cajas"
+     },
+     {
+      "amount": 8520.12,
+      "customer_part_number": null,
+      "description": "Aceite de oliva virgen extra 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001031",
+      "item_number": "AO-EV-1L",
+      "quantity": 90,
+      "unit_price": 102.9,
+      "uom": "cajas"
+     },
+     {
+      "amount": 7838.4,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave 1 L",
+      "discount_pct": 8,
+      "ean": "8410099001048",
+      "item_number": "AO-SU-1L",
+      "quantity": 100,
+      "unit_price": 85.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1474.94,
+      "customer_part_number": null,
+      "description": "Aceite de oliva suave garrafa 5 L",
+      "discount_pct": 8,
+      "ean": "8410099001055",
+      "item_number": "AO-SU-5L",
+      "quantity": 16,
+      "unit_price": 100.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 1550.02,
+      "customer_part_number": null,
+      "description": "Aceite de oliva en spray 200 ml",
+      "discount_pct": 8,
+      "ean": "8410099001079",
+      "item_number": "AO-SP-200",
+      "quantity": 54,
+      "unit_price": 31.2,
+      "uom": "cajas"
+     },
+     {
+      "amount": 474.72,
+      "customer_part_number": null,
+      "description": "Vinagre de Jerez 250 ml",
+      "discount_pct": 8,
+      "ean": "8410099001086",
+      "item_number": "VI-JE-250",
+      "quantity": 20,
+      "unit_price": 25.8,
+      "uom": "cajas"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "914eb56df3c0b8ef4341",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1491,
+    2689,
+    1807
    ]
   },
   {
@@ -4237,14 +4628,14 @@
      {
       "field": "delivery_notes",
       "impact": "minor",
-      "issue": "The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). This is not a delivery instruction, so it was left out of delivery_notes, but someone needs to act on it."
+      "issue": "The customer asks for order confirmation within 24 hours (\"Rogamos confirmen el pedido en 24 horas\"). This is not a delivery instruction, so it was left out of delivery_notes."
      }
     ],
-    "document_notes": "Clean, system-generated one-page purchase order in Spanish. Line amounts agree with quantity x price less 8% discount, and they add up to the printed total before VAT (24.246,60 EUR). The promotion box contains only a dash. Delivery is by prior appointment. The covering email has no instructions.",
+    "document_notes": "Clean, system-generated one-page Spanish purchase order with 7 lines. Line amounts match quantity x price less 8% discount, and they add up to the printed total before VAT (24.246,60 EUR). The promotion box contains only a dash. Delivery is by prior appointment.",
     "header": {
      "currency": {
       "confidence": 0.99,
-      "evidence": "24.246,60 EUR",
+      "evidence": "Total sin IVA: 24.246,60 EUR",
       "page": 1,
       "value": "EUR"
      },
@@ -4292,7 +4683,7 @@
      },
      "ship_to": {
       "confidence": 0.96,
-      "evidence": "Plataforma Logística Dos Hermanas Calle Torre de los Herberos 14 41703 Dos Hermanas (Sevilla)",
+      "evidence": "Lugar de entrega Plataforma Logística Dos Hermanas Calle Torre de los Herberos 14 41703 Dos Hermanas (Sevilla)",
       "page": 1,
       "value": {
        "attention": null,
@@ -4322,7 +4713,7 @@
        "value": 1954.08
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4378,7 +4769,7 @@
        "value": 2434.32
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4434,7 +4825,7 @@
        "value": 8520.12
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4490,7 +4881,7 @@
        "value": 7838.4
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4546,7 +4937,7 @@
        "value": 1474.94
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4602,7 +4993,7 @@
        "value": 1550.02
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4658,7 +5049,7 @@
        "value": 474.72
       },
       "customer_part_number": {
-       "confidence": 0.97,
+       "confidence": 0.98,
        "evidence": null,
        "page": null,
        "value": null
@@ -4714,9 +5105,9 @@
    "task": "extract",
    "tokens": [
     2,
-    3825,
+    3835,
     5728,
-    3706
+    3369
    ]
   }
  ]

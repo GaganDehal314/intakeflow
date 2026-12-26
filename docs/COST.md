@@ -84,8 +84,32 @@ the advertising forms are beyond them. A PDF with ZUGFeRD or Factur-X data is re
 - The full reading reports contradictions on a page as warnings. The small models remark on too much for that, so their remarks are shown to
   the reviewer but hold nothing. The rules of the configuration apply either way.
 - Handwritten pages always get the full reading, so handwritten bills of lading save nothing.
-- The settings and checks above were changed after a first run on the demo packs and public contracts, and have not been run live there since. Run `intakeflow eval` with both settings on a company's own documents first.
+- Run `intakeflow eval` with both settings on a company's own documents first. How much it saves depends on the kind of document, as the next section shows.
 - Learning a form needs earlier documents read in full: about $0.17 each here, $5.03 for all ten forms. They have to be read anyway.
+
+## Other kinds of documents
+
+Three demo packs and the public sets of [ACCURACY.md](ACCURACY.md), 121 documents, read live with the recommended setting on 26 December 2026. No
+form had been learned before, so this is the first day at a new company, not the hundredth.
+
+| Set | Cost per document, `full` | `economy` | Difference | Settled by the small models |
+|---|---|---|---|---|
+| Supplier invoices, made up | $0.082 | $0.020 | -76% | 15 of 15 |
+| Food, school and laboratory orders, real | $0.331 | $0.154 | -53% | 9 of 12 |
+| Bills of lading, made up | $0.113 | $0.064 | -44% | 24 of 36 |
+| German invoices, vendor samples | $0.270 | $0.163 | -40% | 1 of 2 |
+| Food orders, made up | $0.102 | $0.067 | -34% | 8 of 16 |
+| Long public invoices | $0.477 | $0.361 | -24% | 4 of 13 |
+| US public contracts, up to 95 pages | $0.454 | $0.417 | -8% | 6 of 17 |
+| Bills of lading, real scans | $0.127 | $0.169 | +32% | 0 of 8 |
+| **All** | **$0.220** | **$0.157** | **-28%** | **67 of 119** |
+
+All 9,749 checked values were right, and the same documents were held for a person as with the full reading. An earlier run had let four contracts
+through that should have been held, because Haiku sorted the pages. The setting was corrected after that and run on the same documents, so this
+shows that the faults are gone, not how it does on new ones.
+
+The invoice and food order packs use `economy`. The other demo packs stay on `full`: long orders and contracts hardly gain, poor scans cost more, and
+travel retail orders all went to the extractor anyway in the earlier run.
 
 Prices in US dollars per million tokens, input and output, on 25 December 2026: Opus 5.6 $4 and $20, Sonnet 5.6 $2 and $10, Haiku 5.5 $0.10 and
 $0.50. Costs are computed from token counts as one uncached request each. The Batch API halves them for documents that can wait.
