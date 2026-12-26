@@ -74,7 +74,12 @@ function queueItem(d, on) {
 function show(pane, d) {
   const open = d.open_lines.filter((x) => x.match !== "sure" || x.flags.length);
   const list = shown.only && open.length ? open : d.open_lines;
-  const refresh = (nd) => show(pane, nd);
+  const refresh = (nd) => {
+    const mark = $(".queue button.on"), counts = {};
+    for (const x of nd.open_lines) counts[x.match] = (counts[x.match] || 0) + 1;
+    if (mark) mark.replaceWith(queueItem({ ...nd, counts }, true));
+    show(pane, nd);
+  };
   const release = button(open.length || d.flags.length ? "Release anyway" : "Release", async () => {
     if (release.dataset.sure !== "1" && (open.length || d.flags.length)) { release.dataset.sure = "1"; release.textContent = `Release with ${open.length} open line${open.length === 1 ? "" : "s"}`; return; }
     await api(`/api/jobs/${d.id}/approve`, { accept_errors: true, version: d.version });

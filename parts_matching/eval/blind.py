@@ -192,4 +192,7 @@ if __name__ == "__main__":
     s.add_argument("--show", type=int, default=0)
     s.add_argument("--only", default="")
     a = ap.parse_args()
-    write() if a.do == "write" else score(a.set, a.show, a.only)
+    if a.do == "write":
+        write()
+    elif score(a.set, a.show, a.only)["WRONG"]:
+        raise SystemExit("a line went to the wrong item")

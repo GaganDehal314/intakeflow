@@ -361,12 +361,12 @@ def build(seed: int = SEED) -> Company:
     return Company(items, tables, twins)
 
 
-def write(folder: Path, company: Company | None = None) -> Company:
+def write(folder: Path, company: Company | None = None, headings_only: bool = False) -> Company:
     company = company or build()
     folder.mkdir(parents=True, exist_ok=True)
     for name, rows in company.tables.items():
         with open(folder / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, list(rows[0]))
             w.writeheader()
-            w.writerows(rows)
+            w.writerows([] if headings_only else rows)
     return company

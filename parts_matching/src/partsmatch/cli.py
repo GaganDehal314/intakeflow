@@ -31,18 +31,17 @@ def _pipeline(config: Path, model: bool = True) -> PartsPipeline:
 def setup(directory: Path, with_sample: bool = True) -> Path:
     if not (directory / "config.yaml").exists():
         shutil.copytree(HERE / "tenant", directory, dirs_exist_ok=True)
-        if with_sample:
-            sample.write(directory / "reference")
+        sample.write(directory / "reference", headings_only=not with_sample)
     return directory / "config.yaml"
 
 
 @app.command()
-def init(directory: Path, empty: bool = typer.Option(False, help="leave out the made-up company's records")) -> None:
+def init(directory: Path, empty: bool = typer.Option(False, help="write the tables with their headings only")) -> None:
     """Create a company folder: settings, and the records of a made-up distributor to start from."""
     if directory.exists() and any(directory.iterdir()):
         raise typer.BadParameter(f"{directory} is not empty")
     setup(directory, not empty)
-    typer.echo(f"Created {directory}. Replace reference/*.csv with exports of your ERP (docs/DATA.md), then: partsmatch check -c {directory}/config.yaml")
+    typer.echo(f"Created {directory}. {'Fill' if empty else 'Replace'} reference/*.csv with exports of your ERP (docs/DATA.md), then: partsmatch check -c {directory}/config.yaml")
 
 
 @app.command()

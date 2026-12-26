@@ -50,6 +50,33 @@ jobs:
       - run: pip install -e ".[dev]" "playwright==1.63.0"
       - run: playwright install --with-deps chromium
       - run: pytest -q tests/browser
+      - run: pip install -e . -e ./parts_matching && cd parts_matching && pytest -q tests/browser
+
+  parts_matching:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: parts_matching
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+      - run: pip install -e .. -e ".[dev]"
+      - run: ruff check .
+      - run: node --check src/partsmatch/ui/parts.js
+      - run: pytest -q -n auto
+      - name: The full documents and the blind lines, without a model
+        run: |
+          python eval/documents.py replay
+          python eval/instructions.py score
+          for s in tuning heldout fresh; do python eval/blind.py score $s; done
 
   package:
     runs-on: ubuntu-latest

@@ -50,3 +50,41 @@ def test_a_finish_rules_out_the_material_that_never_has_it(read):
     assert [i.number for i in d.options if "P3" == i.number] == [] and (d.item is None or d.item.number == "P2")
     d = read("elbow 1/2 90 304 stainless galvanized")
     assert d.status != "sure"
+
+
+# Learned from the held-out lines of the blind test (written by a model that never saw this code).
+MORE = {
+    "PN1": "NIPPLE 3/4 X 4 SCH40 BLK STL", "PN2": "NIPPLE 3/4 X 4 SCH40 GALV STL", "L1": "LAG SCR HEX HD 3/8 X 3 ZP", "V1": "V-BELT A62", "V2": "V-BELT AX62 COGGED", "R1": "RLR CHAIN #60 10 FT", "R2": "RLR CHAIN #80 10 FT",
+    "K1": "SHCS 1/4-20X3/4 ALLOY BLK OX", "K2": "SHCS 1/4-20X3/4 18-8 SS", "K3": "SHCS 5/16-18X1 ALLOY BLK OX", "M1": "MACH SCR FLAT PHIL 10-24X1/2 ZP", "B1": "BEARING 6205-2RS", "B2": "BEARING 6205-ZZ", "O1": "O-RING -214 NBR 70",
+}
+
+
+@pytest.fixture(scope="module")
+def more():
+    m = Matcher(Catalog.build([{"item_number": k, "description": v} for k, v in MORE.items()], load_rulebook()), {})
+    return lambda text: m.decide(Request(text))
+
+
+@pytest.mark.parametrize(("text", "number"), [
+    ("black steel pipe nipple, Schedule 40, 3/4 inch x 4 inch", "PN1"),  # was read as the size 40-3/4
+    ("LAG SCR HEX HD 3/8 X 3 ZP", "L1"),  # HEX HD must not make it a hex cap screw
+    ("vee belts a62", "V1"),  # plurals
+    ("bearing 6205 with rubber seals on each side", "B1"),
+    ("#10-24 x 1/2 FHP machine screw zinc", "M1"),
+])
+def test_wording_learned_from_the_held_out_lines(more, text, number):
+    d = more(text)
+    assert (d.status, d.item and d.item.number) == ("sure", number), (d.reason, d.part.facts, d.part.unread)
+
+
+def test_the_usual_material_is_proposed_not_taken_when_another_is_in_stock(more):
+    d = more("socket head cap screw 1/4-20 x 3/4")
+    assert d.status != "sure" and {"K1", "K2"} <= {i.number for i in d.options} | {d.item and d.item.number}
+
+
+@pytest.mark.parametrize("text", ["100ML", "10 FT", "120V", "3/8 IN"])
+def test_a_measure_is_not_a_part_number(text):
+    """A public catalog of 36,000 items has '100mL' as somebody's part number."""
+    rows = [{"item_number": "Z1", "description": "BEAKER GLASS", "manufacturer_part_number": text}, {"item_number": "Z2", "description": "FLASK PLASTIC 100ML"}]
+    m = Matcher(Catalog.build(rows, load_rulebook()), {})
+    assert m.decide(Request(f"flask plastic {text}")).status != "sure" or m.decide(Request(f"flask plastic {text}")).item.number == "Z2"
