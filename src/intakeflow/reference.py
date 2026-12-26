@@ -254,6 +254,20 @@ def key_score(key: MatchKey, doc_value: Any, row: Row) -> float:
     return best
 
 
+def _numbers(v: Any) -> set[str]:
+    return {n.lstrip("0") or "0" for n in re.findall(r"\d+", str(v))}
+
+
+def same_numbers(strat: MatchStrategy, ctx: dict, line: dict | None, row: Row) -> bool:
+    """Grade 2 and grade 5 bolts are 96% alike as text. Goods accepted on their wording must agree in every number."""
+    for k in strat.keys:
+        if k.method == "fuzzy" and not is_empty(v := get_path(ctx, k.field, line)):
+            texts = [rv for col in k.columns for rv in _values(row, col)]
+            if texts and not any(_numbers(v) == _numbers(t) for t in texts):
+                return False
+    return True
+
+
 @dataclass
 class Candidate:
     strategy: str
@@ -339,7 +353,7 @@ def run_matcher(store: ReferenceStore, m: Matcher, ctx: dict, line: dict | None 
             # Rows that would resolve to the same values (e.g. two lines of one PO) are not rivals.
             same = lambda c: all(c.row.get(v) == best.row.get(v) for v in strat.set.values())  # noqa: E731, B023
             runner_up = max((c.score for c in cands[1:] if not same(c)), default=0.0)
-            if best.score >= m.accept_threshold and best.score - runner_up >= 0.03:
+            if best.score >= m.accept_threshold and best.score - runner_up >= 0.03 and (line is None or same_numbers(strat, ctx, line, best.row)):
                 return MatchResult(m.name, "matched", best, cands, reason=f"strategy {strat.name}")
         pool.extend(cands)
     if not any_input:

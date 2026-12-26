@@ -132,7 +132,7 @@ Match methods:
 |---|---|---|
 | `exact` | trimmed strings | codes you trust |
 | `normalized` | alphanumerics only, case-insensitive (`ABC-123` = `abc 123`) | part numbers, UOM codes, PO numbers, email domains |
-| `fuzzy` | names with legal suffixes removed; tolerant of reordering, strict about missing words | customer/vendor names, descriptions |
+| `fuzzy` | names with legal suffixes removed; tolerant of reordering, strict about missing words. On lines, a match whose numbers differ is never accepted by itself | customer/vendor names, descriptions |
 | `address` | weighted ZIP, street number, street (St/Street, Ave/Avenue…), city, state. `columns` = [line1, city, state, postal_code] | bill-to / ship-to |
 | `numeric` | numbers within 0.005 | amounts, pack sizes |
 

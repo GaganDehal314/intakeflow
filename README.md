@@ -39,6 +39,8 @@ Eleven packs are ready, each with sample documents:
 `intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer.
 `intakeflow dashboard --pack bill_of_lading` makes the page for the person who runs the desk: what went through, what waits and why, amounts in question, hours saved.
 
+Distributors of industrial parts have a workflow of their own in [parts_matching](parts_matching/README.md): requests in the customer's words, matched to the company's item records.
+
 A new document type needs configuration, not code: `intakeflow discover` proposes a first version from a few samples.
 
 ## How it works
