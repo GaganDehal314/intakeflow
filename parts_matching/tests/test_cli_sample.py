@@ -23,7 +23,7 @@ def company(tmp_path_factory):
 
 def test_init_refuses_a_folder_that_is_in_use(company):
     r = run(app, ["init", str(company)])
-    assert r.exit_code != 0 and "not empty" in r.output
+    assert r.exit_code == 2 and "empty" in r.output  # the message is wrapped to the width of the terminal
 
 
 def test_check_reports_families_and_doubles(company):
