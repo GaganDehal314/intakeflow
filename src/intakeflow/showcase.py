@@ -136,7 +136,8 @@ def collect(pack: str) -> dict[str, Any]:
         "totals": {"files": len({j.sha256 for j in jobs}), "documents": len(docs), "through": sum(d["status"] == "exported" for d in docs),
                    "stopped": sum(d["status"] == "needs_review" for d in docs), "ignored": sum(j.status == "ignored" for j in jobs),
                    "scans": sum(d["scan"] for d in docs), "values": s["values_checked"], "right": s["values_right"], "silent": s["silent_errors"],
-                   "cost": round(sum(costs) / len(costs), 4) if costs else None, "model": cfg.agents.extractor.model},
+                   "cost": round(sum(costs) / len(costs), 4) if costs else None, "model": cfg.agents.extractor.model,
+                   "economy": cfg.agents.reading == "economy", "small": [m.model for m in (cfg.agents.reader, cfg.agents.confirmer) if m]},
     }
 
 
