@@ -3,7 +3,7 @@
 import io
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from intakeflow import scan_words, words
 from intakeflow.highlights import highlight_boxes
@@ -23,7 +23,7 @@ def scan(monkeypatch):
     Image.new("L", (W, H), 255).save(img, format="PDF")
     seen = []
     monkeypatch.setattr(scan_words, "ocr_available", lambda: True)
-    monkeypatch.setattr(words, "_ocr_engine", lambda _img: (seen, None))
+    monkeypatch.setattr(words, "recognise", lambda _img: seen)
     scan_words._phrases.cache_clear()
     yield img.getvalue(), seen
     scan_words._phrases.cache_clear()
@@ -32,7 +32,7 @@ def scan(monkeypatch):
 def show(seen, *phrases):
     # the page is drawn larger than W by H for the recogniser: its corners are given in that size
     big = 2200 / H
-    seen.extend(([[x * big, y * big] for x, y in q], text, 0.9) for q, text in phrases)
+    seen.extend(([[x * big, y * big] for x, y in q], text) for q, text in phrases)
 
 
 def boxes(pdf, header=None, lines=()):
@@ -82,3 +82,16 @@ def test_without_a_recogniser_a_scan_has_no_marks(scan, monkeypatch):
     show(seen, (quad(100, 100, 200), "4500870577"))
     monkeypatch.setattr(scan_words, "ocr_available", lambda: False)
     assert boxes(pdf, {"po_number": "4500870577"}) == {}
+
+
+@pytest.mark.skipif(not words.ocr_available(), reason="needs the ocr extra")
+def test_the_real_recogniser_finds_a_printed_value():
+    img, out = Image.new("L", (W, H), 255), io.BytesIO()
+    draw, font = ImageDraw.Draw(img), ImageFont.load_default(size=30)
+    draw.text((100, 200), "Order number", fill=0, font=font)
+    draw.text((500, 200), "HX-20418", fill=0, font=font)
+    img.save(out, format="PDF")
+    scan_words._phrases.cache_clear()
+    [box] = boxes(out.getvalue(), {"po_number": "HX-20418"})["header.po_number"]["boxes"]
+    assert box[0] == pytest.approx(0.5, abs=0.02) and box[1] == pytest.approx(200 / H, abs=0.02)
+    assert words.recognise(Image.new("RGB", (400, 400), "white")) == []

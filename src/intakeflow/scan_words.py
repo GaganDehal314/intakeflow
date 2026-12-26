@@ -15,7 +15,7 @@ from typing import Any
 from rapidfuzz import fuzz
 
 from .pdf import render_page_png
-from .words import _ocr_lock, ocr_available
+from .words import ocr_available
 
 Box = list[float]  # left, top, width, height, as fractions of the page
 _ALIKE = str.maketrans({"O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "|": "1", "!": "1", "S": "5", "B": "8", "Z": "2", ",": ".", ";": ".", "·": "."})
@@ -30,21 +30,14 @@ def _fold(text: str) -> tuple[str, list[int]]:
 @lru_cache(maxsize=64)
 def _phrases(pdf: bytes, page: int, rotation: int) -> tuple[float, list[tuple[str, list[int], list[tuple[float, float]], str]]]:
     """Slope of the print, and per phrase its folded text, character positions, corners and text."""
-    import numpy as np
     from PIL import Image
 
     from . import words
 
     img = Image.open(io.BytesIO(render_page_png(pdf, page, dpi=170, rotation=rotation, max_side=2200))).convert("RGB")
-    with _ocr_lock:
-        if words._ocr_engine is None:
-            from rapidocr_onnxruntime import RapidOCR
-
-            words._ocr_engine = RapidOCR()
-        found, _ = words._ocr_engine(np.asarray(img))
     out: list[Any] = []
     slopes = []
-    for quad, text, _score in found or []:
+    for quad, text in words.recognise(img):
         q = [(float(x) / img.width, float(y) / img.height) for x, y in quad]
         out.append((*_fold(text), q, text))
         if q[1][0] - q[0][0] > 0.08:  # long enough to say how crooked the page lies
