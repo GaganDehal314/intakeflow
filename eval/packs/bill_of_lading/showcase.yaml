@@ -46,3 +46,19 @@ notes:
   - The class check uses the 13-step density scale in force since 19 July 2025. Item numbers come from your own licensed classification table.
   - Credit status, customers and delivery area come from your system. Here they are sample tables.
 pilot: Send 100 of last month's bills with the shipments your team entered from them. You get back the same comparison on your own paper, value by value.
+# What intakeflow dashboard shows. Expressions as in the rules of a configuration.
+dashboard:
+  title: Bill of lading desk
+  number: bol_number
+  date: ship_date
+  sender: "header.get('shipper').get('name')"
+  size: "header.get('total_weight_lb')"
+  unit: "'lb'"
+  size_label: Weight
+  chart:
+    title: Freight by delivery terminal
+    note: Pounds on the bills of this batch, by the terminal that delivers them.
+    by: "resolved.get('terminal') or 'No terminal'"
+    amount: "header.get('total_weight_lb')"
+    unit: lb
+    top: 12

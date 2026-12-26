@@ -38,3 +38,26 @@ notes:
   - The link to Business Central is written from its published interface and has been tested against simulated answers only, not yet on a live company. An import file is available too.
   - Shops, case packs, prices and currencies come from your Business Central. Here they are sample tables.
 pilot: Send 50 of last month's orders with the sales orders your team entered from them, the ones that went wrong included. You get back the same comparison on your own orders, and a list of what would have been stopped.
+# What intakeflow dashboard shows. Expressions as in the rules of a configuration.
+dashboard:
+  title: Shop order desk
+  number: po_number
+  date: po_date
+  sender: "header.get('customer_name')"
+  size: "header.get('order_total')"
+  unit: "'€' if header.get('currency') == 'EUR' else '$'"
+  size_label: Order value
+  stake_label: In question
+  stake_note: The amount that would have been wrong, or the whole order where it came twice.
+  stake:
+    price_differs: "(float(line.get('resolved').get('price_each')) * (int(line.get('resolved').get('case_pack')) if line.get('resolved').get('uom_code') == 'CASE' else 1) - line.get('unit_price')) * line.get('quantity')"
+    line_amount: "abs(line.get('quantity') * line.get('unit_price') - line.get('amount'))"
+    duplicate_order: "header.get('order_total')"
+  chart:
+    title: What the warehouse has to pick
+    note: Pieces by article. Cases are counted as the pieces in them.
+    per: line
+    by: "line.get('resolved').get('item_description') or line.get('description')"
+    amount: "line.get('quantity') * (int(line.get('resolved').get('case_pack')) if line.get('resolved').get('uom_code') == 'CASE' else 1)"
+    unit: pieces
+    top: 12

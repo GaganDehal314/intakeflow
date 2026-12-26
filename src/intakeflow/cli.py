@@ -176,6 +176,20 @@ def showcase(
     typer.echo(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
 
 
+@app.command()
+def dashboard(
+    pack: str = typer.Option("invoice_matching", help="A pack with a dashboard block in its showcase.yaml"),
+    out: Path = typer.Option(None, help="File to write; default <pack>_dashboard.html"),
+) -> None:
+    """One web page for the person who runs the desk: what went through, what waits and why, amounts in question, hours saved."""
+    from .dashboard import build_dashboard
+
+    _setup_logging(False)
+    out = out or Path(f"{pack}_dashboard.html")
+    out.write_text(build_dashboard(pack), encoding="utf-8")
+    typer.echo(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+
+
 user_app = typer.Typer(help="People who can sign in.")
 app.add_typer(user_app, name="user")
 
