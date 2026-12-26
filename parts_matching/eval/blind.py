@@ -1,6 +1,6 @@
 """Blind test of the matcher: request lines written by a model that has never seen the matcher or its word lists.
 
-    python eval/blind.py write            # needs a model: writes eval/blind/tuning.json and heldout.json
+    python eval/blind.py write            # needs a model: writes the sets that are not in eval/blind yet
     python eval/blind.py score tuning     # no model: what the matcher does with them
     python eval/blind.py score heldout --show 30
 
@@ -11,7 +11,8 @@ the records are worded. Three kinds of line:
     left out   one characteristic is missing on purpose: the matcher has to ask, not guess
     not kept   the company does not stock it: the matcher has to say so
 
-The tuning set may be looked at to improve the family files. The held-out set is scored afterwards, once.
+The tuning set may be looked at to improve the family files. The held-out set was scored once and only then studied, so
+from that moment it was no longer blind. The fresh set was written after the last change learned from it.
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ from partsmatch.decide import Matcher, Request
 from partsmatch.families import load_rulebook
 
 HERE = Path(__file__).parent / "blind"
-SETS = {"tuning": (1, 250), "heldout": (2, 600)}
+SETS = {"tuning": (1, 250), "heldout": (2, 600), "fresh": (3, 400)}
 PER_CALL = 25
 WRITERS = ["claude-opus-5-6", "claude-sonnet-5-6"]
 PEOPLE = [
@@ -111,7 +112,7 @@ def write() -> None:
     assert isinstance(llm, ClaudeCodeLLM)
     HERE.mkdir(exist_ok=True)
     jobs = []
-    sets = {s: cases(company, *SETS[s]) for s in SETS}
+    sets = {s: cases(company, *SETS[s]) for s in SETS if not (HERE / f"{s}.json").exists()}
     for s, rows in sets.items():
         jobs += [(s, k, rows[k:k + PER_CALL]) for k in range(0, len(rows), PER_CALL)]
 

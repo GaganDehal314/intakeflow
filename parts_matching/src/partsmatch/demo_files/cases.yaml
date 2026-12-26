@@ -1,0 +1,1921 @@
+# Made by eval/make_documents.py. All companies are invented.
+as_of: '2026-12-28'
+cases:
+- id: rfq_table
+  title: Request for quotation, 18 lines
+  file: rfq_prairie_grain.pdf
+  sender: dana@prairiegrain.example
+  subject: RFQ PG-20871
+  type: quote_request
+  header:
+    request_number: PG-20871
+    request_date: '2026-12-21'
+    respond_by: '2026-12-30'
+    party: C1001
+  lines:
+  - text: Threaded pipe coupling, 3/4 inch, forged steel, pressure Class 3000
+    kind: full
+    item: '105583'
+    quantity: 200
+  - text: 5/16-18 x 2in carriage blt, zn, gr2
+    kind: full
+    item: '102218'
+    quantity: 50
+  - text: Nylon Insert Locknut - M5 x 0.8 - Class 8 - Zinc Plated
+    kind: full
+    item: '102965'
+    quantity: 50
+  - text: O-ring, viton, dash 027, 75A
+    kind: full
+    item: '105054'
+    quantity: 200
+  - text: Threaded Rod, B7 Alloy Stl, Plain Finish, 5/16"-18, 12 ft Lg
+    kind: full
+    item: '103406'
+    quantity: 10
+  - text: O-Ring | Size -331 | FKM (Viton) | Durometer 75A
+    kind: full
+    item: '105151'
+    quantity: 200
+  - text: NSK deep groove ball bearing 6208, rubber sealed on both sides, C3 internal clearance
+    kind: full
+    item: '103889'
+    quantity: 5
+  - text: Timing Belt, 480L050
+    kind: full
+    item: '104684'
+    quantity: 200
+  - text: CAP SCREW HEX HD, GR 5, PLAIN, 3/8-16 X 2-1/4
+    kind: full
+    item: '101030'
+    quantity: 5
+  - text: Nylon Insert Locknut, M16 x 2.0, Class 8, Zinc
+    kind: full
+    item: '102973'
+    quantity: 5
+  - text: All-Thread Rod, Low Carbon Steel, Plain Finish, 1/4"-20, 3' Long
+    kind: full
+    item: '103350'
+    quantity: 5
+  - text: Coupling, threaded, 1-1/4 inch, stainless steel 304, Class 150 pipe fitting
+    kind: full
+    item: '105680'
+    quantity: 10
+  - text: SHCS, 3/8-16 x 2", Alloy, Blk Oxide
+    kind: full
+    item: '101535'
+    quantity: 10
+  - text: Hex Key Set, SAE, 13 Pc.
+    kind: full
+    item: '106140'
+    quantity: 200
+  - text: 'Bearing, deep groove ball type, 6203, two metal shields, clearance C3, make: NSK'
+    kind: full
+    item: '103781'
+    quantity: 5
+  - text: SCREW, HEX CAP, 5/16-18, GR8, YEL ZINC
+    kind: left out
+    item: ''
+    fits:
+    - '100336'
+    - '100339'
+    - '100342'
+    - '100343'
+    - '100344'
+    - '100346'
+    - '100347'
+    - '100348'
+    - '100349'
+    - '100350'
+    - '100353'
+    - '100355'
+    - '100357'
+    - '100359'
+    - '100360'
+    - '100361'
+    - '100364'
+    - '100365'
+    - '100368'
+    - '100369'
+    - '100370'
+    - '100373'
+    - '100376'
+    - '100377'
+    - '106172'
+    quantity: 50
+  - text: Bolt hex head M12-1.75, stainless A2
+    kind: left out
+    item: ''
+    fits:
+    - '101363'
+    - '101364'
+    - '101367'
+    - '101368'
+    - '101370'
+    - '101371'
+    - '101373'
+    - '101374'
+    - '101377'
+    quantity: 25
+  - text: 3/8 street ell 90 galv mall. 150# thd
+    kind: full
+    item: '105511'
+    quantity: 50
+  flags:
+  - conditions
+- id: rfq_scan
+  title: Scanned shop requisition, 11 lines
+  file: requisition_hollis_scan.pdf
+  sender: shop@hollismachine.example
+  subject: 'Fwd: scan from the shop printer'
+  type: quote_request
+  header:
+    request_number: '5530'
+    request_date: '2026-12-18'
+    party: C1002
+  lines:
+  - text: SCREW FLAT SOC CAP 7/16-14X1-1/4 ALY BO
+    kind: full
+    item: '101938'
+    quantity: 100
+  - text: SCREW HEX CAP M8-1.25X16 CL8.8 ZINC
+    kind: full
+    item: '101121'
+    quantity: 4
+  - text: SCREW SHT MTL FLAT PHIL 12X3/4 18-8 SS
+    kind: full
+    item: '102759'
+    quantity: 100
+  - text: ELBOW 90 1/4 THRD CL3000 FORGED STL
+    kind: full
+    item: '105527'
+    quantity: 4
+  - text: 25x47x7 TC seal, buna
+    kind: full
+    item: '105262'
+    quantity: 12
+  - text: 3/8-16 B7 allthread x 3', plain
+    kind: full
+    item: '103409'
+    quantity: 20
+  - text: 1-1/2 304 cap, thrd 150#
+    kind: full
+    item: '105718'
+    quantity: 2
+  - text: belt, timing 225L100
+    kind: full
+    item: '104655'
+    quantity: 2
+  - text: '#10 x 3/4 HWH tek screws, zinc'
+    kind: full
+    item: '102778'
+    quantity: 20
+  - text: ELBOW 45DEG 3/8 THD 150# MALL IRON BLK
+    kind: full
+    item: '105312'
+    quantity: 12
+  - text: mach scr 10-24 x 1/4 PH PHIL stl zp
+    kind: full
+    item: '102420'
+    quantity: 20
+  flags: []
+- id: rfq_sheet
+  title: Excel bid list, 41 lines
+  file: bid_list_gulf_bend.xlsx
+  sender: purchasing@gulfbendwater.example
+  subject: 'RFQ: bid list 26-114, please quote'
+  type: quote_request
+  header:
+    party: C1003
+  lines:
+  - text: 1 inch uss flat washers hot dip galv
+    kind: full
+    item: '103249'
+    quantity: 2
+  - text: skf 6307 2rs c3 bearing
+    kind: full
+    item: '104119'
+    quantity: 1
+  - text: flat washer for 7/8 (.875)
+    kind: left out
+    item: ''
+    fits:
+    - '103144'
+    - '103145'
+    - '103179'
+    - '103208'
+    - '103245'
+    - '106161'
+    quantity: 1
+  - text: V-Belt, Cogged, AX Section - AX84
+    kind: full
+    item: '104557'
+    quantity: 1
+  - text: Hex Head Cap Screw | M16-2.0 x 100mm | Cl. 8.8 | Zinc Plated
+    kind: full
+    item: '101177'
+    quantity: 24
+  - text: 'SPROCKET; STEEL; FOR #50 CHAIN; B-HUB; FINISHED BORE 5/8" W/KEYWAY'
+    kind: left out
+    item: ''
+    fits:
+    - '104819'
+    - '104825'
+    - '104830'
+    - '104837'
+    - '104842'
+    - '104848'
+    quantity: 24
+  - text: 3/4"-10 x 5" Hex Cap Screw - Grade 5 - Zinc Plated
+    kind: full
+    item: '100259'
+    quantity: 2
+  - text: NUT, HEX, 18-8 SS
+    kind: left out
+    item: ''
+    fits:
+    - '102851'
+    - '102853'
+    - '102854'
+    - '102855'
+    - '102857'
+    - '102858'
+    - '102860'
+    - '102862'
+    - '102863'
+    quantity: 150
+  - text: 222 oring buna 90 duro
+    kind: not kept
+    item: ''
+    quantity: 2
+  - text: Pipe elbow, 90 degrees, 3/8 inch, threaded, malleable iron, Class 300, black finish
+    kind: not kept
+    item: ''
+    quantity: 24
+  - text: Pipe elbow, 45 degrees, 1/8 inch, threaded, forged steel, Class 6000
+    kind: not kept
+    item: ''
+    quantity: 150
+  - text: O-ring, dash number -018, Viton (FKM), hardness 75 durometer
+    kind: full
+    item: '105035'
+    quantity: 2
+  - text: Flat head socket cap screw, 1/2-13 UNC x 1-1/4 inch long, alloy steel, black oxide finish
+    kind: full
+    item: '101952'
+    quantity: 2
+  - text: Bolt w/ regular hex head, M5-0.8 x 25 mm long, class 10.9, plain finish no coating
+    kind: full
+    item: '101195'
+    quantity: 24
+  - text: bearing NSK 6302, ball type, open on both sides so you can see the balls, no seals or shields, normal clearance
+    kind: full
+    item: '104017'
+    quantity: 24
+  - text: Lithium grease, EP2, 14 ounce cartridge
+    kind: full
+    item: '106131'
+    quantity: 1
+  - text: Steel sprocket for size 40 roller chain, 20 teeth, Type B hub, 5/8 inch finished bore with keyway
+    kind: full
+    item: '104800'
+    quantity: 24
+  - text: need safety glasses clear lens uncoated
+    kind: full
+    item: '106111'
+    quantity: 24
+  - text: m10 x 1.5 x 50 socket heads 12.9 black oxide
+    kind: full
+    item: '102118'
+    quantity: 2
+  - text: got a bx28 cog belt
+    kind: full
+    item: '104567'
+    quantity: 1
+  - text: T shaped pipe fitting 3/8", threaded, forged steel, 3000 class
+    kind: full
+    item: '105564'
+    quantity: 6
+  - text: 1 inch sae flat washers zinc
+    kind: full
+    item: '103150'
+    quantity: 150
+  - text: 'O-ring #027 buna n 70 durometer'
+    kind: full
+    item: '104906'
+    quantity: 6
+  - text: black steel pipe piece w/ threads on both ends (nipple?), 1-1/2" pipe size, 12" long, sched 40
+    kind: full
+    item: '105899'
+    quantity: 1
+  - text: Long threaded rod 7/16-14 x 12 ft, says B7, plain steel no coating
+    kind: full
+    item: '103413'
+    quantity: 2
+  - text: need an oil seal 35x62x10 double lip nitrile
+    kind: full
+    item: '105274'
+    quantity: 2
+  - text: m8 x 1.25 x 30 socket heads 12.9 black oxide pls
+    kind: full
+    item: '102104'
+    quantity: 24
+  - text: All-thread rod 5/8-11 x 3 feet, 18-8 stainless steel please
+    kind: full
+    item: '103392'
+    quantity: 150
+  - text: Hex head cap screw, M10 x 1.5 x 60 mm, property class 8.8, zinc plated
+    kind: full
+    item: '101150'
+    quantity: 150
+  - text: 5/16 allen head cap screws half inch long 18-8 stainless coarse
+    kind: full
+    item: '101622'
+    quantity: 1
+  - text: quarter 20 carriage bolts 4 in long grade 2 hot dipped galv
+    kind: full
+    item: '102264'
+    quantity: 1
+  - text: Pipe end cap, 2 inch, screw-on threaded type, 316 stainless steel, class 150
+    kind: full
+    item: '105826'
+    quantity: 2
+  - text: 3/8 fender washers inch and a half od 18 8 stainless
+    kind: full
+    item: '103284'
+    quantity: 2
+  - text: Hex head bolt M8-1.25 x 50mm long, stainless, says A2
+    kind: full
+    item: '101343'
+    quantity: 24
+  - text: 3/8 16 x inch and a half allen head cap screws black oxide alloy
+    kind: full
+    item: '101534'
+    quantity: 6
+  - text: m16 x 2 by 40 hex cap screw 10.9 plain no plating
+    kind: full
+    item: '101283'
+    quantity: 1
+  - text: Belt, V, Cogged - AX Section; AX36
+    kind: full
+    item: '104513'
+    quantity: 150
+  - text: Washer, Fender, Zinc-Plated Steel, 1/4" ID x 1-1/4" OD
+    kind: full
+    item: '103257'
+    quantity: 6
+  - text: 'Machine screw, flat head, Phillips drive, #6-32 x 1-1/2 inches, stainless steel 18-8'
+    kind: full
+    item: '102687'
+    quantity: 6
+  - text: m12 by 1.75 x 50 socket head cap screw 12.9 black oxide
+    kind: full
+    item: '102130'
+    quantity: 24
+  - text: 1/4 split lockwashers
+    kind: left out
+    item: ''
+    fits:
+    - '103104'
+    - '103157'
+    - '103186'
+    - '103216'
+    quantity: 1
+  flags: []
+- id: rfq_email
+  title: Parts typed into an email, 6 lines
+  sender: pete@atkinsmarine.example
+  subject: need some prices
+  body: 'Morning,
+
+
+    can you get me prices on these, boat is on the lift so sooner is better
+
+
+    4 - socket head cap screws m10 1.5 by 50 long 12.9 black oxide
+
+    50 - 3 ft stick of three quarter ten all thread, plain low carbon steel
+
+    2 - 325 viton oring 75 duro
+
+    100 - m12 1.75 x 60mm hex cap screw a4 stainless
+
+    12 - 1in bronze gate valve threaded class 125
+
+    6 - quarter twenty all thread 3 footer zinc plated low carbon
+
+
+    ship to the yard as usual
+
+
+    thanks
+
+    Pete
+
+    Atkins Marine Repair
+
+    (504) 555-0147'
+  type: quote_request
+  header:
+    party: C1008
+  lines:
+  - text: socket head cap screws m10 1.5 by 50 long 12.9 black oxide
+    kind: full
+    item: '102118'
+    quantity: 4
+  - text: 3 ft stick of three quarter ten all thread, plain low carbon steel
+    kind: full
+    item: '103369'
+    quantity: 50
+  - text: 325 viton oring 75 duro
+    kind: full
+    item: '105141'
+    quantity: 2
+  - text: m12 1.75 x 60mm hex cap screw a4 stainless
+    kind: full
+    item: '101478'
+    quantity: 100
+  - text: 1in bronze gate valve threaded class 125
+    kind: full
+    item: '106065'
+    quantity: 12
+  - text: quarter twenty all thread 3 footer zinc plated low carbon
+    kind: full
+    item: '103303'
+    quantity: 6
+  flags: []
+- id: order_c1004
+  title: Purchase order, 13 lines
+  file: order_redstone_conveyor.pdf
+  sender: ap@redstoneconveyor.example
+  subject: PO RC-60417
+  type: purchase_order
+  header:
+    po_number: RC-60417
+    po_date: '2026-12-22'
+    requested_delivery_date: '2027-01-15'
+    order_total: 3002.03
+    party: C1004
+  lines:
+  - text: V-belt A36
+    kind: full
+    item: '104264'
+    quantity: 10
+    unit_price: 7.0
+    extension: 70.0
+  - text: ''
+    kind: full
+    item: '100511'
+    quantity: 200
+    unit_price: 102.3
+    extension: 204.6
+    their_part_number: 483-8686
+  - text: v-belt A62
+    kind: full
+    item: '104284'
+    quantity: 5
+    unit_price: 9.52
+    extension: 47.6
+  - text: sprkt 50B20 x 1 w/kw, steel
+    kind: full
+    item: '104841'
+    quantity: 2
+    unit_price: 28.16
+    extension: 56.32
+  - text: Belt V type B70
+    kind: full
+    item: '104379'
+    quantity: 10
+    unit_price: 14.41
+    extension: 144.1
+  - text: SCREW BTN SOC CAP 7/16-14X5/8 18-8 SS
+    kind: full
+    item: '101834'
+    quantity: 200
+    unit_price: 76.39
+    extension: 152.78
+  - text: SHCS 3/4-10 x 2-1/2 18-8
+    kind: full
+    item: '101685'
+    quantity: 500
+    unit_price: 320.41
+    extension: 1602.05
+  - text: SHCS M16x2.0x30 mm, 12.9 black oxide
+    kind: full
+    item: '102134'
+    quantity: 200
+    unit_price: 76.46
+    extension: 152.92
+  - text: ''
+    kind: full
+    item: '105756'
+    quantity: 10
+    unit_price: 19.22
+    extension: 192.2
+    their_part_number: 499-4374
+  - text: Oil seal 50x80x10 double lip, in Viton please
+    kind: full
+    item: '105289'
+    quantity: 2
+    unit_price: 21.56
+    extension: 43.12
+  - text: Bolt hex head 0.4375-14 x 1 in, grade 8, zinc yellow
+    kind: full
+    item: '100429'
+    quantity: 1000
+    unit_price: 26.51
+    extension: 265.1
+  - text: ''
+    kind: full
+    item: '103628'
+    quantity: 2
+    unit_price: 16.72
+    extension: 33.44
+    their_part_number: 441-1449
+  - text: Threaded rod B7, 0.375-16 x 12 ft, plain
+    kind: full
+    item: '103410'
+    quantity: 2
+    unit_price: 18.9
+    extension: 37.8
+  flags: []
+- id: order_c1006
+  title: Purchase order, 10 lines, one price is too low
+  file: order_tri_county_paper.pdf
+  sender: buyer@tricountypaper.example
+  subject: PO TP 9902-B
+  type: purchase_order
+  header:
+    po_number: TP 9902-B
+    po_date: '2026-12-22'
+    requested_delivery_date: '2027-01-15'
+    order_total: 3619.96
+    party: C1006
+  lines:
+  - text: SCREW,HEX CAP,M8-1.25X30,A2 SS
+    kind: full
+    item: '101336'
+    quantity: 200
+    unit_price: 39.79
+    extension: 79.58
+  - text: Washer flat 1" inox 316
+    kind: full
+    item: '103211'
+    quantity: 200
+    unit_price: 43.56
+    extension: 87.12
+  - text: 50B18 x 1" bore w/ KW, stl
+    kind: full
+    item: '104836'
+    quantity: 10
+    unit_price: 21.74
+    extension: 217.4
+  - text: V-BELT NARROW 5V1000
+    kind: full
+    item: '104650'
+    quantity: 5
+    unit_price: 43.56
+    extension: 217.8
+  - text: 7/8 flatwasher 316SS
+    kind: full
+    item: '103208'
+    quantity: 200
+    unit_price: 34.28
+    extension: 68.56
+  - text: 5/8-11 x 2" hex cap scr, 316 ss
+    kind: full
+    item: '100934'
+    quantity: 1000
+    unit_price: 239.48
+    extension: 2394.8
+  - text: SPROCKET 50B12 3/4 FIN BORE KW STEEL
+    kind: full
+    item: '104821'
+    quantity: 10
+    unit_price: 22.32
+    extension: 223.2
+  - text: BEARING, BALL, 6001, OPEN, CN, SKF
+    kind: full
+    item: '103452'
+    quantity: 5
+    unit_price: 6.32
+    extension: 31.6
+  - text: 5/16-18 hex nut 316
+    kind: full
+    item: '102867'
+    quantity: 500
+    unit_price: 22.18
+    extension: 110.9
+  - text: SPROCKET 60B30 3/4 FIN BORE W/KW STEEL
+    kind: full
+    item: '104881'
+    quantity: 5
+    unit_price: 37.8
+    extension: 189.0
+  flags:
+  - price_differs
+- id: order_c1005
+  title: Purchase order, 13 lines
+  file: order_lakeshore_foods.pdf
+  sender: mro@lakeshorefoods.example
+  subject: PO LF-331870
+  type: purchase_order
+  header:
+    po_number: LF-331870
+    po_date: '2026-12-22'
+    requested_delivery_date: '2027-01-15'
+    order_total: 2904.5
+    party: C1005
+  lines:
+  - text: ''
+    kind: full
+    item: '104482'
+    quantity: 2
+    unit_price: 34.84
+    extension: 69.68
+    their_part_number: 598-3879
+  - text: ''
+    kind: full
+    item: '103127'
+    quantity: 1000
+    unit_price: 2.1
+    extension: 21.0
+    their_part_number: 560-4830
+  - text: Timing belt 480L050
+    kind: full
+    item: '104684'
+    quantity: 2
+    unit_price: 22.0
+    extension: 44.0
+  - text: ROD THREADED 7/16-14X3FT LCS ZINC
+    kind: full
+    item: '103321'
+    quantity: 2
+    unit_price: 2.37
+    extension: 4.74
+  - text: ATR 7/16-14 x 12ft low carb ZP
+    kind: full
+    item: '103323'
+    quantity: 5
+    unit_price: 9.48
+    extension: 47.4
+  - text: brg SKF 6308-2Z/C3
+    kind: full
+    item: '104129'
+    quantity: 5
+    unit_price: 37.15
+    extension: 185.75
+  - text: ''
+    kind: full
+    item: '101405'
+    quantity: 500
+    unit_price: 402.54
+    extension: 2012.7
+    their_part_number: 547-9668
+  - text: ROD THREADED 3/8-16X12FT B7 PLAIN
+    kind: full
+    item: '103410'
+    quantity: 2
+    unit_price: 20.19
+    extension: 40.38
+  - text: SCREW CAP HEX 3/8-16X4 18-8 SS
+    kind: full
+    item: '100688'
+    quantity: 200
+    unit_price: 100.86
+    extension: 201.72
+  - text: O-RING, -116, BUNA-N, 70 DURO
+    kind: full
+    item: '104919'
+    quantity: 200
+    unit_price: 8.27
+    extension: 16.54
+  - text: Lag screw hex head 5/16 x 1.5 zinc plated steel
+    kind: full
+    item: '102316'
+    quantity: 200
+    unit_price: 13.42
+    extension: 26.84
+  - text: belt - AX36
+    kind: full
+    item: '104513'
+    quantity: 5
+    unit_price: 11.22
+    extension: 56.1
+  - text: VALVE, GATE, 1-1/4, THD, CL125, BRONZE
+    kind: full
+    item: '106069'
+    quantity: 5
+    unit_price: 35.53
+    extension: 177.65
+  flags: []
+- id: supplier_pdf
+  title: Supplier's quote with prices per 100 and per 1,000, 14 lines
+  file: quote_midland_fastener.pdf
+  sender: sales@midlandfastener.example
+  subject: Quotation MF-3391
+  type: supplier_quote
+  header:
+    quote_number: MF-3391
+    valid_until: '2027-01-31'
+    party: S201
+  lines:
+  - text: NUT, HEX, 1/4-28, GRADE 8, YELLOW ZINC
+    kind: full
+    item: '102826'
+    their_part_number: 201-5135
+    unit_price: 31.5
+    lead_time_days: 21
+    new_cost: 0.0315
+  - text: HHCS 3/8-16X2-1/2 GR5 PLN
+    kind: full
+    item: '101031'
+    their_part_number: 201-5146
+    unit_price: 14.1
+    lead_time_days: 21
+    new_cost: 0.141
+  - text: BHCS 3/8-16X2-1/2 ALLOY BLK OX
+    kind: full
+    item: '101743'
+    their_part_number: 201-5033
+    unit_price: 32.69
+    lead_time_days: 21
+    new_cost: 0.3269
+  - text: HHCS M10-1.5X80 A4 SS
+    kind: full
+    item: '101466'
+    their_part_number: 201-5023
+    unit_price: 862.3
+    lead_time_days: 21
+    new_cost: 0.8623
+  - text: 'FHCS #8-32X1-1/4 18-8 SS'
+    kind: full
+    item: '101973'
+    their_part_number: 201-5092
+    unit_price: 20.46
+    lead_time_days: 21
+    new_cost: 0.2046
+  - text: NUT HEX FIN 7/16-14 18-8 SS
+    kind: full
+    item: '102855'
+    their_part_number: 201-5035
+    unit_price: 15.31
+    lead_time_days: 21
+    new_cost: 0.1531
+  - text: HHCS M12-1.75X20 10.9 PLN
+    kind: full
+    item: '101261'
+    their_part_number: 201-5115
+    unit_price: 172.4
+    lead_time_days: 21
+    new_cost: 0.1724
+  - text: SCREW, CAP, SOCKET HD, M6-1 X 40, CL 12.9, BLACK OXIDE
+    kind: full
+    item: '102093'
+    their_part_number: 201-5084
+    unit_price: 12.69
+    lead_time_days: 21
+    new_cost: 0.1269
+  - text: NUT, LOCK, NYLON INSERT, 3/4-10, GRADE 8, YELLOW ZINC
+    kind: full
+    item: '102928'
+    their_part_number: 201-5133
+    unit_price: 27.18
+    lead_time_days: 21
+    new_cost: 0.2718
+  - text: HHCS 7/16-14X1 GR8 YZ
+    kind: full
+    item: '100429'
+    their_part_number: 201-5149
+    unit_price: 174.0
+    lead_time_days: 21
+    new_cost: 0.174
+  - text: SCREW, CAP, HEX HD, 5/16-18 X 3-1/2, GRADE 5, ZINC
+    kind: full
+    item: '100140'
+    their_part_number: 201-5151
+    unit_price: 14.16
+    lead_time_days: 21
+    new_cost: 0.1416
+  - text: NUT HEX FIN 5/16-18 GR8 YZ
+    kind: full
+    item: '102828'
+    their_part_number: 201-5008
+    unit_price: 4.21
+    lead_time_days: 21
+    new_cost: 0.0421
+  - text: HHCS 7/16-20X1-1/4 GR8 YZ
+    kind: full
+    item: '100433'
+    their_part_number: 201-5004
+    unit_price: 191.0
+    lead_time_days: 21
+    new_cost: 0.191
+  - text: SCREW, CAP, HEX HD, 1/4-28 X 3, GRADE 8, YELLOW ZINC
+    kind: full
+    item: '100333'
+    their_part_number: 201-5121
+    unit_price: 14.28
+    lead_time_days: 21
+    new_cost: 0.1428
+  flags: []
+- id: supplier_sheet
+  title: Supplier's price list in Excel, 60 lines
+  file: price_list_continental_bearing.xlsx
+  sender: quotes@continentalbearing.example
+  subject: Quotation Q-88012
+  type: supplier_quote
+  header:
+    party: S202
+  lines:
+  - text: BEARING, BALL, 6308ZZ
+    kind: full
+    item: '104145'
+    unit_price: 18.05
+    new_cost: 18.05
+  - text: BEARING, BALL, 6012-2Z/C3
+    kind: full
+    item: '103682'
+    unit_price: 19.85
+    new_cost: 19.85
+  - text: BEARING, BALL, 6312-2Z
+    kind: full
+    item: '104201'
+    unit_price: 36.33
+    new_cost: 36.33
+  - text: SPROCKET, 40B24, 5/8 BORE, FINISHED
+    kind: full
+    item: '104805'
+    unit_price: 18.49
+    new_cost: 18.49
+  - text: BELT, V, A98
+    kind: full
+    item: '104319'
+    unit_price: 8.15
+    new_cost: 8.15
+  - text: BELT, TIMING, 750H100
+    kind: full
+    item: '104731'
+    unit_price: 21.0
+    new_cost: 21.0
+  - text: BEARING, BALL, 6306DDU
+    kind: full
+    item: '104102'
+    unit_price: 17.54
+    new_cost: 17.54
+  - text: SPROCKET, 40B30, 1 BORE, FINISHED
+    kind: full
+    item: '104817'
+    unit_price: 23.42
+    new_cost: 23.42
+  - text: BEARING, BALL, 6003
+    kind: full
+    item: '103510'
+    unit_price: 5.5
+    new_cost: 5.5
+  - text: BEARING, BALL, 6305DDUC3
+    kind: full
+    item: '104085'
+    unit_price: 14.02
+    new_cost: 14.02
+  - text: BEARING, BALL, 6005
+    kind: full
+    item: '103540'
+    unit_price: 7.84
+    new_cost: 7.84
+  - text: BEARING, BALL, 6308ZZC3
+    kind: full
+    item: '104148'
+    unit_price: 17.5
+    new_cost: 17.5
+  - text: BEARING, BALL, 6211-2RSH
+    kind: full
+    item: '103942'
+    unit_price: 21.89
+    new_cost: 21.89
+  - text: BEARING, BALL, 6010-2RSH/C3
+    kind: full
+    item: '103649'
+    unit_price: 16.38
+    new_cost: 16.38
+  - text: BEARING, BALL, 6200
+    kind: full
+    item: '103702'
+    unit_price: 3.27
+    new_cost: 3.27
+  - text: BELT, V, C84
+    kind: full
+    item: '104465'
+    unit_price: 19.35
+    new_cost: 19.35
+  - text: BEARING, BALL, 6008-2Z/C3
+    kind: full
+    item: '103607'
+    unit_price: 15.61
+    new_cost: 15.61
+  - text: BELT, V, A84
+    kind: full
+    item: '104306'
+    unit_price: 7.08
+    new_cost: 7.08
+  - text: BELT, V, B78
+    kind: full
+    item: '104388'
+    unit_price: 11.9
+    new_cost: 11.9
+  - text: BELT, TIMING, 420H075
+    kind: full
+    item: '104701'
+    unit_price: 13.66
+    new_cost: 13.66
+  - text: BEARING, BALL, 6002-2RSH
+    kind: full
+    item: '103476'
+    unit_price: 7.12
+    new_cost: 7.12
+  - text: BELT, V, A86
+    kind: full
+    item: '104308'
+    unit_price: 8.42
+    new_cost: 8.42
+  - text: BEARING, BALL, 6309
+    kind: full
+    item: '104153'
+    unit_price: 20.23
+    new_cost: 20.23
+  - text: BELT, V, BX76, COGGED
+    kind: full
+    item: '104610'
+    unit_price: 12.87
+    new_cost: 12.87
+  - text: BEARING, BALL, 6302
+    kind: full
+    item: '104026'
+    unit_price: 5.92
+    new_cost: 5.92
+  - text: BEARING, BALL, 6209DDU
+    kind: full
+    item: '103914'
+    unit_price: 16.37
+    new_cost: 16.37
+  - text: BEARING, BALL, 6002LLU
+    kind: full
+    item: '103497'
+    unit_price: 4.95
+    new_cost: 4.95
+  - text: BELT, V, AX30, COGGED
+    kind: full
+    item: '104508'
+    unit_price: 7.0
+    new_cost: 7.0
+  - text: BEARING, BALL, 6308-2Z/C3
+    kind: full
+    item: '104129'
+    unit_price: 26.02
+    new_cost: 26.02
+  - text: BEARING, BALL, 6008DDUC3
+    kind: full
+    item: '103620'
+    unit_price: 13.14
+    new_cost: 13.14
+  - text: BEARING, BALL, 6002-2RSH/C3
+    kind: full
+    item: '103478'
+    unit_price: 6.24
+    new_cost: 6.24
+  - text: BEARING, BALL, 6307-2Z/C3
+    kind: full
+    item: '104115'
+    unit_price: 23.44
+    new_cost: 23.44
+  - text: BEARING, BALL, 6201-2Z/C3
+    kind: full
+    item: '103725'
+    unit_price: 6.48
+    new_cost: 6.48
+  - text: BELT, V, B80
+    kind: full
+    item: '104389'
+    unit_price: 10.69
+    new_cost: 10.69
+  - text: BEARING, BALL, 6303
+    kind: full
+    item: '104041'
+    unit_price: 8.3
+    new_cost: 8.3
+  - text: BELT, V, AX86, COGGED
+    kind: full
+    item: '104559'
+    unit_price: 12.88
+    new_cost: 12.88
+  - text: BEARING, BALL, 6200DDU
+    kind: full
+    item: '103716'
+    unit_price: 4.01
+    new_cost: 4.01
+  - text: BEARING, BALL, 6002
+    kind: full
+    item: '103480'
+    unit_price: 5.32
+    new_cost: 5.32
+  - text: BEARING, BALL, 6206ZZC3
+    kind: full
+    item: '103842'
+    unit_price: 12.59
+    new_cost: 12.59
+  - text: BEARING, BALL, 6001-2Z
+    kind: full
+    item: '103453'
+    unit_price: 4.6
+    new_cost: 4.6
+  - text: BEARING, BALL, 6212
+    kind: full
+    item: '103963'
+    unit_price: 15.72
+    new_cost: 15.72
+  - text: BEARING, BALL, 6008
+    kind: full
+    item: '103621'
+    unit_price: 8.25
+    new_cost: 8.25
+  - text: LINK, OFFSET, 40
+    kind: full
+    item: '104748'
+    unit_price: 1.7
+    new_cost: 1.7
+  - text: BELT, V, BX58, COGGED
+    kind: full
+    item: '104592'
+    unit_price: 12.25
+    new_cost: 12.25
+  - text: BEARING, BALL, 6306
+    kind: full
+    item: '104097'
+    unit_price: 13.72
+    new_cost: 13.72
+  - text: BELT, TIMING, 390L050
+    kind: full
+    item: '104675'
+    unit_price: 12.81
+    new_cost: 12.81
+  - text: SPROCKET, 60B15, 5/8 BORE, FINISHED
+    kind: full
+    item: '104859'
+    unit_price: 15.01
+    new_cost: 15.01
+  - text: BELT, TIMING, 300H200
+    kind: full
+    item: '104694'
+    unit_price: 16.36
+    new_cost: 16.36
+  - text: BELT, V, BX74, COGGED
+    kind: full
+    item: '104607'
+    unit_price: 13.58
+    new_cost: 13.58
+  - text: BELT, V, A56
+    kind: full
+    item: '104279'
+    unit_price: 6.89
+    new_cost: 6.89
+  - text: BEARING, BALL, 6203-2RSH/C3
+    kind: full
+    item: '103775'
+    unit_price: 10.54
+    new_cost: 10.54
+  - text: BEARING, BALL, 6011
+    kind: full
+    item: '103675'
+    unit_price: 12.58
+    new_cost: 12.58
+  - text: BELT, V, A118
+    kind: full
+    item: '104337'
+    unit_price: 10.49
+    new_cost: 10.49
+  - text: BEARING, BALL, 6202LLUC3
+    kind: full
+    item: '103770'
+    unit_price: 6.56
+    new_cost: 6.56
+  - text: BEARING, BALL, 6308DDU
+    kind: full
+    item: '104141'
+    unit_price: 18.71
+    new_cost: 18.71
+  - text: BEARING, BALL, 6301DDU
+    kind: full
+    item: '104009'
+    unit_price: 8.72
+    new_cost: 8.72
+  - text: BEARING, BALL, 6003
+    kind: full
+    item: '103501'
+    unit_price: 6.83
+    new_cost: 6.83
+  - text: BEARING, BALL, 6304-2RSH
+    kind: full
+    item: '104050'
+    unit_price: 15.88
+    new_cost: 15.88
+  - text: BELT, V, A100
+    kind: full
+    item: '104320'
+    unit_price: 7.96
+    new_cost: 7.96
+  - text: BELT, V, A106
+    kind: full
+    item: '104326'
+    unit_price: 9.9
+    new_cost: 9.9
+  flags: []
+- id: newsletter
+  title: A holiday notice, not a request
+  file: holiday_hours.pdf
+  sender: news@greatlakespv.example
+  subject: Holiday hours
+  type: ignored
+  header: {}
+  lines: []
+  flags: []
+- id: rfq_long
+  title: Annual inquiry over several pages, 138 lines
+  file: annual_inquiry_mesa_verde.pdf
+  sender: sourcing@mesaverdemining.example
+  subject: Inquiry 2027-003
+  type: quote_request
+  header:
+    request_number: 2027-003
+    request_date: '2026-12-15'
+    party: C1007
+  lines:
+  - text: SKF BRG, DEEP GROOVE BALL, 6208, DBL RUBBER SEAL, CN CLEARANCE
+    kind: full
+    item: '103879'
+    quantity: 10
+    their_part_number: MV-70007
+  - text: 6206-2RS SKF bearing, normal clr
+    kind: full
+    item: '103838'
+    quantity: 75
+    their_part_number: MV-70014
+  - text: Hex cap screw, M5 x 0.8, 45 mm long, A4 stainless steel
+    kind: not kept
+    item: ''
+    quantity: 1
+    their_part_number: MV-70021
+  - text: sprkt 40B18 x 1" fin bore w/ KW, stl
+    kind: full
+    item: '104799'
+    quantity: 1
+    their_part_number: MV-70028
+  - text: Roller chain, size 60, 304 stainless steel, length 10 feet
+    kind: full
+    item: '104853'
+    quantity: 36
+    their_part_number: MV-70035
+  - text: NUT HEX JAM M8-1.25
+    kind: left out
+    item: ''
+    fits:
+    - '103050'
+    - '103062'
+    quantity: 10
+    their_part_number: MV-70042
+  - text: NTN 6000 bearing, open type no seals, normal clearance
+    kind: full
+    item: '103443'
+    quantity: 75
+    their_part_number: MV-70049
+  - text: m10 x 16 socket heads 12.9 black oxide
+    kind: full
+    item: '102109'
+    quantity: 36
+    their_part_number: MV-70056
+  - text: Pipe tee, 1/2 inch, threaded, forged steel, Class 3000
+    kind: full
+    item: '105567'
+    quantity: 1200
+    their_part_number: MV-70063
+  - text: Long rod with threads all the way down, 7/8-9, 3 feet long, plain low carbon steel with no coating
+    kind: full
+    item: '103371'
+    quantity: 10
+    their_part_number: MV-70070
+  - text: nipple 1/4 x 4" galv stl sch 40
+    kind: full
+    item: '105916'
+    quantity: 36
+    their_part_number: MV-70077
+  - text: m8 x 50 hex bolts a4 stainless
+    kind: full
+    item: '101449'
+    quantity: 1
+    their_part_number: MV-70084
+  - text: SKF deep groove ball bearing 6209 with two metal shields, internal clearance C3
+    kind: full
+    item: '103905'
+    quantity: 3
+    their_part_number: MV-70091
+  - text: Hexagon head cap screw 3/4-10 UNC, 2-1/2 inches long, SAE Grade 8, yellow zinc plated
+    kind: full
+    item: '100563'
+    quantity: 1200
+    their_part_number: MV-70098
+  - text: WASHER, SPLIT LOCK, 5/8", STL, ZP
+    kind: full
+    item: '103134'
+    quantity: 1200
+    their_part_number: MV-70105
+  - text: Bearing in a mounting block (pillow block), for 1 inch shaft, UCP205-16
+    kind: full
+    item: '104224'
+    quantity: 1
+    their_part_number: MV-70112
+  - text: lockwasher split 5/8 stl zn pltd
+    kind: full
+    item: '103134'
+    quantity: 36
+    their_part_number: MV-70119
+  - text: carriage bolts 1/2-13 x 1" gr.2 zinc
+    kind: full
+    item: '102243'
+    quantity: 1200
+    their_part_number: MV-70126
+  - text: metric hex head bolts M6-1 x 30mm, 10.9 on the head, plain finish
+    kind: full
+    item: '101213'
+    quantity: 1
+    their_part_number: MV-70133
+  - text: 10 24 x 1/4 flat head phillips machine screws 18-8 stainless
+    kind: full
+    item: '102700'
+    quantity: 3
+    their_part_number: MV-70140
+  - text: 'TEK SCRW #10 x 1/2 HWH ZP STL'
+    kind: full
+    item: '102777'
+    quantity: 75
+    their_part_number: MV-70147
+  - text: 5/8-11 x 2 inch bolt, regular six sided head, 316 stainless
+    kind: full
+    item: '100934'
+    quantity: 10
+    their_part_number: MV-70154
+  - text: 10-24 x 3/8 flat head phillips machine screws zinc
+    kind: full
+    item: '102611'
+    quantity: 250
+    their_part_number: MV-70161
+  - text: NTN 6208 ball bearing - metal shields both sides, normal clearance
+    kind: full
+    item: '103895'
+    quantity: 1200
+    their_part_number: MV-70168
+  - text: Machine screw flat head phillips 1/4-20 x 1.5 in, 18-8 SS
+    kind: full
+    item: '102732'
+    quantity: 3
+    their_part_number: MV-70175
+  - text: black screws w/ rounded dome head, allen key hole, 1/4-20 x 1-1/2" long, alloy steel black oxide
+    kind: full
+    item: '101720'
+    quantity: 36
+    their_part_number: MV-70182
+  - text: lag scrw hex 3/8 x 3 zinc stl
+    kind: full
+    item: '102334'
+    quantity: 3
+    their_part_number: MV-70189
+  - text: Nylon insert lock nut, 1-8 UNC, stainless steel type 316
+    kind: full
+    item: '102963'
+    quantity: 75
+    their_part_number: MV-70196
+  - text: got any silicon bronze hex bolts 5/16-18 by 3 inch
+    kind: not kept
+    item: ''
+    quantity: 250
+    their_part_number: MV-70203
+  - text: 3/8 pipe coupling - joins two threaded pipes together, black malleable iron, class 150
+    kind: full
+    item: '105344'
+    quantity: 75
+    their_part_number: MV-70210
+  - text: oring dash 216, buna-n 70A
+    kind: full
+    item: '104959'
+    quantity: 1200
+    their_part_number: MV-70217
+  - text: little headless screw that takes an allen key (set screw), 7/16-14 x 1/2" long, cup point end, black oxide alloy steel
+    kind: full
+    item: '102183'
+    quantity: 250
+    their_part_number: MV-70224
+  - text: FLT WSHR M20 A2 SS
+    kind: full
+    item: '103302'
+    quantity: 250
+    their_part_number: MV-70231
+  - text: lockwshr split 5/8 316 ss
+    kind: full
+    item: '103201'
+    quantity: 36
+    their_part_number: MV-70238
+  - text: O-Ring, Buna-N, 70 Duro, AS568 Dash No. 233
+    kind: full
+    item: '104988'
+    quantity: 36
+    their_part_number: MV-70245
+  - text: Cap Screw, Hex, M5 x 0.8, 12 mm Lg, A4 SS
+    kind: full
+    item: '101408'
+    quantity: 75
+    their_part_number: MV-70252
+  - text: V-belt A66
+    kind: full
+    item: '104288'
+    quantity: 250
+    their_part_number: MV-70259
+  - text: v-belt A122
+    kind: full
+    item: '104342'
+    quantity: 1
+    their_part_number: MV-70266
+  - text: ball bearing 6300 ZZ C4, brand NSK
+    kind: not kept
+    item: ''
+    quantity: 1200
+    their_part_number: MV-70273
+  - text: ax68 cogged belt
+    kind: full
+    item: '104542'
+    quantity: 3
+    their_part_number: MV-70280
+  - text: Deep groove ball bearing 6001, NSK, open type (without seals or shields), normal clearance
+    kind: full
+    item: '103463'
+    quantity: 36
+    their_part_number: MV-70287
+  - text: need 16 thread all thread, 12 foot stick, low carbon steel plain no coating
+    kind: left out
+    item: ''
+    fits:
+    - '103351'
+    - '103353'
+    - '103357'
+    - '103360'
+    - '103363'
+    - '103367'
+    - '103370'
+    - '103374'
+    - '103380'
+    quantity: 75
+    their_part_number: MV-70294
+  - text: 'Screw machine #6-32 x 1.50", pan head phillips, steel zinc'
+    kind: full
+    item: '102406'
+    quantity: 75
+    their_part_number: MV-70301
+  - text: drill bit 5/16 HSS jobber lgth
+    kind: full
+    item: '106128'
+    quantity: 10
+    their_part_number: MV-70308
+  - text: Flat washer USS 1/4 HDG steel
+    kind: full
+    item: '103213'
+    quantity: 1200
+    their_part_number: MV-70315
+  - text: HHCS 1/4-20 x 1.50 gr 8 yellow zinc
+    kind: full
+    item: '100314'
+    quantity: 250
+    their_part_number: MV-70322
+  - text: '10 ft of #50 roller chain in 304 stainless'
+    kind: full
+    item: '104818'
+    quantity: 75
+    their_part_number: MV-70329
+  - text: Screw, Button Head Socket Cap, 18-8 S/S, 1/2"-13 x 1"
+    kind: full
+    item: '101851'
+    quantity: 250
+    their_part_number: MV-70336
+  - text: HCS 7/16-14x5/8 gr5 zp
+    kind: full
+    item: '100167'
+    quantity: 3
+    their_part_number: MV-70343
+  - text: lag screw hex head 0.500 dia, steel zinc plated
+    kind: left out
+    item: ''
+    fits:
+    - '102338'
+    - '102339'
+    - '102342'
+    - '102345'
+    - '102348'
+    - '102350'
+    - '102352'
+    quantity: 75
+    their_part_number: MV-70350
+  - text: brg 6008 2RS NSK, std clearance (CN)
+    kind: full
+    item: '103618'
+    quantity: 75
+    their_part_number: MV-70357
+  - text: Washer, Flat, M12, Zn Pltd
+    kind: full
+    item: '103273'
+    quantity: 1200
+    their_part_number: MV-70364
+  - text: 3/8 threaded 45 in 304 stainless, 150 class
+    kind: full
+    item: '105641'
+    quantity: 75
+    their_part_number: MV-70371
+  - text: Hex cap screw, 1/2-13 x 2 inches long, Grade 2, zinc plated
+    kind: not kept
+    item: ''
+    quantity: 10
+    their_part_number: MV-70378
+  - text: Nut nylock M6 x 1.0, inox A2
+    kind: full
+    item: '102976'
+    quantity: 10
+    their_part_number: MV-70385
+  - text: Hex cap screw, 1-8 UNC x 6 inches long, silicon bronze
+    kind: not kept
+    item: ''
+    quantity: 250
+    their_part_number: MV-70392
+  - text: timing belt with the teeth, 480H100
+    kind: full
+    item: '104709'
+    quantity: 36
+    their_part_number: MV-70399
+  - text: Bolts, hex head 5/16-18 x 1-3/4 long gr 5 plain finish
+    kind: full
+    item: '100999'
+    quantity: 1200
+    their_part_number: MV-70406
+  - text: nsk 6212 bearing open type normal clearance
+    kind: full
+    item: '103960'
+    quantity: 1200
+    their_part_number: MV-70413
+  - text: V-Belt, A Section, A84
+    kind: full
+    item: '104306'
+    quantity: 75
+    their_part_number: MV-70420
+  - text: 1/8" NPT 90 ell
+    kind: left out
+    item: ''
+    fits:
+    - '105294'
+    - '105405'
+    - '105525'
+    - '105623'
+    - '105742'
+    quantity: 3
+    their_part_number: MV-70427
+  - text: ntn 6310 bearing open no seals std clearance
+    kind: full
+    item: '104179'
+    quantity: 10
+    their_part_number: MV-70434
+  - text: 5/16-18 x 1.25 in hex head cap screw, grade 8, zinc yellow
+    kind: full
+    item: '100349'
+    quantity: 1200
+    their_part_number: MV-70441
+  - text: Screw machine pan head phillips 10-32 x 1.0 in, zinc plated steel
+    kind: full
+    item: '102439'
+    quantity: 3
+    their_part_number: MV-70448
+  - text: Pipe cap 2 in. threaded
+    kind: left out
+    item: ''
+    fits:
+    - '105386'
+    - '105506'
+    - '105622'
+    - '105720'
+    - '105826'
+    quantity: 75
+    their_part_number: MV-70455
+  - text: Coupling, 1/2 inch, threaded, black malleable iron, Class 150
+    kind: full
+    item: '105345'
+    quantity: 75
+    their_part_number: MV-70462
+  - text: SHCS 3/4-10 x 2 18-8ss
+    kind: full
+    item: '101682'
+    quantity: 10
+    their_part_number: MV-70469
+  - text: Deep groove ball bearing 6303, metal shields on both sides, C3 clearance, manufacturer NSK
+    kind: full
+    item: '104043'
+    quantity: 75
+    their_part_number: MV-70476
+  - text: V belt with the notches/teeth on the inside, AX84 is printed on it
+    kind: full
+    item: '104557'
+    quantity: 36
+    their_part_number: MV-70483
+  - text: Machine Screw, Phillips, 1/4"-20 x 2", Steel, Zinc Plated
+    kind: left out
+    item: ''
+    fits:
+    - '102453'
+    - '102646'
+    quantity: 3
+    their_part_number: MV-70490
+  - text: Belt for a pulley, V shaped, it says A94
+    kind: full
+    item: '104316'
+    quantity: 36
+    their_part_number: MV-70497
+  - text: BEARING, BALL 6310-2RS CN TIMKEN
+    kind: not kept
+    item: ''
+    quantity: 75
+    their_part_number: MV-70504
+  - text: NSK ball bearing, number 6000, metal shield on both sides (6000ZZ), regular clearance
+    kind: full
+    item: '103437'
+    quantity: 1
+    their_part_number: MV-70511
+  - text: o-ring, Viton, size 132, 75 durometer
+    kind: full
+    item: '105100'
+    quantity: 75
+    their_part_number: MV-70518
+  - text: SKF ball bearing, number on it is 6308 2RS C3 (the kind with rubber seals on both sides)
+    kind: full
+    item: '104132'
+    quantity: 1
+    their_part_number: MV-70525
+  - text: 'Sprocket gear for #40 chain, 18 teeth, steel, type B hub, 5/8" finished hole with the keyway slot'
+    kind: full
+    item: '104796'
+    quantity: 75
+    their_part_number: MV-70532
+  - text: 1 inch bronze gate valve, threaded ends, class 125
+    kind: full
+    item: '106065'
+    quantity: 36
+    their_part_number: MV-70539
+  - text: all-thrd 5/8-11 x 2ft low carbon stl zp
+    kind: not kept
+    item: ''
+    quantity: 1
+    their_part_number: MV-70546
+  - text: 2" tee thrd 304 ss cl150
+    kind: full
+    item: '105666'
+    quantity: 75
+    their_part_number: MV-70553
+  - text: SHCS 3/4-10x1-1/2 alloy, blk oxide
+    kind: full
+    item: '101579'
+    quantity: 1
+    their_part_number: MV-70560
+  - text: V-Belt, Classical, B Section, B106
+    kind: full
+    item: '104414'
+    quantity: 75
+    their_part_number: MV-70567
+  - text: NUT, LOCK, NYLON INSERT, 7/16-14
+    kind: left out
+    item: ''
+    fits:
+    - '102909'
+    - '102922'
+    - '102938'
+    - '102953'
+    quantity: 36
+    their_part_number: MV-70574
+  - text: 1/2 x 3" lag bolts for wood, hex head, steel, hot-dipped galvanized
+    kind: full
+    item: '102392'
+    quantity: 75
+    their_part_number: MV-70581
+  - text: Ball bearing NTN 6000 2RS (2 rubber seals), clearance CN
+    kind: full
+    item: '103448'
+    quantity: 1200
+    their_part_number: MV-70588
+  - text: 45° Elbow - 1-1/4" - CL3000 - FS - THD
+    kind: full
+    item: '105554'
+    quantity: 75
+    their_part_number: MV-70595
+  - text: pair of leather driver gloves size large
+    kind: full
+    item: '106103'
+    quantity: 1
+    their_part_number: MV-70602
+  - text: big wood screws with hex head (lag), 1/4" x 6" long, zinc plated steel
+    kind: full
+    item: '102314'
+    quantity: 36
+    their_part_number: MV-70609
+  - text: Pipe elbow, 45 degrees, 3/8 inch, threaded, forged steel, Class 3000
+    kind: full
+    item: '105546'
+    quantity: 1
+    their_part_number: MV-70616
+  - text: WSHR FLAT 5/8 316SS
+    kind: full
+    item: '103200'
+    quantity: 250
+    their_part_number: MV-70623
+  - text: hex bolts 7/8 by two and a half, grade 5 zinc
+    kind: full
+    item: '100270'
+    quantity: 3
+    their_part_number: MV-70630
+  - text: Viton O ring 023 - 75 duro
+    kind: full
+    item: '105044'
+    quantity: 1
+    their_part_number: MV-70637
+  - text: need a inch and a quarter 45 elbow threaded 304 stainless 150 class
+    kind: full
+    item: '105649'
+    quantity: 75
+    their_part_number: MV-70644
+  - text: set screw socket cup pt, 1/4-20 x 1.00, alloy black oxide
+    kind: full
+    item: '102158'
+    quantity: 36
+    their_part_number: MV-70651
+  - text: 'Allen head screws (socket head cap), stainless 18-8, #10-24 thread, length 1-1/2 in'
+    kind: full
+    item: '101607'
+    quantity: 36
+    their_part_number: MV-70658
+  - text: 'Pipe fitting: 90 degree elbow, 2 inch, threaded, forged steel, Class 3000'
+    kind: full
+    item: '105542'
+    quantity: 1200
+    their_part_number: MV-70665
+  - text: Screw, Hex Cap, 3/8"-16 x 5", 18-8 Stainless Steel
+    kind: full
+    item: '100691'
+    quantity: 36
+    their_part_number: MV-70672
+  - text: Pipe nipple, 316 stainless steel, Schedule 40, 1/2 inch diameter x 3 inches long
+    kind: full
+    item: '106007'
+    quantity: 10
+    their_part_number: MV-70679
+  - text: Ball valve 2" NPT full port 2-pc 316SS 1000 WOG
+    kind: full
+    item: '106095'
+    quantity: 3
+    their_part_number: MV-70686
+  - text: need a 3/8 street 90 316 stainless threaded 150#
+    kind: full
+    item: '105829'
+    quantity: 36
+    their_part_number: MV-70693
+  - text: lock washer split 1 in. steel zinc
+    kind: full
+    item: '103153'
+    quantity: 36
+    their_part_number: MV-70700
+  - text: 2" pipe elbow, 90 degree, screw-on (threaded), 316 stainless steel, class 150
+    kind: full
+    item: '105763'
+    quantity: 3
+    their_part_number: MV-70707
+  - text: BEARING,BALL,DEEP GROOVE,6000,CN,NSK
+    kind: left out
+    item: ''
+    fits:
+    - '103436'
+    - '103437'
+    - '103439'
+    quantity: 10
+    their_part_number: MV-70714
+  - text: Hex Hd Cap Scr, 5/16-18 x 5/8 in, Gr 5, Plain Finish
+    kind: full
+    item: '100991'
+    quantity: 36
+    their_part_number: MV-70721
+  - text: 'Small black button head screws, take an allen wrench, #8-32, 1/2 inch long, alloy steel w/ black oxide'
+    kind: full
+    item: '101690'
+    quantity: 1200
+    their_part_number: MV-70728
+  - text: 1/2" split lk wash 316SS
+    kind: full
+    item: '103199'
+    quantity: 36
+    their_part_number: MV-70735
+  - text: elbow 45 deg 3/8 threaded 304 SS cl.150
+    kind: full
+    item: '105641'
+    quantity: 75
+    their_part_number: MV-70742
+  - text: got any 7/16 stainless nuts 18-8 coarse thread
+    kind: full
+    item: '102855'
+    quantity: 10
+    their_part_number: MV-70749
+  - text: 1/8 coupling galvanized malleable iron, class 300, threaded
+    kind: not kept
+    item: ''
+    quantity: 1
+    their_part_number: MV-70756
+  - text: Deep groove ball bearing 6210, manufactured by NTN, two rubber seals, normal clearance
+    kind: full
+    item: '103934'
+    quantity: 3
+    their_part_number: MV-70763
+  - text: timing blt 420L050
+    kind: full
+    item: '104681'
+    quantity: 36
+    their_part_number: MV-70770
+  - text: looking for a 6310 bearing ntn w metal shields both sides, reg clearance
+    kind: full
+    item: '104180'
+    quantity: 75
+    their_part_number: MV-70777
+  - text: Hex jam nut, 1-8 UNC, Type 316 stainless steel
+    kind: full
+    item: '103044'
+    quantity: 1
+    their_part_number: MV-70784
+  - text: 'Sprocket, #40 Chain, 18T, Type B Hub, 5/8" Finished Bore w/ KW, Steel'
+    kind: full
+    item: '104796'
+    quantity: 10
+    their_part_number: MV-70791
+  - text: Heavy Hex Nuts | 7/8-9 | A194 Grade 2H | Plain
+    kind: full
+    item: '103092'
+    quantity: 3
+    their_part_number: MV-70798
+  - text: NSK bearing 6305 - the open kind, you can see the balls, no seals or shields, just regular clearance
+    kind: full
+    item: '104078'
+    quantity: 250
+    their_part_number: MV-70805
+  - text: Oil Seal, Metric Rotary Shaft, 25mm x 47mm x 7mm, Double Lip, Viton
+    kind: full
+    item: '105263'
+    quantity: 1200
+    their_part_number: MV-70812
+  - text: Locknut, Nylon Insert, 1"-8, Gr. 8, Zinc Yellow
+    kind: full
+    item: '102932'
+    quantity: 1
+    their_part_number: MV-70819
+  - text: Long threaded rod 7/8-9, 12 foot length, plain low carbon steel, no plating
+    kind: full
+    item: '103374'
+    quantity: 1
+    their_part_number: MV-70826
+  - text: NSK bearing, number on it is 6212, the round ball kind with metal covers on both sides, regular/normal clearance
+    kind: full
+    item: '103961'
+    quantity: 3
+    their_part_number: MV-70833
+  - text: SCREW MACH PAN PHIL 10-32 18-8 SS
+    kind: left out
+    item: ''
+    fits:
+    - '102524'
+    - '102527'
+    - '102529'
+    - '102532'
+    - '102535'
+    - '102536'
+    - '102539'
+    quantity: 3
+    their_part_number: MV-70840
+  - text: 3/4-10 nylocs 316 stainless
+    kind: full
+    item: '102958'
+    quantity: 3
+    their_part_number: MV-70847
+  - text: self drill scr 1/4 x 1 hex wshr hd zinc stl
+    kind: full
+    item: '102798'
+    quantity: 1
+    their_part_number: MV-70854
+  - text: FHCS, 7/16-14 x 1, blk oxide alloy, skt drive
+    kind: full
+    item: '101936'
+    quantity: 250
+    their_part_number: MV-70861
+  - text: 5/16 flat washers sae zinc plated
+    kind: full
+    item: '103107'
+    quantity: 10
+    their_part_number: MV-70868
+  - text: SHCS, 3/8-16 X 2.5", 18-8 STNLS
+    kind: full
+    item: '101641'
+    quantity: 10
+    their_part_number: MV-70875
+  - text: offset link (half link) for roller chain
+    kind: left out
+    item: ''
+    fits:
+    - '104740'
+    - '104748'
+    - '104753'
+    - '104756'
+    - '104762'
+    - '104769'
+    - '104774'
+    quantity: 250
+    their_part_number: MV-70882
+  - text: self drill scr, hex wshr hd, 12 x 1-1/2, stl zn
+    kind: full
+    item: '102791'
+    quantity: 10
+    their_part_number: MV-70889
+  - text: pan head phillips machine screws 10-24 x 1 inch stainless 18-8
+    kind: full
+    item: '102518'
+    quantity: 3
+    their_part_number: MV-70896
+  - text: 'offset link (the bent half link) for #35 roller chain'
+    kind: full
+    item: '104740'
+    quantity: 75
+    their_part_number: MV-70903
+  - text: 'Sprocket, #50 Chain, 24T, Type B, 5/8" Finished Bore w/ KW, Steel'
+    kind: full
+    item: '104842'
+    quantity: 36
+    their_part_number: MV-70910
+  - text: O-Ring, -011, Viton® (FKM), 75 Duro
+    kind: full
+    item: '105023'
+    quantity: 1
+    their_part_number: MV-70917
+  - text: 'Sheet metal screw, Phillips drive, flat head, size #10 x 1 inch long, 18-8 stainless steel'
+    kind: full
+    item: '102752'
+    quantity: 36
+    their_part_number: MV-70924
+  - text: need a sprocket for 50 chain 15 tooth b hub, 1 inch bore w keyway, steel
+    kind: full
+    item: '104829'
+    quantity: 250
+    their_part_number: MV-70931
+  - text: check valve swing type, bronze, 3/8" threaded, class 125
+    kind: full
+    item: '106053'
+    quantity: 75
+    their_part_number: MV-70938
+  - text: Elbow, 45 degrees, 1-1/4 inch, threaded, malleable iron, galvanized, Class 150
+    kind: full
+    item: '105432'
+    quantity: 1
+    their_part_number: MV-70945
+  - text: lock washers, the split spring kind, zinc plated steel
+    kind: left out
+    item: ''
+    fits:
+    - '103104'
+    - '103108'
+    - '103115'
+    - '103120'
+    - '103127'
+    - '103134'
+    - '103141'
+    - '103147'
+    - '103153'
+    quantity: 1200
+    their_part_number: MV-70952
+  - text: NIPPLE PIPE 12IN LG STL SCH40 GALV
+    kind: left out
+    item: ''
+    fits:
+    - '105921'
+    - '105929'
+    - '105939'
+    - '105949'
+    - '105962'
+    - '105971'
+    - '105984'
+    quantity: 75
+    their_part_number: MV-70959
+  - text: flat washers for 7/8 bolt, SAE size, zinc plated steel
+    kind: full
+    item: '103145'
+    quantity: 75
+    their_part_number: MV-70966
+  flags: []

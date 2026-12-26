@@ -386,6 +386,10 @@ def pressure(text: str, facts: Facts, family: str) -> str:
 
 def pipe(text: str, facts: Facts, family: str) -> str:
     text = pressure(text, facts, family)
+    text = re.sub(r"(?<![A-Z])(?:NOMINAL(?: PIPE)?(?: SIZE)?|PIPE SIZE|NPS|DIAMETER|DIA)(?![A-Z])", " ", text)
+    if facts.get("kind") == "nipple" and (m := re.search(rf"(?<![A-Z0-9/.-])({NUM})\s*(?:\"|IN\b|INCH\b)?\s*(?:LG|LONG|LENGTH)\b", text)):
+        facts["length"] = inches(m[1])
+        text = text[: m.start()] + USED + text[m.end():]
     if "elbow" in str(facts.get("kind")):  # the angle is part of the name and must not hide the size: STREET ELL 90 1/2
         text = re.sub(r"(?<![A-Z0-9/.-])(?:90|45)(?![\dA-Z/.-])", USED, text, count=1)
     m = re.search(rf"(?<![A-Z0-9/.-])({NUM})(?![\d/.-])\s*(?:\"|IN\b\.?|INCH\b|NPT\b)?(?:\s*X\s*(CLOSE\b|CL\b|{NUM})(?![\d/])\s*(?:\"|IN\b\.?|INCH\b)?(?:\s*(?:LG|LONG)\b)?)?(?:\s*X\s*({NUM})(?![\d/])\s*(?:\"|IN\b\.?|INCH\b)?)?", text)
@@ -396,7 +400,7 @@ def pipe(text: str, facts: Facts, family: str) -> str:
         return text
     if facts.get("kind") == "nipple":
         facts["size"] = first
-        if m[2] and not m[3]:
+        if m[2] and not m[3] and "length" not in facts:
             facts["length"] = "close" if m[2] in ("CLOSE", "CL") else inches(m[2])
     else:
         sizes = [first] + [inches(x) for x in (m[2], m[3]) if x and x not in ("CLOSE", "CL")]

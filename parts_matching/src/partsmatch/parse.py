@@ -66,18 +66,21 @@ def spoken(s: str) -> str:
 VULGAR = re.compile(r"(\d)\s*([¼-¾⅐-⅞])")
 
 
+MIXED = re.compile(r"((?:SCH|SCHED|SCHEDULE|CLASS|CL|NO|SIZE)\.?\s*)?(?<![A-WYZ\d/.#-])(?!90\D|45\D)(\d{1,2})\"?\s+(\d{1,2}/(?:2|4|8|16|32|64))(?![\d/-])(?!\s*-)")
+
+
 def clean(s: Any) -> str:
     s = VULGAR.sub(r"\1 \2", str(s or ""))
     s = unicodedata.normalize("NFKC", s).upper()
     s = s.translate(str.maketrans({"⁄": "/", "″": '"', "”": '"', "“": '"', "×": "X", "’": "'", "′": "'", "–": "-", "—": "-", "‑": "-", "Ø": " ", "Φ": " ", "°": " DEG ", "®": " ", "™": " ", "\u00a0": " "}))
     s = s.replace("''", '"')
     s = re.sub(r"(#?\d+),(?=\d{1,2}(?:\s*MM(?![A-Z])|(?![\dA-Z/-])))", lambda m: m[0] if m[1][0] == "#" else f"{m[1]}.", s)  # M8x1,25, but not #60,12T
+    s = MIXED.sub(lambda m: m[0] if m[1] else f"{m[2]}-{m[3]}", s)  # 1 1/4 -> 1-1/4, but not SCH 40 3/4 or 40, 3/4
     s = re.sub(r"[,;:()\[\]{}|_\t\n\r]+", " ", s)
     s = re.sub(r"(?<=[A-Z])\.(?=\s|$)", "", s)  # GR. -> GR
     s = re.sub(r"(?<![A-Z])(INCHE|DEGREE|FOOTER)S(?![A-Z])", lambda m: {"INCHE": "INCH"}.get(m[1], m[1]), re.sub(r"\s+", " ", s))
     s = re.sub(r"(?<![A-Z])FOOTER(?![A-Z])", "FT", s)
     s = spoken(s)
-    s = re.sub(r"(?<![A-WYZ\d/.#-])(?!90\D|45\D)(\d{1,2})\"?\s+(\d{1,2}/(?:2|4|8|16|32|64))(?![\d/-])(?!\s*-)", r"\1-\2", s)  # 1 1/4 -> 1-1/4
     s = re.sub(r"(?<=[\d\"])\s*X\s*(?=[\d.])", " X ", s)
     return re.sub(r"\s+", " ", s).strip()
 
