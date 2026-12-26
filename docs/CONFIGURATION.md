@@ -299,7 +299,25 @@ errors**: documents sent without a person that had a wrong value. That last numb
 #### The two pages for a buyer
 
 `intakeflow showcase --pack NAME` and `intakeflow dashboard --pack NAME` each write one web page from a set's recorded answers. A set needs a
-`showcase.yaml` next to its cases. Its `dashboard` block says what the desk counts, in the expression language of the rules:
+`showcase.yaml` next to its cases.
+
+The first page walks a buyer through one document in five steps: the document, the question, the entry, their numbers, the trial. Its blocks:
+
+| Key | What it is |
+|---|---|
+| `featured` | Cases with a line of their own words. The first one opens the page: pick a messy document with one clear question |
+| `stops` | Per rule: `title`, `why`, `who` decides, `ask` (the question), `paper` and `ours` (the two figures to compare), `values`, and the answers `fix`, `accept` and `back` |
+| `fix` | `label`, `note` and `set`: the values that change, as expressions. The answer is carried out in the product, so the entry shown is the one it would send |
+| `calculator` | The starting figures of the savings estimate. They are shown as assumptions |
+| `pilot` | `count` and `send`: how many documents a trial takes, and which |
+| `misses` | What was read wrongly in the set, in a sentence. Needed as soon as one value is wrong |
+| `notes` | What the demonstration is and is not |
+
+Text in braces is an expression as in the rules, `{own['price']|2}` with two decimals. The page never shows the model or what it costs.
+On scans and photos the page points at a value with text recognition that runs locally: install the `ocr` extra (`pip install "intakeflow[ocr]"`).
+The review screen uses it as well. Without it, scans show the page and the values but no marks.
+
+The `dashboard` block says what the desk counts, in the expression language of the rules:
 
 | Key | What it is |
 |---|---|

@@ -6,7 +6,6 @@ from functools import cache
 
 import pytest
 
-from intakeflow import scan_words
 from intakeflow.demo import sample_sets
 from intakeflow.showcase import _say, build_page
 
@@ -15,8 +14,8 @@ MODELS = re.compile(r"\b(claude|opus|sonnet|haiku|anthropic)\b", re.I)
 
 
 @pytest.fixture(autouse=True)
-def _no_recogniser(monkeypatch):
-    monkeypatch.setattr(scan_words, "ocr_available", lambda: False)  # slow, and tested in test_scan_words.py
+def _quick(no_recogniser):
+    pass
 
 
 @cache
@@ -31,7 +30,8 @@ def test_page(pack):
     shell, data = page(pack)
     assert not re.search(r"\[\[[A-Za-z_.]+\]\]", shell), "a placeholder was left"
     t = data["totals"]
-    assert t["through"] + t["stopped"] == t["documents"] == len(data["docs"]) and t["silent"] == 0
+    assert t["through"] + t["stopped"] == t["documents"] == len(data["docs"])
+    assert bool(data["misses"]) == (t["right"] < t["values"]), "a value read wrongly is explained on the page"
     assert len([d for d in data["docs"] if d["story"]]) >= 6 and data["docs"][0]["story"]
     for d in data["docs"]:
         assert d["pages"] and d["thumb"] and d["fields"] and d["lines"] and d["read"] > 0

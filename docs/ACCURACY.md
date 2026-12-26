@@ -31,26 +31,32 @@ A *silent error* is a document sent without a person that had a wrong value. It 
 
 ## Five demos, made for this project
 
-91 files and 92 documents for the five buyer demos, read by `claude-opus-5-6` on 25 December 2026. About four in ten are
-noisy scans, and some are filled in by hand. The food orders and invoices were read again on 26 December with the economy setting
-([COST.md](COST.md)): two smaller models first, Opus where they differ. The planted mistakes have to be stopped and everything else has to pass.
+224 cases with 229 documents for the five buyer demos: 91 cases read on 25 and 26 December 2026, and 133 more on 26 December, made to look
+like the mail of a busy week: photos, faxes, carbon copies, stamps, handwriting, mails and spreadsheets. `claude-opus-5-6` read them,
+for food orders and invoices with the economy setting ([COST.md](COST.md)): two smaller models first, Opus where they differ.
+The planted mistakes have to be stopped and everything else has to pass.
 
-| Set | Checks passed | Values right | Sent without a person | Silent errors | Model cost per document |
+| Set | Cases right | Values right | Sent without a person | Silent errors | Model cost per document |
 |---|---|---|---|---|---|
-| Bills of lading | 2530/2530 | 1988/1988 | 23 of 36 | 0 | $0.080 |
-| Long orders and change orders | 2007/2007 | 1671/1671 | 6 of 12 | 0 | $0.179 |
-| Food orders in three languages | 1080/1080 | 584/584 | 9 of 16 | 0 | $0.055, with Opus alone $0.084 |
-| Travel retail orders | 725/725 | 374/374 | 5 of 13 | 0 | $0.079 |
-| Invoices against order and receipt | 637/637 | 350/350 | 6 of 15 | 0 | $0.010, with Opus alone $0.065 |
+| Bills of lading | 58 of 58 | 3518/3518 | 41 of 63 | 0 | $0.080 |
+| Long orders and change orders | 31 of 32 | 5811/5812 | 18 of 32 | 0 | $0.220 |
+| Food orders in three languages | 44 of 46 | 2738/2752 | 31 of 46 | 2 | $0.094 |
+| Travel retail orders | 43 of 43 | 2198/2198 | 24 of 43 | 0 | $0.106 |
+| Invoices against order and receipt | 45 of 45 | 1700/1700 | 22 of 45 | 0 | $0.047 |
 
-Costs here include the discount for instructions repeated within the hour, as in a busy mailbox. Without it an invoice costs $0.020 and a
-food order $0.067, against $0.082 and $0.102 with Opus alone.
+Costs include the discount for instructions repeated within the hour, as in a busy mailbox.
 
-The first run passed 718 of 725 checks on travel retail: three delivery addresses were read correctly but not found,
-because the street was on the second address line. Matching now looks at both lines, and the figures above are the same
-readings with that change. Nothing wrong had been sent: all three had been held for a person.
+What was wrong:
 
-These sets are clean compared with real mail. That is what the public documents below are for.
+- **Food orders:** two spreadsheets say `cases` and the reading says `case`, on 14 lines. Both orders were sent. The unit code for the ERP,
+  the quantities and the prices were right, but the word is not what the sheet says, so it counts as a silent error.
+- **Long orders:** `Fl 31` of a delivery address was read into the second address line on a spreadsheet that was held for another reason.
+- **Travel retail:** three mails were first marked wrong because the expected values were: they asked for barcodes and line amounts that
+  the mails do not contain. The labels were corrected and the readings are unchanged. Before that the set had 40 of 43 cases right.
+- In the first run, three travel retail addresses were read correctly but not found, because the street was on the second
+  address line. Matching looks at both lines since then.
+
+These documents are invented. Even the messy ones are tidier than real mail. That is what the public documents below are for.
 
 ## Long and difficult public documents
 

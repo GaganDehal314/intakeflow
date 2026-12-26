@@ -43,7 +43,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 .done .main,.plan .plain{justify-self:start}.done{border-top:2px solid var(--line);padding-top:.8em;display:grid;gap:.8em}
 /* the entry */
 .form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.2em),1fr));gap:.7em}.cell span{display:block;font-size:.8em;color:var(--mut)}.cell b{display:block;font-weight:600;border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:.42em .6em;min-height:2.4em;overflow-wrap:anywhere}
-.cell.yours b{border-style:dashed}.new{background:var(--acc)!important;color:var(--acc-ink)}.new s{opacity:.75;font-weight:400;margin-right:.4em}.cell[tabindex]:hover b,td[tabindex]:hover{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.cell.yours b{border-style:dashed}.new{background:var(--acc)!important;color:var(--acc-ink)}.new i{font-style:normal}.whole{white-space:nowrap}.new s{opacity:.75;font-weight:400;margin-right:.4em}.cell[tabindex]:hover b,td[tabindex]:hover{background:color-mix(in srgb,var(--acc) 35%,transparent)}
 pre{background:var(--soft);padding:14px;border-radius:5px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto;margin:0;max-height:24em}
 /* numbers and trial */
 .wide{overflow:auto;padding:clamp(22px,3vw,64px) max(4vw,18px)}.in{max-width:1500px;margin:auto;display:grid;gap:clamp(20px,2.4vw,44px)}
@@ -107,7 +107,7 @@ dialog{width:min(1500px,96vw);height:92vh;border:0;border-radius:8px;padding:0;b
 <output id="p-text" for="p-count p-pass p-who p-when"></output>
 <button type="button" class="plain" id="p-copy">Copy this for the invitation</button></form>
 <div class="fine">
-<div><h3 id="f-title"></h3><dl class="facts" id="facts"></dl></div>
+<div><h3 id="f-title"></h3><dl class="facts" id="facts"></dl><p id="misses" hidden></p></div>
 <div><h3>What this demonstration is, and is not</h3><ul id="notes"></ul></div>
 <div id="public" hidden><h3 id="ph"></h3><p id="pt"></p><dl class="facts" id="pd"></dl></div>
 </div>
@@ -148,7 +148,7 @@ function values(hidden){const h=hidden?' wait':'';const out=[];
  out.push(el('dl',{className:'vals'},...d.fields.filter(f=>f.value).flatMap(f=>{const v=el('dd',{textContent:f.value+(f.yours?', from your records':''),className:h});v.dataset.p=f.path||'yours';return[el('dt',{textContent:f.label}),v]})));
  out.push(el('div',{className:'scroll'},table(null,h)));return out}
 function table(changed,cls=''){return el('table',{},el('thead',{},el('tr',{},...d.columns.map(c=>el('th',{textContent:c.label,className:c.number?'num':''})))),el('tbody',{},...d.lines.map((r,i)=>el('tr',{},...r.map((t,j)=>{const path=`lines[${i}].${d.columns[j].name}`,c=el('td',{className:(d.columns[j].number?'num':'')+cls});c.dataset.p=path;fill(c,t,changed&&changed[path]);if(changed)point(c,path);return c})))))}
-function fill(e,t,n){if(n===undefined||n===null)e.append(t);else{e.classList.add('new');if(t)e.append(el('s',{textContent:t}));e.append(n||'none')}}
+function fill(e,t,n){if(n===undefined||n===null)e.append(t);else{e.classList.add('new');if(t)e.append(el('s',{textContent:t}),' ');e.append(el('i',{className:/^[\d.,]+$/.test(n)?'whole':'',textContent:n||'none'}))}}
 function point(e,path){if(!d.boxes[path])return;e.tabIndex=0;const f=()=>{go(path,1.9);document.querySelectorAll('.mark').forEach(m=>m.classList.toggle('on',m.dataset.p===path))};e.onmouseenter=e.onfocus=f}
 
 /* step 1 */
@@ -216,7 +216,7 @@ function plan(){const w=$('p-when').value,day=w?new Date(w+'T12:00').toLocaleDat
 $('plan').oninput=plan;$('plan').onsubmit=e=>e.preventDefault();plan();
 $('p-copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('p-text').textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents($('p-text'));getSelection().removeAllRanges();getSelection().addRange(r)}$('p-copy').textContent=ok?'Copied':'Selected, now press Ctrl or Cmd and C';setTimeout(()=>$('p-copy').textContent='Copy this for the invitation',2500)};
 const facts=(e,rows)=>e.append(...rows.flatMap(([k,v])=>[el('dt',{textContent:v}),el('dd',{textContent:k})]));
-$('f-title').textContent=`How it did on the ${T.documents} sample ${D.documents}`;facts($('facts'),[[`of ${n0(T.values)} values read correctly`,n0(T.right)],['went in without a question',T.through],['became a question for a person',T.stopped],['went in with a wrong value',T.silent]]);
+$('f-title').textContent=`How it did on the ${T.documents} sample ${D.documents}`;facts($('facts'),[[`of ${n0(T.values)} values read correctly`,n0(T.right)],['went in without a question',T.through],['became a question for a person',T.stopped],['went in with a wrong value',T.silent]]);if(D.misses){$('misses').hidden=false;$('misses').textContent=D.misses}
 if(D.public){const P=D.public;$('public').hidden=false;$('ph').textContent=P.title;$('pt').textContent=P.text;facts($('pd'),P.facts)}
 $('notes').append(...D.notes.map(t=>el('li',{textContent:t})),el('li',{textContent:'The documents were read earlier and are played back here. Nothing was corrected by hand.'}));
 pick(D.docs[0]);

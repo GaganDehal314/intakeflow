@@ -4,6 +4,9 @@ title: Orders in three languages, checked against each customer's price conditio
 intro: >-
   Supermarkets and distributors send orders in Spanish, Italian and English, each in its own layout. IntakeFlow reads them,
   finds the customer, the article and the agreed price, and prepares the sales order for SAP.
+misses: >-
+  The others are one word, on two spreadsheets: the sheet says cases, the reading says case. The unit code for SAP, the
+  quantities and the prices were right.
 documents: orders
 document: order
 sender: customer

@@ -36,7 +36,8 @@ Eleven packs are ready, each with sample documents:
 | `travel_retail_orders` | Travel retail suppliers | Broken case packs, wrong currency, replaced articles, reminders entered as new orders |
 | `invoice_matching` | Accounts payable in Germany | Billed for more than arrived, price above the order, lost cash discount, wrong VAT |
 
-`intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer.
+`intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer: a messy document is read, the doubtful
+value is asked about, the finished entry follows, then the buyer's own numbers and a trial.
 `intakeflow dashboard --pack bill_of_lading` makes the page for the person who runs the desk: what went through, what waits and why, amounts in question, hours saved.
 
 Distributors of industrial parts have a workflow of their own in [parts_matching](parts_matching/README.md): requests in the customer's words, matched to the company's item records.
@@ -59,7 +60,7 @@ When a person corrects a match, IntakeFlow remembers it if asked, shows it in a 
 | Documents | Values read correctly | Sent with a wrong value | Model cost each |
 |---|---|---|---|
 | 31 made for this project, in six packs | 458 of 458 | 0 | $0.04 to $0.07 |
-| 91 more made for five demos | 4,967 of 4,967 | 0 | $0.01 to $0.18 |
+| 229 more made for five demos, 137 of them scans, photos, handwriting, mails or spreadsheets | 15,965 of 15,980 | 2, a unit written `case` instead of `cases` | $0.05 to $0.22 |
 | 10 public samples made by others | 211 of 211 | 0 | about $0.10 |
 | 50 long and difficult public files, 810 pages, first run | see [docs/ACCURACY.md](docs/ACCURACY.md) | 3, both causes fixed | $0.11 to $0.51 |
 

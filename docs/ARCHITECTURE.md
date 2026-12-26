@@ -69,6 +69,8 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `store.py` | SQLite or Postgres: documents, upload queue, originals, audit events, learned matches, accounts |
 | `api.py`, `auth.py` | REST API; accounts, single sign-on, roles, API keys |
 | `ui/` | The review screen: a static page that uses only the API |
+| `scan_words.py` | Finds read values on scans and photos with local text recognition |
+| `showcase.py`, `dashboard.py` | The two pages for a buyer, from a pack's recorded readings |
 | `highlights.py`, `stats.py` | Where values sit on the page; dashboard figures |
 | `presets/` | Ready-made ERP connections and record templates |
 | `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |

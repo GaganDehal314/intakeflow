@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from collections import Counter
 
 import pytest
 from conftest import BOLT, SUMMIT_PO, Script
@@ -56,13 +57,22 @@ def test_replay_lookup():
         r.structured(agent=agent, content=[one], **ask)
 
 
+# What the model really got wrong in the sample sets, kept as it was read. Also in docs/ACCURACY.md.
+MISSES = {
+    "long_orders": {"fourth-2": 1},  # a floor number read into the second address line
+    "food_orders": {"harrow-5": 6, "harrow-7": 8},  # the unit "cases" read as "case", with the right unit code
+}
+
+
 @pytest.mark.parametrize("name", list(sample_sets()))
 def test_labeled_set_on_recorded_readings(name, tmp_path):
     """Every labeled document through the real pipeline, on what the model really answered."""
     template, cases = sample_sets()[name]
     rep = run_eval(TEMPLATES / template / "config.yaml", cases, tmp_path, replay=cases.with_name("recordings.json"))
-    misses = [(r["id"], c) for r in rep["results"] for c in r["extra"] + [c for d in r["documents"] for c in d["checks"]] if not c["ok"]]
-    assert not misses and rep["cases_fully_correct"] == rep["cases"]
+    misses = [(r["id"], c["name"]) for r in rep["results"] for c in r["extra"] + [c for d in r["documents"] for c in d["checks"]] if not c["ok"]]
+    known = MISSES.get(name, {})
+    assert Counter(case for case, _ in misses) == known and rep["cases_fully_correct"] == rep["cases"] - len(known)
+    assert all(path.endswith((".uom", ".ship_to.line1")) for _, path in misses)
 
 
 def test_demo(tmp_path):

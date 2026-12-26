@@ -1,6 +1,7 @@
 # Words and figures for the buyer-facing page: intakeflow showcase --pack long_orders
 page_title: Made-to-order orders, checked
-title: Thirty lines of option codes, entered and checked in one pass
+title: Long orders full of option codes, entered and checked in one pass
+misses: The one other is a floor number that was read into the second address line.
 intro: >-
   A dealer's order runs over several pages, and every line has a model, a fabric, a finish and a discount. IntakeFlow
   reads all of them, tests each choice against your catalog and contract, and sends only a buildable order to production.
