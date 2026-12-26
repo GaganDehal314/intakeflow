@@ -6,9 +6,10 @@ The repository is public, and some of these files name companies, prices and mar
 
 | Folder | What is in it | May a client see it? |
 |---|---|---|
-| `client-demos/` | One guided demo per buyer. Open the file in a browser and go through its five steps. | Yes. All documents in it are invented. |
+| `client-demos/` | One guided demo per kind of document. Open the file in a browser and go through its five steps. | Yes. All documents in it are invented. |
 | `dashboards/` | What the person who runs the desk would see every morning. | Yes, if they ask what daily use looks like. |
-| `internal/` | Market reports, company lists, outreach plan, costs, pitches. | No. |
+| `pitch-decks/` | A ten-slide deck for each of the top ten companies, as PDF. | Yes, each to its own company, after your name and contact line are on the last slide. |
+| `internal/` | Market reports, company lists, outreach plan, costs, case studies with your margin. | No. |
 
 Rebuild the demos and the dashboards from the code (they are written to the current folder):
 
