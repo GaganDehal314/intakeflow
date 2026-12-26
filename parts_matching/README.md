@@ -63,7 +63,19 @@ the 14 families. Six wrong matches in an early try ("100mL" taken for a part num
 **Reviewers' instructions.** 16 sentences, clear and unclear ones: 16 did what the reviewer meant, including one that has
 to be turned down for being vague.
 
-**Full documents.** Eleven documents with 324 lines are in place; their figures follow.
+**Full documents.** Eleven invented documents with 324 lines, read live by Claude Opus 5.6: a request as PDF, a scan, a
+138-line inquiry, an Excel list, a plain email, three orders, two supplier quotes, and a notice that is no request.
+
+| | |
+|---|---|
+| Values read correctly | 917 of 917, and all 72 supplier costs worked out from prices per 100 and per 1,000 |
+| Lines matched without a person | 261 of 324 (81%), all to the right item |
+| Lines for a person | 63, among them all 29 that were incomplete or not kept on purpose; 3 were wrongly said not to be in the records |
+| Planted faults caught | 2 of 2 |
+| Model cost at API prices | $2.47 for all: $0.13 to $0.23 for a usual document, $1.30 for 138 lines, nothing to $0.03 for Excel |
+
+The three missed lines and one needless question led to small fixes after these counts; `eval/documents.py replay` shows today's result. The
+descriptions come from the blind sets, so this measures reading and the whole chain more than matching.
 
 ## Limits
 

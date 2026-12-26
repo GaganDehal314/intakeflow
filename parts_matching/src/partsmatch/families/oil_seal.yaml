@@ -12,8 +12,10 @@ facts:
   material: {label: rubber, ask: 'Nitrile or Viton?'}
 names:
 - kind: oil seal
-  say_if_nothing_else: [TC SEAL, SEAL TC]
   say: [OIL SEAL, SHAFT SEAL, ROTARY SHAFT SEAL, RADIAL SHAFT SEAL, LIP SEAL, SEAL OIL, GREASE SEAL, ROTARY SEAL]
+- kind: oil seal
+  also: {lips: double}
+  say_if_nothing_else: [TC SEAL, SEAL TC]
 words:
 - means: {material: nitrile}
   say: [BUNA-N, BUNA N, BUNA, NITRILE, NBR]

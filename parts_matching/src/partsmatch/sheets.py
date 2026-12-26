@@ -43,6 +43,8 @@ LABELS: dict[str, str] = {
     "ship_to": r"(ship to|deliver to|delivery address|ship-to)( address)?", "required_date": r"(required|need|due|delivery|requested)( by| date| delivery date)*", "requested_delivery_date": r"(required|need|due|delivery|requested)( by| date| delivery date)*",
     "respond_by": r"(respond|reply|quote|bid)( by| due| due by| due date)+", "valid_until": r"(valid|validity|expires|expiry|good)( until| thru| through| to| date)*", "order_total": r"(grand |order )?total( amount| usd)?",
 }
+_NO = r"\s*(?:no|num|number|ref)?\s*[.:#]*\s*([A-Z0-9][A-Z0-9./-]*\d[A-Z0-9/-]*)\b"  # a number has a digit, and more than one character
+TITLE_NUMBERS = {"quote_number": r"\b(?:quotation|quote|offer)\b" + _NO, "request_number": r"\b(?:rfq|request for quotation|inquiry|enquiry|bid list|bid)\b" + _NO, "po_number": r"\b(?:purchase order|p\.?o\.?)(?![a-z])" + _NO}
 NUMBERS, DATES = {"quantity", "unit_price", "extension", "lead_time_days", "min_quantity", "order_total"}, {"required_date", "po_date", "request_date", "quote_date", "respond_by", "valid_until", "requested_delivery_date"}
 
 
@@ -216,6 +218,10 @@ def _labels(sh: Sheet, rows: list[tuple[int, list[Any]]], out: SheetDocument) ->
                     if n not in out.header:
                         out.header[n] = FieldValue(value=value, confidence=1.0, evidence=cell_name(sh.name, r, at))
                 used |= {c, at}
+        for c, v in cells:  # 'Continental Bearing - quotation Q-88012' in one cell
+            for name, pattern in TITLE_NUMBERS.items():
+                if c not in used and name not in out.header and (m := re.search(pattern, _text(v), re.I)):
+                    out.header[name] = FieldValue(value=m[1], confidence=1.0, evidence=f"{cell_name(sh.name, r, c)}: {_text(v)}"[:200])
         rest_of_row = " ".join(_text(v) for c, v in cells if c not in used)
         if rest_of_row:
             out.notes.append(rest_of_row)

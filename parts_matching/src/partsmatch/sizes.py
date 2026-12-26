@@ -372,7 +372,7 @@ def oil_seal(text: str, facts: Facts, family: str) -> str:
 # ------------------------------------------------------------------ pipe
 
 PIPE = ("1/8", "1/4", "3/8", "1/2", "3/4", "1", "1-1/4", "1-1/2", "2", "2-1/2", "3", "4", "5", "6", "8", "10", "12")
-PRESSURE = r"(?<![A-Z0-9/.-])(?:(?:CLASS|CL|CLS)\s*\.?\s*(\d{3,4})|(\d{3,4})\s*(#|LBS?\b\.?(?:\s*CLASS\b)?|CLASS\b|CL\b|WOG\b|CWP\b|PSI\b|WSP\b))(?!\d)(?:\s*(?:WOG|CWP|PSI)\b)?"
+PRESSURE = r"(?<![A-Z0-9/.-])(?:(?:CLASS|CL|CLS)\s*\.?\s*(\d{3,4})|(\d{3,4})\s*(#|LBS?\b\.?(?:\s*CLASS\b)?|(?:CLASS|CL)\b(?!\s*\.?\s*\d)|WOG\b|CWP\b|PSI\b|WSP\b))(?!\d)(?:\s*(?:WOG|CWP|PSI)\b)?"
 
 
 def pressure(text: str, facts: Facts, family: str) -> str:
@@ -385,6 +385,11 @@ def pressure(text: str, facts: Facts, family: str) -> str:
 
 
 def pipe(text: str, facts: Facts, family: str) -> str:
+    """12IN LG on a nipple is its length, never its pipe size. The word itself has no other use here."""
+    return re.sub(r"(?<![A-Z])(?:LG|LONG|LENGTH)(?![A-Z])", USED, _pipe(text, facts, family))
+
+
+def _pipe(text: str, facts: Facts, family: str) -> str:
     text = pressure(text, facts, family)
     text = re.sub(r"(?<![A-Z])(?:NOMINAL(?: PIPE)?(?: SIZE)?|PIPE SIZE|NPS|DIAMETER|DIA)(?![A-Z])", " ", text)
     if facts.get("kind") == "nipple" and (m := re.search(rf"(?<![A-Z0-9/.-])({NUM})\s*(?:\"|IN\b|INCH\b)?\s*(?:LG|LONG|LENGTH)\b", text)):

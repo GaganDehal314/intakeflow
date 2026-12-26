@@ -47,7 +47,7 @@ document_types:
     header_fields:
       - {name: po_number, type: string, required: true, description: "Customer purchase order number"}
       - {name: po_date, type: date, description: "Order date"}
-      - {name: customer_name, type: string, required: true, description: "The company that orders"}
+      - {name: customer_name, type: string, description: "The company that orders"}
       - {name: contact_email, type: string, description: "Email address of the buyer"}
       - {name: quote_number, type: string, description: "Our quote the order refers to"}
       - {name: ship_to, type: address, description: "Delivery address"}
@@ -79,7 +79,7 @@ document_types:
     header_fields:
       - {name: quote_number, type: string, required: true, description: "The supplier's quote number"}
       - {name: quote_date, type: date, description: "Date of the quote"}
-      - {name: supplier_name, type: string, required: true, description: "The supplier"}
+      - {name: supplier_name, type: string, description: "The supplier"}
       - {name: valid_until, type: date, description: "Last day the prices hold"}
       - {name: comments, type: string, description: "Terms: freight, minimum order, payment"}
     line_item_fields:

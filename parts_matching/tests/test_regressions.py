@@ -98,3 +98,29 @@ def test_a_price_list_needs_no_quantity_column_but_a_known_supplier():
     kinds = ("quote_request", "purchase_order", "supplier_quote")
     assert kind_of(doc, "Quotation", "", "list.xlsx", True, *kinds) == "supplier_quote"
     assert kind_of(doc, "please quote", "", "list.xlsx", False, *kinds) is None  # not a request without quantities
+
+
+def test_wording_learned_from_the_full_documents(more):
+    d = more("NIPPLE PIPE 4IN LG STL SCH40 GALV")  # the length was taken for the pipe size, and the item "not kept"
+    assert d.status != "sure" and d.part.facts["length"] == "4" and "size" not in d.part.facts and "PN2" in {i.number for i in d.options} | {d.item and d.item.number}
+    d = more('big wood screws with hex head (lag), 3/8" x 3" long, zinc plated steel')
+    assert d.item and d.item.number == "L1"
+    assert more("coupling 1-1/4 stainless 304, Class 150").part.facts["pressure"] == "150"
+
+
+@pytest.mark.parametrize(("title", "field", "value"), [
+    ("Continental Bearing Wholesale - quotation Q-88012", "quote_number", "Q-88012"), ("Bid list 26-114", "request_number", "26-114"), ("RFQ #4471 for the plant", "request_number", "4471"),
+    ("Please quote the following", "quote_number", None), ("Bid due 5 January", "request_number", None), ("PO BOX 1200", "po_number", None),
+])
+def test_a_number_in_the_title_of_a_sheet(title, field, value):
+    from partsmatch.sheets import Sheet, read_sheets
+
+    doc = read_sheets([Sheet("", [[title], ["Part No", "Description", "Qty"], ["A1", "HEX NUT 3/8-16", 5]])])
+    assert (doc.header[field].value if field in doc.header else None) == value
+
+
+def test_tc_names_the_seal_and_its_lip():
+    m = Matcher(Catalog.build([{"item_number": "D", "description": "SEAL, OIL, 25X47X7, DOUBLE LIP, NBR"}, {"item_number": "S", "description": "SEAL, OIL, 25X47X7, SINGLE LIP, NBR"}], load_rulebook()), {})
+    d = m.decide(Request("25x47x7 TC seal, buna"))
+    assert (d.status, d.item and d.item.number) == ("sure", "D")
+    assert m.decide(Request("oil seal 25x47x7 nitrile")).status == "ask"  # no lip was named
