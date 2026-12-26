@@ -28,12 +28,20 @@ class Phrase:
     source: str = ""  # id of the reviewer's instruction it came from
     customer: str = ""  # only for this customer
     pattern: re.Pattern[str] = field(init=False, repr=False)
+    first: str = field(init=False, repr=False)
     needs: set[str] = field(default_factory=set, repr=False)  # its words written out, to find them in any order
 
     def __post_init__(self) -> None:
         words = [re.escape(w) for w in re.split(r"[\s-]+", self.say.strip().upper()) if w]
+        words = [re.sub(r"(?<=[A-Z]{2}[A-RT-Z])S$", "S?", w) for w in words]  # CLIPS is also written CLIP
         body = r"[\s-]*".join(words) if len(words) > 1 and all(len(w) > 1 for w in words) else r"[\s-]+".join(words)
-        self.pattern = re.compile(rf"(?<![A-Z0-9])(?<!\d\.){body}(?![A-Z0-9])(?!\.\d)")
+        plural = "S?" if re.search(r"[A-Z]{2,}[A-RT-Z]$", self.say.upper()) else ""  # NIPPLES, NYLOCKS
+        self.pattern = re.compile(rf"(?<![A-Z0-9])(?<!\d\.){body}{plural}(?![A-Z0-9])(?!\.\d)")
+        self.first = re.split(r"[\s-]+", self.say.strip().upper().lstrip("-"))[0]
+        self.first = re.sub(r"(?<=[A-Z]{2}[A-RT-Z])S$", "", self.first)
+
+    def find(self, text: str) -> re.Match[str] | None:
+        return self.pattern.search(text) if self.first in text else None  # most phrases are not there: look before searching
 
 
 @dataclass

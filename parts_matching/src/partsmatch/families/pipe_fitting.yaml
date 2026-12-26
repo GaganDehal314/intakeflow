@@ -23,6 +23,8 @@ facts:
 assume:
 - {fact: ends, value: threaded, when: {material: [malleable iron, brass]}}
 - {fact: ends, value: threaded, when: {kind: nipple}}
+- {fact: ends, value: threaded, usual: true, requests_only: true}
+- {fact: pressure, value: '150', usual: true, requests_only: true, when: {material: malleable iron}}
 names:
 - kind: 90 elbow
   say: [90 DEG ELBOW, 90 DEGREE ELBOW, 90 DEG ELL, 90 DEGREE ELL, 90 ELBOW, 90 ELL, ELBOW 90 DEG, ELBOW 90, ELL 90, 90D ELBOW, 90D ELL, ELBOW 90D, ELBOW 90 DEGREE]
@@ -35,7 +37,7 @@ names:
 - kind: reducing tee
   say: [REDUCING TEE, RED TEE, TEE REDUCING, REDUCER TEE]
 - kind: tee
-  say: [TEE, STRAIGHT TEE, PIPE TEE, EQUAL TEE]
+  say: [TEE, T SHAPED, T-SHAPED, STRAIGHT TEE, PIPE TEE, EQUAL TEE]
 - kind: reducing coupling
   say: [REDUCING COUPLING, RED CPLG, REDUCER COUPLING, BELL REDUCER, COUPLING REDUCING, REDUCING CPLG, RED COUPLING, CPLG RED]
   say_if_nothing_else: [REDUCER]
@@ -74,7 +76,7 @@ words:
 - means: {finish: galvanized}
   say: [GALVANIZED, GALV, GLV]
 - means: {ends: threaded}
-  say: [FNPT X FNPT, FNPT, FIP, FPT, NPT, THREADED, THRD, THD, SCREWED, SCRD, NPTF, FEMALE NPT, FEMALE THREADED, NPT THREADED, THREADED NPT, THREADED ENDS, MNPT, NPT X NPT,
+  say: [SCREW-ON, SCREW ON, FNPT X FNPT, FNPT, FIP, FPT, NPT, THREADED, THRD, THD, SCREWED, SCRD, NPTF, FEMALE NPT, FEMALE THREADED, NPT THREADED, THREADED NPT, THREADED ENDS, MNPT, NPT X NPT,
     NPT ENDS, SCREWED ENDS, FNPT ENDS, MNPT X FNPT, MIP, F X F, FXF, FIPXFIP, FIP X FIP]
 - means: {ends: socket weld}
   say: [SOCKET WELD, SOCKETWELD, SW, SOC WELD, SOCKET WELD ENDS, S/W, SOCKET-WELD, SKT WELD]

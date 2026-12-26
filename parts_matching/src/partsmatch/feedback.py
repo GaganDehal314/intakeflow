@@ -153,6 +153,8 @@ Effects you can use:
 - ignore: a word or phrase says nothing about which item is wanted.
 - assume: when a fact is NOT written in the request, take this value. `when` limits it to requests in which other facts have certain values.
 - ask: never pass such a line without a person unless `fact` is written. `when` limits it.
+In `when` you can also use the fact "maker" (the maker the request names), and a value that ends in * for everything that begins like it (number 63* is every 63xx).
+Whether the instruction holds for one customer or for all is set by the reviewer outside your answer: do not comment on it.
 
 Rules:
 - Do exactly what the reviewer asks and nothing beyond it. Do not generalise from one word to similar words.
@@ -231,7 +233,10 @@ def check_effects(fam: Family, known: dict[str, list[str]], effects: list[dict[s
             raise ValueError("An effect has to be one of: means, ignore, assume, ask.")
         if e["do"] in ("means", "ignore") and len(clean(e.get("phrase"))) < 2:
             raise ValueError("The instruction needs the word or phrase it is about, at least two characters long.")
-        pairs = dict(e.get("facts") or {}) | dict(e.get("when") or {}) | ({e["fact"]: e.get("value")} if e.get("fact") else {})
+        when = {k: v for k, v in (e.get("when") or {}).items() if k != "maker" and not str(v).endswith("*")}
+        if unknown := [k for k in e.get("when") or {} if k != "maker" and k not in fam.facts]:
+            raise ValueError(f"{fam.title} have no characteristic called \"{unknown[0]}\".")
+        pairs = dict(e.get("facts") or {}) | when | ({e["fact"]: e.get("value")} if e.get("fact") else {})
         if e["do"] == "means" and not e.get("facts"):
             raise ValueError(f"It is not clear what \"{e['phrase']}\" stands for.")
         if e["do"] == "assume" and not (e.get("fact") and e.get("value")):

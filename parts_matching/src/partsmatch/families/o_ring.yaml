@@ -22,7 +22,7 @@ words:
 - means: {material: nitrile}
   say: [BUNA-N, BUNA N, BUNA, NITRILE, NBR]
 - means: {material: viton}
-  say: [VITON, FKM, FPM, FLUOROCARBON]
+  say: [VITON, VIT, FKM, FPM, FLUOROCARBON]
 - means: {material: epdm}
   say: [EPDM, EPR, ETHYLENE PROPYLENE]
 - means: {material: silicone}

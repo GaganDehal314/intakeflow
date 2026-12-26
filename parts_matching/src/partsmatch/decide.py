@@ -17,12 +17,12 @@ The rules, in order:
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 from .catalog import Catalog, Hit, Item, code
 from .families import Family
-from .parse import Part, clean
+from .parse import Part, clean, holds
 
 Status = Literal["sure", "confirm", "ask", "none"]
 
@@ -215,7 +215,7 @@ class Matcher:
     def _asked(a: dict[str, Any], part: Part) -> bool:
         if a.get("fact") and part.facts.get(a["fact"]) and a["fact"] not in part.assumed:
             return False
-        return all(part.facts.get(k) == v for k, v in (a.get("when") or {}).items())
+        return holds(a.get("when") or {}, part)
 
     # ------------------------------------------------------------------ by number
 
@@ -251,7 +251,8 @@ class Matcher:
                 return Decision("confirm", h.item, h.how, f"{h.said} is the former number of {h.item.number}", options=[h.item])
             if h.how == "cross reference" and not (c.agree or c.unread == []):
                 return Decision("confirm", h.item, h.how, f"{h.said} is another seller's number for it", options=[h.item])
-            if c.off_record or part.unread and c.unread and r.description and fam and h.how in ("maker number", "cross reference"):
+            given = code(h.said) in {code(x) for x in (r.our_number, r.their_number, r.maker_number)}
+            if c.off_record or part.unread and c.unread and r.description and h.how != "own number" and (fam or not given):
                 extra = self._says(part, c.off_record, fam) or " ".join(c.unread)
                 return Decision("confirm", h.item, h.how, f"the number fits, but the request also says: {extra}", options=[h.item])
             return Decision("sure", h.item, h.how, f"{h.how} {h.said}", options=[h.item])
@@ -273,6 +274,10 @@ class Matcher:
     def _by_facts(self, r: Request, part: Part, fam: Family) -> Decision:
         cat = self.catalog
         items = self._fitting(part, fam)
+        if not items and part.usual:  # the usual one is not in stock: what fits without that assumption?
+            bare = replace(part, facts={k: v for k, v in part.facts.items() if k not in part.usual}, assumed={k: v for k, v in part.assumed.items() if k not in part.usual}, usual=set())
+            if self._fitting(bare, fam):
+                return self._by_facts(r, bare, fam)
         own_brand = [i for i in items if not (part.brand and i.part.brand and i.part.brand != part.brand)]
         if not items:
             near = cat.closest(part)
@@ -283,6 +288,12 @@ class Matcher:
         items = own_brand
         checked = [compare(part, i, fam) for i in items]
         full = [c for c in checked if c.complete]
+        if len(full) == 1 and not part.conflicts and part.usual:
+            bare = replace(part, facts={k: v for k, v in part.facts.items() if k not in part.usual}, usual=set())
+            others = [i for i in self._fitting(bare, fam) if i.number != full[0].item.number and not (part.brand and i.part.brand and i.part.brand != part.brand)]
+            if others:
+                said = self._says(part, [f for f in fam.facts if f in part.usual], fam)
+                return Decision("confirm", full[0].item, "facts", f"the request does not say it: {said} is the usual one, but you also have others", question=self._question(bare, [full[0].item, *others], fam), options=[full[0].item, *others][:8])
         if len(full) == 1 and not part.conflicts:
             return Decision("sure", full[0].item, "facts", "every fact agrees: " + fam.describe(part.facts), options=[full[0].item])
         if len(full) > 1:

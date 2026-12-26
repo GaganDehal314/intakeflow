@@ -35,6 +35,9 @@ class Item:
         return str(self.row.get("description") or "")
 
 
+MEASURE = re.compile(r"\d{1,5}(?:[./X-]\d{1,4})*(?:ML|CL|L|LTR|MM|CM|M|IN|INCH|FT|KG|G|MG|LB|LBS|OZ|V|VAC|VDC|W|KW|A|HZ|RPM|PSI|BAR|MPA|KPA|PCS?|PK|T|DEG|C|F|UM|K|GAL|HP|NM)")
+
+
 @dataclass
 class Hit:
     item: Item
@@ -119,6 +122,8 @@ class Catalog:
         for size in (4, 3, 2, 1):
             for i in range(len(words) - size + 1):
                 run = words[i: i + size]
+                if MEASURE.fullmatch("".join(run)):  # 100ML is a volume, even if somebody has an article of that name
+                    continue
                 k = code(" ".join(run))
                 if k in self.numbers and re.search(r"\d", k) and not self.weak(k) and not any(k in code(f) for f in found):
                     if any(h == "own number" or re.search(r"[A-Z]", k) or len(k) > 7 for _, h in self.numbers[k]):

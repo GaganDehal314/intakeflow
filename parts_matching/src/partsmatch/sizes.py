@@ -68,13 +68,26 @@ LONG = r"(?:\s*(?:LG|LONG|LENGTH|OAL|L)\b)?"
 def thread(text: str, facts: Facts, family: str) -> str:
     """Diameter, pitch and length of a fastener."""
 
+    if m := re.search(r"(?<![\d/.-])(\d{1,2})\s*(?:TPI|THREADS? PER INCH|THREADS?/INCH)(?![A-Z])", text):
+        facts["pitch"] = m[1]
+        text = text[: m.start()] + USED + text[m.end():]
+    if family != "nut":  # a length that is called one, before anything else is taken for it
+        for p in (rf"(?<![A-Z0-9])(?:LENGTH|LGTH)\s*(?:OF\s*|=\s*)?({NUM}){UNIT}(?![\d/])", rf"(?<![A-Z0-9/.#-])({NUM}){UNIT}\s*(?:LG|LONG|LENGTH|OAL)\b"):
+            if m := re.search(p, text):
+                try:
+                    facts["length"] = _length(m[1], m[2], bool(re.search(r"(?<![A-Z0-9])M\s?\d", text)))
+                except (ValueError, ZeroDivisionError):
+                    continue
+                text = text[: m.start()] + USED + text[m.end():]
+                break
+
     def metric(m: re.Match[str]) -> str:
         size = f"{float(m[1]):g}"
         if size not in METRIC:
             return m[0]
         rest = [x for x in (m[2], m[4]) if x]
         facts["size"] = f"M{size}"
-        if rest and float(rest[0]) in METRIC[size] and not (len(rest) == 1 and m[3]):
+        if rest and float(rest[0]) in METRIC[size]:  # also as "M8 x 1.25 mm": no bolt is that short
             facts["pitch"] = f"{float(rest.pop(0)):g}"
         elif len(rest) == 2:  # M8 x 3 x 20: a pitch this size does not have
             return m[0]
@@ -83,7 +96,7 @@ def thread(text: str, facts: Facts, family: str) -> str:
             facts["length"] = _length(rest[0], unit, True)
         return USED
 
-    text, n = re.subn(rf"(?<![A-Z0-9/.])M\s?(\d{{1,2}}(?:\.\d)?)(?:\s*[X*-]\s*(\d{{1,4}}(?:\.\d+)?)(?!/){UNIT})?(?:\s*[X*]\s*(\d{{1,4}}(?:\.\d+)?)(?!/){UNIT}{LONG})?(?![\d.])", metric, text, count=1)
+    text, n = re.subn(rf"(?<![A-Z0-9/.])M\s?(\d{{1,2}}(?:\.\d)?)(?:(?:\s*[X*-]\s*|\s+(?=[0-4]\.\d))(\d{{1,4}}(?:\.\d+)?)(?!/){UNIT})?(?:\s*[X*]\s*(\d{{1,4}}(?:\.\d+)?)(?!/){UNIT}{LONG})?(?![\d.])", metric, text, count=1)
     if "size" in facts:
         if "length" not in facts:
             text = _alone(text, facts, True, family)
@@ -359,7 +372,7 @@ def oil_seal(text: str, facts: Facts, family: str) -> str:
 # ------------------------------------------------------------------ pipe
 
 PIPE = ("1/8", "1/4", "3/8", "1/2", "3/4", "1", "1-1/4", "1-1/2", "2", "2-1/2", "3", "4", "5", "6", "8", "10", "12")
-PRESSURE = r"(?<![A-Z0-9/.-])(?:(?:CLASS|CL|CLS)\s*\.?\s*(\d{3,4})|(\d{3,4})\s*(#|LBS?\b\.?|WOG\b|CWP\b|PSI\b|WSP\b))(?!\d)(?:\s*(?:WOG|CWP|PSI)\b)?"
+PRESSURE = r"(?<![A-Z0-9/.-])(?:(?:CLASS|CL|CLS)\s*\.?\s*(\d{3,4})|(\d{3,4})\s*(#|LBS?\b\.?(?:\s*CLASS\b)?|CLASS\b|CL\b|WOG\b|CWP\b|PSI\b|WSP\b))(?!\d)(?:\s*(?:WOG|CWP|PSI)\b)?"
 
 
 def pressure(text: str, facts: Facts, family: str) -> str:
@@ -436,8 +449,10 @@ def derive(family: str, f: Facts) -> None:
             f["pitch"] = metric_pitch(size[1:], which) if size.startswith("M") else f"{INCH[size][which]:g}"
         elif size and size.startswith("M") and family != "washer" and not f.get("pitch"):
             f["pitch"] = metric_pitch(size[1:])  # ISO 261: no pitch written means coarse
-        if family == "washer":
+        if family == "washer" or (f.get("pitch") in ("coarse", "fine") and not size):
             f.pop("pitch", None)
+        if f.get("head") and f.get("kind") == f"{f['head']} head cap screw":  # flat head, said twice
+            del f["head"]
         if f.get("grade") in ("2", "5", "8", "8.8", "10.9", "9.8", "4.6", "4.8", "5.8", "10", "2H", "C", "A") or f.get("finish") in ("zinc", "yellow zinc", "hot-dip galvanized") or f.get("hardened"):
             f.setdefault("material", "steel")
         if f.get("grade") in ("12.9", "B7"):

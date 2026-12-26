@@ -149,6 +149,8 @@ def judge(c: dict, d, twins: dict[str, str]) -> str:
     if d.status == "sure":
         if c["kind"] == "full":
             return "right" if d.item.number in same else "WRONG"
+        if c.get("leave_out") == "clearance" and d.item.part.facts.get("clearance") == "normal" and d.item.number in c["fits"]:
+            return "normal, as the standard says"  # ISO: a bearing number without a clearance means normal clearance
         return "WRONG" if c["kind"] == "not kept" or d.item.number not in c["fits"] else "GUESSED"
     if c["kind"] == "not kept":
         return "said it is not kept" if d.status == "none" else "asked"

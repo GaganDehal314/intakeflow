@@ -13,7 +13,7 @@ facts:
   strands: {label: strands, ask: 'Single or double strand?'}
   heavy: {label: heavy series, ask: 'Heavy series?', if_silent: 'no'}
   length: {label: length, ask: 'What length?'}
-  material: {label: material, ask: 'Which material?'}
+  material: {label: material, ask: 'Which material?', if_silent: steel}
   alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
   plating: {label: plating, ask: 'Nickel plated?', if_silent: none}
 assume:

@@ -27,8 +27,9 @@ facts:
   full_thread: {label: fully threaded, ask: 'Fully threaded?', if_silent: 'no'}
   thread_hand: {label: thread direction, ask: 'Left or right hand thread?', if_silent: right}
 assume:
-- {fact: material, value: alloy steel, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: null, grade: [null, '12.9', '10.9']}}
-- {fact: finish, value: black oxide, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: alloy steel}}
+- {fact: material, value: alloy steel, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: null, grade: [null, '12.9', '10.9']}, usual: true}
+- {fact: finish, value: black oxide, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: alloy steel}, usual: true}
+- {fact: pitch, value: coarse, usual: true, requests_only: true, when: {kind: [hex cap screw, socket head cap screw, button head cap screw, flat head cap screw, set screw, carriage bolt, flange bolt, machine screw]}}
 - {fact: point, value: cup, when: {kind: set screw}}
 names:
 - kind: hex cap screw
@@ -74,6 +75,15 @@ names:
 - kind: machine screw
   say: [MACHINE SCREW, MACH SCREW, MACH SCR, MACHINE SCR, MACH SCREWS, SCREW MACHINE]
   say_if_nothing_else: [M/S, MS]
+- kind: machine screw
+  also: {head: flat}
+  say: [FHMS]
+- kind: machine screw
+  also: {head: pan}
+  say: [PHMS]
+- kind: machine screw
+  also: {head: round}
+  say: [RHMS]
 - kind: sheet metal screw
   say: [SHEET METAL SCREW, SHT MTL SCR, SHEET METAL SCR, SMS, TAPPING SCREW, SELF TAPPING SCREW, SELF-TAPPING SCREW, SELF TAPPER, SCREW SHEET METAL]
 - kind: self-drilling screw
@@ -91,7 +101,7 @@ words:
   say: [YELLOW ZINC PLATED, YELLOW ZINC, ZINC YELLOW, YEL ZINC, YEL ZN, YEL ZP, YLW ZINC, YLW ZN, YZP, YZ, ZY, ZYC, ZINC YELLOW CHROMATE, YELLOW CHROMATE, YELLOW DICHROMATE,
     YELLOW ZINC DICHROMATE, ZINC DICHROMATE, ZINC YELLOW DICHROMATE, YELLOW, YEL, YELLOW PLATED, ZN YEL, ZN YELLOW, ZINC YEL, YELLOW ZN, YELLOW ZINC CHROMATE, YEL ZNC, YZC]
 - means: {finish: zinc}
-  say: [ZINC PLATED, ZINC PLTD, ZINC PLT, ZN PLT, ZN PLTD, ZN PL, ZINC CLEAR, CLEAR ZINC, ZINC, ZN, ZP, ZC, ZNC, PLATED, PLTD, PLT, ZNPL, ZINC CR3, ZINC PL, BZP, CLEAR ZINC
+  say: [ZINC CR+3, ZINC PLATED CR+3, ZINC TRIVALENT, TRIVALENT ZINC, ZINC PLATED, ZINC PLTD, ZINC PLT, ZN PLT, ZN PLTD, ZN PL, ZINC CLEAR, CLEAR ZINC, ZINC, ZN, ZP, ZC, ZNC, PLATED, PLTD, PLT, ZNPL, ZINC CR3, ZINC PL, BZP, CLEAR ZINC
       PLATED, ELECTRO ZINC, ZINC COATED, CLR ZINC, ZINC CLR, BRIGHT ZINC, ZINC-PLATED, ZN PLATED]
 - means: {finish: hot-dip galvanized}
   say: [HOT DIP GALVANIZED, HOT DIPPED GALVANIZED, HOT-DIP GALVANIZED, HOT DIPPED GALV, HOT DIP GALV, HOT-DIPPED GALVANIZED, HDG, HD GALV, H.D.G., GALVANIZED, GALV, GALVANISED,
@@ -99,7 +109,7 @@ words:
 - means: {finish: black oxide}
   say: [BLACK OXIDE, BLK OXIDE, BLK OX, BLACK OX, BLACK, BLK, BO, B/O, BLACK OXIDE FINISH, BLACK FINISH]
 - means: {finish: plain}
-  say: [PLAIN FINISH, PLAIN, PLN, UNPLATED, BARE, SELF COLOR, PL, NO FINISH, UNFINISHED, PLAIN STEEL, OIL FINISH]
+  say: [NO PLATING, UNPLATED, NOT PLATED, UNCOATED, NO COATING, NO FINISH, PLAIN UNCOATED, PLAIN UNCOATED FINISH, PLAIN FINISH, PLAIN, PLN, BARE, SELF COLOR, PL, UNFINISHED, PLAIN STEEL, OIL FINISH]
 - means: {full_thread: 'yes'}
   say: [FULL THREAD, FULL THRD, FULL THD, FULLY THREADED, FULLY THRD, FT, F/T, FTHD, FULLY-THREADED]
 - means: {thread_hand: left}
@@ -134,5 +144,5 @@ words:
   say: [COARSE, UNC, CRS, NC, COARSE THREAD, COARSE THRD, COARSE THD]
 - means: {pitch: fine}
   say: [FINE, UNF, NF, FINE THREAD, FINE THRD, FINE THD]
-ignore: [RIGHT HAND, RH, RIGHT HAND THREAD, SOCKET, HEX SOCKET, HEX DRIVE, ALLEN, SKT, SOC, SOCKET HEAD, HEX, HEXAGON, INTERNAL HEX, SAE, HEAD, HD, CAP, COARSE THREAD, THREAD,
+ignore: [SOCKET DRIVE, SKT DRIVE, HEX SOCKET DRIVE, ALLEN DRIVE, ALLEN HEAD, HEX KEY, RIGHT HAND, RH, RIGHT HAND THREAD, SOCKET, HEX SOCKET, HEX DRIVE, ALLEN, SKT, SOC, SOCKET HEAD, HEX, HEXAGON, INTERNAL HEX, SAE, HEAD, HD, CAP, COARSE THREAD, THREAD,
   THREADS, THRD, THD, LONG, LG, LENGTH, LGTH, UNC-2A, UNF-2A, 2A, 2B, FINISHED, FIN, LOCK]

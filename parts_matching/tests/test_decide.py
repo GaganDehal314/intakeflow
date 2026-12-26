@@ -18,7 +18,7 @@ def go(matcher, text="", **kw):
     ("3/8 UNF x 1 hhcs gr 8 yzp", "F-1003"),
     ("3/8-16x1 hex head cap screw stainless 316", "F-1005"),
     ("A2 stainless hex bolt 3/8-16 x 1", "F-1006"),
-    ("1/4-20 x 3/4 socket head cap screw", "F-1010"),  # no material written: alloy, black oxide
+    ("1/4-20 x 3/4 socket head cap screw alloy", "F-1010"),  # no finish written: black oxide
     ("M10 x 40 hex cap screw 8.8 zinc", "F-1020"),  # no pitch written: coarse
     ("nylock 3/8-16 grade 5 zinc", "N-2002"),
     ("6206 LLU bearing SKF", "B-4005"),
@@ -75,6 +75,14 @@ def test_an_unread_word_stops_the_line(matcher):
 def test_another_maker_is_an_offer(matcher):
     d = go(matcher, "FAG 6206-2RS")
     assert d.status == "ask" and d.question == "Would you accept SKF instead of FAG?"
+
+
+def test_the_usual_material_is_proposed_but_not_taken_when_others_are_in_stock(matcher):
+    d = go(matcher, "1/4-20 x 3/4 socket head cap screw")
+    assert (d.status, d.item.number) == ("confirm", "F-1010") and "stainless" in d.question
+    d = go(matcher, "3/8 x 1 hex cap screw grade 8 yellow zinc")  # coarse is usual, fine is in stock as well
+    assert (d.status, d.item.number) == ("confirm", "F-1001") and "F-1003" in [i.number for i in d.options]
+    assert go(matcher, "3/8 x 1 hex cap screw grade 5 zinc").status == "sure"  # only coarse in stock
 
 
 def test_same_bearing_from_two_makers_uses_what_was_bought_before(matcher):
