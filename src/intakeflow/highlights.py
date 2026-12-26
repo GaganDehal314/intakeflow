@@ -7,6 +7,7 @@ from typing import Any
 
 from .models import FieldValue, Job
 from .pdf import find_boxes
+from .scan_words import places
 
 
 def _spellings(fv: FieldValue) -> list[str]:
@@ -47,4 +48,5 @@ def highlight_boxes(job: Job, pdf: bytes) -> dict[str, Any]:
     fields = [(f"header.{k}", fv) for k, fv in doc.header.items()]
     fields += [(f"lines[{i}].{k}", fv) for i, ln in enumerate(doc.lines) for k, fv in ln.items()]
     wanted = [(path, (fv.page - 1) if fv.page else first, t) for path, fv in fields if (t := _spellings(fv))]
-    return find_boxes(pdf, wanted, {p.index: p.rotation for p in job.pages})
+    turned = {p.index: p.rotation for p in job.pages}
+    return find_boxes(pdf, wanted, turned, lambda page, texts: places(pdf, page, turned.get(page, 0), texts))

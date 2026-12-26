@@ -7,7 +7,10 @@
 - `apply_presets` takes files that lie beside the company's own configuration.
 - `agents.reading: economy` reads a document by the cheapest means that code can confirm: embedded ZUGFeRD or Factur-X data, rules learned per form, a small model, and the extractor only when needed. Off by default, on in the invoice matching and food order packs. Measurements and the benchmark are in `docs/COST.md` and `eval/cost`.
 - Five more packs with sample documents: bills of lading, long orders with option codes and change orders, food orders in three languages, travel retail orders, and supplier invoices against order and goods receipt.
-- `intakeflow showcase` builds one web page to show a buyer from a pack's recorded readings.
+- `intakeflow showcase` builds one web page to show a buyer from a pack's recorded readings: a guided walk from a messy document over the question and the finished entry to the buyer's own numbers and a trial. Every answer is carried out in the product.
+- 133 more sample documents for the five demo packs: photos, faxes, carbon copies, handwriting, mails and spreadsheets.
+- Values are marked on scans, photos and handwriting too, in the review screen and the demo page, with text recognition that runs locally (extra `ocr`).
+- `src/intakeflow/artifacts/`: a place for downloaded pages, reports and workbooks. Its content is never committed or packaged.
 - `intakeflow dashboard` builds the operations view of the same pack: every document, the reasons it waited, amounts in question, a chart of the pack's own, and a savings estimate.
 - Presets for sales orders in SAP S/4HANA and Business Central, tested against simulated answers. REST connections can fetch an SAP session token (`csrf`) and look for an existing order before sending (`find`).
 - Rules: `values` for messages, `check_digit()` for barcodes and tax numbers. Matching: `when` on a strategy.

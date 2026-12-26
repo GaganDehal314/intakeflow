@@ -3,6 +3,7 @@ tenant: Example Olive Oil Company
 timezone: Europe/Madrid
 sources:
   - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+email_body_documents: true  # some senders type the order into the mail and attach nothing
 
 document_types:
   - name: purchase_order

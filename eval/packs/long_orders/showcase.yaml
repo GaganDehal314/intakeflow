@@ -1,6 +1,7 @@
 # Words and figures for the buyer-facing page: intakeflow showcase --pack long_orders
 page_title: Made-to-order orders, checked
-title: Thirty lines of option codes, entered and checked in one pass
+title: Long orders full of option codes, entered and checked in one pass
+misses: The one other is a floor number that was read into the second address line.
 intro: >-
   A dealer's order runs over several pages, and every line has a model, a fabric, a finish and a discount. IntakeFlow
   reads all of them, tests each choice against your catalog and contract, and sends only a buildable order to production.
@@ -11,23 +12,118 @@ system: your order system
 clear: Every line was found, every option is offered on its model, and the prices follow the list and the contract.
 colors: {field: "#0f5560", field_dark: "#083239", accent: "#ffb545", accent_ink: "#2a1800"}
 featured:
-  ridgeline-2: A fabric that is not offered on this model, and a finish left out
-  cobalt-2: A discontinued model and the wrong discount
-  ridgeline-change-2: A change that comes after production started
-  ridgeline-1: Several pages, nothing to correct
-  ridgeline-4: Priced from last year's list
-  cobalt-change-1: A change to a line that is not on the order
+  aldercrest-2: 38 lines, one fabric that cannot be built and one old price
+  cobalt-3: A photo of a printed order, nothing to correct
+  fourth-2: A spreadsheet with the wrong discount
+  aldercrest-change-3: A change that comes after production started
+  fourth-change-3: A change by mail, to a line that is not on the order
+  aldercrest-3: 56 lines, nothing to correct
+# For each stop: what it is, who decides, the two figures to compare, and the choices. In braces: expressions as in the rules,
+# with `own` for what was found in the records for the line, `n` for its number, and |2 for two decimals. Every choice is
+# carried out in the product, so what the page shows afterwards is what the product would send.
 stops:
-  fabric_not_offered: {title: Fabric not offered on this model, why: "Found at entry it is one question to the dealer. Found at cutting it is a stopped line and a late delivery."}
-  finish_not_offered: {title: Finish not offered on this model, why: "The order cannot be built as written."}
-  fabric_missing: {title: Fabric left out, why: "Production would wait for the answer."}
-  finish_missing: {title: Finish left out, why: "Someone would have to guess, or the line waits in planning."}
-  discontinued: {title: Discontinued model, why: "The dealer can choose the successor today, before the client is promised a date."}
-  discount_differs: {title: Discount is not the contract's, why: "A few points on a large order are worth more than the time it takes to enter it."}
-  list_price_old: {title: Old list price, why: "Accepted as written, the order ships below today's price."}
-  too_late: {title: Change after production started, why: "Someone has to decide: stop, rework or refuse. The dealer needs to hear it the same day."}
-  old_quantity_differs: {title: The change starts from the wrong quantity, why: "The dealer and you are looking at two different orders. Better to settle it before anything is cut."}
-  line_not_on_order: {title: Change to a line that does not exist, why: "Entered on the next best line, it changes the wrong furniture."}
+  fabric_not_offered:
+    title: Fabric not offered on this model
+    why: Found at entry it is one question to the dealer. Found at cutting it is a stopped line and a late delivery.
+    who: The order specialist for this dealer
+    ask: Which fabric does the dealer want on line {n}?
+    paper: ["Fabric on the order", "{line['fabric_code']} on {line['item_number']}"]
+    ours: ["Your catalog offers", "{own['fabrics'].split('|')}"]
+    fix: {label: "The dealer chooses {own['fabrics'].split('|')[0]}", note: "The fabric on line {n} is changed to {own['fabrics'].split('|')[0]}.", set: {line.fabric_code: "own['fabrics'].split('|')[0]"}}
+    accept: Build it as a special
+  finish_not_offered:
+    title: Finish not offered on this model
+    why: The order cannot be built as written.
+    who: The order specialist for this dealer
+    ask: Which finish does the dealer want on line {n}?
+    paper: ["Finish on the order", "{line['finish_code']} on {line['item_number']}"]
+    ours: ["Your catalog offers", "{own['finishes'].split('|')}"]
+    fix: {label: "The dealer chooses {own['finishes'].split('|')[0]}", note: "The finish on line {n} is changed to {own['finishes'].split('|')[0]}.", set: {line.finish_code: "own['finishes'].split('|')[0]"}}
+    accept: Build it as a special
+  fabric_missing:
+    title: Fabric left out
+    why: Production would wait for the answer.
+    who: The order specialist for this dealer
+    ask: Which fabric goes on line {n}?
+    paper: ["Fabric on the order", "none on {line['item_number']}"]
+    ours: ["Your catalog offers", "{own['fabrics'].split('|')}"]
+    fix: {label: "The dealer chooses {own['fabrics'].split('|')[0]}", note: "Line {n} now has fabric {own['fabrics'].split('|')[0]}.", set: {line.fabric_code: "own['fabrics'].split('|')[0]"}}
+    accept: Enter it, the fabric follows
+  finish_missing:
+    title: Finish left out
+    why: Someone would have to guess, or the line waits in planning.
+    who: The order specialist for this dealer
+    ask: Which finish goes on line {n}?
+    paper: ["Finish on the order", "none on {line['item_number']}"]
+    ours: ["Your catalog offers", "{own['finishes'].split('|')}"]
+    fix: {label: "The dealer chooses {own['finishes'].split('|')[0]}", note: "Line {n} now has finish {own['finishes'].split('|')[0]}.", set: {line.finish_code: "own['finishes'].split('|')[0]"}}
+    accept: Enter it, the finish follows
+  discontinued:
+    title: Discontinued model
+    why: The dealer can choose the successor today, before the client is promised a date.
+    who: The order specialist for this dealer
+    ask: What does the dealer want instead on line {n}?
+    paper: ["Model on the order", "{line['item_number']}"]
+    ours: ["Your catalog says", "discontinued"]
+    accept: Build it from remaining stock
+  discount_differs:
+    title: Discount is not the contract's
+    why: A few points on a large order are worth more than the time it takes to enter it.
+    who: The sales manager for this dealer
+    ask: Which discount applies to this order?
+    paper: ["Discount on the order", "{line['discount_pct']}%"]
+    ours: ["Discount in the contract", "{resolved['contract_discount']}%"]
+    fix:
+      label: "Use the contract: {resolved['contract_discount']}%"
+      note: "The discount is changed to {resolved['contract_discount']}%, and the prices and the total follow."
+      set: &reprice
+        line.discount_pct: "float(resolved['contract_discount'])"
+        line.unit_price: "round(line['list_price'] * (1 - line['discount_pct'] / 100) + 0.0000001, 2)"
+        line.extended_price: "round(line['unit_price'] * line['quantity'], 2)"
+        header.order_total: "round(sum([l['extended_price'] for l in lines]), 2)"
+    accept: "Allow {line['discount_pct']}% on this order"
+  list_price_old:
+    title: Old list price
+    why: Accepted as written, the order ships below today's price.
+    who: The sales manager for this dealer
+    ask: Which list price applies to this order?
+    paper: ["List price on the order", "{line['list_price']|2}"]
+    ours: ["List price today", "{float(own['list'])|2}"]
+    fix:
+      label: Use today's list price
+      note: "The list price is brought up to date, and the net prices and the total follow."
+      set:
+        line.list_price: "float(own['list'])"
+        line.unit_price: "round(line['list_price'] * (1 - line['discount_pct'] / 100) + 0.0000001, 2)"
+        line.extended_price: "round(line['unit_price'] * line['quantity'], 2)"
+        header.order_total: "round(sum([l['extended_price'] for l in lines]), 2)"
+    accept: Honor the old price this time
+  too_late:
+    title: Change after production started
+    why: Someone has to decide whether to stop, rework or refuse. The dealer needs to hear it the same day.
+    who: The production planner
+    ask: Can this change still be made?
+    paper: ["The dealer asks to change", "line {line['line_number']}"]
+    ours: ["That line today", "{own['stage']}"]
+    accept: Make the change, the dealer pays for the rework
+  old_quantity_differs:
+    title: The change starts from the wrong quantity
+    why: The dealer and you are looking at two different orders. Better to settle it before anything is cut.
+    who: The order specialist for this dealer
+    ask: What did the dealer mean by this change?
+    paper: ["Ordered before, says the dealer", "{line['old_quantity']}"]
+    ours: ["Ordered before, on your order", "{own['entered_quantity']}"]
+    fix: {label: "Start from your order: {own['entered_quantity']}", note: "The earlier quantity is corrected to {own['entered_quantity']}.", set: {line.old_quantity: "float(own['entered_quantity'])"}}
+    accept: Enter the change as written
+  line_not_on_order:
+    title: Change to a line that does not exist
+    why: Entered on the next best line, it changes the wrong furniture.
+    who: The order specialist for this dealer
+    ask: Which line did the dealer mean?
+    paper: ["Line in the change", "{line['line_number']}"]
+    ours: ["Your order", "has no such line"]
+    accept: Enter it as a new line
+back: Ask the dealer for a corrected order
 labels: {unit_price: Net price, extended_price: Amount, discount_pct: Discount %, tag: Room tag, old_quantity: Was, fabric_code: Fabric, finish_code: Finish, line_number: Line, item_number: Model}
 summary: [po_number, po_date, change_number, change_date, quote_number, customer_name, project, ship_to, requested_delivery_date, reason, order_total]
 resolved: {customer_id: Customer account}
@@ -35,10 +131,12 @@ line_columns: [line_number, action, item_number, description, fabric_code, finis
 public: orders  # eval/public/results.yaml
 calculator: {volume: 2500, minutes_typing: 25, hourly_cost: 30, share_reviewed: 40, minutes_review: 4}
 notes:
-  - The companies, models, prices and orders are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
+  - The companies, models, prices and orders are invented, and the pages were made for this demonstration. Your own orders will hold surprises that these do not.
   - The catalog, the contract discounts and the state of production come from your systems. Here they are sample tables.
   - The import file shown is an example. Its columns are set to match what your order system takes.
-pilot: Send 50 of last month's orders and change orders with the lines your team entered from them. You get back the same comparison on your own orders, line by line.
+pilot:
+  count: 50
+  send: 50 orders and change orders from last month, the longest ones included, with the lines your team entered from them.
 # What intakeflow dashboard shows. Expressions as in the rules of a configuration.
 dashboard:
   title: Dealer order desk

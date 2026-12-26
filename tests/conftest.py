@@ -160,3 +160,11 @@ def summit_order(script: Script, number: str = "S-1", **line_changes) -> Script:
 @pytest.fixture
 def script() -> Script:
     return Script()
+
+
+@pytest.fixture
+def no_recogniser(monkeypatch):
+    """Text recognition on scans is slow. test_scan_words.py tests it."""
+    from intakeflow import scan_words
+
+    monkeypatch.setattr(scan_words, "ocr_available", lambda: False)

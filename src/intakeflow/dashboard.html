@@ -145,7 +145,7 @@ function draw(){
  $('kpis').replaceChildren(...[[n0(wait.length),wait.length===1?'waits, with the reason written on it':'wait, each with the reason written on it'],
   [held||'0',`${D.size_label.toLowerCase()} on the documents that wait`+(wait.some(d=>d.copy)?', second copies not counted':'')],
   [gone||'0',`${D.size_label.toLowerCase()} on the documents that went through`],
-  [`${n0(sum(a,'right'))} of ${n0(sum(a,'checked'))}`,`values read correctly, and ${wrong?n0(wrong):'no'} ${wrong===1?'document':wrong?'documents':'document'} sent with a wrong one`]].map(([b,s])=>el('div',{},el('b',{textContent:b}),el('span',{textContent:s}))));
+  [`${n0(sum(a,'right'))} of ${n0(sum(a,'checked'))}`,`values read correctly, and ${wrong?n0(wrong):'no'} ${wrong===1?'document':wrong?'documents':'document'} sent with a wrong one${D.misses&&a.some(d=>d.right<d.checked)?'. '+D.misses:''}`]].map(([b,s])=>el('div',{},el('b',{textContent:b}),el('span',{textContent:s}))));
  // Every document
  const senders=[...new Set(D.docs.map(d=>d.sender))].map(s=>[s,a.filter(d=>d.sender===s)]).filter(([,l])=>l.length).sort((x,y)=>y[1].length-x[1].length);
  $('grid').replaceChildren(...senders.map(([s,l])=>el('div',{className:'row'},el('span',{textContent:s}),el('div',{className:'cells'},...[...l].sort((x,y)=>y.held-x.held).map(d=>{const b=el('button',{type:'button',className:d.held?'w':'',textContent:d.held?'!':'✓',onclick:()=>open(d,true)});

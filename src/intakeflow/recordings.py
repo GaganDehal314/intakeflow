@@ -52,6 +52,24 @@ class Recorder:
         path.write_text(json.dumps(self.cases, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
 
+class TopUp(Recorder):
+    """Replays the cases a recording already holds and asks the model only for the others, so that a set can grow
+    without paying for its old documents again. `save` writes both."""
+
+    def __init__(self, llm: LLM, kept: Path):
+        super().__init__(llm)
+        self.cases = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
+        self.old = set(self.cases)
+        self._replay = Replayer(self.cases)
+        self._replay.usage = self.usage
+
+    def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
+        if self.case not in self.old:
+            return super().structured(task=task, agent=agent, system=system, content=content, schema=schema)
+        self._replay.case = self.case
+        return self._replay.structured(task=task, agent=agent, system=system, content=content, schema=schema)
+
+
 class Replayer:
     """Answers from a recording. `exact` refuses the fallback on call order."""
 

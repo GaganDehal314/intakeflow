@@ -4,3 +4,7 @@ customer_id,ship_to_id,name,line1,city,state,postal_code
 0002000031,0002000032,Centro Distribuzione Mercati del Lago,Via dell'Artigianato 47,Rovato,BS,25038
 0002000058,0002000058,Ingrosso Alimentari Borgo S.r.l.,Via Emilia Ovest 212,Parma,PR,43126
 0003000019,0003000019,Fenland Fine Foods Ltd,Unit 6 Sluice Road,Ely,,CB7 4EX
+0001000641,0001000641,Casa Olmedo Hostelería S.L.,Mercado de Abastos 3,Linares,Jaén,23700
+0001000703,0001000704,Plataforma Ribarroja,"Polígono El Oliveral, Calle V 8",Riba-roja de Túria,Valencia,46394
+0002000077,0002000077,Gastronomia Vento S.r.l.,Via San Felice 88,Bologna,BO,40122
+0003000026,0003000026,Harrow & Finch Delicatessen Ltd,19 Pump Street,Bath,,BA1 1LZ
