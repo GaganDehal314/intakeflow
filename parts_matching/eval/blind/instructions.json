@@ -16,7 +16,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, \"goldplate\" in a request line will be read as a yellow zinc finish for screws and bolts from every customer, because a rule can't be limited to Prairie alone.",
+  "understood": "I've set it up so that \"goldplate\" in a request line is now read as the finish yellow zinc. The grade is still taken only from what the request says.",
   "problem": null
  },
  "If no finish is written on a grade 5 bolt it is zinc plated, plain ones are always marked plain": {
@@ -36,7 +36,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, a grade 5 request that doesn't name a finish will be read as zinc plated, and a grade 5 line that says \"plain\" will still match plain.",
+  "understood": "From now on, a grade 5 request line that doesn't state a finish will be taken as zinc. A line that says \"plain\" keeps the plain finish.",
   "problem": null
  },
  "Ignore the words FOR GUARD ASSY, that is only where they use it": {
@@ -51,7 +51,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, the phrase \"for guard assy\" in a request line will be skipped as a usage note and won't count when picking the item.",
+  "understood": "From now on, the words \"for guard assy\" in a request line are treated as a note about where the part is used and do not affect which item is matched.",
   "problem": null
  },
  "NE nuts are nylon insert lock nuts": {
@@ -71,7 +71,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, \"NE\" in a request line will be read as a nylon insert lock nut.",
+  "understood": "From now on, \"NE\" in a request will be read as a nylon insert lock nut.",
   "problem": null
  },
  "Fibrelock is the same as a nyloc": {
@@ -102,16 +102,11 @@
     "facts": [],
     "fact": "pattern",
     "value": "SAE",
-    "when": [
-     {
-      "fact": "kind",
-      "value": "flat washer"
-     }
-    ],
+    "when": [],
     "question": null
    }
   ],
-  "understood": "From now on, this customer's flat washer lines that don't name a pattern will be matched as SAE, and lines that say USS will still be matched as USS.",
+  "understood": "From now on, this customer's washer requests that don't name a pattern will be matched as SAE, and requests that say USS will still be matched as USS.",
   "problem": null
  },
  "DDU, LLU and 2RS all mean two rubber seals. When they write RUBBERIZED it is the same thing": {
@@ -129,15 +124,76 @@
     "value": null,
     "when": [],
     "question": null
+   },
+   {
+    "do": "means",
+    "phrase": "DDU",
+    "facts": [
+     {
+      "fact": "seal",
+      "value": "sealed"
+     }
+    ],
+    "fact": null,
+    "value": null,
+    "when": [],
+    "question": null
+   },
+   {
+    "do": "means",
+    "phrase": "LLU",
+    "facts": [
+     {
+      "fact": "seal",
+      "value": "sealed"
+     }
+    ],
+    "fact": null,
+    "value": null,
+    "when": [],
+    "question": null
+   },
+   {
+    "do": "means",
+    "phrase": "2RS",
+    "facts": [
+     {
+      "fact": "seal",
+      "value": "sealed"
+     }
+    ],
+    "fact": null,
+    "value": null,
+    "when": [],
+    "question": null
    }
   ],
-  "understood": "From now on, \"rubberized\" in a request will be read as a sealed bearing, the same as DDU, LLU or 2RS, so \"6205 rubberized SKF bearing\" will match a sealed 6205 such as BRG 6205-2RSH.",
+  "understood": "From now on, when a request says \"rubberized\", \"DDU\", \"LLU\" or \"2RS\", it will be read as a bearing with two rubber seals (sealed), so \"6205 rubberized SKF bearing\" will match BRG 6205-2RSH.",
   "problem": null
  },
  "Always ask which clearance they need when it is a 6300 series SKF bearing and nothing is said": {
-  "effects": [],
-  "understood": "Nothing will change automatically: the program can't tell which maker a request names, so it can't ask about clearance only for SKF 6300 series bearings. Your instruction will be passed to the model as advice instead.",
-  "problem": "The rule depends on the maker (SKF), and there is no maker fact for Bearings, so 'SKF' can't be used as a condition. There is also no series fact, so '6300 series' would need a separate rule for each number from 6300 to 6312. Dropping the SKF condition would ask about clearance on every 6300 series bearing from any maker, which goes beyond the instruction."
+  "effects": [
+   {
+    "do": "ask",
+    "phrase": null,
+    "facts": [],
+    "fact": "clearance",
+    "value": null,
+    "when": [
+     {
+      "fact": "maker",
+      "value": "SKF"
+     },
+     {
+      "fact": "number",
+      "value": "63*"
+     }
+    ],
+    "question": "Which internal clearance do you need for this SKF 6300 series bearing: normal, C3 or C4?"
+   }
+  ],
+  "understood": "From now on, any request line for an SKF bearing in the 63xx series that doesn't state a clearance will go to a person, who asks the customer whether they need normal, C3 or C4.",
+  "problem": null
  },
  "Brown rings are viton": {
   "effects": [
@@ -156,7 +212,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, the word \"brown\" in a request is read as Viton rubber, so \"o-ring brown size 214\" matches Viton O-rings in size -214.",
+  "understood": "From now on, when a request says \"brown\", it will be read as a Viton O-ring.",
   "problem": null
  },
  "BANGED means black malleable iron 150 lb": {
@@ -166,12 +222,12 @@
     "phrase": "BANGED",
     "facts": [
      {
-      "fact": "material",
-      "value": "malleable iron"
-     },
-     {
       "fact": "finish",
       "value": "black"
+     },
+     {
+      "fact": "material",
+      "value": "malleable iron"
      },
      {
       "fact": "pressure",
@@ -184,7 +240,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, \"BANGED\" in a request line will be read as black malleable iron, pressure class 150.",
+  "understood": "From now on, \"BANGED\" in a request will be read as a black malleable iron, class 150 fitting.",
   "problem": null
  },
  "If they do not say a class on a galvanized fitting it is the 150 pound one": {
@@ -204,14 +260,14 @@
     "question": null
    }
   ],
-  "understood": "From now on, when a request line for a galvanized fitting doesn't state a pressure class, the program will take it as class 150.",
+  "understood": "From now on, if a request for a galvanized fitting doesn't give a pressure class, it will be read as class 150.",
   "problem": null
  },
  "Hollis calls connecting links SPRING CLIPS": {
   "effects": [
    {
     "do": "means",
-    "phrase": "spring clips",
+    "phrase": "SPRING CLIPS",
     "facts": [
      {
       "fact": "kind",
@@ -224,8 +280,8 @@
     "question": null
    }
   ],
-  "understood": "From now on, \"spring clips\" in a request will be read as a connecting link, so \"spring clips for #50 chain\" will match CONN LINK #50.",
-  "problem": "None of the effects can be limited to one customer. If the matching rules aren't already kept separately for each customer, other customers who write \"spring clips\" will also get connecting links."
+  "understood": "From now on, \"SPRING CLIPS\" in a request will be read as a connecting link, so \"spring clips for #50 chain\" will match CONN LINK #50.",
+  "problem": null
  },
  "Drop the prefix LAWNPRO in front of belt numbers, it is their machine brand": {
   "effects": [
@@ -239,7 +295,7 @@
     "question": null
    }
   ],
-  "understood": "From now on, the word \"LAWNPRO\" is skipped in V-belt requests because it is the customer's machine brand, so a line like \"LAWNPRO belt B68\" will match V-Belt B68 by its section and length.",
+  "understood": "From now on the word LAWNPRO will be skipped in requests because it names the machine brand, so a line like \"LAWNPRO belt B68\" will be matched on the belt number B68 alone.",
   "problem": null
  },
  "REDI-ROD is just all thread": {
@@ -259,17 +315,32 @@
     "question": null
    }
   ],
-  "understood": "From now on, \"redi-rod\" in a request will be read as kind = threaded rod (all-thread).",
+  "understood": "From now on, \"redi-rod\" in a request will be read as threaded rod (all-thread).",
   "problem": null
  },
  "Just give them the grade 5 one whenever they ask for grade 2": {
-  "effects": [],
-  "understood": "Nothing changes automatically: grade 2 requests will still match only grade 2 items, and your instruction to send grade 5 instead is kept as advice for the model.",
-  "problem": "The instruction swaps the item the customer asked for (grade 2 → grade 5). That is a business substitution rule, not a reading of the request. The effects can only say what words mean, what to ignore, what to assume when a fact is missing, or when to ask a person. The only way to force it would be to say \"grade 2\" means grade 5. That would misstate the customer's request in every grade 2 line and leave no sign that a substitution was made."
+  "effects": [
+   {
+    "do": "means",
+    "phrase": "grade 2",
+    "facts": [
+     {
+      "fact": "grade",
+      "value": "5"
+     }
+    ],
+    "fact": null,
+    "value": null,
+    "when": [],
+    "question": null
+   }
+  ],
+  "understood": "From now on, when a request says \"grade 2\", it will be matched to the grade 5 item, so \"3/8-16 x 1 hex cap screw grade 2 zinc\" will get the grade 5 screw.",
+  "problem": "This only covers the exact wording \"grade 2\". Other ways of writing it, like \"gr 2\", \"GR2\" or \"SAE grade 2\", are not included and would each need their own instruction. Grade 2 items in the records will no longer be matched when a request says \"grade 2\"."
  },
  "Be more careful with this customer": {
   "effects": [],
-  "understood": "I made no changes to matching. Your instruction goes to the matching model as general advice only.",
-  "problem": "\"Be more careful with this customer\" can't be turned into effects, for two reasons. First, effects can't be limited to one customer. A `when` condition can only test facts about the item (kind, size, grade and so on), not who sent the request. Second, the instruction doesn't say what to be careful about. This line doesn't state grade, finish or material. Any of these could be the reason for a person to check it, but guessing which one would go beyond what you asked. If you want lines like this held for a person, name the fact. For example: \"ask when grade is not written for hex cap screws.\" That rule would then apply to every customer, not just this one."
+  "understood": "No rules will change: your instruction will only be passed to the model as general advice, because it doesn't say what to check.",
+  "problem": "\"Be more careful\" doesn't name a word, a fact, a default value or a kind of line to hold for a person, so I can't turn it into a rule. If you meant that lines like \"3/8-16 x 1 hex cap screw\" shouldn't go through when the grade, finish or material is missing, please say which of these must be written, for example \"send hex cap screws to a person unless the grade is written.\""
  }
 }
