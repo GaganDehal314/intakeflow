@@ -1,0 +1,2004 @@
+{
+ "batch-of-two": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     },
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 2,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "2b230175a09a4917be57",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    169,
+    1190,
+    2091
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88203",
+     "invoice_date": "2026-12-17",
+     "invoice_number": "2026-4460",
+     "net_days": 30,
+     "net_total": 912,
+     "po_number": "4500871102",
+     "supplier_name": "Keller Industriebedarf KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 1085.28,
+     "vat_amount": 173.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 912,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 80,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "7b8fb12279003c5ea57e",
+   "model": "claude-haiku-5-5",
+   "part": 1,
+   "task": "read",
+   "tokens": [
+    2,
+    767,
+    5337,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40160",
+     "invoice_date": "2026-12-17",
+     "invoice_number": "BR/11911",
+     "net_days": 45,
+     "net_total": 1030,
+     "po_number": "4500870977",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 1030,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 1030,
+      "description": "Refractory mortar, 25 kg bag",
+      "item_number": "R-90044",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 25,
+      "unit_price": 41.2,
+      "uom": "bag"
+     }
+    ],
+    "problems": [
+     "Email subject says batch of two, but only one invoice is in the PDF",
+     "VAT 0% export, zero rated; no VAT ID check done"
+    ],
+    "unsure": []
+   },
+   "key": "7b8fb12279003c5ea57e",
+   "model": "claude-haiku-5-5",
+   "part": 2,
+   "task": "read",
+   "tokens": [
+    2,
+    1021,
+    5337,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88203",
+     "invoice_date": "2026-12-17",
+     "invoice_number": "2026-4460",
+     "net_days": 30,
+     "net_total": 912,
+     "po_number": "4500871102",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 1085.28,
+     "vat_amount": 173.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 912,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 80,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     }
+    ],
+    "problems": [
+     "File name 'batch_of_two.pdf' suggests two documents, but only one invoice page received"
+    ],
+    "unsure": []
+   },
+   "key": "7b8fb12279003c5ea57e",
+   "model": "claude-sonnet-5-6",
+   "part": 1,
+   "task": "read",
+   "tokens": [
+    2,
+    401,
+    5279,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40160",
+     "invoice_date": "2026-12-17",
+     "invoice_number": "BR/11911",
+     "net_days": 45,
+     "net_total": 1030,
+     "po_number": "4500870977",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 1030,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 1030,
+      "description": "Refractory mortar, 25 kg bag",
+      "item_number": "R-90044",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 25,
+      "unit_price": 41.2,
+      "uom": "bag"
+     }
+    ],
+    "problems": [
+     "File named batch_of_two.pdf but only one invoice received; check for a missing second"
+    ],
+    "unsure": []
+   },
+   "key": "7b8fb12279003c5ea57e",
+   "model": "claude-sonnet-5-6",
+   "part": 2,
+   "task": "read",
+   "tokens": [
+    2,
+    494,
+    5279,
+    0
+   ]
+  }
+ ],
+ "borough-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Supplier invoice from Borough Refractories Ltd titled 'INVOICE BR/11872', addressed to Beispiel Spezialglas GmbH. Includes VAT number, a reference to our order 4500870850, line items with quantities and unit prices, net total, and payment terms (45 days, no cash discount). It is a vendor invoice for goods, not a reminder, credit note, or delivery note."
+     }
+    ],
+    "email_summary": "One PDF attachment, borough_1.pdf, from a supplier. It is invoice BR/11872 dated 7 Dec 2026 from Borough Refractories Ltd (UK) to Beispiel Spezialglas GmbH, referencing our order 4500870850 and delivery note DN 40118. Total due is EUR 33,432.00 (0% VAT, export), payable within 45 days. Classified as a vendor_invoice with high confidence and flagged as a target."
+   },
+   "key": "4ffcc245bb166a1ca1ba",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    513,
+    2482,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40118",
+     "invoice_date": "2026-12-07",
+     "invoice_number": "BR/11872",
+     "net_days": 45,
+     "net_total": 33432,
+     "po_number": "4500870850",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 33432,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 30960,
+      "description": "Alumina brick 230 x 114 x 64, 90 %",
+      "item_number": "R-90010",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 4800,
+      "unit_price": 6.45,
+      "uom": "pcs"
+     },
+     {
+      "amount": 2472,
+      "description": "Refractory mortar, 25 kg bag",
+      "item_number": "R-90044",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 41.2,
+      "uom": "bag"
+     }
+    ],
+    "problems": [
+     "VAT 0% export: no VAT amount printed beyond 0.00",
+     "Order line numbers not printed on invoice"
+    ],
+    "unsure": []
+   },
+   "key": "ab4565ab9f94f9551641",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1006,
+    4083,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40118",
+     "invoice_date": "2026-12-07",
+     "invoice_number": "BR/11872",
+     "net_days": 45,
+     "net_total": 33432,
+     "po_number": "4500870850",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 33432,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 30960,
+      "description": "Alumina brick 230 x 114 x 64, 90 %",
+      "item_number": "R-90010",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 4800,
+      "unit_price": 6.45,
+      "uom": "pcs"
+     },
+     {
+      "amount": 2472,
+      "description": "Refractory mortar, 25 kg bag",
+      "item_number": "R-90044",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 41.2,
+      "uom": "bag"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "ab4565ab9f94f9551641",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    451,
+    4025,
+    0
+   ]
+  }
+ ],
+ "borough-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Titled 'INVOICE BR/11890' from supplier Borough Refractories Ltd, addressed to Beispiel Spezialglas GmbH. It has a VAT number, a 'Your order' reference (4500870902), net total, VAT and 'Total due' with payment terms. It is a supplier invoice for goods, not a reminder, credit note, delivery note or statement. The reference to delivery note DN 40131 is only context."
+     }
+    ],
+    "email_summary": "Single attachment borough_2.pdf (no email body beyond the attachment). It is a vendor invoice BR/11890 dated 11 Dec 2026 from Borough Refractories Ltd (UK) to Beispiel Spezialglas GmbH, referencing our order 4500870902 and delivery note DN 40131. Line item: 45 rolls of R-90112 ceramic fibre blanket at 73.60 EUR, net 3,312.00 EUR, VAT 20% 662.40 EUR, total due 3,974.40 EUR, payment within 45 days. Classified as vendor_invoice with high confidence and flagged as a target. Note for review: the supplier is UK-based but 20% VAT is charged; this may need a check of the VAT treatment for an intra-EU or non-EU supply."
+   },
+   "key": "d43e4dd49c45d32145c1",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    723,
+    2432,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40131",
+     "invoice_date": "2026-12-11",
+     "invoice_number": "BR/11890",
+     "net_days": 45,
+     "net_total": 3312,
+     "po_number": "4500870902",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 3974.4,
+     "vat_amount": 662.4,
+     "vat_pct": 20
+    },
+    "line_items": [
+     {
+      "amount": 3312,
+      "description": "Ceramic fibre blanket 25 mm, roll",
+      "item_number": "R-90112",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 45,
+      "unit_price": 73.6,
+      "uom": "roll"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "f220b816b699a8ea25e8",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    713,
+    4032,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40131",
+     "invoice_date": "2026-12-11",
+     "invoice_number": "BR/11890",
+     "net_days": 45,
+     "net_total": 3312,
+     "po_number": "4500870902",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 3974.4,
+     "vat_amount": 662.4,
+     "vat_pct": 20
+    },
+    "line_items": [
+     {
+      "amount": 3312,
+      "description": "Ceramic fibre blanket 25 mm, roll",
+      "item_number": "R-90112",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 45,
+      "unit_price": 73.6,
+      "uom": "roll"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "f220b816b699a8ea25e8",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    371,
+    3974,
+    0
+   ]
+  }
+ ],
+ "borough-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.95,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Supplier Borough Refractories Ltd issued 'INVOICE BR/11904' to Beispiel Spezialglas GmbH for goods (alumina bricks, R-90010), with VAT number, order reference 4500870941, net/total due, and payment terms. Not a reminder, credit note, delivery note or statement."
+     }
+    ],
+    "email_summary": "Single attachment borough_3.pdf (one page): an invoice from Borough Refractories Ltd (UK) to Beispiel Spezialglas GmbH, invoice BR/11904 dated 15 Dec 2026, referencing purchase order 4500870941 and delivery note DN 40152. It lists 2,400 pcs of alumina brick at EUR 6.45 each, net/total EUR 15,570.00, zero-rated VAT for export, payable within 45 days. Classified as a vendor invoice."
+   },
+   "key": "002af63dfa95118a3ba6",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    399,
+    2446,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40152",
+     "invoice_date": "2026-12-15",
+     "invoice_number": "BR/11904",
+     "net_days": 45,
+     "net_total": 15570,
+     "po_number": "4500870941",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 15570,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 15480,
+      "description": "Alumina brick 230 x 114 x 64, 90 %",
+      "item_number": "R-90010",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 2400,
+      "unit_price": 6.45,
+      "uom": "pcs"
+     }
+    ],
+    "problems": [
+     "Net total 15,570.00 does not match line amount 15,480.00 (difference 90.00); verify before use",
+     "Order line not printed on invoice"
+    ],
+    "unsure": []
+   },
+   "key": "015386f6c0391a6d7d73",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    984,
+    4046,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": null,
+     "cash_discount_pct": null,
+     "currency": "EUR",
+     "delivery_note": "DN 40152",
+     "invoice_date": "2026-12-15",
+     "invoice_number": "BR/11904",
+     "net_days": 45,
+     "net_total": 15570,
+     "po_number": "4500870941",
+     "supplier_name": "Borough Refractories Ltd",
+     "supplier_vat_id": "GB 000 7716 38",
+     "total_due": 15570,
+     "vat_amount": 0,
+     "vat_pct": 0
+    },
+    "line_items": [
+     {
+      "amount": 15480,
+      "description": "Alumina brick 230 x 114 x 64, 90 %",
+      "item_number": "R-90010",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 2400,
+      "unit_price": 6.45,
+      "uom": "pcs"
+     }
+    ],
+    "problems": [
+     "Line amounts sum to 15480.00 but net total is 15570.00 (90.00 difference, no row shown for it)"
+    ],
+    "unsure": []
+   },
+   "key": "015386f6c0391a6d7d73",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    478,
+    3988,
+    0
+   ]
+  }
+ ],
+ "keller-1": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "aee6c83b42f34ada149a",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    710,
+    2110
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88120",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "2026-4417",
+     "net_days": 30,
+     "net_total": 3514.8,
+     "po_number": "4500870988",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 4182.61,
+     "vat_amount": 667.81,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2736,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 240,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     },
+     {
+      "amount": 778.8,
+      "description": "Diamant-Trennscheibe 230 mm",
+      "item_number": "I-70620",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 12,
+      "unit_price": 64.9,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "2284222d868c5a7449fb",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1031,
+    5335,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88120",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "2026-4417",
+     "net_days": 30,
+     "net_total": 3514.8,
+     "po_number": "4500870988",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 4182.61,
+     "vat_amount": 667.81,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2736,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 240,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     },
+     {
+      "amount": 778.8,
+      "description": "Diamant-Trennscheibe 230 mm",
+      "item_number": "I-70620",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 12,
+      "unit_price": 64.9,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "2284222d868c5a7449fb",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    450,
+    5277,
+    0
+   ]
+  }
+ ],
+ "keller-2": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "841a4995d1233ab2ca09",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1630
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88143",
+     "invoice_date": "2026-12-10",
+     "invoice_number": "2026-4431",
+     "net_days": 30,
+     "net_total": 1807.5,
+     "po_number": "4500871015",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 2150.93,
+     "vat_amount": 343.43,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 1762.5,
+      "description": "Hydrauliköl HLP 46, 20 l",
+      "item_number": "I-71004",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 30,
+      "unit_price": 58.75,
+      "uom": "Kanister"
+     },
+     {
+      "amount": 45,
+      "description": "Gefahrgutzuschlag",
+      "item_number": null,
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 1,
+      "unit_price": 45,
+      "uom": "psch"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "9ef574b6a3522d26cc89",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1173,
+    5335,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88143",
+     "invoice_date": "2026-12-10",
+     "invoice_number": "2026-4431",
+     "net_days": 30,
+     "net_total": 1807.5,
+     "po_number": "4500871015",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 2150.93,
+     "vat_amount": 343.43,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 1762.5,
+      "description": "Hydrauliköl HLP 46, 20 l",
+      "item_number": "I-71004",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 30,
+      "unit_price": 58.75,
+      "uom": "Kanister"
+     },
+     {
+      "amount": 45,
+      "description": "Gefahrgutzuschlag",
+      "item_number": null,
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 1,
+      "unit_price": 45,
+      "uom": "psch"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "9ef574b6a3522d26cc89",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    444,
+    5277,
+    0
+   ]
+  }
+ ],
+ "keller-3": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "5c9bff00342dd8dfe20d",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1604
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88167",
+     "invoice_date": "2026-12-14",
+     "invoice_number": "2026-4440",
+     "net_days": 30,
+     "net_total": 2829,
+     "po_number": "4500871077",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 3366.51,
+     "vat_amount": 537.51,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2145,
+      "description": "Absaugschlauch 100 mm; Meterware",
+      "item_number": "I-71130",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 150,
+      "unit_price": 14.3,
+      "uom": "m"
+     },
+     {
+      "amount": 684,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "1a62fa263517f9ed7ead",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1066,
+    5335,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 3,
+     "currency": "EUR",
+     "delivery_note": "88167",
+     "invoice_date": "2026-12-14",
+     "invoice_number": "2026-4440",
+     "net_days": 30,
+     "net_total": 2829,
+     "po_number": "4500871077",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 3366.51,
+     "vat_amount": 537.51,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2145,
+      "description": "Absaugschlauch 100 mm, Meterware",
+      "item_number": "I-71130",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 150,
+      "unit_price": 14.3,
+      "uom": "m"
+     },
+     {
+      "amount": 684,
+      "description": "Schnittschutzhandschuh Gr. 9",
+      "item_number": "I-70551",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 11.4,
+      "uom": "Paar"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "1a62fa263517f9ed7ead",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    451,
+    5277,
+    0
+   ]
+  }
+ ],
+ "keller-4": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "224f7e347e52c3d9afc6",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1630
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "88190",
+     "invoice_date": "2026-12-16",
+     "invoice_number": "2026-4452",
+     "net_days": 30,
+     "net_total": 1885.5,
+     "po_number": "4500871096",
+     "supplier_name": "Keller Industriebedarf KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 2243.75,
+     "vat_amount": 358.25,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 1298,
+      "description": "Diamant-Trennscheibe 230 mm",
+      "item_number": "I-70620",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 20,
+      "unit_price": 64.9,
+      "uom": "St"
+     },
+     {
+      "amount": 587.5,
+      "description": "Hydrauliköl HLP 46, 20 l",
+      "item_number": "I-71004",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 10,
+      "unit_price": 58.75,
+      "uom": "Kanister"
+     }
+    ],
+    "problems": [],
+    "unsure": [
+     "lines[1].description"
+    ]
+   },
+   "key": "dc3998916e80b8977c16",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1187,
+    5335,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 10,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "88190",
+     "invoice_date": "2026-12-16",
+     "invoice_number": "2026-4452",
+     "net_days": 30,
+     "net_total": 1885.5,
+     "po_number": "4500871096",
+     "supplier_name": "KELLER INDUSTRIEBEDARF KG",
+     "supplier_vat_id": "DE260937182",
+     "total_due": 2243.75,
+     "vat_amount": 358.25,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 1298,
+      "description": "Diamant-Trennscheibe 230 mm",
+      "item_number": "I-70620",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 20,
+      "unit_price": 64.9,
+      "uom": "St"
+     },
+     {
+      "amount": 587.5,
+      "description": "Hydrauliköl HLP 46, 20 l",
+      "item_number": "I-71004",
+      "order_line": null,
+      "price_unit": 1,
+      "quantity": 10,
+      "unit_price": 58.75,
+      "uom": "Kanister"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "dc3998916e80b8977c16",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    449,
+    5277,
+    0
+   ]
+  }
+ ],
+ "payment-reminder": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.95,
+      "document_type": "none",
+      "index": 0,
+      "is_target": false,
+      "reason": "This is a payment reminder (Zahlungserinnerung) from Rheintal Verpackungen GmbH, not a vendor invoice. It states the invoice RV-260871 is still open and says 'Dies ist keine neue Rechnung.' Payment reminders are excluded from the vendor_invoice type. The referenced invoice RV-260871 (02.11.2026, 1.204,28 EUR) may already exist in the system as a separate invoice, so the reminder itself should not be processed as a new one."
+     }
+    ],
+    "email_summary": "The email contains one attachment, payment_reminder.pdf. It is a Zahlungserinnerung (payment reminder) from Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH. It flags invoice RV-260871 (dated 02.11.2026, due 02.12.2026, open amount EUR 1,204.28) as unpaid and explicitly says it is not a new invoice. It is classified as not a vendor invoice and not a target document, with high confidence."
+   },
+   "key": "44f44350af12f14a5d0d",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    631,
+    2359,
+    0
+   ]
+  }
+ ],
+ "rheintal-1": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Document is headed 'Rechnung' with Rechnungsnummer RV-261204, Rechnungsdatum, USt-IdNr. fields, MwSt. 19% line, Rechnungsbetrag EUR 7.154,28, and Skonto terms. It references our order 4500871120 and delivery note L-55810 but is itself an invoice from supplier Rheintal Verpackungen GmbH, not a Mahnung, Gutschrift, or delivery note."
+     }
+    ],
+    "email_summary": "Single PDF attachment rheintal_1.pdf from Rheintal Verpackungen GmbH: a one-page supplier invoice (Rechnung RV-261204, dated 08.12.2026) to Beispiel Spezialglas GmbH for faltkartons and stretch film, referencing our order 4500871120. Net EUR 6.012,00, VAT EUR 1.142,28, total EUR 7.154,28, with 2% skonto within 14 days. Classified as vendor_invoice with high confidence."
+   },
+   "key": "0333e39cf164d1001530",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    450,
+    2647,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55810",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "RV-261204",
+     "net_days": 30,
+     "net_total": 6012,
+     "po_number": "4500871120",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 7154.28,
+     "vat_amount": 1142.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5070,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 6000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 942,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 20,
+      "price_unit": 1,
+      "quantity": 120,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "fda2304e2b794ad9bc19",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1074,
+    4246,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55810",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "RV-261204",
+     "net_days": 30,
+     "net_total": 6012,
+     "po_number": "4500871120",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 7154.28,
+     "vat_amount": 1142.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5070,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 6000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 942,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 20,
+      "price_unit": 1,
+      "quantity": 120,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "fda2304e2b794ad9bc19",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    456,
+    4188,
+    0
+   ]
+  }
+ ],
+ "rheintal-1-second-copy": [
+  {
+   "answer": {
+    "pages": [
+     {
+      "document_type": "vendor_invoice",
+      "handwritten": false,
+      "legible": true,
+      "page": 1,
+      "role": "order_content",
+      "rotation_cw": 0,
+      "starts_document": true
+     }
+    ]
+   },
+   "key": "a4a6883392636c9549f5",
+   "model": "claude-opus-5-6",
+   "part": 0,
+   "task": "triage",
+   "tokens": [
+    2,
+    111,
+    1190,
+    1634
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55810",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "RV-261204",
+     "net_days": 30,
+     "net_total": 6012,
+     "po_number": "4500871120",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 7154.28,
+     "vat_amount": 1142.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5070,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 6000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 942,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 20,
+      "price_unit": 1,
+      "quantity": 120,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "697d5e0c7ddf0550b42c",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1209,
+    5339,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55810",
+     "invoice_date": "2026-12-08",
+     "invoice_number": "RV-261204",
+     "net_days": 30,
+     "net_total": 6012,
+     "po_number": "4500871120",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 7154.28,
+     "vat_amount": 1142.28,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5070,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 6000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 942,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 20,
+      "price_unit": 1,
+      "quantity": 120,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "697d5e0c7ddf0550b42c",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    456,
+    5281,
+    0
+   ]
+  }
+ ],
+ "rheintal-2": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Document is headed 'Rechnung' from Rheintal Verpackungen GmbH, with Rechnungsnummer RV-261211, Rechnungsdatum, USt-IdNr. fields, MwSt. 19% line, Rechnungsbetrag EUR 8.086,05, Skonto terms, and a reference to our order 4500871188. It is a supplier invoice for goods (Faltkarton, Kantenschutzleiste), not a Mahnung, Gutschrift, or delivery note."
+     }
+    ],
+    "email_summary": "Single-attachment email from Rheintal Verpackungen GmbH (rheintal_2.pdf) containing a one-page supplier invoice (Rechnung RV-261211, dated 09.12.2026, total EUR 8.086,05 gross, referencing our order 4500871188 and delivery note L-55834). Classified as a vendor_invoice with high confidence."
+   },
+   "key": "0bf7a389cdae80079f57",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    412,
+    2656,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55834",
+     "invoice_date": "2026-12-09",
+     "invoice_number": "RV-261211",
+     "net_days": 30,
+     "net_total": 6795,
+     "po_number": "4500871188",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 8086.05,
+     "vat_amount": 1291.05,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5840,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 4000,
+      "unit_price": 146,
+      "uom": "St"
+     },
+     {
+      "amount": 955,
+      "description": "Kantenschutzleiste 45 x 45 x 1200",
+      "item_number": "V-41250",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 2500,
+      "unit_price": 38.2,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "f99075c2ce21b70950db",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1217,
+    4255,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55834",
+     "invoice_date": "2026-12-09",
+     "invoice_number": "RV-261211",
+     "net_days": 30,
+     "net_total": 6795,
+     "po_number": "4500871188",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 8086.05,
+     "vat_amount": 1291.05,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 5840,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 4000,
+      "unit_price": 146,
+      "uom": "St"
+     },
+     {
+      "amount": 955,
+      "description": "Kantenschutzleiste 45 x 45 x 1200",
+      "item_number": "V-41250",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 2500,
+      "unit_price": 38.2,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "f99075c2ce21b70950db",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    458,
+    4197,
+    0
+   ]
+  }
+ ],
+ "rheintal-3": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Document is headed 'Rechnung' from Rheintal Verpackungen GmbH, with Rechnungsnummer RV-261219, Rechnungsdatum, USt-IdNr. fields, MwSt. 19% line, Rechnungsbetrag 9.028,53 EUR, Skonto terms, and a reference to our order 4500871240. It is a supplier invoice for goods (Trockenmittelbeutel, Faltkarton, Stretchfolie), not a Mahnung, Gutschrift, or delivery note."
+     }
+    ],
+    "email_summary": "Email 'rheintal_3.pdf' with one attachment. The attachment is a supplier invoice from Rheintal Verpackungen GmbH (Rechnung RV-261219, dated 10.12.2026) to Beispiel Spezialglas GmbH, referencing our order 4500871240, for packaging goods totalling 9.028,53 EUR gross (7.587,00 EUR net plus 19% VAT), with 2% skonto within 14 days. Classified as vendor_invoice with high confidence."
+   },
+   "key": "e94dfee32fe22d43a7d6",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    470,
+    2692,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55851",
+     "invoice_date": "2026-12-10",
+     "invoice_number": "RV-261219",
+     "net_days": 30,
+     "net_total": 7587,
+     "po_number": "4500871240",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 9028.53,
+     "vat_amount": 1441.53,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 4380,
+      "description": "Trockenmittelbeutel 50 g",
+      "item_number": "V-41310",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 20000,
+      "unit_price": 21.9,
+      "uom": "St"
+     },
+     {
+      "amount": 2736,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 3000,
+      "unit_price": 91.2,
+      "uom": "St"
+     },
+     {
+      "amount": 471,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 30,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "48a1a7842f7bf1ad41a3",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1267,
+    4292,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55851",
+     "invoice_date": "2026-12-10",
+     "invoice_number": "RV-261219",
+     "net_days": 30,
+     "net_total": 7587,
+     "po_number": "4500871240",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 9028.53,
+     "vat_amount": 1441.53,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 4380,
+      "description": "Trockenmittelbeutel 50 g",
+      "item_number": "V-41310",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 20000,
+      "unit_price": 21.9,
+      "uom": "St"
+     },
+     {
+      "amount": 2736,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 3000,
+      "unit_price": 91.2,
+      "uom": "St"
+     },
+     {
+      "amount": 471,
+      "description": "Stretchfolie 500 mm, 23 my",
+      "item_number": "V-41100",
+      "order_line": 30,
+      "price_unit": 1,
+      "quantity": 60,
+      "unit_price": 7.85,
+      "uom": "Rolle"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "48a1a7842f7bf1ad41a3",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    534,
+    4234,
+    0
+   ]
+  }
+ ],
+ "rheintal-4": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Document is headed 'Rechnung' from Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH, with Rechnungsnummer RV-261226, USt-IdNr. fields, MwSt. 19%, Rechnungsbetrag EUR 3.474,80, Skonto terms, and references our order 4500871301. It is an invoice, not a Mahnung, Gutschrift, or delivery note."
+     }
+    ],
+    "email_summary": "Email with one attachment, rheintal_4.pdf. It is a vendor invoice (Rechnung RV-261226, dated 14.12.2026) from Rheintal Verpackungen GmbH to Beispiel Spezialglas GmbH for 2,000 Faltkartons (order 4500871301), net EUR 2.920,00, gross EUR 3.474,80, payable within 14 days with 2% Skonto or net within 30 days."
+   },
+   "key": "0316349424d634815dd4",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    416,
+    2605,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55877",
+     "invoice_date": "2026-12-14",
+     "invoice_number": "RV-261226",
+     "net_days": 30,
+     "net_total": 2920,
+     "po_number": "4500871301",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429006",
+     "total_due": 3474.8,
+     "vat_amount": 554.8,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2920,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 2000,
+      "unit_price": 146,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "b881b640262b73509d2b",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    849,
+    4203,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55877",
+     "invoice_date": "2026-12-14",
+     "invoice_number": "RV-261226",
+     "net_days": 30,
+     "net_total": 2920,
+     "po_number": "4500871301",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429006",
+     "total_due": 3474.8,
+     "vat_amount": 554.8,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 2920,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 2000,
+      "unit_price": 146,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "b881b640262b73509d2b",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    374,
+    4145,
+    0
+   ]
+  }
+ ],
+ "rheintal-5": [
+  {
+   "answer": {
+    "attachments": [
+     {
+      "confidence": 0.97,
+      "document_type": "vendor_invoice",
+      "index": 0,
+      "is_target": true,
+      "reason": "Document is headed 'Rechnung' with Rechnungsnummer RV-261233, Rechnungsdatum, USt-IdNr. fields, MwSt. 19% line, Skonto terms, and references our order 4500871355. It is a supplier invoice for goods (Faltkarton, Kantenschutzleiste, Trockenmittelbeutel), not a Mahnung, Gutschrift, or delivery note."
+     }
+    ],
+    "email_summary": "Single PDF attachment rheintal_5.pdf from Rheintal Verpackungen GmbH: a one-page vendor invoice (Rechnung RV-261233, dated 15.12.2026) to Beispiel Spezialglas GmbH referencing order 4500871355. Net 10,427.00 EUR, VAT 1,981.13 EUR, total 12,408.13 EUR, with 2% skonto within 14 days. Classified as vendor_invoice with high confidence."
+   },
+   "key": "c2912974302c17eeaba0",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "classify",
+   "tokens": [
+    2,
+    424,
+    2754,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55902",
+     "invoice_date": "2026-12-15",
+     "invoice_number": "RV-261233",
+     "net_days": 30,
+     "net_total": 10427,
+     "po_number": "4500871355",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 12408.13,
+     "vat_amount": 1981.13,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 6760,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 8000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 2190,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 1500,
+      "unit_price": 146,
+      "uom": "St"
+     },
+     {
+      "amount": 382,
+      "description": "Kantenschutzleiste 45 x 45 x 1200",
+      "item_number": "V-41250",
+      "order_line": 30,
+      "price_unit": 100,
+      "quantity": 1000,
+      "unit_price": 38.2,
+      "uom": "St"
+     },
+     {
+      "amount": 1095,
+      "description": "Trockenmittelbeutel 50 g",
+      "item_number": "V-41310",
+      "order_line": 40,
+      "price_unit": 100,
+      "quantity": 5000,
+      "unit_price": 21.9,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "a4a0d43497eea142741b",
+   "model": "claude-haiku-5-5",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    1206,
+    4355,
+    0
+   ]
+  },
+  {
+   "answer": {
+    "header": {
+     "cash_discount_days": 14,
+     "cash_discount_pct": 2,
+     "currency": "EUR",
+     "delivery_note": "L-55902",
+     "invoice_date": "2026-12-15",
+     "invoice_number": "RV-261233",
+     "net_days": 30,
+     "net_total": 10427,
+     "po_number": "4500871355",
+     "supplier_name": "Rheintal Verpackungen GmbH",
+     "supplier_vat_id": "DE814429060",
+     "total_due": 12408.13,
+     "vat_amount": 1981.13,
+     "vat_pct": 19
+    },
+    "line_items": [
+     {
+      "amount": 6760,
+      "description": "Faltkarton 400 x 300 x 200, 2-wellig",
+      "item_number": "V-40012",
+      "order_line": 10,
+      "price_unit": 100,
+      "quantity": 8000,
+      "unit_price": 84.5,
+      "uom": "St"
+     },
+     {
+      "amount": 2190,
+      "description": "Faltkarton 600 x 400 x 300, 2-wellig",
+      "item_number": "V-40018",
+      "order_line": 20,
+      "price_unit": 100,
+      "quantity": 1500,
+      "unit_price": 146,
+      "uom": "St"
+     },
+     {
+      "amount": 382,
+      "description": "Kantenschutzleiste 45 x 45 x 1200",
+      "item_number": "V-41250",
+      "order_line": 30,
+      "price_unit": 100,
+      "quantity": 1000,
+      "unit_price": 38.2,
+      "uom": "St"
+     },
+     {
+      "amount": 1095,
+      "description": "Trockenmittelbeutel 50 g",
+      "item_number": "V-41310",
+      "order_line": 40,
+      "price_unit": 100,
+      "quantity": 5000,
+      "unit_price": 21.9,
+      "uom": "St"
+     }
+    ],
+    "problems": [],
+    "unsure": []
+   },
+   "key": "a4a0d43497eea142741b",
+   "model": "claude-sonnet-5-6",
+   "part": 0,
+   "task": "read",
+   "tokens": [
+    2,
+    622,
+    4297,
+    0
+   ]
+  }
+ ]
+}
