@@ -56,7 +56,7 @@ When a person corrects a match, IntakeFlow remembers it if asked, shows it in a 
 | Documents | Values read correctly | Sent with a wrong value | Model cost each |
 |---|---|---|---|
 | 31 made for this project, in six packs | 458 of 458 | 0 | $0.04 to $0.07 |
-| 91 more made for five demos | 4,967 of 4,967 | 0 | $0.07 to $0.18 |
+| 91 more made for five demos | 4,967 of 4,967 | 0 | $0.01 to $0.18 |
 | 10 public samples made by others | 211 of 211 | 0 | about $0.10 |
 | 50 long and difficult public files, 810 pages, first run | see [docs/ACCURACY.md](docs/ACCURACY.md) | 3, both causes fixed | $0.11 to $0.51 |
 

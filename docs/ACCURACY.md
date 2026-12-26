@@ -32,15 +32,19 @@ A *silent error* is a document sent without a person that had a wrong value. It 
 ## Five demos, made for this project
 
 91 files and 92 documents for the five buyer demos, read by `claude-opus-5-6` on 25 December 2026. About four in ten are
-noisy scans, and some are filled in by hand. The planted mistakes have to be stopped and everything else has to pass.
+noisy scans, and some are filled in by hand. The food orders and invoices were read again on 26 December with the economy setting
+([COST.md](COST.md)): two smaller models first, Opus where they differ. The planted mistakes have to be stopped and everything else has to pass.
 
 | Set | Checks passed | Values right | Sent without a person | Silent errors | Model cost per document |
 |---|---|---|---|---|---|
 | Bills of lading | 2530/2530 | 1988/1988 | 23 of 36 | 0 | $0.080 |
 | Long orders and change orders | 2007/2007 | 1671/1671 | 6 of 12 | 0 | $0.179 |
-| Food orders in three languages | 1080/1080 | 584/584 | 9 of 16 | 0 | $0.084 |
+| Food orders in three languages | 1080/1080 | 584/584 | 9 of 16 | 0 | $0.055, with Opus alone $0.084 |
 | Travel retail orders | 725/725 | 374/374 | 5 of 13 | 0 | $0.079 |
-| Invoices against order and receipt | 637/637 | 350/350 | 6 of 15 | 0 | $0.065 |
+| Invoices against order and receipt | 637/637 | 350/350 | 6 of 15 | 0 | $0.010, with Opus alone $0.065 |
+
+Costs here include the discount for instructions repeated within the hour, as in a busy mailbox. Without it an invoice costs $0.020 and a
+food order $0.067, against $0.082 and $0.102 with Opus alone.
 
 The first run passed 718 of 725 checks on travel retail: three delivery addresses were read correctly but not found,
 because the street was on the second address line. Matching now looks at both lines, and the figures above are the same
