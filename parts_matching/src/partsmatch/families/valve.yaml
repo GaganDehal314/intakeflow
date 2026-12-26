@@ -1,0 +1,55 @@
+family: valve
+name: Valves
+reads: pipe
+looks_like: '{size} {kind}, {body}, {port} port, {pressure}, {alloy} {material}, {ends}'
+instructions: |
+  A valve is fixed by its type, pipe size, body material, pressure rating, ends and, for ball valves, port and body pieces.
+  600 WOG means 600 psi of water, oil or gas; class 125 and 150 are steam ratings. Full port does not narrow the flow; standard port does.
+  Ends are threaded, solder, socket weld or flanged. Brass and stainless, and 304 and 316, are separate products.
+must_have: [kind, size]
+facts:
+  kind: {label: type, ask: 'Ball, gate, globe or check valve?'}
+  size: {label: pipe size, ask: 'What pipe size?'}
+  material: {label: material, ask: 'Which material?'}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  pressure: {label: pressure rating, ask: 'What pressure rating?'}
+  ends: {label: ends, ask: 'Threaded, solder or flanged?'}
+  port: {label: port, ask: 'Full or standard port?'}
+  body: {label: body, ask: 'Two or three piece?'}
+names:
+- kind: ball valve
+  say: [BALL VALVE, BALL VLV, VALVE BALL, VLV BALL]
+  say_if_nothing_else: [BV]
+- kind: gate valve
+  say: [GATE VALVE, GATE VLV, VALVE GATE, VLV GATE]
+- kind: globe valve
+  say: [GLOBE VALVE, GLOBE VLV, VALVE GLOBE, VLV GLOBE]
+- kind: swing check valve
+  say: [SWING CHECK VALVE, SWING CHECK, SWING CHK VALVE, CHECK VALVE SWING, SWING CHK VLV, VALVE CHECK SWING, VLV CHECK SWING, CHECK VALVE SWING TYPE]
+- say: [VALVE, VLV, CHECK VALVE, CHECK VLV]
+words:
+- means: {material: forged steel}
+  say: [FORGED CARBON STEEL, FORGED STEEL, FORGED STL, FORGED, FS, A105, F.S., FORGED CS, FORGED A105, A105 FORGED STEEL, FORGED STEEL A105, FORGED CARBON STEEL A105]
+- means: {material: steel}
+  say: [CARBON STEEL, STEEL, STL, CS, WELDED STEEL]
+- means: {material: cast iron}
+  say: [CAST IRON, CI, C.I., IRON BODY, CAST IRON HOUSING]
+- means: {ends: threaded}
+  say: [FNPT X FNPT, FNPT, FIP, FPT, NPT, THREADED, THRD, THD, SCREWED, SCRD, NPTF, FEMALE NPT, FEMALE THREADED, NPT THREADED, THREADED NPT, THREADED ENDS, MNPT, NPT X NPT,
+    NPT ENDS, SCREWED ENDS, FNPT ENDS, MNPT X FNPT, MIP, F X F, FXF, FIPXFIP, FIP X FIP]
+- means: {ends: socket weld}
+  say: [SOCKET WELD, SOCKETWELD, SW, SOC WELD, SOCKET WELD ENDS, S/W, SOCKET-WELD, SKT WELD]
+- means: {ends: solder}
+  say: [SOLDER, SWEAT, SWT, C X C, CXC, SOLDER ENDS, SWEAT ENDS]
+- means: {ends: flanged}
+  say: [FLANGED ENDS, FLANGED, FLGD, FLG, FLANGED END, FLG ENDS]
+- means: {port: full}
+  say: [FULL PORT, FP, FULL BORE, F/P, FULL-PORT]
+- means: {port: standard}
+  say: [STANDARD PORT, STD PORT, REDUCED PORT, REGULAR PORT]
+- means: {body: 2-piece}
+  say: [2 PIECE, 2-PIECE, 2PC, 2 PC, 2-PC, TWO PIECE, 2 PCE]
+- means: {body: 3-piece}
+  say: [3 PIECE, 3-PIECE, 3PC, 3 PC, 3-PC, THREE PIECE]
+ignore: [LEVER HANDLE, LEVER, PTFE SEATS, PTFE SEAT, PIPE, FITTING, DEG, DEGREE, BLOWOUT PROOF STEM, BODY, HEX, FTG, LONG, LG, LENGTH, TBE, BANDED, CONCENTRIC, STRAIGHT, DOMESTIC
+    PATTERN, REDUCING, LEVER HANDLED]

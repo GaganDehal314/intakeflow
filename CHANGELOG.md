@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `parts_matching/`: a separate workflow for distributors of industrial parts. Requests, orders and supplier quotes are matched to the item records by the characteristics of each part, with stock, prices, a review page and reviewers' instructions. See its README.
+- Goods are no longer accepted on similar wording alone when a number differs: grade 2 used to pass for grade 5. Such lines now go to the model or a person.
+- `apply_presets` takes files that lie beside the company's own configuration.
 - `agents.reading: economy` reads a document by the cheapest means that code can confirm: embedded ZUGFeRD or Factur-X data, rules learned per form, a small model, and the extractor only when needed. Off by default, on in the invoice matching and food order packs. Measurements and the benchmark are in `docs/COST.md` and `eval/cost`.
 - Five more packs with sample documents: bills of lading, long orders with option codes and change orders, food orders in three languages, travel retail orders, and supplier invoices against order and goods receipt.
 - `intakeflow showcase` builds one web page to show a buyer from a pack's recorded readings.

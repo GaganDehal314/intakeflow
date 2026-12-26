@@ -1,0 +1,92 @@
+family: pipe fitting
+name: Pipe fittings
+reads: pipe
+looks_like: '{size} {kind} {length}, class {pressure}, sch {schedule}, {alloy} {material}, {finish}, {ends}'
+instructions: |
+  A pipe fitting is fixed by its shape, nominal pipe size, pressure class, material and ends. Pipe sizes are nominal: a 1/2 inch fitting has a thread of about 0.84 inch.
+  Reducing fittings name the large end first (3/4 x 1/2). Nipples also need a length, or "close" for the shortest one, and a schedule (40 or 80).
+  Class 150 malleable iron and class 3000 forged steel are not interchangeable: the wrong one can burst. Black and galvanized malleable are separate products, as are 304 and 316.
+  A street elbow has one male end; it is not an ordinary elbow.
+must_have: [kind, size]
+never_together:
+- {finish: [black, galvanized], material: [stainless, brass]}
+facts:
+  kind: {label: type, ask: 'Which fitting?'}
+  size: {label: pipe size, ask: 'What pipe size?'}
+  length: {label: length, ask: 'What length?'}
+  pressure: {label: pressure class, ask: 'Which class: 150, 300 or 3000?'}
+  schedule: {label: schedule, ask: 'Schedule 40 or 80?'}
+  material: {label: material, ask: 'Which material?'}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  finish: {label: finish, ask: 'Black or galvanized?'}
+  ends: {label: ends, ask: 'Threaded or socket weld?'}
+assume:
+- {fact: ends, value: threaded, when: {material: [malleable iron, brass]}}
+- {fact: ends, value: threaded, when: {kind: nipple}}
+- {fact: ends, value: threaded, usual: true, requests_only: true}
+- {fact: pressure, value: '150', usual: true, requests_only: true, when: {material: malleable iron}}
+names:
+- kind: 90 elbow
+  say: [90 DEG ELBOW, 90 DEGREE ELBOW, 90 DEG ELL, 90 DEGREE ELL, 90 ELBOW, 90 ELL, ELBOW 90 DEG, ELBOW 90, ELL 90, 90D ELBOW, 90D ELL, ELBOW 90D, ELBOW 90 DEGREE]
+- kind: 45 elbow
+  say: [45 DEG ELBOW, 45 DEGREE ELBOW, 45 DEG ELL, 45 DEGREE ELL, 45 ELBOW, 45 ELL, ELBOW 45 DEG, ELBOW 45, ELL 45, 45D ELBOW, 45D ELL, ELBOW 45D, ELBOW 45 DEGREE]
+- kind: street elbow
+  say: [90 STREET ELBOW, 90 STREET ELL, STREET ELBOW, STREET ELL, 90 ST ELL, 90 DEG STREET ELBOW, 90 DEG STREET ELL, 90 DEGREE STREET ELBOW, STREET 90, ELBOW STREET 90, ELBOW
+      STREET, STREET ELBOW 90, STREET ELBOW 90 DEG]
+  say_if_nothing_else: [ST ELL]
+- kind: reducing tee
+  say: [REDUCING TEE, RED TEE, TEE REDUCING, REDUCER TEE]
+- kind: tee
+  say: [TEE, T SHAPED, T-SHAPED, STRAIGHT TEE, PIPE TEE, EQUAL TEE]
+- kind: reducing coupling
+  say: [REDUCING COUPLING, RED CPLG, REDUCER COUPLING, BELL REDUCER, COUPLING REDUCING, REDUCING CPLG, RED COUPLING, CPLG RED]
+  say_if_nothing_else: [REDUCER]
+- kind: coupling
+  say: [PIPE COUPLING, FULL COUPLING, COUPLING, CPLG, COUPLER]
+- kind: union
+  say: [PIPE UNION, UNION, GROUND JOINT UNION, GJ UNION]
+- kind: nipple
+  say: [PIPE NIPPLE, NIPPLE, TBE NIPPLE]
+  say_if_nothing_else: [NIP]
+- kind: hex bushing
+  say: [HEX BUSHING, REDUCING BUSHING, REDUCER BUSHING, BUSHING, HEX REDUCING BUSHING, BUSHING HEX, HEX BUSH, BUSH, RED BUSHING, BUSHING REDUCING, BSHG, HEX BSHG]
+- kind: cap
+  say: [PIPE END CAP, END CAP, PIPE CAP]
+  say_if_nothing_else: [CAP]
+- kind: plug
+  say: [SQUARE HEAD PLUG, SQ HD PLUG, PIPE PLUG, SQUARE HEAD PIPE PLUG, PLUG, SQ HEAD PLUG]
+- say: [ELBOW, ELL, PIPE FITTING]
+words:
+- means: {material: malleable iron}
+  say: [MALLEABLE IRON, MALLEABLE, MALL IRON, MALL, MI, M.I.]
+- means: {material: malleable iron, finish: black}
+  say: [BLACK MALLEABLE IRON, BLACK MALLEABLE, BLK MALL, BLK MI, BMI, BLACK IRON, BLK IRON, BLACK MALL, MALLEABLE BLACK, MALLEABLE IRON BLACK, BLK MALLEABLE, BLK MALLEABLE
+      IRON, BLK MALL IRON]
+- means: {material: malleable iron, finish: galvanized}
+  say: [GALVANIZED MALLEABLE IRON, GALVANIZED MALLEABLE, GALV MALL, GALV MI, GMI, MALLEABLE GALV, GALV MALLEABLE, GALV MALL IRON, GALV MALLEABLE IRON, GALVANIZED MALL IRON,
+    MALLEABLE IRON GALVANIZED, MALLEABLE IRON GALV]
+- means: {material: forged steel}
+  say: [FORGED CARBON STEEL, FORGED STEEL, FORGED STL, FORGED, FS, A105, F.S., FORGED CS, FORGED A105, A105 FORGED STEEL, FORGED STEEL A105, FORGED CARBON STEEL A105]
+- means: {material: steel}
+  say: [CARBON STEEL, STEEL, STL, CS, WELDED STEEL]
+- means: {material: cast iron}
+  say: [CAST IRON, CI, C.I., IRON BODY, CAST IRON HOUSING]
+- means: {finish: black}
+  say: [BLACK, BLK]
+- means: {finish: galvanized}
+  say: [GALVANIZED, GALV, GLV]
+- means: {ends: threaded}
+  say: [THREADED BOTH ENDS, THREADED ON BOTH ENDS, THREADS ON BOTH ENDS, THREADED EACH END, SCREW-ON, SCREW ON, FNPT X FNPT, FNPT, FIP, FPT, NPT, THREADED, THRD, THD, SCREWED, SCRD, NPTF, FEMALE NPT, FEMALE THREADED, NPT THREADED, THREADED NPT, THREADED ENDS, MNPT, NPT X NPT,
+    NPT ENDS, SCREWED ENDS, FNPT ENDS, MNPT X FNPT, MIP, F X F, FXF, FIPXFIP, FIP X FIP]
+- means: {ends: socket weld}
+  say: [SOCKET WELD, SOCKETWELD, SW, SOC WELD, SOCKET WELD ENDS, S/W, SOCKET-WELD, SKT WELD]
+- means: {ends: solder}
+  say: [SOLDER, SWEAT, SWT, C X C, CXC, SOLDER ENDS, SWEAT ENDS]
+- means: {length: close}
+  say: [CLOSE, CL]
+- means: {schedule: '40'}
+  say: [S/40, SCHEDULE 40, SCH 40, SCH40, S40, STD WT, SCHED 40, SCH.40, SCH. 40, STANDARD WEIGHT]
+- means: {schedule: '80'}
+  say: [S/80, SCHEDULE 80, SCH 80, SCH80, S80, XH, EXTRA HEAVY, SCHED 80, SCH.80, SCH. 80, XS]
+ignore: [LEVER HANDLE, LEVER, PTFE SEATS, PTFE SEAT, PIPE, FITTING, DEG, DEGREE, BLOWOUT PROOF STEM, BODY, HEX, FTG, TBE, BANDED, CONCENTRIC, STRAIGHT, DOMESTIC
+    PATTERN, REDUCING, LEVER HANDLED]

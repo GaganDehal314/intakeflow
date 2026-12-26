@@ -1,0 +1,36 @@
+[project]
+name = "partsmatch"
+version = "0.1.0"
+description = "Matches requests for quote, orders and supplier quotes to an industrial distributor's own item records, prices and warehouse stock."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-Proprietary"
+dependencies = ["intakeflow", "pyyaml>=6.0", "sqlalchemy>=2.0", "rapidfuzz>=3.6", "fastapi>=0.110", "typer>=0.12", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-xdist>=3.5", "ruff>=0.6"]
+
+[project.scripts]
+partsmatch = "partsmatch.cli:app"
+
+[tool.uv.sources]
+intakeflow = { path = "..", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/partsmatch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM115", "PLW1510"]
+ignore = ["E501", "E741", "B008", "B905"]

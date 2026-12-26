@@ -115,3 +115,17 @@ def test_env_expansion(tenant, monkeypatch):
 def test_invoice_template_loads():
     cfg = load_config(TEMPLATE.parent / "invoice" / "config.yaml")
     assert cfg.outputs["vendor_invoice"].layout == "header_detail"
+
+
+def test_goods_are_not_accepted_on_wording_when_a_number_differs(refs):
+    """Grade 2 and grade 5 are 96% alike as text, and not the same bolt."""
+    from intakeflow.config import Matcher
+
+    _, store = refs
+    store.tables["bolts"] = [{"n": "A", "text": "Hex cap screw 3/8-16 x 1 zinc plated steel, grade 5"}]
+    m = Matcher.model_validate({"name": "item", "level": "line", "strategies": [
+        {"name": "words", "table": "bolts", "keys": [{"field": "line.description", "columns": ["text"], "method": "fuzzy"}], "set": {"item": "n"}}]})
+    ctx = {"header": {}, "resolved": {}, "meta": {}}
+    assert run_matcher(store, m, ctx, {"description": "Hex cap screw 3/8-16 x 1, grade 5, zinc plated steel"}).status == "matched"
+    r = run_matcher(store, m, ctx, {"description": "Hex cap screw 3/8-16 x 1, grade 2, zinc plated steel"})
+    assert r.status == "ambiguous" and r.candidates[0].score >= m.accept_threshold  # a person, or the model, looks at it

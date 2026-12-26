@@ -1,0 +1,59 @@
+family: bearing
+name: Bearings
+reads: bearing
+looks_like: '{number} {kind}, {seal}, clearance {clearance}'
+instructions: |
+  A bearing is fixed by its basic number, its seals or shields, and its internal clearance. The basic number stands for type, bore, outside diameter and width: the last two digits times 5 give the bore in mm from 04 up, so 6205 has a 25 mm bore.
+  Makers mark the same thing differently. Two contact rubber seals: 2RS, 2RS1, 2RSH, 2RSR (SKF, FAG), DDU (NSK), LLU (NTN), 2NSE (Nachi). Two metal shields: ZZ, 2Z, ZZE.
+  VV (NSK) and LLB (NTN) are non-contact seals, not the same as contact seals.
+  C3 is a looser internal clearance for motors and heat. When nothing is written, the clearance is normal (ISO 5753). A C3 bearing never replaces a normal one unasked.
+  A bare number such as 6205 stands for the open bearing in a catalog, but customers often leave the seal out, so ask.
+  NR means a snap ring groove with ring, K a tapered bore. If the customer names a maker, another maker is an alternative to offer, not a match.
+must_have: [number|bore]
+facts:
+  kind: {label: type, ask: 'What type of bearing?'}
+  number: {label: bearing number, ask: 'Which bearing number?', settled_by: [kind, bore, od, width]}
+  bore: {label: bore, ask: 'What bore?'}
+  od: {label: outside diameter, ask: 'What outside diameter?'}
+  width: {label: width, ask: 'What width?'}
+  seal: {label: seals, ask: 'Open, shielded (ZZ) or sealed (2RS)?'}
+  clearance: {label: clearance, ask: 'Normal or C3 clearance?'}
+  snap_ring: {label: snap ring, ask: 'With snap ring?', if_silent: 'no'}
+  tapered_bore: {label: tapered bore, ask: 'Tapered bore?', if_silent: 'no'}
+assume:
+- {fact: clearance, value: normal}
+- {fact: seal, value: open, records_only: true}
+names:
+- say: [BEARING, BEARINGS, BRG, BRGS, BALL BRG, BALL BEARING, ROLLER BEARING, ROLLER BRG]
+- kind: deep groove ball bearing
+  say: [DEEP GROOVE BALL BEARING, DEEP GROOVE BRG, RADIAL BALL BEARING, RADIAL BALL BRG, SINGLE ROW BALL BEARING, SINGLE ROW DEEP GROOVE BALL BEARING, SR DG BALL BRG, DGBB,
+    SINGLE ROW RADIAL BALL BEARING]
+  say_if_nothing_else: [DEEP GROOVE]
+- kind: tapered roller bearing
+  say: [TAPERED ROLLER BEARING, TAPER ROLLER BEARING, TAPERED ROLLER BRG, TAPERED BEARING, TAPER BEARING, TRB]
+- kind: spherical roller bearing
+  say: [SPHERICAL ROLLER BEARING, SPHERICAL ROLLER BRG, SPH ROLLER BRG, SPHERICAL BEARING, SRB]
+- kind: angular contact bearing
+  say: [ANGULAR CONTACT BALL BEARING, ANGULAR CONTACT BEARING, ANGULAR CONTACT BRG, ANG CONTACT BRG, ACBB]
+  say_if_nothing_else: [ANGULAR CONTACT]
+- kind: cylindrical roller bearing
+  say: [CYLINDRICAL ROLLER BEARING, CYLINDRICAL ROLLER BRG, CYL ROLLER BRG, CYL ROLLER BEARING, CRB]
+words:
+- means: {seal: sealed}
+  say: [DBL RUBBER SEAL, DBL RUBBER SEALED, RUBBER SEALS BOTH SIDES, RUBBER SEAL ON EACH SIDE, RUBBER SEALS ON EACH SIDE, SEAL ON EACH SIDE, SEALED ON EACH SIDE, 2 RUBBER SEALS, TWO RUBBER SEALS, SEALS ON BOTH SIDES, RUBBER SEALS ON BOTH SIDES, SEALED ON BOTH SIDES, RUBBER SEALED ON BOTH SIDES, RUBBER SEAL BOTH SIDES, DDU, LLU, 2RS, 2RS1, 2RSH, 2RSR, DOUBLE SEALED, SEALED BOTH SIDES, SEALED BOTH ENDS, RUBBER SEALED, RUBBER SEALS, RUBBER SEAL, 2 SEALS, SEALED, DBL SEALED, DOUBLE SEAL, DBL SEAL, CONTACT
+      SEALS, TWO SEALS, SEALS BOTH SIDES, RUBBER SEALED BOTH SIDES, DOUBLE RUBBER SEALED, DOUBLE RUBBER SEAL]
+- means: {seal: shielded}
+  say: [METAL SHIELD ON EACH SIDE, SHIELD ON EACH SIDE, METAL COVERS ON BOTH SIDES, METAL SHIELD BOTH SIDES, 2 METAL SHIELDS, TWO METAL SHIELDS, SHIELDS ON BOTH SIDES, METAL SHIELDS ON BOTH SIDES, SHIELDED ON BOTH SIDES, DOUBLE METAL SHIELDED, DOUBLE METAL SHIELDS, DOUBLE METAL SHIELD, ZZ, 2Z, DOUBLE SHIELDED, SHIELDED BOTH SIDES, METAL SHIELDS, METAL SHIELD, 2 SHIELDS, SHIELDED, DBL SHIELDED, DOUBLE SHIELD, DBL SHIELD, DBL SHLD, STEEL SHIELDS,
+    TWO SHIELDS, METAL SHIELDED, SHLD, SHIELDS BOTH SIDES, METAL SHIELDS BOTH SIDES]
+- means: {seal: open}
+  say: [WITHOUT SEALS OR SHIELDS, WITHOUT SHIELDS OR SEALS, WITHOUT SEALS, WITHOUT SHIELDS, NO SHIELDS OR SEALS, OPEN, OPEN TYPE, NO SEALS, UNSEALED, NO SHIELDS, NO SEALS OR SHIELDS]
+- means: {clearance: C3}
+  say: [C3 CLEARANCE, C3 RADIAL CLEARANCE, C3 RADIAL INTERNAL CLEARANCE, INTERNAL CLEARANCE C3, RADIAL CLEARANCE C3, C3 INTERNAL CLEARANCE, C3 FIT, CLEARANCE C3, C3]
+- means: {clearance: normal}
+  say: [NORM CLR, NORMAL CLR, STD CLR, REGULAR CLEARANCE, NORMAL CLEARANCE, NORMAL INTERNAL CLEARANCE, NORMAL RADIAL CLEARANCE, NORMAL RADIAL INTERNAL CLEARANCE, CLEARANCE NORMAL, STANDARD CLEARANCE, CN CLEARANCE, C0, CN, STD CLEARANCE, C0 CLEARANCE]
+- means: {clearance: C4}
+  say: [C4 CLEARANCE, C4 RADIAL CLEARANCE, C4 INTERNAL CLEARANCE, INTERNAL CLEARANCE C4, CLEARANCE C4, C4]
+- means: {snap_ring: 'yes'}
+  say: [WITH SNAP RING, W/SNAP RING, SNAP RING, NR]
+ignore: [CLEARANCE, CLR, SINGLE ROW, SGL ROW, METRIC, BORE, OD, ID, WIDE, WIDTH, SHAFT, CAST IRON, HOUSING, SET SCREW, SET SCREWS, SETSCREW LOCKING, SET SCREW LOCKING, SETSCREW, DIA, BALL,
+  ROLLER, OUTSIDE DIAMETER, INNER, OUTER, DIAMETER, CONE AND CUP, CUP AND CONE, CONE & CUP, CUP & CONE, CUP/CONE, BEARING, BRG, ASSEMBLY, CI, O.D., I.D., THICK]

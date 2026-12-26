@@ -1,0 +1,37 @@
+# Microsoft Dynamics 365 Business Central: orders become open sales orders through its standard API 2.0
+#
+# Use it with `apply_presets: [erp/business_central.yaml]` in config.yaml.
+# Written from the published interface and tested against simulated answers only. Try it in a sandbox company first.
+# The customer_id and item_number columns of your records must be Business Central's own numbers.
+# Set the BC_ variables; docs/CONNECTIONS.md of IntakeFlow says where each one comes from.
+connections:
+  business_central:
+    type: rest
+    base_url: "https://api.businesscentral.dynamics.com/v2.0/${BC_ENVIRONMENT:-sandbox}/api/v2.0/companies(${BC_COMPANY_ID})"
+    token_url: "https://login.microsoftonline.com/${BC_TENANT_ID}/oauth2/v2.0/token"
+    client_id: "${BC_CLIENT_ID}"
+    client_secret: "${BC_CLIENT_SECRET}"
+    scope: "https://api.businesscentral.dynamics.com/.default"
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: Business Central sales order
+        connection: business_central
+        url: salesOrders
+        find: "salesOrders?$top=1&$filter=customerNumber eq '{resolved.party_id}' and externalDocumentNumber eq '{header.po_number}'"
+        result_id: id
+        result_number: number
+        body:
+          customerNumber: "$resolved.party_id"
+          externalDocumentNumber: "$header.po_number|truncate:35"
+          orderDate: "$header.po_date|date"
+          requestedDeliveryDate: "$header.requested_delivery_date|date"
+          salesOrderLines:
+            - $each: lines
+              lineType: Item
+              lineObjectNumber: "$line.resolved.item_number"
+              quantity: "$line.resolved.base_quantity|number"      # in the base unit, never the 2 of "2 boxes"
+              unitOfMeasureCode: "$line.resolved.base_unit"
+              unitPrice: "$line.resolved.unit_price|number"

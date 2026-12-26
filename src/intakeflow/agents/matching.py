@@ -103,9 +103,9 @@ class MatchingAgent:
 
         # ---- line level
         results = []
+        ctx = self._ctx(doc, meta)  # once: nothing below changes the header, and a list can have thousands of lines
         for i in range(len(doc.lines)):
             for m in line_m:
-                ctx = self._ctx(doc, meta)
                 results.append((m, i, self._match(m, f"lines[{i}].{m.name}", ctx, self._line(doc, i), overrides)))
         self._tiebreak(results, doc, meta)
         for m, i, r in results:
@@ -126,6 +126,10 @@ class MatchingAgent:
                 return Candidate(strat.name, strat.table, row, 1.0)
         return None
 
+    def _find(self, m: Matcher, ctx: dict[str, Any], line: dict[str, Any] | None) -> MatchResult:
+        """The record the ERP data points to. Replaced where records need more than a comparison of wording (parts_matching)."""
+        return run_matcher(self.ctx.refs, m, ctx, line)
+
     def _match(self, m: Matcher, where: str, ctx: dict[str, Any], line: dict[str, Any] | None,
                overrides: dict[str, Any]) -> MatchResult:
         # 1. a reviewer chose the record for this document
@@ -134,7 +138,7 @@ class MatchingAgent:
             if c:
                 return MatchResult(m.name, "matched", c, [c], method="reviewer",
                                    reason=f"chosen by {overrides[where].get('by', 'reviewer')}")
-        result = run_matcher(self.ctx.refs, m, ctx, line)
+        result = self._find(m, ctx, line)
         # 2. a reviewer taught us this value earlier
         if m.learn:
             scope = alias_scope(m, ctx, line)

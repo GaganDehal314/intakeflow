@@ -1,0 +1,20 @@
+family: v-belt
+name: V-belts
+reads: v-belt
+looks_like: '{section}{belt_length} V-belt, cogged {cogged}'
+instructions: |
+  A V-belt is fixed by its section and length, which together are its number. A, B, C and D are classical sections, AX, BX and CX the cogged versions, 3V, 5V and 8V narrow sections, 4L and 5L light duty.
+  The length code differs by section: B68 is about 68 inches inside, 5V1250 is 125.0 inches outside. A cogged belt (BX68) and a wrapped belt (B68) fit the same pulley but are separate products: offer, do not swap.
+must_have: [section, belt_length]
+facts:
+  section: {label: section, ask: 'Which belt section?'}
+  belt_length: {label: length code, ask: 'What belt length?'}
+  cogged: {label: cogged, ask: 'Cogged or wrapped?'}
+names:
+- kind: v-belt
+  say: [V-BELT, V BELT, VEE BELT, VEE-BELT, V SHAPED BELT, BELT V SHAPED,  BELT V, BELTS V, VBELT, V BELTS, V-BELTS, WRAPPED V-BELT, CLASSICAL V-BELT, CLASSICAL V BELT, NARROW V-BELT, WEDGE BELT, FHP BELT, DRIVE BELT]
+words:
+- means: {cogged: 'yes'}
+  say: [COGGED, NOTCHED, COG, RAW EDGE COGGED, RAW EDGE]
+ignore: [A SECTION, B SECTION, C SECTION, D SECTION, AX SECTION, BX SECTION, CX SECTION, SECT, AX SECT, BX SECT, A SECT, B SECT, C SECT, SECTION, BELT, CLASSICAL, NARROW, INDUSTRIAL, WRAPPED, LENGTH, OC, OUTSIDE CIRCUMFERENCE, PITCH LENGTH, PITCH, WIDE, WIDTH, TOOTH, TEETH, MM PITCH, SYNCHRONOUS, TIMING,
+  RUBBER, NEOPRENE, INSIDE LENGTH]

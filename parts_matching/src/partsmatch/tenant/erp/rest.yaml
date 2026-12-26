@@ -1,0 +1,54 @@
+# Your own API or middleware (Epicor Prophet 21, Eclipse, Infor, Sage through Celigo, Boomi, n8n ...): JSON over HTTPS
+#
+# Use it with `apply_presets: [erp/rest.yaml]` in config.yaml and set ERP_URL and ERP_TOKEN.
+# Every document carries an Idempotency-Key header, so a repeated delivery can be recognised.
+# Quantities are always in the item's base unit: "2 boxes of 100" is sent as 200 EA.
+connections:
+  erp:
+    type: rest
+    base_url: "${ERP_URL}"
+    headers: {Authorization: "Bearer ${ERP_TOKEN}"}
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: ERP sales order
+        connection: erp
+        url: "${ERP_ORDERS_PATH:-/sales-orders}"
+        find: "${ERP_ORDERS_PATH:-/sales-orders}?customer={resolved.party_id}&po={header.po_number}"   # an order somebody already typed in is not sent twice
+        result_id: id
+        result_number: number
+        body:
+          source_id: "intakeflow-{job_id}"
+          customer_id: "$resolved.party_id"
+          po_number: "$header.po_number"
+          po_date: "$header.po_date"
+          delivery_date: "$header.requested_delivery_date"
+          comments: "$header.comments"
+          lines: &lines
+            - $each: lines
+              line: "$line.line_no"
+              item_number: "$line.resolved.item_number"
+              customer_part_number: "$line.their_part_number"
+              customer_description: "$line.description"
+              quantity: "$line.resolved.base_quantity|number"
+              unit: "$line.resolved.base_unit"
+              unit_price: "$line.resolved.unit_price|number"
+              picks: "$line.resolved.picks"            # [{warehouse, bin, quantity}]
+              back_order: "$line.resolved.short|number"
+              ready: "$line.resolved.ready"
+  quote_request:
+    destinations:
+      - type: rest
+        name: ERP quote
+        connection: erp
+        url: "${ERP_QUOTES_PATH:-/quotes}"
+        result_id: id
+        result_number: number
+        body:
+          source_id: "intakeflow-{job_id}"
+          customer_id: "$resolved.party_id"
+          reference: "$header.request_number"
+          respond_by: "$header.respond_by"
+          lines: *lines

@@ -1,0 +1,21 @@
+# Your internal database: items, stock and prices are read with a query instead of exported files
+#
+# Use it with `apply_presets: [erp/database.yaml]` in config.yaml and set PARTS_DB to a read-only login, for example
+#   mssql+pyodbc://reader:...@server/ERP?driver=ODBC+Driver+18+for+SQL+Server   or   postgresql+psycopg://reader:...@server/erp
+# (install the matching driver). Change the table and column names after FROM and before AS to yours.
+# The names after AS have to stay: docs/DATA.md explains each one. Tables you leave out keep their file.
+reference:
+  refresh_minutes: 10
+  tables:
+    items:
+      source: sql
+      dsn: "${PARTS_DB}"
+      query: >
+        SELECT item_number AS item_number, description AS description, brand AS brand, mfr_part AS manufacturer_part_number,
+               base_uom AS uom, box_qty AS box_quantity, list_price AS list_price, price_per AS price_per, cost AS cost,
+               lead_days AS lead_time_days, status AS status, replaced_by AS replaced_by
+        FROM item_master
+    stock:
+      source: sql
+      dsn: "${PARTS_DB}"
+      query: "SELECT item_number AS item_number, warehouse AS warehouse, bin AS bin, on_hand AS on_hand, reserved AS reserved FROM stock_by_bin"

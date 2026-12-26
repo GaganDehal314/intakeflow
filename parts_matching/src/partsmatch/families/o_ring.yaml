@@ -1,0 +1,31 @@
+family: o-ring
+name: O-rings
+reads: o-ring
+looks_like: '{number}{dimensions} O-ring, {material}, {hardness} durometer'
+instructions: |
+  An O-ring is fixed by its size, rubber and hardness. The size is either an AS568 dash number (-214) or inside diameter x cross section.
+  The rubber decides which fluids and temperatures it stands: nitrile (NBR, Buna-N) for oil, Viton (FKM) for heat and chemicals, EPDM for water and steam, never for oil. Never swap the rubber.
+  Common hardness is 70 durometer for nitrile and EPDM and 75 for Viton; 90 is a special. When it is not written, the common one is meant.
+must_have: [number|dimensions]
+facts:
+  number: {label: dash size, ask: 'Which AS568 dash size?'}
+  dimensions: {label: size, ask: 'What inside diameter and cross section?'}
+  material: {label: rubber, ask: 'Nitrile, Viton, EPDM or silicone?'}
+  hardness: {label: hardness, ask: 'Which durometer?'}
+assume:
+- {fact: hardness, value: '75', when: {material: viton}}
+- {fact: hardness, value: '70', when: {material: [nitrile, epdm, silicone]}}
+names:
+- kind: o-ring
+  say: [O-RING, O RING, ORING, O-RINGS, O RINGS, ORINGS]
+words:
+- means: {material: nitrile}
+  say: [BUNA-N, BUNA N, BUNA, NITRILE, NBR]
+- means: {material: viton}
+  say: [VITON, VIT, FKM, FPM, FLUOROCARBON]
+- means: {material: epdm}
+  say: [EPDM, EPR, ETHYLENE PROPYLENE]
+- means: {material: silicone}
+  say: [SILICONE, VMQ, SIL]
+ignore: [DUROMETER, DURO, SHORE A, SHORE, RUBBER, BLACK, AS568, AS-568, AS568A, DASH, SIZE, ID, OD, CS, CROSS SECTION, SEAL, MM, I.D., O.D., METRIC, BORE, SHAFT, WIDE, WIDTH,
+  DASH NO, DASH NUMBER]

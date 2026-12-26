@@ -1,0 +1,45 @@
+family: chain
+name: Roller chain
+reads: chain
+looks_like: '#{number} {kind}, {strands} strand, {length}'
+instructions: |
+  Roller chain is fixed by its size number, the number of strands, the material and the length sold. ANSI sizes give the pitch in eighths of an inch: 40 is 1/2 inch, 60 is 3/4 inch. British sizes end in B (08B, 10B) and do not run on ANSI sprockets, although 08B and 40 have the same pitch.
+  40-2 is double strand. H means heavy side plates. 41 is a light chain, not a kind of 40. When no strand count is given, single is meant.
+  Connecting links and offset links are separate products that carry the chain's number.
+must_have: [kind, number]
+facts:
+  kind: {label: type, ask: 'Chain, connecting link or offset link?'}
+  number: {label: chain size, ask: 'Which chain size?'}
+  strands: {label: strands, ask: 'Single or double strand?'}
+  heavy: {label: heavy series, ask: 'Heavy series?', if_silent: 'no'}
+  length: {label: length, ask: 'What length?'}
+  material: {label: material, ask: 'Which material?', if_silent: steel}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  plating: {label: plating, ask: 'Nickel plated?', if_silent: none}
+assume:
+- {fact: strands, value: '1'}
+names:
+- kind: roller chain
+  say: [ROLLER CHAIN, RIVETED ROLLER CHAIN, RLR CHAIN, ROLLER CHN, CHAIN ROLLER, CHAIN, DRIVE CHAIN]
+  say_if_nothing_else: [RC]
+- kind: connecting link
+  say: [CONNECTING LINK, CONNECTING LINKS, CONN LINK, CONN LK, MASTER LINK, MASTER LINKS, ROLLER CHAIN CONNECTING LINK, CHAIN CONNECTING LINK, ROLLER CHAIN MASTER LINK, CHAIN
+      MASTER LINK]
+  say_if_nothing_else: [C/L]
+- kind: offset link
+  say: [OFFSET LINK, OFFSET LINKS, HALF LINK, OFFSET LK, ROLLER CHAIN OFFSET LINK, CHAIN OFFSET LINK, CHAIN HALF LINK]
+  say_if_nothing_else: [O/L]
+words:
+- means: {material: steel}
+  say: [LOW CARBON STEEL, CARBON STEEL, MILD STEEL, STEEL, STL, CS, C/S, CARBON STL, LCS]
+- means: {strands: '1'}
+  say: [SINGLE STRAND, SGL STRAND, SIMPLEX, 1 STRAND, SINGLE]
+- means: {strands: '2'}
+  say: [DOUBLE STRAND, DBL STRAND, DUPLEX, 2 STRAND, TWO STRAND, 2-STRAND, DOUBLE]
+- means: {strands: '3'}
+  say: [TRIPLE STRAND, TRIPLEX, 3 STRAND]
+- means: {plating: nickel}
+  say: [NICKEL PLATED, NICKEL PLT, NICKEL, NP]
+- means: {heavy: 'yes'}
+  say: [HEAVY SERIES, HEAVY DUTY, HEAVY]
+ignore: [LENGTH, LG, LONG, ANSI, ASA, RIVETED, FOOT, FEET, FT, BOX, REEL, PITCH, SIZE, STANDARD, FOR, ROLLER, CHAIN, STD, RIV]

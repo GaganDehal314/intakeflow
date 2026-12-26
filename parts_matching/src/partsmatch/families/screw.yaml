@@ -1,0 +1,154 @@
+family: screw
+name: Screws and bolts
+reads: thread
+looks_like: '{size}-{pitch} x {length} {kind}, grade {grade}, {alloy} {material}, {finish}'
+instructions: |
+  A screw or bolt is fixed by its head type, diameter, thread pitch, length, strength grade or stainless type, and finish.
+  All of them matter: a grade 5 and a grade 8 bolt look alike and carry very different loads, and a length that is one step off does not fit.
+  Inch sizes are written diameter-threads per inch x length (3/8-16 x 1-1/4). Metric sizes are M diameter x pitch x length in mm (M10x1.5x40);
+  when the metric pitch is left out, the coarse pitch is meant (ISO 261). For inch sizes UNC is coarse and UNF is fine.
+  Grades: SAE 2, 5, 8 for inch steel; 8.8, 10.9, 12.9 for metric steel; B7 for high temperature studs. 18-8, 304 and A2 are the same stainless; 316 and A4 are the other.
+  Yellow zinc usually goes with grade 8 and clear zinc with grade 5, but never conclude the grade from the colour.
+  Socket head, button head and flat head cap screws without a stated material are alloy steel with black oxide; that is how the trade sells them.
+  Length is measured under the head, except flat head and set screws, which are measured overall.
+must_have: [kind, size, length]
+facts:
+  kind: {label: type, ask: 'What head type?'}
+  size: {label: diameter, ask: 'What diameter?'}
+  pitch: {label: thread pitch, ask: 'Coarse or fine thread?'}
+  length: {label: length, ask: 'What length?'}
+  grade: {label: grade, ask: 'Which grade?'}
+  material: {label: material, ask: 'Which material?'}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  finish: {label: finish, ask: 'Which finish?'}
+  head: {label: head, ask: 'What head: pan, flat, round, truss?'}
+  drive: {label: drive, ask: 'Phillips, slotted, square or torx?'}
+  point: {label: point, ask: 'Which point: cup, cone, flat?'}
+  full_thread: {label: fully threaded, ask: 'Fully threaded?', if_silent: 'no'}
+  thread_hand: {label: thread direction, ask: 'Left or right hand thread?', if_silent: right}
+assume:
+- {fact: material, value: alloy steel, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: null, grade: [null, '12.9', '10.9']}, usual: true}
+- {fact: finish, value: black oxide, when: {kind: [socket head cap screw, button head cap screw, flat head cap screw, set screw], material: alloy steel}, usual: true}
+- {fact: pitch, value: coarse, usual: true, requests_only: true, when: {kind: [hex cap screw, socket head cap screw, button head cap screw, flat head cap screw, set screw, carriage bolt, flange bolt, machine screw]}}
+- {fact: point, value: cup, when: {kind: set screw}}
+names:
+- kind: hex cap screw
+  say: [HEX CAP SCREW, HEX HEAD CAP SCREW, HEX HD CAP SCREW, HEX HD CAP SCR, HEX HEAD CAP SCR, HEX CAP SCR, HEX CAP SCREWS, HX CAP SCR, HX HD CAP SCR, HX HD CAP SCREW, HEX
+      HD CS, HX HD CS, HEX CS, HHCS, HHC, HCS, HEX BOLT, HEX HEAD BOLT, HEX HD BOLT, HX HD BOLT, HX BOLT, HEX MACHINE BOLT, CAP SCREW HEX, CAP SCREW HEX HEAD, CAP SCREW HEX
+      HD, SCREW HEX CAP, SCR HEX CAP, BOLT HEX, BOLT HEX HEAD, BOLT HEX HD, SCREW HEX HEAD CAP, SCREW CAP HEX HEAD, SCREW CAP HEX, DIN 931, DIN931, ISO 4014, ISO4014, HEXAGON
+      HEAD BOLT, HEXAGON BOLT, HEX HEAD SCREW, HEXAGON HEAD CAP SCREW, CAP SCREW HEXAGON HEAD, SCREW CAP HEXAGON HEAD]
+  say_if_nothing_else: [HEX CAP, HEX HEAD, HEX HD]
+- kind: hex cap screw
+  also: {full_thread: 'yes'}
+  say: [HEX TAP BOLT, TAP BOLT HEX, TAP BOLT, DIN 933, DIN933, ISO 4017, ISO4017]
+- kind: socket head cap screw
+  say: [SOCKET HEAD CAP SCREW, SOCKET HEAD CAP SCREWS, SOCKET HD CAP SCREW, SOCKET HD CAP SCR, SOC HD CAP SCR, SOC HD CAP SCREW, SKT HD CAP SCR, SKT HD CAP SCREW, SOC HD CS,
+    SKT HD CS, SOCKET CAP SCREW, SKT CAP SCR, SOC CAP SCR, SOCKET CAP SCR, SOC CAP SCREW, SOCKET HEAD SCREW, SHCS, SCREW CAP SOCKET HEAD, CAP SCREW SOCKET HEAD, CAP SCREW SOCKET
+      HD, ALLEN BOLT, ALLEN CAP SCREW, ALLEN SCREW, ALLEN HEAD BOLT, ALLEN HEAD CAP SCREW, SOCKET HEAD BOLT, HEX SOCKET HEAD CAP SCREW, HEX SOCKET CAP SCREW, DIN 912, DIN912,
+    ISO 4762, ISO4762]
+  say_if_nothing_else: [SHC]
+- kind: socket head cap screw
+  say_if_nothing_else: [SOCKET HEAD, SOCKET HD, SOC HD, SKT HD]
+- kind: button head cap screw
+  say: [BUTTON HEAD SOCKET CAP SCREW, BUTTON HEAD CAP SCREW, BUTTON HD CAP SCREW, BUTTON HD CAP SCR, BUTTON HD SOC CAP SCR, BUTTON HD SOC CAP SCREW, BTN HD CAP SCR, BTN HD
+      CAP SCREW, BTN HD SOC CAP SCR, BTN HD CS, BUTTON SOCKET CAP SCREW, BUTTON SOCKET HEAD CAP SCREW, BUTTON HEAD SOCKET SCREW, BUTTON HEAD SCREW, BUTTON HEAD ALLEN, BHCS,
+    BHSCS, ISO 7380, ISO7380, CAP SCREW BUTTON HEAD, SOCKET BUTTON HEAD CAP SCREW, SOCKET BUTTON HEAD SCREW]
+  say_if_nothing_else: [BUTTON HEAD SOCKET, BUTTON HEAD, BUTTON HD, BTN HD]
+- kind: flat head cap screw
+  say: [FLAT HEAD SOCKET CAP SCREW, FLAT HEAD CAP SCREW, FLAT HD SOC CAP SCR, FLAT HD CAP SCR, FLT HD SOC CAP SCR, FLT HD CAP SCR, FLT HD CS, FLAT SOCKET CAP SCREW, FLAT SOCKET
+      HEAD CAP SCREW, FLAT HEAD SOCKET SCREW, FLAT HEAD ALLEN, FHCS, FHSCS, DIN 7991, DIN7991, ISO 10642, ISO10642, COUNTERSUNK SOCKET SCREW, SOCKET FLAT HEAD CAP SCREW, SOCKET
+      FLAT HEAD SCREW, CAP SCREW FLAT HEAD]
+  say_if_nothing_else: [FLAT HEAD SOCKET]
+- kind: set screw
+  say: [SOCKET SET SCREW, SOC SET SCR, SOC SET SCREW, SKT SET SCR, SOCKET SET SCR, SET SCREW, SET SCR, SETSCREW, GRUB SCREW, SSS, CUP POINT SET SCREW, CUP PT SET SCR, HEX SOCKET
+      SET SCREW, SCREW SET, ALLEN SET SCREW]
+- kind: set screw
+  also: {point: cup}
+  say: [DIN 916, DIN916, ISO 4029, ISO4029]
+- kind: carriage bolt
+  say: [CARRIAGE BOLT, CARR BOLT, CARRIAGE BLT, CRG BOLT, BOLT CARRIAGE, BOLT CARR, DIN 603, DIN603, COACH BOLT, CB RND HD]
+  say_if_nothing_else: [CARRIAGE]
+- kind: lag screw
+  say: [HEX HEAD LAG, HEX HD LAG, HEX HEAD (LAG), HEX HEAD WOOD SCREW, WOOD SCREW WITH HEX HEAD (LAG), WOOD SCREW WITH HEX HEAD, HEX LAG SCREW, LAG SCREW, LAG BOLT, LAG SCR, HEX LAG BOLT, HEX LAG, SCREW LAG, BOLT LAG]
+  say_if_nothing_else: [LAG]
+- kind: flange bolt
+  say: [HEX FLANGE BOLT, FLANGE BOLT, FLG BOLT, HEX FLANGE SCREW, FLANGE SCREW, HEX FLG SCR, HFB, DIN 6921, DIN6921, SERRATED FLANGE BOLT]
+  say_if_nothing_else: [HEX FLANGE]
+- kind: machine screw
+  say: [MACHINE SCREW, MACH SCREW, MACH SCR, MACHINE SCR, MACH SCREWS, SCREW MACHINE]
+  say_if_nothing_else: [M/S, MS]
+- kind: machine screw
+  also: {head: flat}
+  say: [FHMS]
+- kind: machine screw
+  also: {head: pan}
+  say: [PHMS]
+- kind: machine screw
+  also: {head: round}
+  say: [RHMS]
+- kind: sheet metal screw
+  say: [SHEET METAL SCREW, SHT MTL SCR, SHEET METAL SCR, SMS, TAPPING SCREW, SELF TAPPING SCREW, SELF-TAPPING SCREW, SELF TAPPER, SCREW SHEET METAL]
+- kind: self-drilling screw
+  say: [SELF DRILLING SCREW, SELF-DRILLING SCREW, SELF DRILL SCREW, SELF DRILL SCR, SELF DRILLING SCR, SELF DRILLER, TEK SCREW, TEK, TEKS]
+  say_if_nothing_else: [SELF DRILLING, SDS]
+- say: [SCREW, SCREWS, SCR, BOLT, BOLTS, BLT, CAP SCREW, CAP SCR, MACHINE BOLT]
+words:
+- means: {material: alloy steel}
+  say: [ALLOY STEEL, ALLOY STL, ALLOY, ALY STL, ALY]
+- means: {material: steel}
+  say: [LOW CARBON STEEL, CARBON STEEL, MILD STEEL, STEEL, STL, CS, C/S, CARBON STL, LCS]
+- means: {material: nylon}
+  say: [NYLON, NYL]
+- means: {finish: yellow zinc}
+  say: [YELLOW ZINC PLATED, YELLOW ZINC, ZINC YELLOW, YEL ZINC, YEL ZN, YEL ZP, YLW ZINC, YLW ZN, YZP, YZ, ZY, ZYC, ZINC YELLOW CHROMATE, YELLOW CHROMATE, YELLOW DICHROMATE,
+    YELLOW ZINC DICHROMATE, ZINC DICHROMATE, ZINC YELLOW DICHROMATE, YELLOW, YEL, YELLOW PLATED, ZN YEL, ZN YELLOW, ZINC YEL, YELLOW ZN, YELLOW ZINC CHROMATE, YEL ZNC, YZC]
+- means: {finish: zinc}
+  say: [ZINC CR+3, ZINC PLATED CR+3, ZINC TRIVALENT, TRIVALENT ZINC, ZINC PLATED, ZINC PLTD, ZINC PLT, ZN PLT, ZN PLTD, ZN PL, ZINC CLEAR, CLEAR ZINC, ZINC, ZN, ZP, ZC, ZNC, PLATED, PLTD, PLT, ZNPL, ZINC CR3, ZINC PL, BZP, CLEAR ZINC
+      PLATED, ELECTRO ZINC, ZINC COATED, CLR ZINC, ZINC CLR, BRIGHT ZINC, ZINC-PLATED, ZN PLATED]
+- means: {finish: hot-dip galvanized}
+  say: [HOT DIP GALVANIZED, HOT DIPPED GALVANIZED, HOT-DIP GALVANIZED, HOT DIPPED GALV, HOT DIP GALV, HOT-DIPPED GALVANIZED, HDG, HD GALV, H.D.G., GALVANIZED, GALV, GALVANISED,
+    HOT-DIP GALV, HOT DIP, HOT DIPPED, H.D. GALV]
+- means: {finish: black oxide}
+  say: [BLACK OXIDE, BLK OXIDE, BLK OX, BLACK OX, BLACK, BLK, BO, B/O, B.O., BLACK OXIDE FINISH, BLACK FINISH]
+- means: {finish: plain}
+  say: [NO PLATING, UNPLATED, NOT PLATED, UNCOATED, NO COATING, NO FINISH, PLAIN UNCOATED, PLAIN UNCOATED FINISH, PLAIN FINISH, PLAIN, PLN, BARE, SELF COLOR, PL, UNFINISHED, PLAIN STEEL, OIL FINISH]
+- means: {full_thread: 'yes'}
+  say: [FULL THREAD, FULL THRD, FULL THD, FULLY THREADED, FULLY THRD, FT, F/T, FTHD, FULLY-THREADED]
+- means: {thread_hand: left}
+  say: [LEFT HAND THREAD, LEFT HAND, LEFT-HAND, LH, LHT, LEFT HAND THD, L.H., LH THREAD, LEFT-HAND THREAD]
+- means: {head: pan, drive: phillips}
+  say: [PHP, PPH, PAN PHIL, PAN PHILLIPS]
+- means: {head: flat, drive: phillips}
+  say: [FHP, FPH, FLAT PHIL, FLAT PHILLIPS]
+- means: {head: pan}
+  say: [PAN HEAD, PAN HD, PAN, PH PAN]
+- means: {head: flat}
+  say: [FLAT HEAD, FLAT HD, FLT HD, FLAT, FLT, FH, COUNTERSUNK, CSK]
+- means: {head: round}
+  say: [ROUND HEAD, ROUND HD, RND HD, ROUND, RND]
+- means: {head: truss}
+  say: [TRUSS HEAD, TRUSS HD, TRUSS]
+- means: {head: hex washer}
+  say: [HEX WASHER HEAD, HEX WASHER HD, HEX WSHR HD, HEX WASHER, HEX WASH HD, HWH]
+- means: {drive: phillips}
+  say: [PHILLIPS DRIVE, PHILLIPS HD, PHILLIPS, PHIL, PHL, PHILIPS, PH, CROSS RECESS, PHILLIPS HEAD]
+- means: {drive: slotted}
+  say: [SLOTTED DRIVE, SLOTTED, SLOT, SLTD, SL, SLT]
+- means: {drive: torx}
+  say: [SIX LOBE, 6 LOBE, 6-LOBE, TORX DRIVE, TORX, STAR DRIVE]
+- means: {drive: square}
+  say: [SQUARE DRIVE, SQUARE, SQ DR, ROBERTSON]
+- means: {point: cup}
+  say: [CUP POINT, CUP PT, CUP, CP]
+- means: {point: cone}
+  say: [CONE POINT, CONE PT, CONE]
+- means: {point: flat}
+  say: [FLAT POINT, FLAT PT, FP]
+- means: {point: nylon tip}
+  say: [NYLON TIP, NYLON TIPPED]
+- means: {pitch: coarse}
+  say: [COARSE, UNC, CRS, NC, COARSE THREAD, COARSE THRD, COARSE THD]
+- means: {pitch: fine}
+  say: [FINE, UNF, NF, FINE THREAD, FINE THRD, FINE THD]
+ignore: [TAKES AN ALLEN KEY, TAKE AN ALLEN KEY, TAKES ALLEN KEY, ALLEN KEY, ALLEN WRENCH, TAKES AN ALLEN WRENCH, TAKE AN ALLEN WRENCH, SOCKET DRIVE, SKT DRIVE, HEX SOCKET DRIVE, ALLEN DRIVE, ALLEN HEAD, HEX KEY, RIGHT HAND, RH, RIGHT HAND THREAD, SOCKET, HEX SOCKET, HEX DRIVE, ALLEN, SKT, SOC, SOCKET HEAD, HEX, HEXAGON, INTERNAL HEX, SAE, HEAD, HD, CAP, COARSE THREAD, THREAD,
+  THREADS, THRD, THD, LONG, LG, LENGTH, LGTH, UNC-2A, UNF-2A, 2A, 2B, FINISHED, FIN, LOCK]

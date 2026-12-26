@@ -1,0 +1,38 @@
+# SAP S/4HANA: orders become sales orders through the standard service API_SALES_ORDER_SRV
+#
+# Use it with `apply_presets: [erp/sap.yaml]` in config.yaml.
+# Written from the published interface and tested against simulated answers only. Try it in a test client first.
+# The base units in reference/items.csv have to be the ISO codes SAP expects (EA, CT ...).
+connections:
+  sap:
+    type: rest
+    base_url: "${SAP_ODATA_URL}"
+    username: "${SAP_USER}"
+    password: "${SAP_PASSWORD}"
+    csrf: true
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: rest
+        name: SAP sales order
+        connection: sap
+        url: A_SalesOrder
+        find: "A_SalesOrder?$top=1&$select=SalesOrder&$filter=SoldToParty eq '{resolved.party_id}' and PurchaseOrderByCustomer eq '{header.po_number}'"
+        result_id: d.SalesOrder
+        result_number: d.SalesOrder
+        body:
+          SalesOrderType: "${SAP_ORDER_TYPE:-OR}"
+          SalesOrganization: "${SAP_SALES_ORG:-1010}"
+          DistributionChannel: "${SAP_CHANNEL:-10}"
+          OrganizationDivision: "${SAP_DIVISION:-00}"
+          SoldToParty: "$resolved.party_id"
+          PurchaseOrderByCustomer: "$header.po_number|truncate:35"
+          CustomerPurchaseOrderDate: "$header.po_date|date:%Y-%m-%dT00:00:00"
+          RequestedDeliveryDate: "$header.requested_delivery_date|date:%Y-%m-%dT00:00:00"
+          to_Item:
+            - $each: lines
+              Material: "$line.resolved.item_number"
+              MaterialByCustomer: "$line.their_part_number|truncate:35"
+              RequestedQuantity: "$line.resolved.base_quantity|str"
+              RequestedQuantityUnit: "$line.resolved.base_unit"

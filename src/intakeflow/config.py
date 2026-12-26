@@ -636,11 +636,12 @@ def _merge(base: Any, top: Any) -> Any:
 
 
 def load_config(path: str | Path) -> TenantConfig:
-    """Read a tenant config. `apply_presets: [netsuite_sales_order]` lays ready-made ERP settings over it."""
+    """Read a tenant config. `apply_presets: [netsuite_sales_order]` lays ready-made ERP settings over it; a name that
+    ends in .yaml is a file of your own beside the config."""
     path = Path(path).resolve()
     raw = yaml.safe_load(path.read_text())
     for name in raw.pop("apply_presets", None) or []:
-        preset = Path(__file__).parent / "presets" / f"{Path(name).name}.yaml"
+        preset = path.parent / name if str(name).endswith(".yaml") else Path(__file__).parent / "presets" / f"{Path(name).name}.yaml"
         if not preset.exists():
             raise ValueError(f"apply_presets: no preset named {name!r} (see `intakeflow preset`)")
         raw = _merge(raw, yaml.safe_load(preset.read_text()))

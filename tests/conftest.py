@@ -120,6 +120,7 @@ def make_tenant(tmp_path: Path, template: str, mutate=None) -> Path:
 
 def make_pipeline(tmp_path: Path, template: str, script: Script, mutate=None, **kw) -> Pipeline:
     cfg = load_config(make_tenant(tmp_path, template, mutate) / "config.yaml")
+    cfg.workers = 1  # the script hands out its answers in reading order, so documents are read one after the other
     p = Pipeline(cfg, llm=FakeLLM(script), connectors=[], **kw)
     import datetime
 
