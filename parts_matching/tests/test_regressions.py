@@ -88,3 +88,13 @@ def test_a_measure_is_not_a_part_number(text):
     rows = [{"item_number": "Z1", "description": "BEAKER GLASS", "manufacturer_part_number": text}, {"item_number": "Z2", "description": "FLASK PLASTIC 100ML"}]
     m = Matcher(Catalog.build(rows, load_rulebook()), {})
     assert m.decide(Request(f"flask plastic {text}")).status != "sure" or m.decide(Request(f"flask plastic {text}")).item.number == "Z2"
+
+
+def test_a_price_list_needs_no_quantity_column_but_a_known_supplier():
+    from partsmatch.sheets import Sheet, kind_of, read_sheets
+
+    doc = read_sheets([Sheet("", [["Quotation Q-1"], ["Part No.", "Description", "Brand", "Net price", "Lead time (days)"], ["X1", "BEARING, BALL, 6205-2RS", "SKF", 9.5, 7]])])
+    assert doc and doc.lines[0]["unit_price"].value == 9.5
+    kinds = ("quote_request", "purchase_order", "supplier_quote")
+    assert kind_of(doc, "Quotation", "", "list.xlsx", True, *kinds) == "supplier_quote"
+    assert kind_of(doc, "please quote", "", "list.xlsx", False, *kinds) is None  # not a request without quantities

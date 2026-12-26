@@ -118,7 +118,7 @@ def _columns(row: list[Any]) -> dict[int, str]:
         if _heading(row[i]) == "item":
             got[i] = "description"
             names = set(got.values())
-    return got if "quantity" in names and names & {"description", "their_part_number", "maker_part_number", "our_part_number"} else {}
+    return got if names & {"quantity", "unit_price"} and names & {"description", "their_part_number", "maker_part_number", "our_part_number"} else {}
 
 
 def _number(v: Any) -> float | None:
@@ -255,6 +255,8 @@ def kind_of(doc: SheetDocument, subject: str, body: str, filename: str, from_sup
     buys = bool(re.search(r"\b(purchase order|po ?#?\d+|p\.o\.|order number)\b", text)) or "po_number" in doc.header and not asks
     if from_supplier:
         return supplier if "unit_price" in doc.columns and not buys else None
+    if "quantity" not in doc.columns:
+        return None  # a price list from somebody we do not know as a supplier: not a request
     if asks and not buys:
         return quote
     if buys and not asks:

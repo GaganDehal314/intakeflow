@@ -108,7 +108,8 @@ def score(show: bool = True) -> list[bool]:
         now = after.decide(Request(c[6]))
         same = (now.status, now.item and now.item.number) == (stay.status, stay.item and stay.item.number)
         if "Always ask" in c[1]:
-            good = ex.get("status") == "ask"
+            d = after.decide(Request(c[2]))  # held for a person, with the question to put to the customer
+            good = d.status != "sure" and "clearance" in d.question.lower()
         elif not c[3]:
             good = after.decide(Request(c[2])).status != "sure"
         else:

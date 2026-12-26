@@ -9,8 +9,10 @@ Reports what was read right (each value against its label) and what became of ea
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import tempfile
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -110,21 +112,21 @@ def record() -> None:
     """One recorder per document, so that several are read at a time."""
     ids = [c["id"] for c in cases()["cases"]]
     answers: dict[str, Any] = {}
+    lock = threading.Lock()
 
     def one(cid: str) -> tuple[str, list, float, Any]:
         llm = Recorder(build_llm(AgentsConfig(provider="claude_code")))
         t = time.time()
         with tempfile.TemporaryDirectory() as d:
             _, done = run(Path(d) / "t", llm, [cid])
-        answers.update(llm.cases)
+        with lock:  # kept after every document, so that a fault later on loses nothing
+            answers.update(llm.cases)
+            (FILES / "recordings.json").write_text(json.dumps(answers, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
         print(f"{cid} read in {time.time() - t:.0f} s", flush=True)
         return cid, done[cid], time.time() - t, llm.usage
 
     with ThreadPoolExecutor(4) as pool:
         out = list(pool.map(one, ids))
-    keep = Recorder(None)  # type: ignore[arg-type]
-    keep.cases = answers
-    keep.save(FILES / "recordings.json")
     report({cid: jobs for cid, jobs, _, _ in out})
     for cid, _, s, usage in out:
         print(cid, f"{s:.0f} s", usage.as_dict(AgentsConfig().pricing))
