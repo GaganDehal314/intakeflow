@@ -39,3 +39,26 @@ notes:
   - The catalog, the contract discounts and the state of production come from your systems. Here they are sample tables.
   - The import file shown is an example. Its columns are set to match what your order system takes.
 pilot: Send 50 of last month's orders and change orders with the lines your team entered from them. You get back the same comparison on your own orders, line by line.
+# What intakeflow dashboard shows. Expressions as in the rules of a configuration.
+dashboard:
+  title: Dealer order desk
+  number: po_number
+  date: po_date
+  sender: "header.get('customer_name')"
+  size: "header.get('order_total')"
+  unit: "'$'"
+  size_label: Order value
+  stake_label: Priced too low
+  stake_note: What the order is short of today's list price or the contract discount.
+  stake:
+    list_price_old: "(float(line.get('resolved').get('list')) - line.get('list_price')) * (1 - line.get('discount_pct') / 100) * line.get('quantity')"
+    discount_differs: "line.get('list_price') * (line.get('discount_pct') - float(resolved.get('contract_discount'))) / 100 * line.get('quantity')"
+  chart:
+    title: What has to be built
+    note: Pieces on the new orders of this batch, by model. Change orders are not in this count.
+    per: line
+    when: "meta.get('document_type') == 'purchase_order'"
+    by: "line.get('item_number')"
+    amount: "line.get('quantity')"
+    unit: pieces
+    top: 12

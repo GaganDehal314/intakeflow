@@ -36,3 +36,24 @@ notes:
   - The link to SAP is written from SAP's published sales order interface and has been tested against simulated answers only, not yet on a live SAP system. An import file is available too.
   - Customers, price conditions and promotions come from your SAP. Here they are sample tables.
 pilot: Send 50 of last month's orders, in every language you receive, with the sales orders your team entered from them. You get back the same comparison on your own orders, value by value.
+# What intakeflow dashboard shows. Expressions as in the rules of a configuration.
+dashboard:
+  title: Customer order desk
+  number: po_number
+  date: po_date
+  sender: "header.get('customer_name')"
+  size: "header.get('order_total')"
+  unit: "'€'"
+  size_label: Order value
+  stake_label: Below the agreed price
+  stake_note: What the customer took off beyond the agreed price or discount.
+  stake:
+    discount_too_high: "line.get('quantity') * line.get('unit_price') * (line.get('discount_pct') - float(line.get('resolved').get('agreed_discount') or 0)) / 100"
+    price_differs: "(float(line.get('resolved').get('agreed_price')) - line.get('unit_price')) * line.get('quantity') * (1 - (line.get('discount_pct') or 0) / 100)"
+  chart:
+    title: When the orders have to arrive
+    note: Order value by the delivery date the customer asked for.
+    by: "header.get('requested_delivery_date')"
+    amount: "header.get('order_total')"
+    unit: "€"
+    order: date

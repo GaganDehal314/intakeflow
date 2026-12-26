@@ -296,6 +296,21 @@ mistake and not a wrong list. Sets of documents published by others are in [eval
 The report also counts documents that needed no edits, documents that went through without a person, and **silent
 errors**: documents sent without a person that had a wrong value. That last number has to be zero.
 
+#### The two pages for a buyer
+
+`intakeflow showcase --pack NAME` and `intakeflow dashboard --pack NAME` each write one web page from a set's recorded answers. A set needs a
+`showcase.yaml` next to its cases. Its `dashboard` block says what the desk counts, in the expression language of the rules:
+
+| Key | What it is |
+|---|---|
+| `number`, `date` | Header fields that name and date a document |
+| `sender`, `size`, `unit` | Who sent it, how big it is (order value, weight) and in what: a currency sign or a unit |
+| `stake` | Per rule, the amount in question, worked out on the line the rule stopped, for example `line.get('amount')` |
+| `chart` | The pack's own chart: `by` and `amount`, `per: line` for lines, `when` to leave some out, `days` to add to a date, `order: date`, `top: 12` |
+
+Second copies are listed but not added to totals, and amounts in two currencies are never added together. The pages show a finished
+run. They are not connected to a live inbox: the review screen of `intakeflow serve` has its own dashboard for that.
+
 `--record answers.json` keeps the model's answers. `--replay answers.json` runs the same set on them without a model:
 use it to see what a change to matchers, rules or outputs does to real readings, at no cost.
 

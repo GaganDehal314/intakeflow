@@ -37,6 +37,7 @@ Eleven packs are ready, each with sample documents:
 | `invoice_matching` | Accounts payable in Germany | Billed for more than arrived, price above the order, lost cash discount, wrong VAT |
 
 `intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer.
+`intakeflow dashboard --pack bill_of_lading` makes the page for the person who runs the desk: what went through, what waits and why, amounts in question, hours saved.
 
 A new document type needs configuration, not code: `intakeflow discover` proposes a first version from a few samples.
 

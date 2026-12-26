@@ -38,3 +38,31 @@ notes:
   - Orders, goods receipts and supplier terms come from your ERP. Here they are sample tables.
   - The import file shown is an example. A direct posting to SAP has not been built or tested for invoices yet.
 pilot: Send 100 of last month's supplier invoices with their orders and goods receipts, the difficult ones included. You get back the same comparison on your own invoices, line by line.
+# What intakeflow dashboard shows. Expressions as in the rules of a configuration.
+dashboard:
+  title: Supplier invoice desk
+  number: invoice_number
+  date: invoice_date
+  sender: "header.get('supplier_name')"
+  size: "header.get('total_due')"
+  unit: "'€'"
+  size_label: To pay
+  stake_label: In question
+  stake_note: Amounts before VAT that were billed but not ordered, not received, priced too high or sent twice, and VAT or discount that is not right.
+  stake:
+    billed_more_than_received: "(line.get('quantity') - float(line.get('resolved').get('received') or 0) + float(line.get('resolved').get('billed_before') or 0)) * line.get('unit_price') / (line.get('price_unit') or 1)"
+    price_above_order: "(line.get('unit_price') / (line.get('price_unit') or 1) - float(line.get('resolved').get('order_price')) / float(line.get('resolved').get('order_price_unit') or 1)) * line.get('quantity')"
+    order_line_not_found: "line.get('amount')"
+    cash_discount_lost: "header.get('total_due') * (float(resolved.get('skonto_pct')) - (header.get('cash_discount_pct') or 0)) / 100"
+    vat_rate: "header.get('vat_amount')"
+    net_total_wrong: "abs(header.get('net_total') - sum([l.get('amount') for l in lines]))"
+    duplicate_invoice: "header.get('net_total')"
+  chart:
+    title: Early payment discount, by last day to take it
+    note: The agreed discount on each invoice and the day it ends. An invoice that waits too long loses it.
+    when: "float(resolved.get('skonto_pct') or 0) > 0"
+    by: "header.get('invoice_date')"
+    days: "resolved.get('skonto_days')"
+    amount: "header.get('total_due') * float(resolved.get('skonto_pct')) / 100"
+    unit: "€"
+    order: date
