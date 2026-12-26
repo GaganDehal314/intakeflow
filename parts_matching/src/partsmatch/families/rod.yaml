@@ -1,0 +1,48 @@
+family: rod
+name: Threaded rod
+reads: thread
+looks_like: '{size}-{pitch} x {length} {kind}, grade {grade}, {alloy} {material}, {finish}'
+instructions: |
+  Threaded rod is fixed by diameter, thread pitch, length of the bar, grade or stainless type, and finish. Lengths are given in feet (3 ft, 6 ft, 12 ft) or in inches for studs.
+  B7 is a high strength alloy rod and is not interchangeable with plain low carbon rod.
+must_have: [size, length]
+facts:
+  kind: {label: type, ask: 'Threaded rod?'}
+  size: {label: diameter, ask: 'What diameter?'}
+  pitch: {label: thread pitch, ask: 'Coarse or fine thread?'}
+  length: {label: length, ask: 'What bar length?'}
+  grade: {label: grade, ask: 'Which grade?'}
+  material: {label: material, ask: 'Which material?'}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  finish: {label: finish, ask: 'Which finish?'}
+  thread_hand: {label: thread direction, ask: 'Left or right hand thread?', if_silent: right}
+names:
+- kind: threaded rod
+  say: [THREADED ROD, ALL THREAD ROD, ALL-THREAD ROD, ALLTHREAD ROD, ALL THREAD, ALL-THREAD, ALLTHREAD, THRD ROD, THD ROD, READY ROD, ROD THREADED, DIN 975, DIN975, THREADED
+      BAR, CONTINUOUS THREADED ROD, FULLY THREADED ROD]
+  say_if_nothing_else: [ATR]
+words:
+- means: {material: alloy steel}
+  say: [ALLOY STEEL, ALLOY STL, ALLOY, ALY STL, ALY]
+- means: {material: steel}
+  say: [LOW CARBON STEEL, CARBON STEEL, MILD STEEL, STEEL, STL, CS, C/S, CARBON STL, LCS]
+- means: {finish: yellow zinc}
+  say: [YELLOW ZINC PLATED, YELLOW ZINC, ZINC YELLOW, YEL ZINC, YEL ZN, YEL ZP, YLW ZINC, YLW ZN, YZP, YZ, ZY, ZYC, ZINC YELLOW CHROMATE, YELLOW CHROMATE, YELLOW DICHROMATE,
+    YELLOW ZINC DICHROMATE, ZINC DICHROMATE, ZINC YELLOW DICHROMATE, YELLOW, YEL, YELLOW PLATED, ZN YEL, ZN YELLOW, ZINC YEL, YELLOW ZN, YELLOW ZINC CHROMATE, YEL ZNC, YZC]
+- means: {finish: zinc}
+  say: [ZINC PLATED, ZINC PLTD, ZINC PLT, ZN PLT, ZN PLTD, ZN PL, ZINC CLEAR, CLEAR ZINC, ZINC, ZN, ZP, ZC, ZNC, PLATED, PLTD, PLT, ZNPL, ZINC CR3, ZINC PL, BZP, CLEAR ZINC
+      PLATED, ELECTRO ZINC, ZINC COATED, CLR ZINC, ZINC CLR, BRIGHT ZINC, ZINC-PLATED, ZN PLATED]
+- means: {finish: hot-dip galvanized}
+  say: [HOT DIP GALVANIZED, HOT DIPPED GALVANIZED, HOT-DIP GALVANIZED, HOT DIPPED GALV, HOT DIP GALV, HOT-DIPPED GALVANIZED, HDG, HD GALV, H.D.G., GALVANIZED, GALV, GALVANISED,
+    HOT-DIP GALV, HOT DIP, HOT DIPPED, H.D. GALV]
+- means: {finish: black oxide}
+  say: [BLACK OXIDE, BLK OXIDE, BLK OX, BLACK OX, BLACK, BLK, BO, B/O, BLACK OXIDE FINISH, BLACK FINISH]
+- means: {finish: plain}
+  say: [PLAIN FINISH, PLAIN, PLN, UNPLATED, BARE, SELF COLOR, PL, NO FINISH, UNFINISHED, PLAIN STEEL, OIL FINISH]
+- means: {thread_hand: left}
+  say: [LEFT HAND THREAD, LEFT HAND, LEFT-HAND, LH, LHT, LEFT HAND THD, L.H., LH THREAD, LEFT-HAND THREAD]
+- means: {pitch: coarse}
+  say: [COARSE, UNC, CRS, NC, COARSE THREAD, COARSE THRD, COARSE THD]
+- means: {pitch: fine}
+  say: [FINE, UNF, NF, FINE THREAD, FINE THRD, FINE THD]
+ignore: [RIGHT HAND, RH, RIGHT HAND THREAD, HEAD, HD, CAP, COARSE THREAD, THREAD, THREADS, THRD, THD, LONG, LG, LENGTH, LGTH, UNC-2A, UNF-2A, 2A, 2B, FINISHED, FIN, LOCK]

@@ -1,0 +1,5 @@
+# The parts workflow's own settings. Everything here has a default; docs/SETUP.md explains each line.
+price_tolerance_pct: 1.0      # an order price may differ this much from yours before a person sees it
+cost_tolerance_pct: 1.0       # the same for a supplier's cost
+min_margin_pct: 15            # warn when a price leaves less
+short_stock: warning          # on orders: warning = a person decides, info = goes through as a back order

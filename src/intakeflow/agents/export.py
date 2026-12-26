@@ -31,7 +31,7 @@ from urllib.parse import quote
 
 from ..config import Destination, OutputColumn, OutputConfig
 from ..erp import DeliveryError, render_body
-from ..models import Delivery, Job, get_path, is_empty, utcnow
+from ..models import Delivery, Flag, Job, get_path, is_empty, utcnow
 from .base import AgentContext
 
 
@@ -104,9 +104,13 @@ class ExportAgent:
         from ..orchestrator import job_meta
 
         c = job.document.to_plain()
+        by_line: dict[str, list[Flag]] = {}
+        for f in job.flags:
+            if f.severity != "info":
+                by_line.setdefault((f.field or "").partition(".")[0], []).append(f)
         for i, ln in enumerate(c["lines"]):
             ln["line_no"] = i + 1
-            here = [f for f in job.flags if (f.field or "").startswith(f"lines[{i}].") and f.severity != "info"]
+            here = by_line.get(f"lines[{i}]", [])
             ln["flags"] = {"codes": ";".join(sorted({f.code for f in here})), "messages": "; ".join(f.message for f in here)}
         c["meta"] = job_meta(job)
         c["flags"] = {

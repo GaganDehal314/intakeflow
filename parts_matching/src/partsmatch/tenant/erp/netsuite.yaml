@@ -1,0 +1,34 @@
+# NetSuite: orders become sales orders in Pending Approval
+#
+# Use it with `apply_presets: [erp/netsuite.yaml]` in config.yaml.
+# Written from the published interface and tested against simulated answers only. Try it in a sandbox account first.
+# customer_id must be NetSuite's internal id, and reference/items.csv needs a column netsuite_id (the item's internal id).
+# The quantity is sent in the item's base unit: set the item's sale unit to it, or add a `units` entry.
+connections:
+  netsuite:
+    type: netsuite
+    account_id: "${NETSUITE_ACCOUNT_ID}"
+    client_id: "${NETSUITE_CLIENT_ID}"
+    certificate_id: "${NETSUITE_CERTIFICATE_ID}"
+    private_key_path: "${NETSUITE_PRIVATE_KEY_PATH:-netsuite-key.pem}"
+
+outputs:
+  purchase_order:
+    destinations:
+      - type: netsuite
+        connection: netsuite
+        record_type: salesOrder
+        body:
+          entity: {id: "$resolved.party_id"}
+          orderStatus: {id: "A"}                       # Pending Approval: a person still releases it
+          otherRefNum: "$header.po_number"
+          tranDate: "$header.po_date|date"
+          shipDate: "$header.requested_delivery_date|date"
+          memo: "IntakeFlow {job_id}"
+          item:
+            items:
+              - $each: lines
+                item: {id: "$line.resolved.item_number|lookup:items.item_number.netsuite_id"}
+                quantity: "$line.resolved.base_quantity|number"
+                price: {id: "-1"}                      # custom price level
+                rate: "$line.resolved.unit_price|number"

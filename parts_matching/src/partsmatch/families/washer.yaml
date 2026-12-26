@@ -1,0 +1,66 @@
+family: washer
+name: Washers
+reads: washer size
+looks_like: '{size} {kind} {pattern}, {alloy} {material}, {finish}'
+instructions: |
+  A washer is fixed by its type, the bolt size it goes with, material and finish. The size is the bolt's diameter, not the washer's own hole.
+  Inch flat washers come in two patterns with the same nominal size: SAE is smaller, USS is wider. They do not replace each other.
+  Fender washers also need the outside diameter (1/4 x 1-1/4). Hardened (F436) washers are for structural and grade 8 bolting.
+must_have: [kind, size]
+facts:
+  kind: {label: type, ask: 'Which washer: flat, split lock, fender or tooth lock?'}
+  size: {label: diameter, ask: 'What diameter?'}
+  outside: {label: outside diameter, ask: 'What outside diameter?'}
+  pattern: {label: pattern, ask: 'SAE or USS pattern?'}
+  grade: {label: grade, ask: 'Which grade?'}
+  material: {label: material, ask: 'Which material?'}
+  alloy: {label: stainless type, ask: 'Which stainless, 304 (18-8) or 316?'}
+  finish: {label: finish, ask: 'Which finish?'}
+  hardened: {label: hardened, ask: 'Hardened?', if_silent: 'no'}
+names:
+- kind: split lock washer
+  say: [SPLIT LOCK WASHER, SPLIT LOCKWASHER, SPLIT LOCK WSHR, SPLIT LK WASHER, LOCK WASHER SPLIT, LOCKWASHER SPLIT, SPRING LOCK WASHER, SPLIT WASHER, HELICAL SPRING LOCK WASHER,
+    HELICAL SPRING LOCKWASHER, WASHER SPLIT LOCK, WASHER LOCK SPLIT, SLW, DIN 127, DIN127, WASHER SPRING LOCK, REGULAR SPLIT LOCK WASHER, LOCK WASHER REGULAR SPLIT, MEDIUM
+      SPLIT LOCK WASHER]
+  say_if_nothing_else: [SPLIT LOCK]
+- kind: fender washer
+  say: [FENDER WASHER, FENDER WSHR, WASHER FENDER, FDR WASHER, PENNY WASHER]
+  say_if_nothing_else: [FENDER]
+- kind: internal tooth washer
+  say: [INTERNAL TOOTH LOCK WASHER, INTERNAL TOOTH LOCKWASHER, INT TOOTH LOCK WASHER, INT TOOTH LOCKWASHER, INT TOOTH WASHER, INT TOOTH LW, WASHER INTERNAL TOOTH, INTERNAL
+      STAR WASHER, LOCK WASHER INTERNAL TOOTH]
+  say_if_nothing_else: [INT TOOTH, INTERNAL TOOTH]
+- kind: external tooth washer
+  say: [EXTERNAL TOOTH LOCK WASHER, EXT TOOTH LOCK WASHER, EXT TOOTH WASHER, EXT TOOTH LW, EXTERNAL STAR WASHER, LOCK WASHER EXTERNAL TOOTH]
+  say_if_nothing_else: [EXTERNAL TOOTH, EXT TOOTH]
+- kind: flat washer
+  say: [FLAT WASHER, FLAT WASHERS, FLAT WSHR, PLAIN WASHER, FLT WASHER, FLT WSHR, WASHER FLAT, WSHR FLAT, WASHER PLAIN, DIN 125, DIN125, ISO 7089, ISO7089]
+  say_if_nothing_else: [FW]
+- say: [WASHER, WASHERS, WSHR, LOCK WASHER, LOCKWASHER]
+words:
+- means: {material: alloy steel}
+  say: [ALLOY STEEL, ALLOY STL, ALLOY, ALY STL, ALY]
+- means: {material: steel}
+  say: [LOW CARBON STEEL, CARBON STEEL, MILD STEEL, STEEL, STL, CS, C/S, CARBON STL, LCS]
+- means: {material: nylon}
+  say: [NYLON, NYL]
+- means: {finish: yellow zinc}
+  say: [YELLOW ZINC PLATED, YELLOW ZINC, ZINC YELLOW, YEL ZINC, YEL ZN, YEL ZP, YLW ZINC, YLW ZN, YZP, YZ, ZY, ZYC, ZINC YELLOW CHROMATE, YELLOW CHROMATE, YELLOW DICHROMATE,
+    YELLOW ZINC DICHROMATE, ZINC DICHROMATE, ZINC YELLOW DICHROMATE, YELLOW, YEL, YELLOW PLATED, ZN YEL, ZN YELLOW, ZINC YEL, YELLOW ZN, YELLOW ZINC CHROMATE, YEL ZNC, YZC]
+- means: {finish: zinc}
+  say: [ZINC PLATED, ZINC PLTD, ZINC PLT, ZN PLT, ZN PLTD, ZN PL, ZINC CLEAR, CLEAR ZINC, ZINC, ZN, ZP, ZC, ZNC, PLATED, PLTD, PLT, ZNPL, ZINC CR3, ZINC PL, BZP, CLEAR ZINC
+      PLATED, ELECTRO ZINC, ZINC COATED, CLR ZINC, ZINC CLR, BRIGHT ZINC, ZINC-PLATED, ZN PLATED]
+- means: {finish: hot-dip galvanized}
+  say: [HOT DIP GALVANIZED, HOT DIPPED GALVANIZED, HOT-DIP GALVANIZED, HOT DIPPED GALV, HOT DIP GALV, HOT-DIPPED GALVANIZED, HDG, HD GALV, H.D.G., GALVANIZED, GALV, GALVANISED,
+    HOT-DIP GALV, HOT DIP, HOT DIPPED, H.D. GALV]
+- means: {finish: black oxide}
+  say: [BLACK OXIDE, BLK OXIDE, BLK OX, BLACK OX, BLACK, BLK, BO, B/O, BLACK OXIDE FINISH, BLACK FINISH]
+- means: {finish: plain}
+  say: [PLAIN FINISH, PLAIN, PLN, UNPLATED, BARE, SELF COLOR, PL, NO FINISH, UNFINISHED, PLAIN STEEL, OIL FINISH]
+- means: {pattern: SAE}
+  say: [SAE PATTERN, SAE, TYPE A SAE, TYPE A NARROW]
+- means: {pattern: USS}
+  say: [USS PATTERN, USS, TYPE A WIDE]
+- means: {hardened: 'yes'}
+  say: [HARDENED, HARD, THRU HARDENED, HRD, THROUGH HARDENED, F436]
+ignore: [RIGHT HAND, RH, RIGHT HAND THREAD, HEAD, HD, CAP, COARSE THREAD, THREAD, THREADS, THRD, THD, LONG, LG, LENGTH, LGTH, UNC-2A, UNF-2A, 2A, 2B, FINISHED, FIN, LOCK]

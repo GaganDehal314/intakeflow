@@ -1,0 +1,200 @@
+# An industrial parts distributor: customers' requests and orders, and suppliers' quotes, matched to the item records.
+tenant: Example Industrial Supply
+timezone: America/Chicago
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+email_body_documents: true     # requests typed into the email itself
+
+document_types:
+  - name: quote_request
+    description: "A customer asks us for a price: request for quotation, RFQ, inquiry, bid request, or a list of parts in an email. Not an order."
+    classification_hints: ["Request for Quotation", "RFQ", "Please quote", "Inquiry", "Need pricing"]
+    extraction_instructions: &lines |
+      - We are the distributor. The customer is the company that sends the document, never us.
+      - Read every line on every page. A line that wraps onto a second printed row is one line.
+      - description: copy it exactly as printed, with every size, abbreviation and symbol (3/8-16X1-1/4 GR8 YZ). Do not
+        expand, correct, translate or tidy it. Add printed details of the same line that stand below it.
+      - our_part_number: only when the document says it is the seller's or vendor's number, e.g. "your part no.".
+      - their_part_number: the sender's own item, stock or material number. An unlabelled part number goes here as well.
+      - maker and maker_part_number: the manufacturer and the manufacturer's number (MFR, MPN, OEM).
+      - quantity and uom: as printed. "2 boxes of 100" is quantity 2, uom "box of 100". "5C" is quantity 5, uom "C".
+      - Headings, subtotals, freight and notes are not lines.
+    header_fields:
+      - {name: request_number, type: string, description: "The customer's RFQ or inquiry number"}
+      - {name: request_date, type: date, description: "Date of the request"}
+      - {name: customer_name, type: string, description: "The company that asks"}
+      - {name: contact_name, type: string, description: "Person to answer"}
+      - {name: contact_email, type: string, description: "Email address to answer"}
+      - {name: respond_by, type: date, description: "Date by which the quote is wanted"}
+      - {name: required_date, type: date, description: "Date by which the goods are wanted"}
+      - {name: ship_to, type: address, description: "Delivery address"}
+      - {name: comments, type: string, description: "Conditions and wishes that apply to the whole request, e.g. no substitutes, domestic only, certificates needed"}
+    line_item_fields:
+      - {name: line_number, type: integer, description: "Line number as printed"}
+      - {name: our_part_number, type: string, description: "Our (the seller's) part number", aliases: ["Your part no.", "Vendor part no."]}
+      - {name: their_part_number, type: string, description: "The sender's own part number, and any part number without a label", aliases: ["Item No.", "Material", "Stock code", "Part No."]}
+      - {name: maker, type: string, description: "Manufacturer", aliases: ["MFR", "Brand"]}
+      - {name: maker_part_number, type: string, description: "Manufacturer's part number", aliases: ["MPN", "MFR No.", "OEM No."]}
+      - {name: description, type: string, description: "The goods, exactly as printed"}
+      - {name: quantity, type: number, required: true, description: "Quantity as printed"}
+      - {name: uom, type: string, description: "Unit of the quantity as printed, with a pack size if one is given"}
+      - {name: required_date, type: date, description: "Date for this line"}
+      - {name: line_note, type: string, description: "Remarks on this line that are not part of the description"}
+  - name: purchase_order
+    description: "A customer's purchase order for parts from us."
+    classification_hints: ["Purchase Order", "PO Number", "Ship To", "Bill To"]
+    extraction_instructions: *lines
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Customer purchase order number"}
+      - {name: po_date, type: date, description: "Order date"}
+      - {name: customer_name, type: string, required: true, description: "The company that orders"}
+      - {name: contact_email, type: string, description: "Email address of the buyer"}
+      - {name: quote_number, type: string, description: "Our quote the order refers to"}
+      - {name: ship_to, type: address, description: "Delivery address"}
+      - {name: requested_delivery_date, type: date, description: "Requested delivery date"}
+      - {name: order_total, type: number, description: "Total of the goods before tax and freight"}
+      - {name: comments, type: string, description: "Conditions and instructions that apply to the whole order"}
+    line_item_fields:
+      - {name: line_number, type: integer, description: "Line number as printed"}
+      - {name: our_part_number, type: string, description: "Our (the seller's) part number", aliases: ["Your part no.", "Vendor part no."]}
+      - {name: their_part_number, type: string, description: "The sender's own part number, and any part number without a label", aliases: ["Item No.", "Material", "Stock code", "Part No."]}
+      - {name: maker, type: string, description: "Manufacturer"}
+      - {name: maker_part_number, type: string, description: "Manufacturer's part number"}
+      - {name: description, type: string, description: "The goods, exactly as printed"}
+      - {name: quantity, type: number, required: true, description: "Quantity as printed"}
+      - {name: uom, type: string, description: "Unit of the quantity as printed, with a pack size if one is given"}
+      - {name: unit_price, type: number, description: "Price as printed"}
+      - {name: price_per, type: string, description: "What the price is for, only when printed: C or per 100, M or per 1000, each, box"}
+      - {name: extension, type: number, description: "Line total as printed"}
+      - {name: required_date, type: date, description: "Date for this line"}
+      - {name: line_note, type: string, description: "Remarks on this line"}
+  - name: supplier_quote
+    description: "A supplier offers us goods at a price: a quotation or price list addressed to us."
+    classification_hints: ["Quotation", "We are pleased to quote", "Lead time", "Valid until", "MOQ"]
+    extraction_instructions: |
+      - We are the buyer. The supplier is the company that sends the quotation.
+      - description: copy it exactly as printed, with every size, abbreviation and symbol.
+      - their_part_number is the supplier's number. our_part_number only when the document says it is ours ("your part no.").
+      - When a line has several prices for several quantities, give one line per price with its quantity in min_quantity.
+    header_fields:
+      - {name: quote_number, type: string, required: true, description: "The supplier's quote number"}
+      - {name: quote_date, type: date, description: "Date of the quote"}
+      - {name: supplier_name, type: string, required: true, description: "The supplier"}
+      - {name: valid_until, type: date, description: "Last day the prices hold"}
+      - {name: comments, type: string, description: "Terms: freight, minimum order, payment"}
+    line_item_fields:
+      - {name: line_number, type: integer, description: "Line number as printed"}
+      - {name: our_part_number, type: string, description: "Our part number, if the document says so"}
+      - {name: their_part_number, type: string, description: "The supplier's part number"}
+      - {name: maker, type: string, description: "Manufacturer"}
+      - {name: maker_part_number, type: string, description: "Manufacturer's part number"}
+      - {name: description, type: string, description: "The goods, exactly as printed"}
+      - {name: quantity, type: number, description: "Quantity quoted"}
+      - {name: uom, type: string, description: "Unit of the quantity"}
+      - {name: min_quantity, type: number, description: "Smallest quantity for this price"}
+      - {name: unit_price, type: number, required: true, description: "Price as printed"}
+      - {name: price_per, type: string, description: "What the price is for, only when printed: C or per 100, M or per 1000, each, box"}
+      - {name: extension, type: number, description: "Line total as printed"}
+      - {name: lead_time_days, type: number, description: "Lead time in days (a week is 7 days)"}
+
+reference:
+  refresh_minutes: 30
+  tables:                       # columns: docs/DATA.md. Any of these can be `source: sql` with a query to your own database.
+    items: {source: csv, path: reference/items.csv}
+    customers: {source: csv, path: reference/customers.csv}
+    suppliers: {source: csv, path: reference/suppliers.csv}
+    customer_items: {source: csv, path: reference/customer_items.csv}
+    supplier_items: {source: csv, path: reference/supplier_items.csv}
+    cross_references: {source: csv, path: reference/cross_references.csv}
+    customer_prices: {source: csv, path: reference/customer_prices.csv}
+    history: {source: csv, path: reference/history.csv}
+    stock: {source: csv, path: reference/stock.csv}
+  matchers:
+    - name: customer
+      on_no_match: error
+      when_field_missing: ignore
+      strategies:
+        - {name: email, table: customers, when: "meta.get('document_type') != 'supplier_quote'", keys: [{field: meta.sender_domain, columns: [email_domain], method: exact}],
+           set: &customer {party_id: customer_id, party_name: name, warehouse: warehouse, discount_pct: discount_pct}}
+        - {name: name, table: customers, when: "meta.get('document_type') != 'supplier_quote'", keys: [{field: header.customer_name, columns: [name], method: fuzzy}], set: *customer}
+    - name: supplier
+      on_no_match: error
+      when_field_missing: ignore
+      strategies:
+        - {name: email, table: suppliers, when: "meta.get('document_type') == 'supplier_quote'", keys: [{field: meta.sender_domain, columns: [email_domain], method: exact}], set: &supplier {party_id: supplier_id, party_name: name}}
+        - {name: name, table: suppliers, when: "meta.get('document_type') == 'supplier_quote'", keys: [{field: header.supplier_name, columns: [name], method: fuzzy}], set: *supplier}
+    - name: item                # decided by partsmatch: by number, then by facts
+      level: line
+      on_no_match: error
+      learn_from: [line.their_part_number, line.said]
+      strategies:
+        - {name: scope, table: items, scope: {party: resolved.party_id}, keys: [{field: line.description, columns: [description]}, {field: line.their_part_number, columns: [item_number]}, {field: line.maker_part_number, columns: [manufacturer_part_number]}], set: {item_number: item_number}}
+        - {name: own number, table: items, keys: [{field: line.our_part_number, columns: [item_number]}], set: {item_number: item_number, item_description: description, brand: brand}}
+
+rules:
+  - {id: party_unknown, type: expression, severity: error, expression: "resolved.get('party_id')", message: "It is not known which customer or supplier this is from"}
+  - {id: duplicate_order, type: duplicate, document_types: [purchase_order], field: header.po_number, scope_field: resolved.party_id, severity: error}
+  - {id: duplicate_request, type: duplicate, document_types: [quote_request], field: header.request_number, scope_field: resolved.party_id, severity: warning}
+  - {id: order_total, type: sum, document_types: [purchase_order], field: line.extension, result: header.order_total, tolerance_pct: 0.01, severity: error, message: "The lines add up to {expected}, the order says {value}"}
+  - {id: delivery_in_the_past, type: date_not_past, document_types: [purchase_order], field: header.requested_delivery_date, severity: warning}
+  - {id: conditions, type: expression, severity: warning, field: header.comments, document_types: [quote_request, purchase_order], values: {text: "header.get('comments')"}, expression: "not text", message: "Conditions to check: {text}"}
+  - {id: quote_expired, type: date_not_past, document_types: [supplier_quote], field: header.valid_until, severity: warning}
+
+review: {on_error: hold, on_warning: hold}
+
+outputs:
+  quote_request:
+    filename: "QUOTE_{resolved.party_id}_{header.request_number}_{job_id}.csv"
+    columns:
+      - {name: CUSTOMER, source: resolved.party_id}
+      - {name: REFERENCE, source: header.request_number}
+      - {name: LINE, source: line.line_no}
+      - {name: ITEM, source: line.resolved.item_number}
+      - {name: ITEM_DESCRIPTION, source: line.resolved.item_description}
+      - {name: CUSTOMER_PART, source: line.their_part_number}
+      - {name: CUSTOMER_DESCRIPTION, source: line.description}
+      - {name: QTY, source: line.resolved.base_quantity}
+      - {name: UNIT, source: line.resolved.base_unit}
+      - {name: UNIT_PRICE, source: line.resolved.unit_price, format: ".4f"}
+      - {name: LINE_TOTAL, source: line.resolved.line_total, format: ".2f"}
+      - {name: SHIP_FROM, source: line.resolved.pick_text}
+      - {name: BACK_ORDER, source: line.resolved.short}
+      - {name: READY, source: line.resolved.ready}
+      - {name: OPEN_QUESTION, source: line.resolved.question}
+    destinations: [{type: folder, path: ./out/quotes}]
+  purchase_order:
+    filename: "SO_{resolved.party_id}_{header.po_number}.csv"
+    columns:
+      - {name: CUSTOMER, source: resolved.party_id}
+      - {name: PO, source: header.po_number}
+      - {name: DELIVERY, source: header.requested_delivery_date}
+      - {name: LINE, source: line.line_no}
+      - {name: ITEM, source: line.resolved.item_number}
+      - {name: CUSTOMER_PART, source: line.their_part_number}
+      - {name: CUSTOMER_DESCRIPTION, source: line.description}
+      - {name: QTY, source: line.resolved.base_quantity}
+      - {name: UNIT, source: line.resolved.base_unit}
+      - {name: UNIT_PRICE, source: line.resolved.unit_price, format: ".4f"}
+      - {name: PICKS, source: line.resolved.pick_text}
+      - {name: BACK_ORDER, source: line.resolved.short}
+    destinations: [{type: folder, path: ./out/orders}]
+  supplier_quote:
+    filename: "COST_{resolved.party_id}_{header.quote_number}.csv"
+    columns:
+      - {name: SUPPLIER, source: resolved.party_id}
+      - {name: QUOTE, source: header.quote_number}
+      - {name: VALID_UNTIL, source: header.valid_until}
+      - {name: ITEM, source: line.resolved.item_number}
+      - {name: SUPPLIER_PART, source: line.their_part_number}
+      - {name: MIN_QTY, source: line.min_quantity}
+      - {name: NEW_COST, source: line.resolved.new_cost, format: ".5f"}
+      - {name: OLD_COST, source: line.resolved.old_cost, format: ".5f"}
+      - {name: CHANGE_PCT, source: line.resolved.cost_change_pct}
+      - {name: LEAD_TIME_DAYS, source: line.lead_time_days}
+    destinations: [{type: folder, path: ./out/costs}]
+
+agents:
+  verify: scans                 # scans and photos get a second, independent reading
+  max_pages: 150
+
+dashboard: {minutes_per_document: 20}

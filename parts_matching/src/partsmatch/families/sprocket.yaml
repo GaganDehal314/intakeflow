@@ -1,0 +1,31 @@
+family: sprocket
+name: Sprockets
+reads: sprocket
+looks_like: '{number} sprocket, {chain} chain, {teeth} teeth, {bore} bore'
+instructions: |
+  A sprocket is fixed by the chain size, the number of teeth, the hub and the bore. 40B15 is for 40 chain, hub on one side, 15 teeth. A plate sprocket has the letter A.
+  Finished bore (40BS15 x 1) comes with keyway and set screws in the given bore. Without a bore size, a stock bore to be machined is meant only if the customer says so: ask.
+must_have: [chain, teeth]
+facts:
+  material: {label: material, ask: 'Which material?', if_silent: steel}
+  chain: {label: chain size, ask: 'For which chain size?'}
+  teeth: {label: teeth, ask: 'How many teeth?'}
+  hub: {label: hub, ask: 'With hub (B) or plate (A)?'}
+  bored: {label: bore type, ask: 'Stock bore or finished bore?'}
+  bore: {label: bore, ask: 'What bore?'}
+names:
+- kind: sprocket
+  say: [SPROCKET, SPROCKETS, SPKT, SPRKT, ROLLER CHAIN SPROCKET, CHAIN SPROCKET]
+words:
+- means: {material: steel}
+  say: [LOW CARBON STEEL, CARBON STEEL, MILD STEEL, STEEL, STL, CS, C/S, CARBON STL, LCS]
+- means: {hub: B}
+  say: [TYPE B, B HUB, HUB ONE SIDE, HUB 1 SIDE, ONE SIDE HUB]
+- means: {hub: A}
+  say: [TYPE A, PLATE, NO HUB, PLATE SPROCKET, FLAT PLATE]
+- means: {bored: finished}
+  say: [FINISHED BORE, FIN BORE, FB, BORED TO SIZE]
+- means: {bored: stock}
+  say: [STOCK BORE, PLAIN BORE, STK BORE, MIN PLAIN BORE, PILOT BORE]
+ignore: [ANSI, ASA, RIVETED, FOOT, FEET, FT, BOX, REEL, PITCH, SIZE, STANDARD, FOR, ROLLER, CHAIN, STD, RIV, SINGLE STRAND, TOOTH, TEETH, BORE, KEYWAY AND SET SCREW, KWSS,
+  KW&SS, KW & SS, KEYWAY AND SETSCREW, KEYWAY & SET SCREW, W/KW & SS, KW/SS, HUB, STEEL]

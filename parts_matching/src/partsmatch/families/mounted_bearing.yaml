@@ -1,0 +1,25 @@
+family: mounted bearing
+name: Mounted bearings
+reads: mounted bearing
+looks_like: '{number} {kind}, {bore} bore'
+instructions: |
+  A mounted bearing is fixed by its housing type and shaft size. UCP is a pillow block, UCF a four bolt flange, UCFL a two bolt flange.
+  The number carries the shaft size: UCP205 is 25 mm, UCP205-16 is 16 sixteenths, so 1 inch, in the same housing. The two are different parts: always check the shaft size.
+must_have: [kind, bore]
+facts:
+  kind: {label: type, ask: 'Pillow block, 2-bolt or 4-bolt flange?'}
+  number: {label: number, ask: 'Which unit number?'}
+  bore: {label: shaft size, ask: 'What shaft size?'}
+names:
+- kind: pillow block
+  say: [PILLOW BLOCK BEARING, PILLOW BLOCK BRG, PILLOW BLOCK, PILLOW BLK, PLUMMER BLOCK, PB BRG, MOUNTED BEARING PILLOW BLOCK]
+- kind: 4-bolt flange
+  say: [4 BOLT FLANGE BEARING, 4-BOLT FLANGE BEARING, FOUR BOLT FLANGE BEARING, 4 BOLT FLANGE BRG, 4-BOLT FLANGE BRG, 4-BOLT FLANGE, 4 BOLT FLANGE, FOUR BOLT FLANGE, 4BLT FLG
+      BRG, SQUARE FLANGE BEARING]
+- kind: 2-bolt flange
+  say: [2 BOLT FLANGE BEARING, 2-BOLT FLANGE BEARING, TWO BOLT FLANGE BEARING, 2 BOLT FLANGE BRG, 2-BOLT FLANGE BRG, 2-BOLT FLANGE, 2 BOLT FLANGE, TWO BOLT FLANGE, 2BLT FLG
+      BRG]
+- say: [FLANGE BEARING, FLANGE BRG, MOUNTED BEARING, FLANGE MOUNT BEARING]
+words: []
+ignore: [SINGLE ROW, SGL ROW, METRIC, BORE, OD, ID, WIDE, WIDTH, SHAFT, CAST IRON, HOUSING, SET SCREW, SET SCREWS, SETSCREW LOCKING, SET SCREW LOCKING, SETSCREW, DIA, BALL,
+  ROLLER, OUTSIDE DIAMETER, INNER, OUTER, DIAMETER, CONE AND CUP, CUP AND CONE, CONE & CUP, CUP & CONE, CUP/CONE, BEARING, BRG, ASSEMBLY, CI, O.D., I.D., THICK]

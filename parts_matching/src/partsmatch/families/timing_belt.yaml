@@ -1,0 +1,21 @@
+family: timing belt
+name: Timing belts
+reads: timing belt
+looks_like: '{number} timing belt, {profile}'
+instructions: |
+  A timing belt is fixed by its length, tooth pitch and width, and the tooth profile has to suit the pulley.
+  Metric numbers read length-pitch-width in mm (800-8M-30). Inch numbers read length code, pitch letter, width code (300L100 is 30.0 inches, L pitch, 1.00 inch wide).
+must_have: [number]
+facts:
+  number: {label: belt number, ask: 'Which belt number?'}
+  profile: {label: tooth profile, ask: 'HTD or GT teeth?'}
+names:
+- kind: timing belt
+  say: [TIMING BELT, SYNCHRONOUS BELT, SYNCH BELT, SYNC BELT, TIMING BLT, TOOTHED BELT, HTD BELT, COG TIMING BELT]
+words:
+- means: {profile: HTD}
+  say: [HTD]
+- means: {profile: GT}
+  say: [GT, GT2, GT3, POWER GRIP GT, POWERGRIP GT]
+ignore: [SECTION, BELT, CLASSICAL, NARROW, INDUSTRIAL, WRAPPED, LENGTH, OC, OUTSIDE CIRCUMFERENCE, PITCH LENGTH, PITCH, WIDE, WIDTH, TOOTH, TEETH, MM PITCH, SYNCHRONOUS, TIMING,
+  RUBBER, NEOPRENE, INSIDE LENGTH]

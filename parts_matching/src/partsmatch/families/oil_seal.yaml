@@ -1,0 +1,30 @@
+family: oil seal
+name: Oil seals
+reads: oil seal
+looks_like: '{dimensions} oil seal, {lips} lip, {material}'
+instructions: |
+  An oil seal is fixed by shaft diameter x housing bore x width, the lip type and the rubber. TC has a second dust lip, SC a single lip.
+  Nitrile is the ordinary rubber and is often not written; Viton is for heat.
+must_have: [dimensions]
+facts:
+  dimensions: {label: size, ask: 'Shaft x bore x width?'}
+  lips: {label: lip, ask: 'Single lip (SC) or with dust lip (TC)?'}
+  material: {label: rubber, ask: 'Nitrile or Viton?'}
+names:
+- kind: oil seal
+  say: [OIL SEAL, SHAFT SEAL, ROTARY SHAFT SEAL, RADIAL SHAFT SEAL, LIP SEAL, SEAL OIL, GREASE SEAL, ROTARY SEAL]
+words:
+- means: {material: nitrile}
+  say: [BUNA-N, BUNA N, BUNA, NITRILE, NBR]
+- means: {material: viton}
+  say: [VITON, FKM, FPM, FLUOROCARBON]
+- means: {material: epdm}
+  say: [EPDM, EPR, ETHYLENE PROPYLENE]
+- means: {material: silicone}
+  say: [SILICONE, VMQ, SIL]
+- means: {lips: double}
+  say: [DOUBLE LIP, DBL LIP, TC, TYPE TC, DUAL LIP, WITH DUST LIP, DUST LIP]
+- means: {lips: single}
+  say: [SINGLE LIP, SGL LIP, SC, TYPE SC]
+ignore: [DUROMETER, DURO, SHORE A, SHORE, RUBBER, BLACK, AS568, AS-568, AS568A, DASH, SIZE, ID, OD, CS, CROSS SECTION, SEAL, MM, I.D., O.D., METRIC, BORE, SHAFT, WIDE, WIDTH,
+  DASH NO, DASH NUMBER]
