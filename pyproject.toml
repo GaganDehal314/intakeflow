@@ -32,8 +32,8 @@ postgres = ["psycopg[binary]>=3.1"]
 # Economy reading (docs/COST.md): the machine learning word reader.
 ml = ["scikit-learn>=1.5"]
 # Places of the values on scans and photos, for the review screen. Runs on this machine.
-ocr = ["rapidocr-onnxruntime>=1.4"]
-all = ["msal>=1.28", "paramiko>=3.4", "psycopg[binary]>=3.1", "scikit-learn>=1.5", "rapidocr-onnxruntime>=1.4"]
+ocr = ["rapidocr>=3.10", "onnxruntime>=1.17"]
+all = ["msal>=1.28", "paramiko>=3.4", "psycopg[binary]>=3.1", "scikit-learn>=1.5", "rapidocr>=3.10", "onnxruntime>=1.17"]
 dev = ["pytest>=8.0", "pytest-xdist>=3.5", "ruff>=0.6"]
 
 [project.scripts]

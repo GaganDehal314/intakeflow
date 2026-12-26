@@ -164,29 +164,36 @@ _ocr_engine: Any = None
 
 def ocr_available() -> bool:
     try:
-        import rapidocr_onnxruntime  # noqa: F401
+        import onnxruntime  # noqa: F401
+        import rapidocr  # noqa: F401
     except ImportError:
         return False
     return True
 
 
-def _ocr(pdf: bytes, pages: list[int]) -> list[Word]:
+def recognise(img: Any) -> list[tuple[Any, str]]:
+    """The phrases on an image, each with its four corners. Runs on this machine: the models come with the package."""
     global _ocr_engine
     import numpy as np
-    from PIL import Image
 
     with _ocr_lock:
         if _ocr_engine is None:
-            from rapidocr_onnxruntime import RapidOCR
+            from rapidocr import RapidOCR
 
-            _ocr_engine = RapidOCR()
+            # a low threshold: on noisy faxes whole columns are missed otherwise, and clean pages give the same phrases
+            _ocr_engine = RapidOCR(params={"Global.log_level": "warning", "Det.box_thresh": 0.3})
+        found = _ocr_engine(np.asarray(img))
+    return [] if found.boxes is None else list(zip(found.boxes.tolist(), found.txts, strict=True))
+
+
+def _ocr(pdf: bytes, pages: list[int]) -> list[Word]:
+    from PIL import Image
+
     out: list[Word] = []
     for p in pages:
         img = Image.open(io.BytesIO(render_page_png(pdf, p, dpi=170, max_side=2200))).convert("RGB")
         scale = WIDTH / img.width
-        with _ocr_lock:
-            found, _ = _ocr_engine(np.asarray(img))
-        for box, text, _score in found or []:
+        for box, text in recognise(img):
             x0, x1 = min(q[0] for q in box) * scale, max(q[0] for q in box) * scale
             y0, y1 = min(q[1] for q in box) * scale, max(q[1] for q in box) * scale
             n = max(len(text), 1)
