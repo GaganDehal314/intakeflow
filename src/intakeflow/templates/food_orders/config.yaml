@@ -1,0 +1,133 @@
+# Orders from supermarkets, wholesalers and distributors in several languages, checked against price conditions.
+tenant: Example Olive Oil Company
+timezone: Europe/Madrid
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: purchase_order
+    description: "A customer's order for our bottled oils, in Spanish, Italian or English (pedido, ordine, purchase order). Not an invoice, delivery note or price request."
+    classification_hints: ["Pedido", "Orden de compra", "Ordine", "Ordine d'acquisto", "Purchase order", "EAN", "Cajas", "Cartoni"]
+    extraction_instructions: |
+      - Our company is the supplier (proveedor, fornitore): never the customer or the ship-to.
+      - Spanish and Italian documents write 1.250,50 for one thousand two hundred fifty and a half, and dates as day/month/year.
+        In these languages "1.200" cajas is 1200. English documents may use 1,250.50.
+      - uom as printed: cajas, uds, botellas, cartoni, bottiglie, cases, bottles, palets ...
+      - unit_price is the price printed for one unit, before the line discount; discount_pct is the line discount in percent.
+      - ean is the barcode; customer_part_number the customer's own reference; item_number ours (su ref., vs. codice).
+      - tax_id is the customer's tax number (NIF, CIF, P. IVA, VAT), not ours.
+      - promotion is a promotion or campaign code if one is printed.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Customer's order number"}
+      - {name: po_date, type: date, description: "Order date"}
+      - {name: customer_name, type: string, required: true, description: "Customer placing the order"}
+      - {name: tax_id, type: string, description: "Customer's tax number"}
+      - {name: ship_to, type: address, required: true, description: "Delivery address"}
+      - {name: requested_delivery_date, type: date, description: "Requested delivery date"}
+      - {name: currency, type: string, description: "ISO currency code"}
+      - {name: promotion, type: string, description: "Promotion code"}
+      - {name: order_total, type: number, description: "Total of the goods before tax"}
+      - {name: delivery_notes, type: string, description: "Delivery instructions, in the language of the document"}
+    line_item_fields:
+      - {name: ean, type: string, description: "Barcode"}
+      - {name: item_number, type: string, description: "Our reference"}
+      - {name: customer_part_number, type: string, description: "Customer's own reference"}
+      - {name: description, type: string, description: "Description as printed"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: uom, type: string, required: true, description: "Unit as printed"}
+      - {name: unit_price, type: number, description: "Price of one unit"}
+      - {name: discount_pct, type: number, description: "Line discount in percent"}
+      - {name: amount, type: number, description: "Line amount"}
+
+reference:
+  tables:
+    customers: {source: csv, path: reference/customers.csv, list_columns: [alias_names]}
+    ship_to: {source: csv, path: reference/ship_to.csv}
+    items: {source: csv, path: reference/items.csv}
+    uom: {source: csv, path: reference/uom.csv, list_columns: [aliases]}
+    prices: {source: csv, path: reference/prices.csv}
+    promotions: {source: csv, path: reference/promotions.csv}
+  matchers:
+    - name: customer
+      strategies:
+        - {name: tax_number, table: customers, keys: [{field: header.tax_id, columns: [tax_id]}], set: &customer {customer_id: customer_id, customer_name: name}}
+        - {name: name, table: customers, keys: [{field: header.customer_name, columns: [name, alias_names], method: fuzzy}], set: *customer}
+    - name: ship_to
+      accept_threshold: 0.88
+      strategies:
+        - {name: address, table: ship_to, scope: {customer_id: resolved.customer_id}, set: {ship_to_id: ship_to_id},
+           keys: [{field: header.ship_to, columns: [line1, city, state, postal_code], method: address}]}
+    - name: promotion
+      learn: false
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      when_field_missing: ignore
+      strategies:
+        - {name: code, table: promotions, keys: [{field: header.promotion, columns: [code]}], set: {promotion: code, promotion_open: open, promotion_ends: ends}}
+    - name: item
+      level: line
+      accept_threshold: 0.97
+      strategies:
+        - {name: barcode, table: items, keys: [{field: line.ean, columns: [ean, case_ean]}], set: &item {item_number: item_number}}
+        - {name: our_reference, table: items, keys: [{field: line.item_number, columns: [item_number]}], set: *item}
+        - {name: description, table: items, keys: [{field: line.description, columns: [description, description_it, description_en], method: fuzzy}], set: *item}
+      enrich:
+        - {table: items, where: {item_number: line.resolved.item_number}, set: {item_description: description, layer: cases_per_layer}}
+    - name: uom
+      level: line
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      strategies:
+        - {name: unit, table: uom, keys: [{field: line.uom, columns: [uom_code, aliases]}], set: {uom_code: uom_code}}
+      enrich:
+        - {table: prices, where: {customer_id: resolved.customer_id, item_number: line.resolved.item_number, uom_code: line.resolved.uom_code},
+           set: {agreed_price: price, agreed_discount: discount_pct}, required: true, message: "No price is agreed with this customer for the item in this unit"}
+
+rules:
+  - {id: price_differs, type: reference_compare, level: line, field: line.unit_price, reference: line.resolved.agreed_price, tolerance_pct: 0.5, severity: error,
+     message: "Line {line}: order price {value}, agreed price {reference} ({diff_pct}%)"}
+  - {id: discount_too_high, type: expression, level: line, severity: error, field: line.discount_pct,
+     values: {asked: "line.get('discount_pct') or 0", agreed: "float(line.get('resolved').get('agreed_discount') or 0)"},
+     expression: "asked <= agreed or not line.get('resolved').get('agreed_price')", message: "Line {line}: {asked}% discount asked, {agreed}% agreed"}
+  - {id: promotion_over, type: expression, severity: error, field: header.promotion, values: {ends: "resolved.get('promotion_ends')", code: "header.get('promotion')"},
+     expression: "resolved.get('promotion_open') != 'no'", message: "Promotion {code} ended on {ends}"}
+  - {id: barcode_wrong, type: expression, level: line, severity: error, field: line.ean, values: {code: "line.get('ean')"},
+     expression: "not code or check_digit('ean', code)", message: "Line {line}: barcode {code} has a typing mistake: its check digit does not fit"}
+  - {id: tax_number_wrong, type: expression, severity: error, field: header.tax_id, values: {number: "header.get('tax_id')"},
+     expression: "not number or not (str(number).upper().startswith('ES') or str(number).upper().startswith('IT')) or check_digit('nif', number) or check_digit('vat_it', number)",
+     message: "Tax number {number} has a typing mistake: its check digit does not fit"}
+  - {id: not_full_layers, type: expression, level: line, severity: warning, field: line.quantity, values: {layer: "int(line.get('resolved').get('layer') or 0)"},
+     expression: "line.get('resolved').get('uom_code') != 'CT' or not layer or line.get('quantity') % layer == 0", message: "Line {line}: not full pallet layers of {layer} cases"}
+  - {id: line_amount, type: expression, level: line, severity: error, field: line.amount,
+     expression: "None in (line.get('unit_price'), line.get('amount')) or abs(line.get('quantity') * line.get('unit_price') * (1 - (line.get('discount_pct') or 0) / 100) - line.get('amount')) < 0.02",
+     message: "Line {line}: quantity, price and discount do not give the line amount"}
+  - {id: total_mismatch, type: sum, field: line.amount, result: header.order_total, tolerance_pct: 0.01, severity: error, message: "The lines add up to {expected}, the order says {value}"}
+  - {id: duplicate_order, type: duplicate, field: header.po_number, scope_field: resolved.customer_id, severity: error}
+
+outputs:
+  purchase_order:
+    filename: "PED_{resolved.customer_id}_{header.po_number}.csv"
+    delimiter: ";"
+    columns:
+      - {name: SOLD_TO, source: resolved.customer_id}
+      - {name: SHIP_TO, source: resolved.ship_to_id}
+      - {name: CUST_PO, source: header.po_number}
+      - {name: PO_DATE, source: header.po_date, format: "%Y%m%d"}
+      - {name: REQ_DATE, source: header.requested_delivery_date, format: "%Y%m%d"}
+      - {name: PROMO, source: resolved.promotion}
+      - {name: ITEM, source: line.line_no}
+      - {name: MATERIAL, source: line.resolved.item_number}
+      - {name: QTY, source: line.quantity, format: ".0f"}
+      - {name: UNIT, source: line.resolved.uom_code}
+      - {name: PRICE, source: line.unit_price, format: ".2f"}
+      - {name: DISCOUNT, source: line.discount_pct}
+    destinations: [{type: folder, path: ./out/orders}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

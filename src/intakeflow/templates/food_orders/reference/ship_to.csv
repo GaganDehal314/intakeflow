@@ -1,0 +1,6 @@
+customer_id,ship_to_id,name,line1,city,state,postal_code
+0001000412,0001000413,Plataforma Logística Dos Hermanas,Calle Torre de los Herberos 14,Dos Hermanas,Sevilla,41703
+0001000587,0001000587,Distribuciones Norte Alimentación S.L.,Polígono Ugaldeguren 22,Zamudio,Bizkaia,48170
+0002000031,0002000032,Centro Distribuzione Mercati del Lago,Via dell'Artigianato 47,Rovato,BS,25038
+0002000058,0002000058,Ingrosso Alimentari Borgo S.r.l.,Via Emilia Ovest 212,Parma,PR,43126
+0003000019,0003000019,Fenland Fine Foods Ltd,Unit 6 Sluice Road,Ely,,CB7 4EX

@@ -76,6 +76,22 @@ def test_eval_scores_cases(pipeline, handler, samples, tmp_path, monkeypatch, ca
     assert evaluate.same(0.38, "0.380") and evaluate.same("ab  c", "AB C") and not evaluate.same("x", None)
 
 
+def test_eval_pairs_lines_by_key():
+    from intakeflow.evaluate import evaluate_document
+    from intakeflow.models import Job
+
+    read = [{"item_no": "0001", "quantity": 5}, {"item_no": "0003", "quantity": 7}, {"item_no": "0003", "quantity": 8}]
+    job = Job(tenant="t", source="folder", message_id="m", document_type="order", status="exported",
+              document={"document_type": "order", "header": {}, "lines": [{k: {"value": v} for k, v in r.items()} for r in read]})
+    want = [{"item_no": "0001", "quantity": 5}, {"item_no": "0002", "quantity": 6}, {"item_no": "0003", "quantity": 7}, {"item_no": "0003", "quantity": 8}]
+
+    def wrong(expect):
+        return [c.name for c in evaluate_document(job, expect).checks if not c.ok]
+
+    assert wrong({"line_key": "item_no", "lines": want}) == ["line_count", "lines[1].item_no", "lines[1].quantity"]
+    assert len(wrong({"lines": want})) > 3  # by position every line after the missed one is off
+
+
 def test_standalone_extract_needs_no_erp(handler, samples):
     from intakeflow.llm import FakeLLM
     from intakeflow.standalone import extract_file, load_fields, write_extraction_csv

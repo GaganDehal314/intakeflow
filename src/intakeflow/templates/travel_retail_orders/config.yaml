@@ -1,0 +1,115 @@
+# Orders from duty-free and travel shops: many outlets, several currencies, goods sold in fixed case packs.
+tenant: Example Travel Retail Supply
+timezone: Asia/Dubai
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: purchase_order
+    description: "A travel retailer's order for perfume, confectionery and accessories. Also a reminder that repeats an order in full. Not a price list or statement."
+    classification_hints: ["Purchase Order", "Order Form", "Duty Free", "Outlet", "Barcode", "Case pack"]
+    extraction_instructions: |
+      - Our company is the supplier: never the customer or the ship-to.
+      - When a quantity was changed by hand, take the handwritten one, say so in the ambiguities (affects_order) and leave the
+        printed amounts as they are.
+      - quantity is in the unit printed beside it (pcs, case ...). Do not convert.
+      - currency: the ISO code of the prices.
+      - outlet is the shop code or name the goods are for.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Customer's order number"}
+      - {name: po_date, type: date, description: "Order date"}
+      - {name: customer_name, type: string, required: true, description: "The retailer"}
+      - {name: outlet, type: string, description: "Outlet or shop code"}
+      - {name: ship_to, type: address, required: true, description: "Delivery address"}
+      - {name: requested_delivery_date, type: date, description: "Requested delivery or vessel cut-off date"}
+      - {name: currency, type: string, required: true, description: "ISO currency code of the prices"}
+      - {name: incoterm, type: string, description: "Delivery term, e.g. FCA Antwerp"}
+      - {name: order_total, type: number, description: "Order total as printed"}
+    line_item_fields:
+      - {name: barcode, type: string, description: "EAN barcode"}
+      - {name: item_number, type: string, description: "Our item code"}
+      - {name: description, type: string, description: "Description"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: uom, type: string, required: true, description: "Unit as printed"}
+      - {name: unit_price, type: number, description: "Price of one unit"}
+      - {name: amount, type: number, description: "Line amount"}
+
+reference:
+  tables:
+    customers: {source: csv, path: reference/customers.csv, list_columns: [alias_names]}
+    outlets: {source: csv, path: reference/outlets.csv}
+    items: {source: csv, path: reference/items.csv}
+    uom: {source: csv, path: reference/uom.csv, list_columns: [aliases]}
+    prices: {source: csv, path: reference/prices.csv}
+  matchers:
+    - name: customer
+      strategies:
+        - {name: name, table: customers, keys: [{field: header.customer_name, columns: [name, alias_names], method: fuzzy}],
+           set: {customer_id: customer_id, customer_name: name, currency_code: currency}}
+    - name: outlet
+      accept_threshold: 0.88
+      strategies:
+        - {name: address, table: outlets, scope: {customer_id: resolved.customer_id}, set: {ship_to_id: ship_to_id},
+           keys: [{field: header.ship_to, columns: [line1, city], method: address}]}
+    - name: item
+      level: line
+      accept_threshold: 0.97
+      strategies:
+        - {name: barcode, table: items, keys: [{field: line.barcode, columns: [ean]}], set: &item {item_number: item_number}}
+        - {name: code, table: items, keys: [{field: line.item_number, columns: [item_number]}], set: *item}
+        - {name: description, table: items, keys: [{field: line.description, columns: [description], method: fuzzy}], set: *item}
+      enrich:
+        - {table: items, where: {item_number: line.resolved.item_number}, set: {item_description: description, case_pack: case_pack, replaced_by: replaced_by}}
+        - {table: prices, where: {item_number: line.resolved.item_number, currency: resolved.currency_code}, set: {price_each: price}}
+    - name: uom
+      level: line
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      strategies:
+        - {name: unit, table: uom, keys: [{field: line.uom, columns: [uom_code, aliases]}], set: {uom_code: uom_code}}
+
+rules:
+  - {id: wrong_currency, type: expression, severity: error, field: header.currency, values: {asked: "header.get('currency')", agreed: "resolved.get('currency_code')"},
+     expression: "not asked or not agreed or asked == agreed", message: "Prices are in {asked}, this customer buys in {agreed}"}
+  - {id: broken_case, type: expression, level: line, severity: error, field: line.quantity,
+     values: {pack: "int(line.get('resolved').get('case_pack') or 1)", quantity: "line.get('quantity')"},
+     expression: "line.get('resolved').get('uom_code') != 'PCS' or quantity % pack == 0", message: "Line {line}: {quantity} pieces do not fill cases of {pack}"}
+  - {id: price_differs, type: expression, level: line, severity: error, field: line.unit_price,
+     values: {
+       ours: "float(line.get('resolved').get('price_each') or 0) * (int(line.get('resolved').get('case_pack') or 1) if line.get('resolved').get('uom_code') == 'CASE' else 1)",
+       theirs: "line.get('unit_price')"},
+     expression: "not ours or theirs is None or header.get('currency') != resolved.get('currency_code') or abs(theirs - ours) <= ours * 0.005", message: "Line {line}: order price {theirs}, price list {ours}"}
+  - {id: barcode_wrong, type: expression, level: line, severity: error, field: line.barcode, values: {code: "line.get('barcode')"},
+     expression: "not code or check_digit('ean', code)", message: "Line {line}: barcode {code} has a typing mistake: its check digit does not fit"}
+  - {id: item_replaced, type: expression, level: line, severity: error, field: line.item_number, values: {successor: "line.get('resolved').get('replaced_by')"},
+     expression: "not successor", message: "Line {line}: no longer supplied, replaced by {successor}"}
+  - {id: ordered_twice, type: expression, level: line, severity: error, field: line.quantity,
+     expression: "not line.get('resolved').get('item_number') or len([1 for l in lines if l.get('resolved').get('item_number') == line.get('resolved').get('item_number')]) == 1",
+     message: "Line {line}: the same item is on this order twice"}
+  - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.05, severity: error}
+  - {id: total_mismatch, type: sum, field: line.amount, result: header.order_total, tolerance_pct: 0.01, severity: error, message: "The lines add up to {expected}, the order says {value}"}
+  - {id: duplicate_order, type: duplicate, field: header.po_number, scope_field: resolved.customer_id, severity: error, message: "Order {value} was already entered: this looks like a reminder"}
+
+outputs:
+  purchase_order:
+    filename: "SO_{resolved.customer_id}_{header.po_number}.csv"
+    columns:
+      - {name: CUSTOMER, source: resolved.customer_id}
+      - {name: SHIP_TO, source: resolved.ship_to_id}
+      - {name: PO, source: header.po_number}
+      - {name: DELIVERY, source: header.requested_delivery_date}
+      - {name: CURRENCY, source: header.currency}
+      - {name: LINE, source: line.line_no}
+      - {name: ITEM, source: line.resolved.item_number}
+      - {name: QTY, source: line.quantity, format: ".0f"}
+      - {name: UNIT, source: line.resolved.uom_code}
+      - {name: PRICE, source: line.unit_price, format: ".2f"}
+    destinations: [{type: folder, path: ./out/orders}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

@@ -1,0 +1,60 @@
+# Orders in Spanish, Italian and English for food, cleaning, office and laboratory goods, read without the seller's own tables.
+# The documents carry no licence to pass them on, so neither they nor their labels are in this repository: see eval/public/README.md
+tenant: Example Food Export
+timezone: Europe/Madrid
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: customer_order
+    description: "A customer's order for goods, in Spanish, Italian or English. One file is one order, with its conditions of supply."
+    classification_hints: ["Orden de compra", "Pedido", "Buono d'ordine", "Lettera d'ordine", "Ordine", "Purchase Order"]
+    extraction_instructions: |
+      - Read every line of the order on every page, in order. Headings, subtotals, taxes and carried forward rows are not lines.
+      - Spanish and Italian documents usually write 1.234,56; some Latin American ones write 1,234.56. One document keeps to one
+        style: decide from the lines where quantity times price gives the amount.
+      - item_number is the item code of the line as printed. A tender code, budget code or line number is not an item code.
+      - unit_price and amount before tax when the line shows both.
+      - order_total is the total of the order as printed, including tax when the document only gives that one.
+      - customer_name is the body placing the order; supplier_name the one that has to deliver.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Order number"}
+      - {name: po_date, type: date, description: "Order date"}
+      - {name: customer_name, type: string, required: true, description: "Body placing the order"}
+      - {name: supplier_name, type: string, description: "Company that has to deliver"}
+      - {name: supplier_tax_id, type: string, description: "The supplier's tax number"}
+      - {name: currency, type: string, description: "ISO currency code"}
+      - {name: net_total, type: number, description: "Total before tax, if printed"}
+      - {name: order_total, type: number, description: "Total of the order"}
+    line_item_fields:
+      - {name: item_number, type: string, description: "Item code"}
+      - {name: description, type: string, required: true, description: "Description, first line only"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: uom, type: string, description: "Unit as printed"}
+      - {name: unit_price, type: number, description: "Price of one unit"}
+      - {name: amount, type: number, description: "Line amount"}
+
+rules:
+  - {id: total_mismatch, type: expression, severity: error, field: header.order_total,
+     values: {lines_total: "round(sum([float(l.get('amount') or 0) for l in lines]), 2)", net: "header.get('net_total')", total: "header.get('order_total')"},
+     expression: "(net is None and total is None) or (net is not None and abs(float(net) - lines_total) <= 0.05) or (total is not None and abs(float(total) - lines_total) <= 0.05)",
+     message: "The lines add up to {lines_total}, the order says {net} before tax and {total} in all"}
+  - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.5, severity: warning}
+
+outputs:
+  customer_order:
+    filename: "ORDER_{job.id}.csv"
+    columns:
+      - {name: ORDER, source: header.po_number}
+      - {name: ITEM, source: line.item_number}
+      - {name: QTY, source: line.quantity}
+      - {name: PRICE, source: line.unit_price}
+      - {name: AMOUNT, source: line.amount}
+    destinations: [{type: folder, path: ./out}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

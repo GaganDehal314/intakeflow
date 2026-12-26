@@ -1,0 +1,119 @@
+# Supplier invoices in German and English against the order and the goods receipt: the exceptions a reading tool leaves behind.
+tenant: Beispiel Spezialglas GmbH
+timezone: Europe/Berlin
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: vendor_invoice
+    description: "A supplier's invoice to us for goods (Rechnung). Not a payment reminder (Mahnung), credit note (Gutschrift), delivery note or statement."
+    classification_hints: ["Rechnung", "Rechnungsnummer", "Invoice", "USt-IdNr.", "MwSt.", "Bestellnummer", "Skonto"]
+    extraction_instructions: |
+      - We are the customer. supplier_vat_id is the number of the company issuing the invoice, not ours.
+      - German documents write 1.234,56 for one thousand two hundred thirty-four and dates as day.month.year.
+      - unit_price is the price for the quantity in price_unit: "12,50 / 100 St" is unit_price 12.50, price_unit 100. Without
+        such a remark price_unit is 1.
+      - cash_discount_pct and cash_discount_days: the early payment discount (Skonto), "2 % Skonto innerhalb 14 Tagen" is 2 and 14.
+        net_days is the full term.
+      - Freight, packaging and surcharges printed as rows are line items too, with an empty order line.
+    header_fields:
+      - {name: invoice_number, type: string, required: true, description: "Invoice number"}
+      - {name: invoice_date, type: date, required: true, description: "Invoice date"}
+      - {name: delivery_note, type: string, description: "Delivery note number (Lieferschein)"}
+      - {name: supplier_name, type: string, required: true, description: "Company issuing the invoice"}
+      - {name: supplier_vat_id, type: string, description: "The supplier's VAT number (USt-IdNr.)"}
+      - {name: po_number, type: string, required: true, description: "Our order number (Bestellnummer)"}
+      - {name: currency, type: string, description: "ISO currency code"}
+      - {name: net_total, type: number, required: true, description: "Total before VAT (Nettobetrag)"}
+      - {name: vat_pct, type: number, description: "VAT rate in percent"}
+      - {name: vat_amount, type: number, description: "VAT amount"}
+      - {name: total_due, type: number, required: true, description: "Total including VAT"}
+      - {name: cash_discount_pct, type: number, description: "Early payment discount in percent"}
+      - {name: cash_discount_days, type: integer, description: "Days for the early payment discount"}
+      - {name: net_days, type: integer, description: "Days for payment in full"}
+    line_item_fields:
+      - {name: order_line, type: integer, description: "Our order line (Pos. der Bestellung), if printed"}
+      - {name: item_number, type: string, description: "Our material number, if printed"}
+      - {name: description, type: string, required: true, description: "Description"}
+      - {name: quantity, type: number, required: true, description: "Billed quantity"}
+      - {name: uom, type: string, description: "Unit as printed"}
+      - {name: unit_price, type: number, required: true, description: "Price"}
+      - {name: price_unit, type: number, description: "Quantity the price is for"}
+      - {name: amount, type: number, required: true, description: "Line amount before VAT"}
+
+reference:
+  tables:
+    vendors: {source: csv, path: reference/vendors.csv}
+    order_lines: {source: csv, path: reference/order_lines.csv}      # order lines with what the goods receipt booked
+  matchers:
+    - name: vendor
+      strategies:
+        - {name: vat_number, table: vendors, keys: [{field: header.supplier_vat_id, columns: [vat_id]}], set: &vendor {vendor_id: vendor_id, vat_expected: vat_pct, skonto_pct: skonto_pct, skonto_days: skonto_days}}
+        - {name: name, table: vendors, keys: [{field: header.supplier_name, columns: [name], method: fuzzy}], set: *vendor}
+    - name: order_line
+      level: line
+      learn: false
+      on_no_match: error
+      strategies:
+        - &line
+          name: material_number
+          table: order_lines
+          scope: {po_number: header.po_number, vendor_id: resolved.vendor_id}
+          keys: [{field: line.item_number, columns: [item_number]}]
+          set: {order_line: line, order_price: price, order_price_unit: price_unit, received: received, billed_before: billed, account: account}
+        - <<: *line
+          name: description
+          keys: [{field: line.description, columns: [description], method: fuzzy}]
+
+rules:
+  - {id: billed_more_than_received, type: expression, level: line, severity: error, field: line.quantity,
+     values: {billed: "line.get('quantity')", open: "float(line.get('resolved').get('received') or 0) - float(line.get('resolved').get('billed_before') or 0)"},
+     expression: "not line.get('resolved').get('order_line') or billed <= open", message: "Line {line}: {billed} billed, the goods receipt has {open} not yet billed"}
+  - {id: price_above_order, type: expression, level: line, severity: error, field: line.unit_price,
+     values: {
+       ours: "float(line.get('resolved').get('order_price') or 0) / float(line.get('resolved').get('order_price_unit') or 1)",
+       theirs: "line.get('unit_price') / (line.get('price_unit') or 1)", over: "round((theirs - ours) * line.get('quantity'), 2)"},
+     expression: "not ours or theirs <= ours * 1.0005", message: "Line {line}: {theirs} a piece billed, {ours} ordered. Too much by {over}"}
+  - {id: vat_rate, type: expression, severity: error, field: header.vat_pct, values: {billed: "header.get('vat_pct') or 0", expected: "resolved.get('vat_expected')"},
+     expression: "expected is None or float(expected) == billed", message: "{billed}% VAT billed, {expected}% expected for this supplier"}
+  - {id: vat_number_wrong, type: expression, severity: error, field: header.supplier_vat_id, values: {number: "header.get('supplier_vat_id')"},
+     expression: "not number or not str(number).upper().startswith('DE') or check_digit('vat_de', number)", message: "VAT number {number} is not valid: its check digit does not fit"}
+  - {id: vat_amount_wrong, type: expression, severity: error, field: header.vat_amount,
+     expression: "None in (header.get('vat_pct'), header.get('vat_amount')) or abs(header.get('net_total') * header.get('vat_pct') / 100 - header.get('vat_amount')) < 0.02",
+     message: "The VAT amount does not follow from the net total and the rate"}
+  - {id: cash_discount_lost, type: expression, severity: error, field: header.cash_discount_pct,
+     values: {offered: "header.get('cash_discount_pct') or 0", agreed: "float(resolved.get('skonto_pct') or 0)"},
+     expression: "offered >= agreed", message: "{offered}% early payment discount on the invoice, {agreed}% agreed"}
+  - {id: line_amount, type: expression, level: line, severity: error, field: line.amount,
+     expression: "abs(line.get('quantity') * line.get('unit_price') / (line.get('price_unit') or 1) - line.get('amount')) < 0.02", message: "Line {line}: quantity times price does not give the line amount"}
+  - {id: net_total_wrong, type: sum, field: line.amount, result: header.net_total, tolerance_pct: 0.001, severity: error, message: "The lines add up to {expected}, the invoice says {value}"}
+  - {id: duplicate_invoice, type: duplicate, field: header.invoice_number, scope_field: resolved.vendor_id, severity: error}
+
+outputs:
+  vendor_invoice:
+    layout: header_detail
+    delimiter: ";"
+    filename: "INV_{resolved.vendor_id}_{header.invoice_number}.csv"
+    columns:
+      - {name: VENDOR, source: resolved.vendor_id, record_types: [H]}
+      - {name: INVOICE, source: header.invoice_number, record_types: [H]}
+      - {name: DATE, source: header.invoice_date, format: "%Y%m%d", record_types: [H]}
+      - {name: PO, source: header.po_number, record_types: [H]}
+      - {name: GROSS, source: header.total_due, format: ".2f", record_types: [H]}
+      - {name: VAT, source: header.vat_amount, format: ".2f", record_types: [H]}
+      - {name: CURRENCY, source: header.currency, record_types: [H]}
+      - {name: DISCOUNT_PCT, source: header.cash_discount_pct, record_types: [H]}
+      - {name: DISCOUNT_DAYS, source: header.cash_discount_days, record_types: [H]}
+      - {name: PO_LINE, source: line.resolved.order_line, record_types: [L]}
+      - {name: MATERIAL, source: line.item_number, record_types: [L]}
+      - {name: QTY, source: line.quantity, record_types: [L]}
+      - {name: AMOUNT, source: line.amount, format: ".2f", record_types: [L]}
+      - {name: ACCOUNT, source: line.resolved.account, record_types: [L]}
+    destinations: [{type: folder, path: ./out/invoices}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

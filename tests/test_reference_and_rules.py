@@ -57,6 +57,17 @@ def test_address_score_normalizes_abbreviations():
     assert address_score(doc_wrong, row, ["a", "c", "s", "z"]) < 0.7
 
 
+def test_address_score_finds_the_street_on_either_line():
+    row = {"a": "Airport North Road 12", "c": "Nairobi"}
+    doc = {"name": "Savanna Airport Retail", "line1": "AIRSIDE STORE", "line2": "Airport North Road 12", "city": "Nairobi"}
+    assert address_score(doc, row, ["a", "c"]) == 1.0
+    assert address_score({**doc, "line2": "Harbour Lane 4"}, row, ["a", "c"]) < 0.7
+    # A suite on the second line does not pull a good first line down, and a wrong house number still counts.
+    row = {"a": "88 Ridge Road", "c": "Denver"}
+    assert address_score({"line1": "88 Ridge Rd", "line2": "Suite 4", "city": "Denver"}, row, ["a", "c"]) == 1.0
+    assert address_score({"line1": "Receiving", "line2": "14 Ridge Rd", "city": "Denver"}, row, ["a", "c"]) < 0.8
+
+
 def test_item_customer_part_requires_customer_scope(refs):
     cfg, store = refs
     line = {"customer_part_number": "MIS-77813", "vendor_item_number": None, "description": None, "resolved": {}}

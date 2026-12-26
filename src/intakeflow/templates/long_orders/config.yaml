@@ -1,0 +1,171 @@
+# Made-to-order goods: long customer orders whose lines carry option codes, and the change orders that follow.
+tenant: Example Office Furniture
+timezone: America/Toronto
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: purchase_order
+    description: "A dealer's purchase order for made-to-order furniture, often 20 to 40 lines. Not a change to an earlier order."
+    classification_hints: ["Purchase Order", "Quote", "Fabric", "Finish", "Tag"]
+    extraction_instructions: |
+      - Our company is the vendor: never the customer or the ship-to.
+      - Read every line on every page. A line that wraps onto a second printed row is one line.
+      - fabric_code and finish_code are the option codes, wherever they are printed (own columns, or under the
+        description as "Fabric: F210 / Finish: E05"). Give the code only, and null when none is printed.
+      - tag is the room or location mark for the installer.
+      - Section headings and section subtotals are not lines.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Customer purchase order number"}
+      - {name: po_date, type: date, description: "Order date"}
+      - {name: quote_number, type: string, description: "Our quote number the order refers to"}
+      - {name: customer_name, type: string, required: true, description: "The dealer placing the order"}
+      - {name: project, type: string, description: "Project or end customer"}
+      - {name: ship_to, type: address, required: true, description: "Delivery address"}
+      - {name: requested_delivery_date, type: date, description: "Requested delivery date"}
+      - {name: order_total, type: number, description: "Total of the goods before tax"}
+    line_item_fields:
+      - {name: line_number, type: integer, required: true, description: "Line number as printed"}
+      - {name: item_number, type: string, required: true, description: "Our model number"}
+      - {name: description, type: string, description: "Description"}
+      - {name: fabric_code, type: string, description: "Fabric option code"}
+      - {name: finish_code, type: string, description: "Finish or laminate option code"}
+      - {name: tag, type: string, description: "Room or location tag"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: list_price, type: number, description: "List price each"}
+      - {name: discount_pct, type: number, description: "Discount in percent"}
+      - {name: unit_price, type: number, required: true, description: "Net price each"}
+      - {name: extended_price, type: number, description: "Line total"}
+  - name: order_change
+    description: "A change to a purchase order sent earlier: lines added, cancelled or altered. Says change order, revision or amendment."
+    classification_hints: ["Change Order", "Revision", "Amendment", "Was", "Now"]
+    extraction_instructions: |
+      - Report only the lines that change, not lines shown for information as unchanged.
+      - action: cancel when the line is dropped or its quantity goes to 0, add for a new line, change otherwise.
+      - old_quantity is what the customer says was ordered before ("was"); quantity is the new one. For a cancelled
+        line quantity is 0. When the quantity does not change, give the printed quantity in both.
+      - fabric_code, finish_code, unit_price and delivery_date: only new values that this document asks for, otherwise null.
+        Added lines have all their values.
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Number of the order being changed"}
+      - {name: change_number, type: string, description: "Number of this change, e.g. 1"}
+      - {name: change_date, type: date, description: "Date of the change"}
+      - {name: customer_name, type: string, required: true, description: "The dealer"}
+      - {name: reason, type: string, description: "Reason given"}
+    line_item_fields:
+      - {name: line_number, type: integer, required: true, description: "Line number of the order"}
+      - {name: action, type: enum, enum_values: [add, cancel, change], required: true, description: "What happens to the line"}
+      - {name: item_number, type: string, description: "Model number"}
+      - {name: old_quantity, type: number, description: "Quantity before"}
+      - {name: quantity, type: number, description: "Quantity now"}
+      - {name: fabric_code, type: string, description: "New fabric code"}
+      - {name: finish_code, type: string, description: "New finish code"}
+      - {name: unit_price, type: number, description: "New net price"}
+      - {name: delivery_date, type: date, description: "New delivery date"}
+
+reference:
+  tables:
+    customers: {source: csv, path: reference/customers.csv, list_columns: [alias_names]}
+    items: {source: csv, path: reference/items.csv}
+    order_lines: {source: csv, path: reference/order_lines.csv}     # orders already entered, with their stage
+  matchers:
+    - name: customer
+      strategies:
+        - {name: name, table: customers, keys: [{field: header.customer_name, columns: [name, alias_names], method: fuzzy}],
+           set: {customer_id: customer_id, contract_discount: discount_pct}}
+    - name: item
+      level: line
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      when_field_missing: ignore
+      strategies:
+        - {name: model, table: items, keys: [{field: line.item_number, columns: [item_number]}],
+           set: {item: item_number, list: list_price, fabrics: fabrics, finishes: finishes, item_status: status}}
+    - name: order_line
+      level: line
+      llm_tiebreak: false
+      learn: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      on_no_match: ignore
+      when_field_missing: ignore
+      strategies:
+        - {name: line, table: order_lines, when: "line.get('action')", scope: {po_number: header.po_number},
+           keys: [{field: line.line_number, columns: [line_number], method: numeric}],
+           set: {entered_item: item_number, entered_quantity: quantity, stage: stage}}
+
+rules:
+  - {id: duplicate_order, type: duplicate, document_types: [purchase_order], field: header.po_number, scope_field: resolved.customer_id, severity: error}
+  - {id: total_mismatch, type: sum, document_types: [purchase_order], field: line.extended_price, result: header.order_total, tolerance_pct: 0.01, severity: error,
+     message: "The lines add up to {expected}, the order says {value}"}
+  - {id: line_amount, type: arithmetic, document_types: [purchase_order], level: line, a: line.quantity, b: line.unit_price, result: line.extended_price, tolerance_pct: 0.05, severity: error}
+  - {id: list_price_old, type: reference_compare, document_types: [purchase_order], level: line, field: line.list_price, reference: line.resolved.list, tolerance_pct: 0.01, severity: error,
+     message: "Line {line}: list price {value}, the current list says {reference}"}
+  - {id: discount_differs, type: expression, document_types: [purchase_order], level: line, severity: error, field: line.discount_pct,
+     values: {asked: "line.get('discount_pct')", agreed: "resolved.get('contract_discount')"},
+     expression: "asked is None or agreed is None or float(asked) <= float(agreed)", message: "Line {line}: {asked}% discount, the contract gives {agreed}%"}
+  - {id: net_price, type: expression, document_types: [purchase_order], level: line, severity: error, field: line.unit_price,
+     expression: "None in (line.get('list_price'), line.get('discount_pct'), line.get('unit_price')) or abs(line.get('list_price') * (1 - line.get('discount_pct') / 100) - line.get('unit_price')) < 0.011",
+     message: "Line {line}: list price less discount does not give the net price"}
+  - {id: fabric_not_offered, type: expression, level: line, severity: error, field: line.fabric_code,
+     values: {code: "line.get('fabric_code')"},
+     expression: "not code or not line.get('resolved').get('item') or code in (line.get('resolved').get('fabrics') or '').split('|')",
+     message: "Line {line}: fabric {code} is not offered on this model"}
+  - {id: finish_not_offered, type: expression, level: line, severity: error, field: line.finish_code,
+     values: {code: "line.get('finish_code')"},
+     expression: "not code or not line.get('resolved').get('item') or code in (line.get('resolved').get('finishes') or '').split('|')",
+     message: "Line {line}: finish {code} is not offered on this model"}
+  - {id: fabric_missing, type: expression, document_types: [purchase_order], level: line, severity: error, field: line.fabric_code,
+     expression: "line.get('fabric_code') or not line.get('resolved').get('fabrics')", message: "Line {line}: this model cannot be built without a fabric code"}
+  - {id: finish_missing, type: expression, document_types: [purchase_order], level: line, severity: error, field: line.finish_code,
+     expression: "line.get('finish_code') or not line.get('resolved').get('finishes')", message: "Line {line}: this model cannot be built without a finish code"}
+  - {id: discontinued, type: expression, level: line, severity: error, field: line.item_number, expression: "line.get('resolved').get('item_status') != 'discontinued'",
+     message: "Line {line}: this model is discontinued"}
+  # Change orders, against the order as it was entered
+  - {id: line_not_on_order, type: expression, document_types: [order_change], level: line, severity: error, field: line.line_number,
+     expression: "line.get('action') == 'add' or line.get('resolved').get('entered_quantity')", message: "Line {line}: the order has no such line"}
+  - {id: too_late, type: expression, document_types: [order_change], level: line, severity: error, field: line.line_number,
+     values: {stage: "line.get('resolved').get('stage')"}, expression: "stage not in ('in production', 'shipped')",
+     message: "Line {line}: already {stage}, so this change costs money or cannot be made"}
+  - {id: old_quantity_differs, type: expression, document_types: [order_change], level: line, severity: error, field: line.old_quantity,
+     values: {theirs: "line.get('old_quantity')", ours: "line.get('resolved').get('entered_quantity')"},
+     expression: "theirs is None or not ours or float(theirs) == float(ours)", message: "Line {line}: they say {theirs} were ordered, the order has {ours}"}
+
+outputs:
+  purchase_order:
+    filename: "SO_{resolved.customer_id}_{header.po_number}.csv"
+    columns:
+      - {name: CUSTOMER, source: resolved.customer_id}
+      - {name: PO, source: header.po_number}
+      - {name: QUOTE, source: header.quote_number}
+      - {name: DELIVERY, source: header.requested_delivery_date}
+      - {name: LINE, source: line.line_number}
+      - {name: MODEL, source: line.resolved.item}
+      - {name: FABRIC, source: line.fabric_code}
+      - {name: FINISH, source: line.finish_code}
+      - {name: TAG, source: line.tag}
+      - {name: QTY, source: line.quantity, format: ".0f"}
+      - {name: NET_PRICE, source: line.unit_price, format: ".2f"}
+    destinations: [{type: folder, path: ./out/orders}]
+  order_change:
+    filename: "CHG_{header.po_number}_{header.change_number}.csv"
+    columns:
+      - {name: PO, source: header.po_number}
+      - {name: CHANGE, source: header.change_number}
+      - {name: ACTION, source: line.action, map: {add: A, cancel: X, change: U}}
+      - {name: LINE, source: line.line_number}
+      - {name: MODEL, source: line.item_number}
+      - {name: QTY, source: line.quantity, format: ".0f"}
+      - {name: FABRIC, source: line.fabric_code}
+      - {name: FINISH, source: line.finish_code}
+      - {name: NET_PRICE, source: line.unit_price, format: ".2f"}
+      - {name: DELIVERY, source: line.delivery_date}
+    destinations: [{type: folder, path: ./out/changes}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

@@ -241,7 +241,7 @@ agents:
   triage_mode: auto              # triage scans/faxes/multi-page files; skip for clean 1-2 page PDFs
   classifier: {model: claude-opus-5-5, effort: low, max_tokens: 4000}
   triage:     {model: claude-opus-5-5, effort: low, max_tokens: 4000}
-  extractor:  {model: claude-opus-5-5, effort: high, max_tokens: 64000}
+  extractor:  {model: claude-opus-5-5, effort: high, max_tokens: 128000}
   matcher:    {model: claude-opus-5-5, effort: medium, max_tokens: 8000}
 
 storage:

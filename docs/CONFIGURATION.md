@@ -34,6 +34,11 @@ Secrets: write `${ENV_VAR}` (or `${ENV_VAR:-default}`) anywhere in the file.
 | `import_entry` | Commercial invoice, packing list and bill of lading | Each other, and the parts library (duty code, origin) |
 | `insurance_certificate` | Certificates of insurance | What each vendor must carry: limits, dates, endorsements |
 | `freight_invoice` | Carrier bills | The booking: quote, weight, approved extra charges |
+| `bill_of_lading` | Bills of lading a carrier picks up | Payers and credit, delivery area, item classes, the density scale |
+| `long_orders` | Long orders with option codes, and changes to them | Catalog, contract discount, the state of production |
+| `food_orders` | Orders in Spanish, Italian and English | Customers, price conditions, promotions, check digits |
+| `travel_retail_orders` | Orders of duty-free shops | Outlets, case packs, currency, prices, orders already entered |
+| `invoice_matching` | Supplier invoices in German and English | Order lines, goods receipts, supplier terms |
 
 Each comes with sample reference data. Replace the files in `reference/` with your own exports.
 
@@ -44,6 +49,10 @@ Each comes with sample reference data. Replace the files in `reference/` with yo
 ```yaml
 apply_presets: [netsuite_sales_order]
 ```
+
+The SAP and Business Central presets ask first whether the customer's order number is already there (`find`), because
+these systems do not know our key. An order that someone else entered is not sent again: a person decides. Our own
+order whose answer was lost is taken as delivered. SAP also needs `csrf: true` on the connection.
 
 ## Sections
 
@@ -127,6 +136,11 @@ Match methods:
 | `address` | weighted ZIP, street number, street (St/Street, Ave/Avenue…), city, state. `columns` = [line1, city, state, postal_code] | bill-to / ship-to |
 | `numeric` | numbers within 0.005 | amounts, pack sizes |
 
+`address` looks for the street on both address lines, so "Bonded warehouse" on the first and "Port Road 3" on the second is found.
+
+A strategy with `when: "header.get('payment_terms') == 'collect'"` is used only when the expression is true: the paying
+party of a bill of lading is the shipper, the consignee or a third party depending on the terms.
+
 Several keys in one strategy are combined by `weight` (only keys present on the document
 count). Paths: `header.<field>[.<part>]`, `line.<field>`, `resolved.<key>`,
 `line.resolved.<key>`, `meta.sender`, `meta.sender_domain`, `meta.subject`. In `set`, a
@@ -156,6 +170,20 @@ customer.
 | `coverage` | `table`, `where`, `column`, `field` | every line of our PO appears on the confirmation |
 | `duplicate` | `field`, `scope_field` | PO number already exported for this customer |
 | `expression` | `expression` (a safe subset of Python over `header`, `lines`, `line`, `resolved`, `meta`) | third-party freight requires a carrier account |
+
+An expression may name what its message shows, with `values`:
+
+```yaml
+- id: discount_too_high
+  type: expression
+  level: line
+  values: {asked: "line.get('discount_pct') or 0", agreed: "float(line.get('resolved').get('agreed_discount') or 0)"}
+  expression: "asked <= agreed"
+  message: "Line {line}: {asked}% discount asked, {agreed}% agreed"
+```
+
+`check_digit(kind, value)` tests numbers that carry their own check digit: `ean`, `nif` (Spain), `vat_it`, `vat_de`,
+`gstin` (India) and `nit` (Colombia).
 
 Every rule has `id`, `severity` (`error` / `warning` / `info`), optional `level: line`,
 `message` (with `{value}`, `{reference}`, `{diff_pct}`, `{expected}`, `{line}`
@@ -211,7 +239,7 @@ agents:
   provider: anthropic           # anthropic | bedrock | vertex | claude_code (development)
   triage_mode: auto             # auto | always | never
   verify: never                 # never | scans | always: a second, independent reading
-  extractor: {model: claude-opus-5-5, effort: high, max_tokens: 64000}
+  extractor: {model: claude-opus-5-5, effort: high, max_tokens: 128000}
 ```
 
 `verify` reads the values that reach the ERP a second time and flags every disagreement. It roughly doubles the model
@@ -235,6 +263,9 @@ flags that must or must not appear). Each run uses a fresh job store and export 
 writes `report.md` + `report.json` under `eval/runs/<timestamp>/`. In a pilot, build this
 file from the client's samples and the orders their reps keyed, and re-run it after every
 config change. The repository's own sets are in `eval/`; results are in [ACCURACY.md](ACCURACY.md).
+
+`line_key: item_no` in a case pairs long line lists by that field instead of by position, so one missed line is one
+mistake and not a wrong list. Sets of documents published by others are in [eval/public](../eval/public/README.md).
 
 The report also counts documents that needed no edits, documents that went through without a person, and **silent
 errors**: documents sent without a person that had a wrong value. That last number has to be zero.

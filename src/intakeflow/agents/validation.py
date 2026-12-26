@@ -54,14 +54,16 @@ class _Fmt(defaultdict):
 def label(path: str | None) -> str:
     """header.po_number -> PO number, line.unit_price -> Unit price"""
     words = (path or "").split(".")[-1].split("_")
-    text = " ".join(w.upper() if w in ("po", "bl", "hts", "gl", "uom", "id", "upc") else w for w in words)
+    text = " ".join(w.upper() if w in ("po", "bl", "bol", "pro", "nmfc", "un", "ean", "vat", "cod", "hs", "hts", "gl", "uom", "id", "upc") else w for w in words)
     return text[:1].upper() + text[1:]
 
 
 def show(v: Any) -> Any:
-    """99.0 -> 99, 0.38500 -> 0.385: numbers as a person writes them."""
+    """99.0 -> 99, 0.38500 -> 0.385, 4000 -> 4,000: numbers as a person writes them."""
     if isinstance(v, float):
         return f"{v:,.4f}".rstrip("0").rstrip(".")
+    if isinstance(v, int) and not isinstance(v, bool):
+        return f"{v:,}"
     return v.replace("_", " ") if isinstance(v, str) and re.fullmatch(r"[a-z]+(_[a-z]+)+", v) else v
 
 
@@ -124,9 +126,9 @@ class ValidationAgent:
         for r in self.ctx.cfg.rules:
             paths += [p for p in (r.field, r.other_field, r.a, r.b, r.result, r.reference, r.scope_field) if p]
             paths += list(r.fields)
-            if r.expression:
-                paths += [f"header.{n}" for n in re.findall(r"header\.get\('([a-z0-9_]+)'", r.expression)]
-                paths += [f"line.{n}" for n in re.findall(r"line\.get\('([a-z0-9_]+)'", r.expression)]
+            for source in (*r.values.values(), r.expression or ""):
+                paths += [f"header.{n}" for n in re.findall(r"header\.get\('([a-z0-9_]+)'", source)]
+                paths += [f"line.{n}" for n in re.findall(r"line\.get\('([a-z0-9_]+)'", source)]
         return {".".join(p.split(".")[:2]) for p in paths if p.split(".")[0] in ("header", "line")}
 
     def _builtin(self, dt: DocumentType, doc: ExtractedDocument) -> list[Flag]:
@@ -247,11 +249,14 @@ class ValidationAgent:
             return self._packet_compare(r, ctx, flag)
         if r.type == "expression":
             env = {"header": ctx["header"], "lines": ctx["lines"], "resolved": ctx["resolved"], "line": line, "meta": ctx.get("meta", {})}
+            values: dict[str, Any] = {}
             try:
-                ok = bool(safe_eval(r.expression or "True", env))
+                for name, source in r.values.items():
+                    values[name] = safe_eval(source, {**env, **values})
+                ok = bool(safe_eval(r.expression or "True", {**env, **values}))
             except Exception as e:  # missing values etc. -> don't fail the document, report the rule
                 return [Flag(code=r.id, severity="info", message=f"rule could not be evaluated: {e}", agent=self.name)]
-            return [] if ok else flag(r.field, f"Rule {r.id} failed")
+            return [] if ok else flag(r.field, f"Rule {r.id} failed", **values)
         return []
 
     @staticmethod

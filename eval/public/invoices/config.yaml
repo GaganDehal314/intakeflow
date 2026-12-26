@@ -1,0 +1,65 @@
+# Supplier invoices and long customs invoices published by others, read without any of the buyer's own tables.
+tenant: Example Manufacturing Company
+timezone: Europe/Berlin
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: vendor_invoice
+    description: >-
+      A supplier's or exporter's invoice for goods or services, including a customs invoice with its item list over many pages.
+      One file is one invoice.
+    classification_hints: ["Invoice", "Customs invoice", "Rechnung", "Invoice ID", "HS Code", "Total value for customs purposes", "Total due"]
+    extraction_instructions: |
+      - Read every item on every page. Rows with a zero price are items too. Carried forward lines and page totals are not items.
+      - European documents write 1 234,56 or 1.234,56, and a weight of "27,500 kg" is 27.5 kg. English ones write 1,234.56.
+        One document keeps to one style.
+      - item_number is the supplier's own material, part or item number, not the tag, document or batch number.
+      - unit_price and amount as printed, also when quantity times price does not give the amount. Leave the unit price null
+        when the row shows only an amount.
+      - A surcharge or fee printed as a row of the item table is a line item.
+      - supplier_vat_id is the VAT or federal tax number of the company issuing the invoice.
+      - po_number is the customer's order number. A quote, contract or order number of the supplier is not.
+      - net_total is the total before tax, or the total value for customs purposes.
+    header_fields:
+      - {name: invoice_number, type: string, required: true, description: "Invoice number"}
+      - {name: invoice_date, type: date, required: true, description: "Invoice date"}
+      - {name: supplier_name, type: string, required: true, description: "Company issuing the invoice"}
+      - {name: supplier_vat_id, type: string, description: "Its VAT or tax number"}
+      - {name: po_number, type: string, description: "Customer's order number"}
+      - {name: currency, type: string, description: "ISO currency code"}
+      - {name: net_total, type: number, required: true, description: "Total before tax"}
+      - {name: total_due, type: number, description: "Total to pay"}
+    line_item_fields:
+      - {name: item_number, type: string, description: "Supplier's item number"}
+      - {name: description, type: string, description: "Description, first line only"}
+      - {name: quantity, type: number, required: true, description: "Quantity"}
+      - {name: unit_price, type: number, description: "Unit price"}
+      - {name: amount, type: number, required: true, description: "Line amount"}
+      - {name: hs_code, type: string, description: "Customs tariff code as printed"}
+      - {name: origin, type: string, description: "Country of origin as printed"}
+      - {name: net_weight_kg, type: number, description: "Net weight in kg"}
+
+rules:
+  - {id: net_total_wrong, type: sum, field: line.amount, result: header.net_total, tolerance_pct: 0.0001, severity: error, message: "The lines add up to {expected}, the invoice says {value}"}
+  - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.05, severity: warning}
+
+outputs:
+  vendor_invoice:
+    filename: "INV_{header.invoice_number}.csv"
+    columns:
+      - {name: INVOICE, source: header.invoice_number}
+      - {name: ITEM, source: line.item_number}
+      - {name: QTY, source: line.quantity}
+      - {name: PRICE, source: line.unit_price}
+      - {name: AMOUNT, source: line.amount}
+      - {name: HS_CODE, source: line.hs_code}
+      - {name: ORIGIN, source: line.origin}
+    destinations: [{type: folder, path: ./out}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Five more packs with sample documents: bills of lading, long orders with option codes and change orders, food orders in three languages, travel retail orders, and supplier invoices against order and goods receipt.
+- `intakeflow showcase` builds one web page to show a buyer from a pack's recorded readings.
+- Presets for sales orders in SAP S/4HANA and Business Central, tested against simulated answers. REST connections can fetch an SAP session token (`csrf`) and look for an existing order before sending (`find`).
+- Rules: `values` for messages, `check_digit()` for barcodes and tax numbers. Matching: `when` on a strategy.
+- Addresses match when the street is on the second line.
+- `eval`: `line_key` pairs long line lists by a field. Sets of public documents in `eval/public`, with results in docs/ACCURACY.md.
+- Answers may be up to 128,000 tokens long, twice as before.
+
 ## 1.0.0
 
 First complete release.

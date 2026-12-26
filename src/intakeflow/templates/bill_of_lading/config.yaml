@@ -1,0 +1,206 @@
+# Bills of lading a freight carrier's drivers pick up with the freight, turned into
+# billable shipments: who pays, where it goes, what class it really is, what to charge extra for.
+tenant: Example Motor Freight
+timezone: America/Chicago
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}   # terminal scanners, or driver phone photos
+
+document_types:
+  - name: bill_of_lading
+    description: "A shipper's straight bill of lading handing freight to a motor carrier: shipper, consignee, freight terms, pieces, weight, NMFC item and class."
+    classification_hints: ["Bill of Lading", "Straight Bill of Lading", "Short Form", "BOL", "Freight Charge Terms", "NMFC", "Driver Signature"]
+    extraction_instructions: |
+      - The PRO number is the carrier's own number: usually a barcode sticker or a number written by the driver. The
+        bill of lading number is the shipper's. Never swap them.
+      - payment_terms: read which box is checked or what is printed. A third-party billing address means third_party.
+        Without any mark leave it null.
+      - bill_to: only a printed third-party / "send freight charges to" party. Leave null otherwise.
+      - The yes/no services are true when the document asks for them anywhere (a checked box, or in the special
+        instructions, e.g. "no dock, needs liftgate" or "call for appointment") and false when it does not. An
+        unchecked box is false. Never leave them null.
+      - One line item per commodity row, in order. Subtotals, the grand total, blank rows and rows that only list the
+        customer's order numbers are not line items.
+      - units counts what the driver counts: pallets, skids, crates, and loose drums or cartons. Boxes that ride on a pallet or
+        skid are pieces. When several rows share one skid, units is 1 on the first of them and 0 on the others.
+      - Dimensions are per handling unit, in inches. weight_lb is the weight of the whole row.
+      - nmfc_item and nmfc_sub: "156600-02" and "156600 sub 2" are item 156600, sub 02. Keep the leading zero.
+      - driver_units: the number of handling units the driver signed for (often handwritten near the signature).
+        Null when nothing is written there. Do not copy the printed total.
+      - postal_code: five digits, without the +4 part.
+    header_fields:
+      - {name: bol_number, type: string, required: true, description: "Shipper's bill of lading number", aliases: ["B/L No.", "BOL #", "Bill of Lading Number"]}
+      - {name: pro_number, type: string, required: true, description: "Carrier's PRO number", aliases: ["PRO", "Freight bill no."]}
+      - {name: ship_date, type: date, required: true, description: "Date shipped / picked up"}
+      - {name: shipper, type: address, required: true, description: "Ship from"}
+      - {name: consignee, type: address, required: true, description: "Ship to"}
+      - {name: payment_terms, type: enum, enum_values: [prepaid, collect, third_party], required: true, description: "Who pays the freight"}
+      - {name: bill_to, type: address, description: "Third party that pays the freight charges"}
+      - {name: po_numbers, type: string, description: "Customer order numbers, comma separated"}
+      - {name: liftgate_delivery, type: boolean, description: "Liftgate needed at delivery"}
+      - {name: residential_delivery, type: boolean, description: "Delivery to a home"}
+      - {name: inside_delivery, type: boolean, description: "Delivery inside the building"}
+      - {name: appointment_delivery, type: boolean, description: "Delivery appointment or a call before delivery"}
+      - {name: cod_amount, type: number, description: "Amount to collect on delivery (COD)"}
+      - {name: emergency_phone, type: string, description: "24-hour emergency phone for hazardous materials"}
+      - {name: total_units, type: integer, required: true, description: "Total handling units (pallets, skids, crates ...) as printed"}
+      - {name: total_weight_lb, type: number, required: true, description: "Total weight in pounds as printed"}
+      - {name: driver_units, type: integer, description: "Handling units the driver signed for"}
+      - {name: special_instructions, type: string, description: "Special instructions as printed"}
+    line_item_fields:
+      - {name: units, type: integer, required: true, description: "Number of handling units"}
+      - {name: unit_type, type: enum, enum_values: [pallet, skid, crate, drum, carton, bundle, other], description: "Kind of handling unit"}
+      - {name: pieces, type: integer, description: "Packages or pieces on those units"}
+      - {name: description, type: string, required: true, description: "Commodity description"}
+      - {name: weight_lb, type: number, required: true, description: "Weight of the row in pounds"}
+      - {name: length_in, type: number, description: "Length of one handling unit, inches"}
+      - {name: width_in, type: number, description: "Width of one handling unit, inches"}
+      - {name: height_in, type: number, description: "Height of one handling unit, inches"}
+      - {name: nmfc_item, type: string, description: "NMFC item number without the sub"}
+      - {name: nmfc_sub, type: string, description: "NMFC sub number"}
+      - {name: freight_class, type: number, description: "Freight class as printed"}
+      - {name: hazmat, type: boolean, description: "Marked as hazardous material"}
+      - {name: un_number, type: string, description: "UN or NA number, e.g. UN1263"}
+      - {name: hazard_class, type: string, description: "Hazard class, e.g. 3"}
+      - {name: packing_group, type: string, description: "Packing group I, II or III"}
+
+reference:
+  tables:
+    customers: {source: csv, path: reference/customers.csv, list_columns: [alias_names]}
+    service_points: {source: csv, path: reference/service_points.csv}
+    # Invented item numbers. NMFC content belongs to the NMFTA: use the carrier's own licensed table.
+    items: {source: csv, path: reference/items.csv}
+  matchers:
+    # Who pays follows from the terms, so no model has to decide it.
+    - name: payer
+      learn: false
+      strategies:
+        - &payer
+          name: third_party
+          when: "header.get('payment_terms') == 'third_party'"
+          table: customers
+          keys: [{field: header.bill_to.name, columns: [name, alias_names], method: fuzzy, weight: 2}, {field: header.bill_to, columns: [address, city, state, zip], method: address}]
+          set: {payer_account: account, payer_name: name, credit: credit}
+        - <<: *payer
+          name: collect
+          when: "header.get('payment_terms') == 'collect'"
+          keys: [{field: header.consignee.name, columns: [name, alias_names], method: fuzzy, weight: 2}, {field: header.consignee, columns: [address, city, state, zip], method: address}]
+        - <<: *payer
+          name: prepaid
+          when: "header.get('payment_terms') == 'prepaid'"
+          keys: [{field: header.shipper.name, columns: [name, alias_names], method: fuzzy, weight: 2}, {field: header.shipper, columns: [address, city, state, zip], method: address}]
+    - name: delivery_terminal
+      learn: false
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      strategies:
+        - name: zip
+          table: service_points
+          keys: [{field: header.consignee.postal_code, columns: [zip]}]
+          set: {terminal: terminal, transit_days: transit_days}
+    - name: item
+      level: line
+      learn: false
+      llm_tiebreak: false
+      accept_threshold: 0.99
+      review_threshold: 0.99
+      on_no_match: warning
+      strategies:
+        - name: item_and_sub
+          table: items
+          keys: [{field: line.nmfc_item, columns: [item]}, {field: line.nmfc_sub, columns: [sub]}]
+          set: {item_class: class, class_basis: basis}
+
+rules:
+  - {id: duplicate_bol, type: duplicate, field: header.bol_number, scope_field: header.shipper.name, severity: error,
+     message: "Bill of lading {value} from this shipper was already entered"}
+  - {id: customer_on_hold, type: expression, severity: error, field: header.payment_terms, expression: "resolved.get('credit') != 'hold'",
+     message: "The account that pays for this shipment is on credit hold"}
+  - {id: third_party_missing, type: expression, severity: error, field: header.bill_to,
+     expression: "header.get('payment_terms') != 'third_party' or header.get('bill_to')",
+     message: "Third party is marked, but nobody is named to bill"}
+  - {id: weight_total, type: sum, field: line.weight_lb, result: header.total_weight_lb, tolerance_pct: 0.01, severity: error,
+     message: "The rows weigh {expected} lb together, the total says {value} lb"}
+  - {id: units_total, type: sum, field: line.units, result: header.total_units, tolerance_pct: 0.01, severity: error,
+     message: "The rows add up to {expected} handling units, the total says {value}"}
+  - {id: driver_count, type: expression, severity: error, field: header.driver_units,
+     values: {signed: "header.get('driver_units')", printed: "header.get('total_units')"},
+     expression: "signed is None or printed is None or signed == printed",
+     message: "The driver signed for {signed}, the bill of lading says {printed}"}
+  - {id: hazmat_phone, type: expression, severity: error, field: header.emergency_phone,
+     expression: "header.get('emergency_phone') or not any([l.get('hazmat') for l in lines])",
+     message: "Hazardous material without a 24-hour emergency phone number"}
+  - {id: hazmat_details, type: expression, level: line, severity: error, field: line.un_number,
+     expression: "not line.get('hazmat') or (line.get('un_number') and line.get('hazard_class'))",
+     message: "Line {line}: hazardous material without its UN number and hazard class"}
+  # Items with one fixed class
+  - {id: class_differs, type: expression, level: line, severity: error, field: line.freight_class,
+     values: {printed: "line.get('freight_class')", item_class: "line.get('resolved').get('item_class')"},
+     expression: "line.get('resolved').get('class_basis') != 'fixed' or printed is None or float(printed) == float(item_class)",
+     message: "Line {line}: the bill says class {printed}, this item moves at class {item_class}"}
+  # Items classed by density: the 13-step scale in force since 19 July 2025 (NMFC Docket 2025-1)
+  - {id: density_class, type: expression, level: line, severity: error, field: line.freight_class,
+     values: {
+       printed: "line.get('freight_class')",
+       cube: "(line.get('length_in') or 0) * (line.get('width_in') or 0) * (line.get('height_in') or 0) * (line.get('units') or 0) / 1728",
+       density: "round(line.get('weight_lb') / cube, 2) if cube and line.get('weight_lb') else None",
+       real_class: "None if density is None else [c for (low, c) in [(50, 50), (35, 55), (30, 60), (22.5, 65), (15, 70), (12, 85), (10, 92.5), (8, 100), (6, 125), (4, 175), (2, 250), (1, 300), (0, 400)] if density >= low][0]"},
+     expression: "line.get('resolved').get('class_basis') != 'density' or printed is None or real_class is None or float(printed) == real_class",
+     message: "Line {line}: {density} lb per cubic foot is class {real_class}, the bill says {printed}"}
+  - {id: dimensions_missing, type: expression, level: line, severity: warning, field: line.length_in,
+     expression: "line.get('resolved').get('class_basis') != 'density' or (line.get('length_in') and line.get('width_in') and line.get('height_in'))",
+     message: "Line {line}: this item is classed by density, but the bill gives no dimensions"}
+  - {id: extreme_length, type: expression, level: line, severity: warning, field: line.length_in,
+     values: {length: "line.get('length_in') or 0"},
+     expression: "length < 96", message: "Line {line}: {length} inches long, the extreme length charge applies"}
+
+outputs:
+  bill_of_lading:
+    layout: header_detail
+    filename: "SHP_{header.pro_number}.csv"
+    columns:
+      - {name: PRO, source: header.pro_number, record_types: [H]}
+      - {name: BOL, source: header.bol_number, record_types: [H]}
+      - {name: SHIP_DATE, source: header.ship_date, format: "%Y%m%d", record_types: [H]}
+      - {name: TERMS, source: header.payment_terms, map: {prepaid: P, collect: C, third_party: T}, record_types: [H]}
+      - {name: PAYER, source: resolved.payer_account, record_types: [H]}
+      - {name: SHIPPER, source: header.shipper.name, record_types: [H]}
+      - {name: SHIPPER_ZIP, source: header.shipper.postal_code, record_types: [H]}
+      - {name: CONSIGNEE, source: header.consignee.name, record_types: [H]}
+      - {name: CONSIGNEE_ADDR, source: header.consignee.line1, record_types: [H]}
+      - {name: CONSIGNEE_CITY, source: header.consignee.city, record_types: [H]}
+      - {name: CONSIGNEE_ST, source: header.consignee.state, record_types: [H]}
+      - {name: CONSIGNEE_ZIP, source: header.consignee.postal_code, record_types: [H]}
+      - {name: DEST_TERMINAL, source: resolved.terminal, record_types: [H]}
+      - {name: PO, source: header.po_numbers, record_types: [H]}
+      - {name: LIFTGATE, source: header.liftgate_delivery, map: {"True": "Y", "False": "N"}, record_types: [H]}
+      - {name: RESIDENTIAL, source: header.residential_delivery, map: {"True": "Y", "False": "N"}, record_types: [H]}
+      - {name: INSIDE, source: header.inside_delivery, map: {"True": "Y", "False": "N"}, record_types: [H]}
+      - {name: APPOINTMENT, source: header.appointment_delivery, map: {"True": "Y", "False": "N"}, record_types: [H]}
+      - {name: COD, source: header.cod_amount, format: ".2f", record_types: [H]}
+      - {name: UNITS, source: header.total_units, record_types: [H]}
+      - {name: WEIGHT, source: header.total_weight_lb, format: ".0f", record_types: [H]}
+      - {name: HANDLING_UNITS, source: line.units, record_types: [L]}
+      - {name: UNIT_TYPE, source: line.unit_type, record_types: [L]}
+      - {name: PIECES, source: line.pieces, record_types: [L]}
+      - {name: DESCRIPTION, source: line.description, record_types: [L]}
+      - {name: LINE_WEIGHT, source: line.weight_lb, format: ".0f", record_types: [L]}
+      - {name: LENGTH, source: line.length_in, record_types: [L]}
+      - {name: WIDTH, source: line.width_in, record_types: [L]}
+      - {name: HEIGHT, source: line.height_in, record_types: [L]}
+      - {name: NMFC, source: line.nmfc_item, record_types: [L]}
+      - {name: SUB, source: line.nmfc_sub, record_types: [L]}
+      - {name: CLASS, source: line.freight_class, record_types: [L]}
+      - {name: HM, source: line.hazmat, map: {"True": "X", "False": ""}, record_types: [L]}
+      - {name: UN, source: line.un_number, record_types: [L]}
+      - {name: HAZARD_CLASS, source: line.hazard_class, record_types: [L]}
+      - {name: PACKING_GROUP, source: line.packing_group, record_types: [L]}
+    destinations: [{type: folder, path: ./out/shipments}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+
+storage: {data_dir: ./data}

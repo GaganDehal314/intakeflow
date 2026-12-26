@@ -133,6 +133,8 @@ class RestConnection(_Base):
     client_id: str | None = None
     client_secret: str | None = None
     scope: str | None = None
+    # SAP Gateway: a write needs a token that a read of the service hands out first.
+    csrf: bool = False
 
 
 ConnectionConfig = Annotated[
@@ -212,6 +214,9 @@ class MatchStrategy(_Base):
     scope: dict[str, str] = Field(default_factory=dict)
     # Columns copied from the matched row into the resolved namespace.
     set: dict[str, str] = Field(default_factory=dict)
+    # Use this strategy only when the expression is true, e.g. the party that pays
+    # depends on the terms: "header.get('payment_terms') == 'collect'".
+    when: str | None = None
 
 
 class Enrichment(_Base):
@@ -331,6 +336,9 @@ class Rule(_Base):
     tolerance_pct: float = 0.5
     scope_field: str | None = None
     expression: str | None = None
+    # Values worked out first, in order, with the same language as `expression`. Later
+    # values, `expression` and `message` ({density}) can use them by name.
+    values: dict[str, str] = Field(default_factory=dict)
     document_types: list[str] | None = None
     other_document: str | None = None
     table: str | None = None
@@ -384,6 +392,11 @@ class Destination(_Base):
     result_id: str | None = None
     result_number: str | None = None
     result_url: str | None = None
+    # rest: a query that finds an order already entered, for systems that do not know the
+    # idempotency key. `{...}` holds document paths; `result_id` and `result_number` are read
+    # from the first record of the answer. Found on the first try: nothing is sent and a person
+    # decides. Found on a retry: our own earlier attempt had worked, so it is taken as delivered.
+    find: str | None = None
     include_file: bool = False  # webhook: send the original PDF (base64) too
     path: str | None = None
     host: str | None = None
@@ -431,7 +444,7 @@ class OutputConfig(_Base):
 class AgentModel(_Base):
     model: str = DEFAULT_MODEL
     effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
-    max_tokens: int = 64000
+    max_tokens: int = 128000  # the most the current models can write; a 250-line order took 111,000
 
 
 class AgentsConfig(_Base):
@@ -535,6 +548,13 @@ class TenantConfig(_Base):
             for s in m.strategies:
                 if s.table not in self.reference.tables:
                     raise ValueError(f"matcher {m.name}/{s.name}: unknown table {s.table!r}")
+                if s.when:
+                    from .safe_eval import check_expression
+
+                    try:
+                        check_expression(s.when)
+                    except ValueError as e:
+                        raise ValueError(f"matcher {m.name}/{s.name}: {e}") from e
             for e in m.enrich:
                 if e.table not in self.reference.tables:
                     raise ValueError(f"matcher {m.name}: enrich uses unknown table {e.table!r}")
@@ -558,7 +578,8 @@ class TenantConfig(_Base):
                 from .safe_eval import check_expression
 
                 try:
-                    check_expression(r.expression or "True")
+                    for source in [*r.values.values(), r.expression or "True"]:
+                        check_expression(source)
                 except ValueError as e:
                     raise ValueError(f"rule {r.id}: {e}") from e
         return self

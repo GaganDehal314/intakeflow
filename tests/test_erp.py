@@ -276,6 +276,111 @@ def test_rest_connection_sends_an_idempotency_key():
     assert seen[0].headers["idempotency-key"] == "job-1" and seen[0].headers["x-key"] == "k"
 
 
+class FakeOrders:
+    """SAP Gateway (OData 2, session token) or Business Central (OData 4, OAuth), whichever is asked."""
+
+    def __init__(self):
+        self.orders: list[dict] = []
+        self.requests: list[httpx.Request] = []
+        self.token = "t1"
+        self.lose_answer = self.down = False
+
+    def __call__(self, r: httpx.Request) -> httpx.Response:
+        self.requests.append(r)
+        sap = r.url.host == "sap.example"
+        if r.url.host == "login.microsoftonline.com":
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 3600})
+        assert r.headers["authorization"].startswith("Basic " if sap else "Bearer tok")
+        if self.down:
+            return httpx.Response(503)
+        if r.method == "GET":
+            if r.headers.get("x-csrf-token") == "Fetch":
+                return httpx.Response(200, headers={"x-csrf-token": self.token}, json={"d": {}})
+            field = "PurchaseOrderByCustomer" if sap else "externalDocumentNumber"
+            hits = [o for o in self.orders if f"{field} eq '{o[field]}'" in r.url.params["$filter"]]
+            return httpx.Response(200, json={"d": {"results": hits}} if sap else {"value": hits})
+        if sap and r.headers.get("x-csrf-token") != self.token:
+            return httpx.Response(403, text="CSRF token validation failed")
+        n = str(len(self.orders) + 1)
+        order = json.loads(r.content) | ({"SalesOrder": n} if sap else {"id": f"guid-{n}", "number": f"S-ORD{n}"})
+        self.orders.append(order)
+        if self.lose_answer:
+            self.lose_answer = False
+            raise httpx.ReadTimeout("no answer")
+        return httpx.Response(201, json={"d": order} if sap else order)
+
+
+@pytest.fixture(params=["sap_sales_order", "business_central_sales_order"])
+def orders(request, tmp_path, script, monkeypatch):
+    from conftest import make_tenant
+
+    for k, v in {"SAP_ODATA_URL": "https://sap.example/API_SALES_ORDER_SRV", "SAP_USER": "u", "SAP_PASSWORD": "p", "BC_COMPANY_ID": "c", "BC_TENANT_ID": "t",
+                 "BC_CLIENT_ID": "i", "BC_CLIENT_SECRET": "s"}.items():
+        monkeypatch.setenv(k, v)
+    fake = FakeOrders()
+    d = make_tenant(tmp_path, "purchase_order", lambda c: c.update(apply_presets=[request.param]))
+    conns = Connections(load_config(d / "config.yaml"), httpx.MockTransport(fake))
+    return fake, make_pipeline(tmp_path, "purchase_order", script, connections=conns), request.param.startswith("sap")
+
+
+def retry(p, job):
+    assert p.retry_due(utcnow() + timedelta(minutes=5)) == 1
+    return p.jobs.get(job.id)
+
+
+def test_an_order_reaches_sap_and_business_central(orders, script):
+    fake, p, sap = orders
+    job = send(p, script)
+    assert job.status == "exported", [f.message for f in job.flags] + [d.message for d in job.deliveries]
+    (order,) = fake.orders
+    if sap:
+        assert order["PurchaseOrderByCustomer"] == "S-1" and order["CustomerPurchaseOrderDate"] == "2026-12-14T00:00:00"
+        assert order["to_Item"][0]["Material"] == "HX-1420-ZP" and order["to_Item"][0]["RequestedQuantity"] == "12"
+        assert job.deliveries[0].external_number == "1"
+    else:
+        assert order["externalDocumentNumber"] == "S-1" and order["orderDate"] == "2026-12-14"
+        assert order["salesOrderLines"][0] == {"lineType": "Item", "lineObjectNumber": "HX-1420-ZP", "quantity": 12.0, "unitOfMeasureCode": "BX", "unitPrice": 38.0}
+        assert (job.deliveries[0].external_id, job.deliveries[0].external_number) == ("guid-1", "S-ORD1")
+
+
+def test_an_order_someone_already_entered_is_not_sent_again(orders, script):
+    fake, p, sap = orders
+    fake.orders.append({"PurchaseOrderByCustomer": "S-1", "SalesOrder": "77"} if sap else {"externalDocumentNumber": "S-1", "id": "g", "number": "77"})
+    job = send(p, script)
+    assert job.status != "exported" and "already has this order as 77" in job.deliveries[0].message
+    assert len(fake.orders) == 1 and not job.deliveries[0].retryable
+
+
+def test_a_lost_answer_does_not_make_a_second_order(orders, script):
+    fake, p, sap = orders
+    fake.lose_answer = True
+    job = send(p, script)
+    assert job.deliveries[0].status == "failed" and job.deliveries[0].retryable
+    job = retry(p, job)
+    assert job.status == "exported" and len(fake.orders) == 1
+    assert job.deliveries[0].external_number == ("1" if sap else "S-ORD1")
+
+
+def test_after_an_outage_an_order_of_someone_else_is_not_taken_for_ours(orders, script):
+    fake, p, sap = orders
+    fake.down = True
+    job = send(p, script)
+    assert job.deliveries[0].retryable
+    fake.down = False
+    fake.orders.append({"PurchaseOrderByCustomer": "S-1", "SalesOrder": "77"} if sap else {"externalDocumentNumber": "S-1", "id": "g", "number": "77"})
+    job = retry(p, job)
+    assert job.status != "exported" and "already has this order as 77" in job.deliveries[0].message
+
+
+def test_an_expired_sap_session_is_renewed_once():
+    fake = FakeOrders()
+    c = Rest(RestConnection(type="rest", base_url="https://sap.example/api", username="u", password="p", csrf=True), httpx.MockTransport(fake))
+    c.send("POST", "A_SalesOrder", {"n": 1}, "k1")
+    fake.token = "t2"
+    assert c.send("POST", "A_SalesOrder", {"n": 2}, "k2")["d"]["SalesOrder"] == "2"
+    assert [r.headers.get("x-csrf-token") for r in fake.requests] == ["Fetch", "t1", "t1", "Fetch", "t2"]
+
+
 PRESETS = sorted((ROOT / "src/intakeflow/presets").glob("*.yaml"))
 
 

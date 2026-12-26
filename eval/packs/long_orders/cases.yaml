@@ -1,0 +1,294 @@
+# Made by eval/make_poc_sets.py: change it there.
+# intakeflow eval -c src/intakeflow/templates/long_orders/config.yaml --cases eval/packs/long_orders/cases.yaml
+as_of: '2026-12-18'
+cases:
+- id: ridgeline-1
+  file: docs/ridgeline_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: RWI-30417, header.po_date: '2026-12-14', header.quote_number: Q-88120, header.requested_delivery_date: '2027-03-08', resolved.customer_id: D-2041, header.ship_to.name: Harbour
+        Law LLP, header.ship_to.line1: 200 Bay St Fl 31, header.ship_to.city: Toronto, header.ship_to.state: 'ON', header.ship_to.postal_code: M5J 2J5, header.order_total: 77957.88}
+    lines:
+    - {line_number: 1, item_number: DK-7230, fabric_code: null, finish_code: E05, tag: R108, quantity: 16, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 10782.72}
+    - {line_number: 2, item_number: TB-4896, fabric_code: null, finish_code: W31, tag: R104, quantity: 2, list_price: 2380.0, discount_pct: 48, unit_price: 1237.6, extended_price: 2475.2}
+    - {line_number: 3, item_number: PN-4260, fabric_code: F402, finish_code: E05, tag: R103, quantity: 2, list_price: 388.0, discount_pct: 48, unit_price: 201.76, extended_price: 403.52}
+    - {line_number: 4, item_number: DK-7230, fabric_code: null, finish_code: W31, tag: R103, quantity: 2, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 1347.84}
+    - {line_number: 5, item_number: TB-4896, fabric_code: null, finish_code: W31, tag: R111, quantity: 12, list_price: 2380.0, discount_pct: 48, unit_price: 1237.6, extended_price: 14851.2}
+    - {line_number: 6, item_number: DK-7230, fabric_code: null, finish_code: E12, tag: R113, quantity: 1, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 673.92}
+    - {line_number: 7, item_number: PN-4860, fabric_code: F402, finish_code: E01, tag: R111, quantity: 1, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 218.92}
+    - {line_number: 8, item_number: CH-120, fabric_code: null, finish_code: E01, tag: R111, quantity: 16, list_price: 198.0, discount_pct: 48, unit_price: 102.96, extended_price: 1647.36}
+    - {line_number: 9, item_number: LG-320, fabric_code: F338, finish_code: W31, tag: R124, quantity: 4, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 4451.2}
+    - {line_number: 10, item_number: ST-1530, fabric_code: null, finish_code: E05, tag: R128, quantity: 1, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 185.12}
+    - {line_number: 11, item_number: ST-1530, fabric_code: null, finish_code: E01, tag: R128, quantity: 6, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 1110.72}
+    - {line_number: 12, item_number: DK-6030, fabric_code: null, finish_code: E05, tag: R122, quantity: 6, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 3694.08}
+    - {line_number: 13, item_number: LG-320, fabric_code: F214, finish_code: W31, tag: R135, quantity: 1, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 1112.8}
+    - {line_number: 14, item_number: CH-450, fabric_code: F402, finish_code: E01, tag: R137, quantity: 2, list_price: 842.0, discount_pct: 48, unit_price: 437.84, extended_price: 875.68}
+    - {line_number: 15, item_number: PN-4860, fabric_code: F330, finish_code: E05, tag: R132, quantity: 1, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 218.92}
+    - {line_number: 16, item_number: PN-4860, fabric_code: F210, finish_code: E01, tag: R134, quantity: 1, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 218.92}
+    - {line_number: 17, item_number: DK-7230, fabric_code: null, finish_code: E01, tag: R147, quantity: 12, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 8087.04}
+    - {line_number: 18, item_number: CH-450, fabric_code: F402, finish_code: E12, tag: R144, quantity: 6, list_price: 842.0, discount_pct: 48, unit_price: 437.84, extended_price: 2627.04}
+    - {line_number: 19, item_number: LG-320, fabric_code: F210, finish_code: W24, tag: R146, quantity: 1, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 1112.8}
+    - {line_number: 20, item_number: DK-6030, fabric_code: null, finish_code: W20, tag: R143, quantity: 4, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 2462.72}
+    - {line_number: 21, item_number: ST-3650, fabric_code: null, finish_code: E01, tag: R151, quantity: 1, list_price: 1048.0, discount_pct: 48, unit_price: 544.96, extended_price: 544.96}
+    - {line_number: 22, item_number: DK-7230, fabric_code: null, finish_code: E01, tag: R153, quantity: 4, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 2695.68}
+    - {line_number: 23, item_number: DK-7230, fabric_code: null, finish_code: E05, tag: R154, quantity: 2, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 1347.84}
+    - {line_number: 24, item_number: DK-6030, fabric_code: null, finish_code: E12, tag: R157, quantity: 2, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 1231.36}
+    - {line_number: 25, item_number: DK-6030, fabric_code: null, finish_code: E01, tag: R164, quantity: 1, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 615.68}
+    - {line_number: 26, item_number: LG-300, fabric_code: F402, finish_code: W24, tag: R161, quantity: 4, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 2631.2}
+    - {line_number: 27, item_number: CH-220, fabric_code: F338, finish_code: E12, tag: R162, quantity: 1, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 214.24}
+    - {line_number: 28, item_number: CH-220, fabric_code: F214, finish_code: E05, tag: R165, quantity: 1, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 214.24}
+    - {line_number: 29, item_number: PN-4260, fabric_code: F402, finish_code: E05, tag: R175, quantity: 12, list_price: 388.0, discount_pct: 48, unit_price: 201.76, extended_price: 2421.12}
+    - {line_number: 30, item_number: CH-450, fabric_code: F210, finish_code: E01, tag: R174, quantity: 4, list_price: 842.0, discount_pct: 48, unit_price: 437.84, extended_price: 1751.36}
+    - {line_number: 31, item_number: CH-410, fabric_code: F402, finish_code: E05, tag: R176, quantity: 16, list_price: 689.0, discount_pct: 48, unit_price: 358.28, extended_price: 5732.48}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: ridgeline-2
+  file: docs/ridgeline_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: RWI-30422, header.po_date: '2026-12-15', header.quote_number: Q-88134, header.requested_delivery_date: '2027-03-22', resolved.customer_id: D-2041, header.ship_to.name: Harbour
+        Law LLP, header.ship_to.line1: 200 Bay St Fl 31, header.ship_to.city: Toronto, header.ship_to.state: 'ON', header.ship_to.postal_code: M5J 2J5, header.order_total: 102293.36}
+    lines:
+    - {line_number: 1, item_number: DK-7230, fabric_code: null, finish_code: W31, tag: R106, quantity: 2, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 1347.84}
+    - {line_number: 2, item_number: DK-6030, fabric_code: null, finish_code: W20, tag: R106, quantity: 16, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 9850.88}
+    - {line_number: 3, item_number: LG-300, fabric_code: F338, finish_code: W31, tag: R104, quantity: 1, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 657.8}
+    - {line_number: 4, item_number: ST-1530, fabric_code: null, finish_code: E12, tag: R103, quantity: 16, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 2961.92}
+    - {line_number: 5, item_number: LG-320, fabric_code: F214, finish_code: W24, tag: R114, quantity: 1, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 1112.8}
+    - {line_number: 6, item_number: TB-36R, fabric_code: null, finish_code: W24, tag: R112, quantity: 8, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 2595.84}
+    - {line_number: 7, item_number: ST-1530, fabric_code: null, finish_code: E05, tag: R112, quantity: 1, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 185.12}
+    - {line_number: 8, item_number: SC-2460, fabric_code: F210, finish_code: null, tag: R114, quantity: 2, list_price: 246.0, discount_pct: 48, unit_price: 127.92, extended_price: 255.84}
+    - {line_number: 9, item_number: DK-6030, fabric_code: null, finish_code: E01, tag: R122, quantity: 12, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 7388.16}
+    - {line_number: 10, item_number: CH-220, fabric_code: F330, finish_code: E12, tag: R123, quantity: 1, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 214.24}
+    - {line_number: 11, item_number: TB-4896, fabric_code: null, finish_code: W20, tag: R122, quantity: 12, list_price: 2380.0, discount_pct: 48, unit_price: 1237.6, extended_price: 14851.2}
+    - {line_number: 12, item_number: TB-36R, fabric_code: null, finish_code: E01, tag: R128, quantity: 16, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 5191.68}
+    - {line_number: 13, item_number: TB-36R, fabric_code: null, finish_code: E01, tag: R131, quantity: 2, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 648.96}
+    - {line_number: 14, item_number: CH-120, fabric_code: null, finish_code: E12, tag: R135, quantity: 8, list_price: 198.0, discount_pct: 48, unit_price: 102.96, extended_price: 823.68}
+    - {line_number: 15, item_number: LG-320, fabric_code: F338, finish_code: W31, tag: R135, quantity: 2, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 2225.6}
+    - {line_number: 16, item_number: LG-300, fabric_code: F214, finish_code: W24, tag: R136, quantity: 8, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 5262.4}
+    - {line_number: 17, item_number: CH-220, fabric_code: F402, finish_code: E05, tag: R143, quantity: 1, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 214.24}
+    - {line_number: 18, item_number: DK-6030, fabric_code: null, finish_code: E01, tag: R141, quantity: 1, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 615.68}
+    - {line_number: 19, item_number: CH-120, fabric_code: null, finish_code: E12, tag: R147, quantity: 1, list_price: 198.0, discount_pct: 48, unit_price: 102.96, extended_price: 102.96}
+    - {line_number: 20, item_number: DK-6030, fabric_code: null, finish_code: W24, tag: R142, quantity: 4, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 2462.72}
+    - {line_number: 21, item_number: CH-220, fabric_code: F210, finish_code: E12, tag: R155, quantity: 1, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 214.24}
+    - {line_number: 22, item_number: DK-6030, fabric_code: null, finish_code: W31, tag: R158, quantity: 8, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 4925.44}
+    - {line_number: 23, item_number: TB-36R, fabric_code: null, finish_code: E12, tag: R151, quantity: 16, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 5191.68}
+    - {line_number: 24, item_number: LG-320, fabric_code: F214, finish_code: W24, tag: R155, quantity: 16, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 17804.8}
+    - {line_number: 25, item_number: DK-7230, fabric_code: null, finish_code: E12, tag: R168, quantity: 4, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 2695.68}
+    - {line_number: 26, item_number: DK-6030, fabric_code: null, finish_code: null, tag: R166, quantity: 2, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 1231.36}
+    - {line_number: 27, item_number: CH-120, fabric_code: null, finish_code: E12, tag: R164, quantity: 1, list_price: 198.0, discount_pct: 48, unit_price: 102.96, extended_price: 102.96}
+    - {line_number: 28, item_number: LG-300, fabric_code: F330, finish_code: W20, tag: R164, quantity: 1, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 657.8}
+    - {line_number: 29, item_number: TB-4896, fabric_code: null, finish_code: W20, tag: R174, quantity: 2, list_price: 2380.0, discount_pct: 48, unit_price: 1237.6, extended_price: 2475.2}
+    - {line_number: 30, item_number: LG-320, fabric_code: F402, finish_code: W31, tag: R173, quantity: 1, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 1112.8}
+    - {line_number: 31, item_number: SC-2460, fabric_code: F214, finish_code: null, tag: R175, quantity: 2, list_price: 246.0, discount_pct: 48, unit_price: 127.92, extended_price: 255.84}
+    - {line_number: 32, item_number: CH-120, fabric_code: null, finish_code: E12, tag: R178, quantity: 16, list_price: 198.0, discount_pct: 48, unit_price: 102.96, extended_price: 1647.36}
+    - {line_number: 33, item_number: ST-1530, fabric_code: null, finish_code: E05, tag: R185, quantity: 16, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 2961.92}
+    - {line_number: 34, item_number: SC-2460, fabric_code: F330, finish_code: null, tag: R183, quantity: 16, list_price: 246.0, discount_pct: 48, unit_price: 127.92, extended_price: 2046.72}
+    flags_include: [fabric_not_offered, finish_missing]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, finish_not_offered, item_lookup_failed,
+      item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      too_late, total_mismatch]
+- id: ridgeline-3
+  file: docs/ridgeline_3.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: RWI-30431, header.po_date: '2026-12-16', header.quote_number: Q-88151, header.requested_delivery_date: '2027-02-26', resolved.customer_id: D-2041, header.ship_to.name: Lakeview
+        Family Clinic, header.ship_to.line1: 1440 Lakeshore Rd E, header.ship_to.city: Mississauga, header.ship_to.state: 'ON', header.ship_to.postal_code: L5E 1G4, header.order_total: 64290.72}
+    lines:
+    - {line_number: 1, item_number: LG-300, fabric_code: F330, finish_code: W31, tag: C103, quantity: 4, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 2631.2}
+    - {line_number: 2, item_number: ST-1530, fabric_code: null, finish_code: E01, tag: C104, quantity: 2, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 370.24}
+    - {line_number: 3, item_number: CH-220, fabric_code: F210, finish_code: E12, tag: C104, quantity: 6, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 1285.44}
+    - {line_number: 4, item_number: CH-410, fabric_code: F338, finish_code: E01, tag: C101, quantity: 6, list_price: 689.0, discount_pct: 48, unit_price: 358.28, extended_price: 2149.68}
+    - {line_number: 5, item_number: PN-4860, fabric_code: F214, finish_code: E01, tag: C115, quantity: 16, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 3502.72}
+    - {line_number: 6, item_number: ST-3650, fabric_code: null, finish_code: E05, tag: C113, quantity: 6, list_price: 1048.0, discount_pct: 48, unit_price: 544.96, extended_price: 3269.76}
+    - {line_number: 7, item_number: LG-320, fabric_code: F214, finish_code: W24, tag: C117, quantity: 8, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 8902.4}
+    - {line_number: 8, item_number: SC-2460, fabric_code: F214, finish_code: null, tag: C116, quantity: 2, list_price: 246.0, discount_pct: 48, unit_price: 127.92, extended_price: 255.84}
+    - {line_number: 9, item_number: LG-320, fabric_code: F402, finish_code: W31, tag: C125, quantity: 16, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 17804.8}
+    - {line_number: 10, item_number: TB-4896, fabric_code: null, finish_code: W31, tag: C123, quantity: 16, list_price: 2380.0, discount_pct: 48, unit_price: 1237.6, extended_price: 19801.6}
+    - {line_number: 11, item_number: ST-1530, fabric_code: null, finish_code: E12, tag: C128, quantity: 2, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 370.24}
+    - {line_number: 12, item_number: LG-300, fabric_code: F214, finish_code: W20, tag: C126, quantity: 6, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 3946.8}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: ridgeline-4
+  file: docs/ridgeline_4.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: RWI-30436, header.po_date: '2026-12-17', header.quote_number: Q-88160, header.requested_delivery_date: '2027-03-15', resolved.customer_id: D-2041, header.ship_to.name: Lakeview
+        Family Clinic, header.ship_to.line1: 1440 Lakeshore Rd E, header.ship_to.city: Mississauga, header.ship_to.state: 'ON', header.ship_to.postal_code: L5E 1G4, header.order_total: 74539.92}
+    lines:
+    - {line_number: 1, item_number: CH-450, fabric_code: F402, finish_code: E12, tag: C104, quantity: 6, list_price: 842.0, discount_pct: 48, unit_price: 437.84, extended_price: 2627.04}
+    - {line_number: 2, item_number: ST-3650, fabric_code: null, finish_code: E05, tag: C105, quantity: 2, list_price: 1048.0, discount_pct: 48, unit_price: 544.96, extended_price: 1089.92}
+    - {line_number: 3, item_number: ST-1530, fabric_code: null, finish_code: E05, tag: C105, quantity: 16, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 2961.92}
+    - {line_number: 4, item_number: ST-1530, fabric_code: null, finish_code: E05, tag: C107, quantity: 2, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 370.24}
+    - {line_number: 5, item_number: LG-300, fabric_code: F214, finish_code: W24, tag: C116, quantity: 6, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 3946.8}
+    - {line_number: 6, item_number: LG-320, fabric_code: F402, finish_code: W20, tag: C113, quantity: 6, list_price: 2140.0, discount_pct: 48, unit_price: 1112.8, extended_price: 6676.8}
+    - {line_number: 7, item_number: CH-220, fabric_code: F210, finish_code: E12, tag: C112, quantity: 2, list_price: 412.0, discount_pct: 48, unit_price: 214.24, extended_price: 428.48}
+    - {line_number: 8, item_number: TB-36R, fabric_code: null, finish_code: W31, tag: C111, quantity: 2, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 648.96}
+    - {line_number: 9, item_number: CH-410, fabric_code: F330, finish_code: E01, tag: C127, quantity: 16, list_price: 659.0, discount_pct: 48, unit_price: 342.68, extended_price: 5482.88}
+    - {line_number: 10, item_number: SC-2460, fabric_code: F330, finish_code: null, tag: C122, quantity: 2, list_price: 246.0, discount_pct: 48, unit_price: 127.92, extended_price: 255.84}
+    - {line_number: 11, item_number: TB-36R, fabric_code: null, finish_code: E05, tag: C126, quantity: 2, list_price: 624.0, discount_pct: 48, unit_price: 324.48, extended_price: 648.96}
+    - {line_number: 12, item_number: PN-4860, fabric_code: F210, finish_code: E12, tag: C128, quantity: 4, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 875.68}
+    - {line_number: 13, item_number: LG-300, fabric_code: F338, finish_code: W31, tag: C134, quantity: 16, list_price: 1265.0, discount_pct: 48, unit_price: 657.8, extended_price: 10524.8}
+    - {line_number: 14, item_number: PN-4260, fabric_code: F330, finish_code: E12, tag: C135, quantity: 2, list_price: 388.0, discount_pct: 48, unit_price: 201.76, extended_price: 403.52}
+    - {line_number: 15, item_number: CH-450, fabric_code: F210, finish_code: E05, tag: C135, quantity: 2, list_price: 842.0, discount_pct: 48, unit_price: 437.84, extended_price: 875.68}
+    - {line_number: 16, item_number: CH-410, fabric_code: F214, finish_code: E12, tag: C137, quantity: 2, list_price: 689.0, discount_pct: 48, unit_price: 358.28, extended_price: 716.56}
+    - {line_number: 17, item_number: ST-1530, fabric_code: null, finish_code: E12, tag: C142, quantity: 12, list_price: 356.0, discount_pct: 48, unit_price: 185.12, extended_price: 2221.44}
+    - {line_number: 18, item_number: DK-7230, fabric_code: null, finish_code: E12, tag: C143, quantity: 12, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 8087.04}
+    - {line_number: 19, item_number: DK-7230, fabric_code: null, finish_code: W31, tag: C148, quantity: 16, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 10782.72}
+    - {line_number: 20, item_number: DK-6030, fabric_code: null, finish_code: E01, tag: C142, quantity: 6, list_price: 1184.0, discount_pct: 48, unit_price: 615.68, extended_price: 3694.08}
+    - {line_number: 21, item_number: DK-7230, fabric_code: null, finish_code: E01, tag: C154, quantity: 16, list_price: 1296.0, discount_pct: 48, unit_price: 673.92, extended_price: 10782.72}
+    - {line_number: 22, item_number: PN-4860, fabric_code: F402, finish_code: E05, tag: C152, quantity: 2, list_price: 421.0, discount_pct: 48, unit_price: 218.92, extended_price: 437.84}
+    flags_include: [list_price_old]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: cobalt-1
+  file: docs/cobalt_1.pdf
+  expect:
+    document_type: purchase_order
+    status: exported
+    fields: {header.po_number: C117-2208, header.po_date: '2026-12-14', header.quote_number: Q-87990, header.requested_delivery_date: '2027-04-05', resolved.customer_id: D-2077, header.ship_to.name: Northgate
+        College, header.ship_to.line1: 75 Campus Way, header.ship_to.city: Barrie, header.ship_to.state: 'ON', header.ship_to.postal_code: L4M 3X9, header.order_total: 84844.65}
+    lines:
+    - {line_number: 1, item_number: CH-120, fabric_code: null, finish_code: E01, tag: L101, quantity: 2, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 217.8}
+    - {line_number: 2, item_number: SC-2460, fabric_code: F210, finish_code: null, tag: L101, quantity: 1, list_price: 246.0, discount_pct: 45, unit_price: 135.3, extended_price: 135.3}
+    - {line_number: 3, item_number: SC-2460, fabric_code: F330, finish_code: null, tag: L103, quantity: 8, list_price: 246.0, discount_pct: 45, unit_price: 135.3, extended_price: 1082.4}
+    - {line_number: 4, item_number: CH-120, fabric_code: null, finish_code: E01, tag: L106, quantity: 16, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 1742.4}
+    - {line_number: 5, item_number: ST-3650, fabric_code: null, finish_code: E05, tag: L115, quantity: 12, list_price: 1048.0, discount_pct: 45, unit_price: 576.4, extended_price: 6916.8}
+    - {line_number: 6, item_number: LG-300, fabric_code: F330, finish_code: W20, tag: L114, quantity: 8, list_price: 1265.0, discount_pct: 45, unit_price: 695.75, extended_price: 5566.0}
+    - {line_number: 7, item_number: PN-4260, fabric_code: F330, finish_code: E01, tag: L115, quantity: 12, list_price: 388.0, discount_pct: 45, unit_price: 213.4, extended_price: 2560.8}
+    - {line_number: 8, item_number: CH-120, fabric_code: null, finish_code: E12, tag: L118, quantity: 12, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 1306.8}
+    - {line_number: 9, item_number: DK-7230, fabric_code: null, finish_code: W20, tag: L128, quantity: 8, list_price: 1296.0, discount_pct: 45, unit_price: 712.8, extended_price: 5702.4}
+    - {line_number: 10, item_number: DK-7230, fabric_code: null, finish_code: E05, tag: L126, quantity: 16, list_price: 1296.0, discount_pct: 45, unit_price: 712.8, extended_price: 11404.8}
+    - {line_number: 11, item_number: DK-6030, fabric_code: null, finish_code: W20, tag: L128, quantity: 1, list_price: 1184.0, discount_pct: 45, unit_price: 651.2, extended_price: 651.2}
+    - {line_number: 12, item_number: CH-120, fabric_code: null, finish_code: E01, tag: L123, quantity: 1, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 108.9}
+    - {line_number: 13, item_number: LG-300, fabric_code: F402, finish_code: W24, tag: L133, quantity: 2, list_price: 1265.0, discount_pct: 45, unit_price: 695.75, extended_price: 1391.5}
+    - {line_number: 14, item_number: SC-2460, fabric_code: F210, finish_code: null, tag: L137, quantity: 1, list_price: 246.0, discount_pct: 45, unit_price: 135.3, extended_price: 135.3}
+    - {line_number: 15, item_number: CH-450, fabric_code: F338, finish_code: E12, tag: L135, quantity: 12, list_price: 842.0, discount_pct: 45, unit_price: 463.1, extended_price: 5557.2}
+    - {line_number: 16, item_number: SC-2460, fabric_code: F330, finish_code: null, tag: L134, quantity: 2, list_price: 246.0, discount_pct: 45, unit_price: 135.3, extended_price: 270.6}
+    - {line_number: 17, item_number: TB-4896, fabric_code: null, finish_code: W31, tag: L146, quantity: 2, list_price: 2380.0, discount_pct: 45, unit_price: 1309.0, extended_price: 2618.0}
+    - {line_number: 18, item_number: CH-120, fabric_code: null, finish_code: E05, tag: L145, quantity: 2, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 217.8}
+    - {line_number: 19, item_number: PN-4860, fabric_code: F330, finish_code: E05, tag: L148, quantity: 8, list_price: 421.0, discount_pct: 45, unit_price: 231.55, extended_price: 1852.4}
+    - {line_number: 20, item_number: PN-4860, fabric_code: F338, finish_code: E01, tag: L145, quantity: 16, list_price: 421.0, discount_pct: 45, unit_price: 231.55, extended_price: 3704.8}
+    - {line_number: 21, item_number: CH-220, fabric_code: F210, finish_code: E12, tag: L158, quantity: 12, list_price: 412.0, discount_pct: 45, unit_price: 226.6, extended_price: 2719.2}
+    - {line_number: 22, item_number: DK-6030, fabric_code: null, finish_code: W20, tag: L155, quantity: 2, list_price: 1184.0, discount_pct: 45, unit_price: 651.2, extended_price: 1302.4}
+    - {line_number: 23, item_number: LG-300, fabric_code: F210, finish_code: W20, tag: L158, quantity: 1, list_price: 1265.0, discount_pct: 45, unit_price: 695.75, extended_price: 695.75}
+    - {line_number: 24, item_number: LG-300, fabric_code: F214, finish_code: W24, tag: L158, quantity: 16, list_price: 1265.0, discount_pct: 45, unit_price: 695.75, extended_price: 11132.0}
+    - {line_number: 25, item_number: CH-410, fabric_code: F402, finish_code: E01, tag: L168, quantity: 2, list_price: 689.0, discount_pct: 45, unit_price: 378.95, extended_price: 757.9}
+    - {line_number: 26, item_number: TB-36R, fabric_code: null, finish_code: E01, tag: L164, quantity: 16, list_price: 624.0, discount_pct: 45, unit_price: 343.2, extended_price: 5491.2}
+    - {line_number: 27, item_number: ST-3650, fabric_code: null, finish_code: E12, tag: L165, quantity: 2, list_price: 1048.0, discount_pct: 45, unit_price: 576.4, extended_price: 1152.8}
+    - {line_number: 28, item_number: TB-36R, fabric_code: null, finish_code: W20, tag: L161, quantity: 8, list_price: 624.0, discount_pct: 45, unit_price: 343.2, extended_price: 2745.6}
+    - {line_number: 29, item_number: PN-4260, fabric_code: F338, finish_code: E05, tag: L176, quantity: 1, list_price: 388.0, discount_pct: 45, unit_price: 213.4, extended_price: 213.4}
+    - {line_number: 30, item_number: TB-36R, fabric_code: null, finish_code: E12, tag: L175, quantity: 16, list_price: 624.0, discount_pct: 45, unit_price: 343.2, extended_price: 5491.2}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: cobalt-2
+  file: docs/cobalt_2.pdf
+  expect:
+    document_type: purchase_order
+    status: needs_review
+    fields: {header.po_number: C117-2215, header.po_date: '2026-12-16', header.quote_number: Q-88012, header.requested_delivery_date: '2027-04-12', resolved.customer_id: D-2077, header.ship_to.name: Northgate
+        College, header.ship_to.line1: 75 Campus Way, header.ship_to.city: Barrie, header.ship_to.state: 'ON', header.ship_to.postal_code: L4M 3X9, header.order_total: 68243.2}
+    lines:
+    - {line_number: 1, item_number: LG-320, fabric_code: F338, finish_code: W24, tag: S105, quantity: 12, list_price: 2140.0, discount_pct: 45, unit_price: 1177.0, extended_price: 14124.0}
+    - {line_number: 2, item_number: CH-120, fabric_code: null, finish_code: E05, tag: S101, quantity: 12, list_price: 198.0, discount_pct: 45, unit_price: 108.9, extended_price: 1306.8}
+    - {line_number: 3, item_number: PN-4860, fabric_code: F330, finish_code: E01, tag: S104, quantity: 1, list_price: 421.0, discount_pct: 45, unit_price: 231.55, extended_price: 231.55}
+    - {line_number: 4, item_number: LG-300, fabric_code: F330, finish_code: W24, tag: S103, quantity: 6, list_price: 1265.0, discount_pct: 45, unit_price: 695.75, extended_price: 4174.5}
+    - {line_number: 5, item_number: CH-405, fabric_code: F214, finish_code: E12, tag: S115, quantity: 1, list_price: 655.0, discount_pct: 45, unit_price: 360.25, extended_price: 360.25}
+    - {line_number: 6, item_number: SC-2460, fabric_code: F210, finish_code: null, tag: S111, quantity: 16, list_price: 246.0, discount_pct: 45, unit_price: 135.3, extended_price: 2164.8}
+    - {line_number: 7, item_number: DK-7230, fabric_code: null, finish_code: E05, tag: S115, quantity: 4, list_price: 1296.0, discount_pct: 45, unit_price: 712.8, extended_price: 2851.2}
+    - {line_number: 8, item_number: PN-4260, fabric_code: F330, finish_code: E05, tag: S115, quantity: 12, list_price: 388.0, discount_pct: 45, unit_price: 213.4, extended_price: 2560.8}
+    - {line_number: 9, item_number: PN-4260, fabric_code: F210, finish_code: E05, tag: S128, quantity: 12, list_price: 388.0, discount_pct: 45, unit_price: 213.4, extended_price: 2560.8}
+    - {line_number: 10, item_number: TB-4896, fabric_code: null, finish_code: W31, tag: S123, quantity: 6, list_price: 2380.0, discount_pct: 45, unit_price: 1309.0, extended_price: 7854.0}
+    - {line_number: 11, item_number: TB-36R, fabric_code: null, finish_code: W20, tag: S125, quantity: 2, list_price: 624.0, discount_pct: 50.0, unit_price: 312.0, extended_price: 624.0}
+    - {line_number: 12, item_number: PN-4860, fabric_code: F210, finish_code: E12, tag: S126, quantity: 4, list_price: 421.0, discount_pct: 45, unit_price: 231.55, extended_price: 926.2}
+    - {line_number: 13, item_number: DK-7230, fabric_code: null, finish_code: W24, tag: S135, quantity: 6, list_price: 1296.0, discount_pct: 45, unit_price: 712.8, extended_price: 4276.8}
+    - {line_number: 14, item_number: LG-320, fabric_code: F338, finish_code: W24, tag: S132, quantity: 2, list_price: 2140.0, discount_pct: 45, unit_price: 1177.0, extended_price: 2354.0}
+    - {line_number: 15, item_number: ST-3650, fabric_code: null, finish_code: E05, tag: S131, quantity: 16, list_price: 1048.0, discount_pct: 45, unit_price: 576.4, extended_price: 9222.4}
+    - {line_number: 16, item_number: PN-4860, fabric_code: F338, finish_code: E01, tag: S138, quantity: 2, list_price: 421.0, discount_pct: 45, unit_price: 231.55, extended_price: 463.1}
+    - {line_number: 17, item_number: DK-7230, fabric_code: null, finish_code: E05, tag: S142, quantity: 16, list_price: 1296.0, discount_pct: 45, unit_price: 712.8, extended_price: 11404.8}
+    - {line_number: 18, item_number: ST-1530, fabric_code: null, finish_code: E01, tag: S143, quantity: 4, list_price: 356.0, discount_pct: 45, unit_price: 195.8, extended_price: 783.2}
+    flags_include: [discontinued, discount_differs]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, fabric_missing, fabric_not_offered, finish_missing, finish_not_offered, item_lookup_failed,
+      item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing, order_line_not_found, order_line_uncertain,
+      too_late, total_mismatch]
+- id: ridgeline-change-1
+  file: docs/ridgeline_change_1.pdf
+  expect:
+    document_type: order_change
+    status: exported
+    fields: {header.po_number: RWI-30388, header.change_number: '1', header.change_date: '2026-12-15', resolved.customer_id: D-2041}
+    lines:
+    - {line_number: 4, action: change, item_number: CH-410, old_quantity: 12, quantity: 8, fabric_code: null, finish_code: null, unit_price: null, delivery_date: null}
+    - {line_number: 7, action: cancel, item_number: DK-6030, old_quantity: 2, quantity: 0, fabric_code: null, finish_code: null, unit_price: null, delivery_date: null}
+    - {line_number: 21, action: add, item_number: TB-4896, old_quantity: null, quantity: 1, fabric_code: null, finish_code: W24, unit_price: 1237.6, delivery_date: null}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: ridgeline-change-2
+  file: docs/ridgeline_change_2.pdf
+  expect:
+    document_type: order_change
+    status: needs_review
+    fields: {header.po_number: RWI-30351, header.change_number: '3', header.change_date: '2026-12-16', resolved.customer_id: D-2041}
+    lines:
+    - {line_number: 2, action: change, item_number: LG-300, old_quantity: 4, quantity: 4, fabric_code: F338, finish_code: null, unit_price: null, delivery_date: null}
+    - {line_number: 3, action: change, item_number: LG-320, old_quantity: 2, quantity: 2, fabric_code: F338, finish_code: null, unit_price: null, delivery_date: null}
+    flags_include: [too_late]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, total_mismatch]
+- id: ridgeline-change-3
+  file: docs/ridgeline_change_3.pdf
+  expect:
+    document_type: order_change
+    status: needs_review
+    fields: {header.po_number: RWI-30388, header.change_number: '2', header.change_date: '2026-12-17', resolved.customer_id: D-2041}
+    lines:
+    - {line_number: 9, action: change, item_number: CH-220, old_quantity: 4, quantity: 10, fabric_code: null, finish_code: null, unit_price: null, delivery_date: null}
+    flags_include: [old_quantity_differs]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, order_line_lookup_failed, order_line_missing, order_line_not_found,
+      order_line_uncertain, too_late, total_mismatch]
+- id: ridgeline-change-4
+  file: docs/ridgeline_change_4.pdf
+  expect:
+    document_type: order_change
+    status: exported
+    fields: {header.po_number: RWI-30402, header.change_number: '1', header.change_date: '2026-12-17', resolved.customer_id: D-2041}
+    lines:
+    - {line_number: 1, action: change, item_number: DK-7230, old_quantity: 16, quantity: 16, fabric_code: null, finish_code: null, unit_price: null, delivery_date: '2027-04-19'}
+    - {line_number: 2, action: change, item_number: ST-1530, old_quantity: 16, quantity: 16, fabric_code: null, finish_code: null, unit_price: null, delivery_date: '2027-04-19'}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]
+- id: cobalt-change-1
+  file: docs/cobalt_change_1.pdf
+  expect:
+    document_type: order_change
+    status: needs_review
+    fields: {header.po_number: C117-2190, header.change_number: '1', header.change_date: '2026-12-15', resolved.customer_id: D-2077}
+    lines:
+    - {line_number: 1, action: change, item_number: TB-36R, old_quantity: 6, quantity: 6, fabric_code: null, finish_code: W31, unit_price: null, delivery_date: null}
+    - {line_number: 6, action: cancel, item_number: ST-3650, old_quantity: 3, quantity: 0, fabric_code: null, finish_code: null, unit_price: null, delivery_date: null}
+    flags_include: [line_not_on_order]
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing, order_line_not_found,
+      order_line_uncertain, too_late, total_mismatch]
+- id: cobalt-change-2
+  file: docs/cobalt_change_2.pdf
+  expect:
+    document_type: order_change
+    status: exported
+    fields: {header.po_number: C117-2190, header.change_number: '2', header.change_date: '2026-12-17', resolved.customer_id: D-2077}
+    lines:
+    - {line_number: 3, action: change, item_number: SC-2460, old_quantity: 10, quantity: 14, fabric_code: null, finish_code: null, unit_price: null, delivery_date: null}
+    flags_exclude: [customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, discontinued, discount_differs, duplicate_order, fabric_missing, fabric_not_offered, finish_missing,
+      finish_not_offered, item_lookup_failed, item_missing, item_not_found, item_uncertain, line_amount, line_not_on_order, list_price_old, net_price, old_quantity_differs, order_line_lookup_failed, order_line_missing,
+      order_line_not_found, order_line_uncertain, too_late, total_mismatch]

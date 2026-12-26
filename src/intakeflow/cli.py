@@ -149,7 +149,7 @@ def _serve(pipeline, host: str, port: int, poll: bool = False) -> None:
 @app.command()
 def demo(
     directory: Path = typer.Argument(Path("./demo-tenant")),
-    pack: str = typer.Option("purchase_order", help="purchase_order | invoice | order_acknowledgement | import_entry | insurance_certificate | freight_invoice"),
+    pack: str = typer.Option("purchase_order", help="purchase_order | invoice | order_acknowledgement | import_entry | insurance_certificate | freight_invoice | bill_of_lading"),
     port: int = 8080,
     host: str = "127.0.0.1",
 ) -> None:
@@ -160,6 +160,20 @@ def demo(
     p = run_demo(directory, pack)
     typer.echo(f"Demo in {directory}. Open http://{host}:{port}/")
     _serve(p, host, port)
+
+
+@app.command()
+def showcase(
+    pack: str = typer.Option("bill_of_lading", help="A pack with a showcase.yaml next to its cases"),
+    out: Path = typer.Option(None, help="File to write; default <pack>.html"),
+) -> None:
+    """One web page to show a buyer: sample documents, what was read, what was stopped, a savings calculator."""
+    from .showcase import build_page
+
+    _setup_logging(False)
+    out = out or Path(f"{pack}.html")
+    out.write_text(build_page(pack), encoding="utf-8")
+    typer.echo(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
 
 
 user_app = typer.Typer(help="People who can sign in.")

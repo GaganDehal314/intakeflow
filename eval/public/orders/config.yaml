@@ -1,0 +1,71 @@
+# Real orders of US public bodies, 4 to 95 pages: the line schedule sits somewhere between forms and contract clauses.
+tenant: Example Supply Company
+timezone: America/New_York
+sources:
+  - {type: folder, path: ./inbox, processed_path: ./inbox_done}
+
+document_types:
+  - name: purchase_order
+    description: >-
+      An order, contract award, requisition or solicitation from a public body for goods or services, on forms such as DD 1155,
+      SF 1449 or SF 26 or the buyer's own form. One file is one document, with its continuation sheets, statement of work and clauses.
+    classification_hints: ["Order for Supplies or Services", "Solicitation/Contract/Order", "Schedule", "CLIN", "Item No.", "Purchase Order", "Requisition"]
+    extraction_instructions: |
+      - A line item is a row of the schedule of supplies or services (Section B, blocks 19 to 24, or the continuation sheets).
+        Report every row that has its own item number, once: options, informational rows and rows that only carry funding
+        (000101, 000102 ...) too. The same number repeated later under delivery, inspection or accounting data is not a new row.
+      - item_no exactly as printed, with leading zeros and letters: 0001, 0001AA, 000101. Without a printed number, count the
+        rows: 1, 2, 3.
+      - quantity, unit and unit_price from the row's own columns only. A blacked out value, shown as (b) (4), is null.
+        "NSP" (not separately priced) and "TBD" are null.
+      - amount is the amount of the row. For a row that only carries funding it is the row's own amount, usually 0.00, not the
+        amount obligated under its accounting code.
+      - contract_number is the number of the contract or agreement. order_number is the delivery, task or purchase order number.
+        A form that is only an invitation to bid has a solicitation_number and no contract_number.
+      - total_amount is the total award amount in its box. When the file also holds later modifications (form SF 30, "Summary
+        of Changes") and one states a new total, take the latest total that can be read. Leave it null when there is none.
+      - modified is true when the file holds a modification of the contract or order next to the contract itself, else false.
+      - Leave a number null when its own box is empty. Never take it from another box, a page corner or a file name.
+    header_fields:
+      - {name: contract_number, type: string, description: "Contract, award or agreement number"}
+      - {name: order_number, type: string, description: "Delivery order, task order or purchase order number"}
+      - {name: solicitation_number, type: string, description: "Solicitation number"}
+      - {name: requisition_number, type: string, description: "Requisition or purchase request number of the whole document"}
+      - {name: order_date, type: date, description: "Date of the order or award, or the effective date; for a solicitation its issue date"}
+      - {name: total_amount, type: number, description: "Total award amount, after the latest modification in the file"}
+      - {name: modified, type: boolean, description: "The file also holds a later modification of this contract or order"}
+    line_item_fields:
+      - {name: item_no, type: string, required: true, description: "Line item number as printed"}
+      - {name: description, type: string, description: "Short title of the supply or service, first line only"}
+      - {name: quantity, type: number, description: "Quantity"}
+      - {name: unit, type: string, description: "Unit as printed"}
+      - {name: unit_price, type: number, description: "Unit price"}
+      - {name: amount, type: number, description: "Amount"}
+
+rules:
+  # Which quantities and prices are in force after a change is a question for a person, however well both were read.
+  - {id: later_modification, type: expression, severity: error, field: header.modified, expression: "not header.get('modified')",
+     message: "The file also holds a later modification of this order: check which quantities and amounts are in force"}
+  - {id: item_no_twice, type: expression, level: line, severity: error, field: line.item_no,
+     expression: "len([1 for l in lines if l.get('item_no') == line.get('item_no')]) == 1", message: "Line {line}: the same item number appears twice"}
+  - {id: line_amount, type: arithmetic, level: line, a: line.quantity, b: line.unit_price, result: line.amount, tolerance_pct: 0.05, severity: warning}
+
+outputs:
+  purchase_order:
+    filename: "ORDER_{job.id}.csv"
+    columns:
+      - {name: CONTRACT, source: header.contract_number}
+      - {name: ORDER, source: header.order_number}
+      - {name: ITEM, source: line.item_no}
+      - {name: QTY, source: line.quantity}
+      - {name: UNIT, source: line.unit}
+      - {name: PRICE, source: line.unit_price}
+      - {name: AMOUNT, source: line.amount}
+    destinations: [{type: folder, path: ./out}]
+
+agents:
+  extractor: {model: claude-opus-5-6, effort: high}
+  triage: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  matcher: {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+storage: {data_dir: ./data}

@@ -8,7 +8,8 @@ files of one email) and the values the ERP records should have ended up with.
 
 A file that holds several documents lists them under `expect.documents`, in
 order. `as_of: 2026-12-22` at the top of the case file fixes "today" for date
-rules, so a set does not go stale.
+rules, so a set does not go stale. `line_key: item_no` pairs long line lists by
+that field instead of by position.
 
 Every run uses a fresh job store and export folder under the output directory,
 so results never depend on earlier runs.
@@ -25,7 +26,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -129,8 +130,13 @@ def evaluate_document(job: Job, exp: dict[str, Any]) -> DocumentResult:
     lines = exp.get("lines")
     if lines is not None:
         res.checks.append(Check("line_count", len(lines), len(ctx["lines"]), len(lines) == len(ctx["lines"]), value=True))
+        key, left = exp.get("line_key"), list(ctx["lines"])
         for i, ln in enumerate(lines):
-            actual_line = ctx["lines"][i] if i < len(ctx["lines"]) else {}
+            if key and key in ln:  # one missed line must not make every line after it look wrong
+                actual_line = next((a for a in left if same(ln[key], get_path({}, "line." + key, a))), {})
+                left = [a for a in left if a is not actual_line]
+            else:
+                actual_line = ctx["lines"][i] if i < len(ctx["lines"]) else {}
             for p, v in ln.items():
                 a = get_path({}, "line." + p, actual_line)
                 res.checks.append(Check(f"lines[{i}].{p}", v, a, same(v, a), value=True))
@@ -152,6 +158,7 @@ def evaluate_case(pipeline: Any, case: dict, base: Path) -> CaseResult:
     try:
         jobs = pipeline.process_message(InboundMessage(
             source="upload", message_id=res.id, sender=case.get("sender", ""), subject=case.get("subject", "") or files[0].name,
+            received_at=datetime.combine(pipeline.ctx.as_of or date.today(), datetime.min.time(), UTC),  # the same prompt on every run
             body=case.get("body", ""), attachments=[Attachment.from_path(f) for f in files]))
     except Exception as e:  # pragma: no cover - surfaced in the report
         res.error = f"{type(e).__name__}: {e}"

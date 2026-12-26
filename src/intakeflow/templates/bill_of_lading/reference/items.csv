@@ -1,0 +1,13 @@
+item,sub,description,basis,class
+901120,00,"Bolts, nuts, screws or washers, iron or steel, in boxes",fixed,50
+901340,01,"Hand tools, NOI, in boxes",fixed,70
+902210,00,"Paint, liquid, in cans or drums",fixed,55
+902260,00,"Cleaning or thinning solvents, liquid, in drums",fixed,65
+903510,02,"Store display fixtures, set up or knocked down",density,
+903540,00,"Shelving, metal, knocked down flat",density,
+904410,00,"Household furnishings, NOI, in boxes",density,
+904475,03,"Lamps or lighting fixtures, in boxes",density,
+905120,00,"Machinery parts, NOI, iron or steel",fixed,65
+905300,01,"Pipe or conduit, plastic, rigid",density,
+906015,00,"Animal feed supplements, in bags",fixed,60
+906230,00,"Pumps, power, NOI",fixed,85

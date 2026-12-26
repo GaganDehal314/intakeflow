@@ -23,6 +23,7 @@ from rapidfuzz import fuzz
 
 from .config import Matcher, MatchKey, MatchStrategy, TableSource, TenantConfig
 from .models import get_path, is_empty
+from .safe_eval import safe_eval
 
 log = logging.getLogger(__name__)
 
@@ -198,6 +199,14 @@ def _as_address(v: Any) -> dict[str, str]:
     return {"line1": str(v or ""), "name": "", "line2": "", "city": "", "state": "", "postal_code": ""}
 
 
+def _street_parts(doc: str, row: str) -> list[tuple[float, float]]:
+    parts = [(0.25, fuzz.token_set_ratio(norm_street(doc), norm_street(row)) / 100)]
+    num_doc, num_row = re.match(r"\s*(\d+)", doc), re.match(r"\s*(\d+)", row)
+    if num_doc and num_row:
+        parts.append((0.2, 1.0 if num_doc.group(1) == num_row.group(1) else 0.0))
+    return parts
+
+
 def address_score(doc: Any, row: Row, columns: list[str]) -> float:
     """columns = [line1, city, state, postal_code] (row column names, in that order)."""
     a = _as_address(doc)
@@ -206,12 +215,10 @@ def address_score(doc: Any, row: Row, columns: list[str]) -> float:
     parts: list[tuple[float, float]] = []
     if a["postal_code"] and r["postal_code"]:
         parts.append((0.35, 1.0 if a["postal_code"][:5] == r["postal_code"][:5] else 0.0))
-    if a["line1"] and r["line1"]:
-        num_a = re.match(r"\s*(\d+)", a["line1"])
-        num_r = re.match(r"\s*(\d+)", r["line1"])
-        if num_a and num_r:
-            parts.append((0.2, 1.0 if num_a.group(1) == num_r.group(1) else 0.0))
-        parts.append((0.25, fuzz.token_set_ratio(norm_street(a["line1"]), norm_street(r["line1"])) / 100))
+    # The street may be on either line: "Bonded warehouse" / "Port Road 3" is as common as the other way round.
+    streets = [a[k] for k in ("line1", "line2") if a[k]]
+    if streets and r["line1"]:
+        parts += max((_street_parts(s, r["line1"]) for s in streets), key=lambda p: sum(w * s for w, s in p) / sum(w for w, _ in p))
     if a["city"] and r["city"]:
         parts.append((0.1, fuzz.ratio(norm_text(a["city"]), norm_text(r["city"])) / 100))
     if a["state"] and r["state"]:
@@ -285,12 +292,27 @@ def _scoped_rows(store: ReferenceStore, strat: MatchStrategy, ctx: dict, line: d
     return rows
 
 
+def applies(strat: MatchStrategy, ctx: dict, line: dict | None = None) -> bool:
+    """Whether the strategy's `when` condition holds for this document."""
+    if not strat.when:
+        return True
+    env = {"header": ctx.get("header", {}), "resolved": ctx.get("resolved", {}), "meta": ctx.get("meta", {}), "line": line}
+    try:
+        return bool(safe_eval(strat.when, env))
+    except Exception:  # it compares a value the document does not have
+        return False
+
+
 def score_strategy(
     store: ReferenceStore, strat: MatchStrategy, ctx: dict, line: dict | None, top_k: int = 5
 ) -> list[Candidate] | None:
-    """None when none of the strategy's input fields are present on the document."""
+    """None when the strategy does not apply, or none of its input fields are on the document."""
+    if not applies(strat, ctx, line):
+        return None
     present = [(k, get_path(ctx, k.field, line)) for k in strat.keys]
-    present = [(k, v) for k, v in present if not is_empty(v)]
+    # A party with a name but no address is matched on its name, not marked down for the missing address.
+    present = [(k, v) for k, v in present if not is_empty(v) and not (k.method == "address" and not any(
+        _as_address(v)[p] for p in ("line1", "city", "state", "postal_code")))]
     if not present:
         return None
     total_w = sum(k.weight for k, _ in present)
