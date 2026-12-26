@@ -3,9 +3,10 @@
     python eval/make_bol_set.py
 
 All companies, people, item numbers and streets are invented. The set looks like one day at a freight
-terminal: five shippers that each use one layout again and again (six documents each, three with a text
+terminal: seven shippers that each use one layout again and again (six documents each, three with a text
 layer and two that only ever arrive as scans), and the odd ones: a handwritten form, a phone photo, a stack
-of papers scanned in one go, a second scan of a bill already entered, a delivery receipt.
+of papers scanned in one go, a second scan of a bill already entered, a delivery receipt. WEEK adds the days before,
+in worse shape: carbon copies, more handwriting, more phone pictures, stamps and folds (wear.py).
 
 Every value is written once, in SHIPMENTS. The page and its label are both made from it, so they cannot
 disagree. `off` lists what was planted wrong on purpose, and `flags` what the checks have to say about it.
@@ -28,18 +29,23 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+from wear import fax, paper, pen, phone, ring, stamp
 
 reportlab.rl_config.invariant = 1
 
 HERE = Path(__file__).parent
 ROOT = HERE / "packs" / "bill_of_lading"
 pdfmetrics.registerFont(TTFont("Hand", str(HERE / "fonts" / "Caveat-Bold.ttf")))
+pdfmetrics.registerFont(TTFont("Kalam", str(HERE / "fonts" / "Kalam-Regular.ttf")))
+pdfmetrics.registerFont(TTFont("Reenie", str(HERE / "fonts" / "ReenieBeanie.ttf")))
 
 SHIPPERS = {
     "harlan": ("Harlan Tool & Fastener Co", "2200 Industrial Dr", "Rockford", "IL", "61109"),
     "prairie": ("Prairie Coatings Inc", "415 Solvent Way", "Des Moines", "IA", "50313"),
     "lakeshore": ("Lakeshore Store Fixtures LLC", "900 Harbor Rd", "Milwaukee", "WI", "53207"),
     "corvid": ("Corvid Home Supply", "7100 Distribution Pkwy", "Indianapolis", "IN", "46241"),
+    "midvale": ("Midvale Machine Works", "77 Foundry St", "Peoria", "IL", "61604"),
+    "ferris": ("Ferris & Daughter Pump Repair", "RR 2 Box 118", "Dubuque", "IA", "52001"),
 }
 NORTHLANE = ("Northlane Logistics LLC", "350 Exchange St Ste 1200", "Chicago", "IL", "60604")
 TAMARACK = ("Tamarack Freight Audit & Pay", "PO Box 7710", "Minneapolis", "MN", "55440")
@@ -79,12 +85,12 @@ def row(units: int, kind: str, pieces: int, what: str, weight: int, item: tuple,
 
 def bol(shipper: str, no: str, pro: str, date: str, to: tuple, terms: str, po: str, rows: list[dict], *, bill: tuple | None = None,
         services: tuple = (), cod: float | None = None, phone: str | None = None, note: str = "", signed: int | None = None,
-        driver: str = "R. Ortiz", total_weight: int | None = None, status: str = "exported", flags: tuple = (), ship_from: tuple | None = None) -> dict[str, Any]:
+        driver: str = "R. Ortiz", total_weight: int | None = None, status: str = "exported", flags: tuple = (), ship_from: tuple | None = None, font: str = "Hand", wear: Any = None) -> dict[str, Any]:
     units = sum(r["units"] for r in rows)
     return {"layout": shipper, "from": ship_from or SHIPPERS.get(shipper), "no": no, "pro": pro, "date": date, "to": to, "terms": terms, "po": po,
             "rows": rows, "bill": bill, "services": services, "cod": cod, "phone": phone, "note": note, "driver": driver,
             "signed": units if signed is None else signed, "units": units,
-            "weight": total_weight or sum(r["weight"] for r in rows), "status": status, "flags": flags}
+            "weight": total_weight or sum(r["weight"] for r in rows), "status": status, "flags": flags, "font": font, "wear": wear}
 
 
 HOLD = "needs_review"
@@ -187,6 +193,77 @@ SHIPMENTS: dict[str, dict[str, Any]] = {
         row(1, "SKD", 1, "Machinery parts, conveyor frame", 1475, PARTS)], bill=NORTHLANE, ship_from=("Dubuque Pattern Works", "505 Cedar Cross Rd", "Dubuque", "IA", "52003"), driver="K. Lindqvist"),
 }
 
+PEORIA_PAINT, TRI_COUNTY = ("Prairie Paint & Glass", "508 Main St", "Peoria", "IL", "61604"), ("Tri-County Implement", "4400 S Limit Ave", "Springfield", "MO", "65807")
+BAYSIDE, TOOL_CRIB = ("Bayside Marine Supply", "1201 Velp Ave", "Green Bay", "WI", "54304"), ("Summit City Tool Crib", "2020 Goshen Rd", "Fort Wayne", "IN", "46804")
+DARK, OAK, STEEL = (48, 44, 42), (104, 74, 46), (86, 90, 96)  # what lies under a page when the driver takes its picture
+
+WEEK: dict[str, dict[str, Any]] = {
+    # ---- Midvale: the third sheet of a carbon set, violet and never quite inside the boxes
+    "midvale_1": bol("midvale", "M 40771", "604-117910", "2026-12-07", GLF, "prepaid", "GL-21150", [
+        row(2, "SKD", 2, "Machinery parts, shafts", 2640, PARTS), row(1, "PLT", 12, "Pumps, gear type", 780, PUMPS)], driver="T. Banks",
+        wear=lambda p: paper(p, [], 1.1, (0.5,), seed=81, tone=(255, 240, 236))),
+    "midvale_2": bol("midvale", "M 40778", "604-117926", "2026-12-08", SUMMIT, "collect", "SBP-7702", [
+        row(1, "SKD", 1, "Machinery parts, pulley", 465, PARTS)], wear=lambda p: phone(p, folds=(0.33, 0.66), seed=82, desk=STEEL, tone=(255, 238, 232))),
+    "midvale_3": bol("midvale", "M 40783", "604-117958", "2026-12-09", TOOL_CRIB, "prepaid", "SCT-1190", [
+        row(3, "PLT", 30, "Machinery parts, flanges", 4110, PARTS), row(2, "PLT", 60, "Bolts, steel, in boxes", 2980, BOLTS)], total_weight=7190, status=HOLD, flags=("weight_total",),
+        wear=lambda p: paper(p, [stamp(0.6, 0.7, "RECEIVED\nDEC 09 2026", "blue", 7)], -1.6, seed=83, tone=(255, 240, 236))),
+    "midvale_4": bol("midvale", "M 40790", "604-118004", "2026-12-10", ("Buckeye Pump Service", "1290 Parsons Ave", "Columbus", "OH", "43207"), "prepaid", "BPS-552", [
+        row(2, "CRATE", 2, "Pumps, power, rebuilt", 1890, PUMPS)], signed=1, status=HOLD, flags=("driver_count",), driver="K. Lindqvist",
+        wear=lambda p: phone(p, folds=(-0.5,), seed=84, desk=OAK, tone=(255, 238, 232), turn=-0.6)),
+    "midvale_5": bol("midvale", "M 40796", "604-118061", "2026-12-11", BLUE, "prepaid", "BRG-400098", [
+        row(1, "SKD", 1, "Machinery parts, conveyor rollers", 1320, PARTS), row(1, "PLT", 20, "Hand tools, pullers", 410, TOOLS), row(2, "PLT", 80, "Nuts and washers, steel", 3050, BOLTS)],
+        wear=lambda p: paper(p, [ring(0.12, 0.6)], 0.9, (0.33, 0.66), seed=85, tone=(255, 240, 236))),
+    # ---- filled in with a pen, by people who have done it a thousand times
+    "ferris_1": bol("hand", "0288", "604-117933", "2026-12-08", ("Capitol Pump & Well", "2211 Seminole Hwy", "Madison", "WI", "53713"), "collect", "CPW-097", [
+        row(1, "CRATE", 1, "Pump, rebuilt", 340, PUMPS)], ship_from=SHIPPERS["ferris"], font="Kalam", status=HOLD, flags=("payer_not_found",), wear=lambda p: phone(p, seed=86, desk=OAK)),
+    "ferris_2": bol("hand", "0291", "604-117990", "2026-12-10", GLF, "collect", "GL-21177", [
+        row(2, "SKD", 2, "Pumps", 910, PUMPS), row(1, "PLT", 9, "Machinery parts", 655, PARTS)], ship_from=SHIPPERS["ferris"], font="Kalam", wear=lambda p: phone(p, folds=(0.5,), seed=87, desk=DARK, turn=-0.7)),
+    "ferris_3": bol("hand", "0296", "604-118733", "2026-12-14", SUMMIT, "collect", "SBP-7739", [
+        row(1, "PLT", 4, "Machinery parts", 520, PARTS)], ship_from=SHIPPERS["ferris"], font="Kalam", wear=lambda p: paper(p, [ring(0.7, 0.7)], 1.9, (0.33, 0.66), seed=88, tone=(252, 248, 236))),
+    "ferris_4": bol("hand", "0301", "604-119790", "2026-12-17", HEART, "collect", "HFR 88161", [
+        row(3, "SKD", 3, "Pumps, sump", 1275, PUMPS)], signed=2, status=HOLD, flags=("driver_count",), ship_from=SHIPPERS["ferris"], font="Kalam", wear=lambda p: phone(p, seed=89, desk=STEEL, turn=0.5)),
+    "handwritten_2": bol("hand", "1129", "604-117971", "2026-12-09", BLUE, "collect", "BRG-400083", [
+        row(4, "PLT", 24, "Machinery parts", 3480, PARTS)], ship_from=("Rock River Castings", "1901 Kishwaukee St", "Rockford", "IL", "61109"), driver="T. Banks", wear=lambda p: paper(p, [pen(0.6, 0.66, "dock 4", 44, "red", 6)], -1.2, seed=90)),
+    "handwritten_3": bol("hand", "1138", "604-118118", "2026-12-11", GLF, "collect", "GL-21191", [
+        row(1, "SKD", 1, "Machinery parts", 1105, PARTS), row(2, "DRM", 2, "Solvent", 860, SOLVENT)], ship_from=("Rock River Castings", "1901 Kishwaukee St", "Rockford", "IL", "61109"), wear=lambda p: phone(p, folds=(0.5, -0.5), seed=91, desk=DARK, turn=0.6)),
+    # ---- the known shippers on the days before
+    "harlan_7": bol("harlan", "HTF-0088140", "604-117902", "2026-12-07", BAYSIDE, "prepaid", "BMS-4410", [
+        row(2, "PLT", 88, "Hex bolts, stainless, in boxes", 3120, BOLTS), row(1, "PLT", 26, "Hand tools, ratchets", 540, TOOLS)], wear=lambda p: phone(p, [pen(0.55, 0.52, "Bay 12", 46)], seed=92, desk=STEEL)),
+    "harlan_8": bol("harlan", "HTF-0088162", "604-117947", "2026-12-08", BLUE, "collect", "BRG-400061", [
+        row(5, "PLT", 240, "Anchor bolts, steel, in kegs", 9840, BOLTS)], services=("appointment",), note="Call receiving 816-555-0177 for dock appointment.", driver="T. Banks", wear=lambda p: fax(p, sender="12/08/2026 16:20  HARLAN SHIPPING", seed=21)),
+    "harlan_9": bol("harlan", "HTF-0088187", "604-118029", "2026-12-10", ("Three Rivers Industrial", "5120 Illinois Rd", "Fort Wayne", "IN", "46804"), "prepaid", "TRI-5490", [
+        row(2, "PLT", 70, "Hand tools, vises", 1960, TOOLS, cls=60), row(1, "PLT", 50, "Rivets, steel, in boxes", 1710, BOLTS)], status=HOLD, flags=("class_differs",), wear=lambda p: paper(p, [stamp(0.62, 0.62, "DOCK 7\nLOADED", "green", -6)], 0.8, seed=93)),
+    "prairie_7": bol("prairie", "PC55071", "604-117918", "2026-12-07", PEORIA_PAINT, "prepaid", "PPG-2204", [
+        row(1, "PLT", 40, "PAINT", 1760, PAINT, hm=("UN1263", "3", "II")), row(2, "DRM", 2, "PAINT RELATED MATERIAL", 860, SOLVENT, hm=("UN1263", "3", "II"))], phone=CHEM, wear=lambda p: phone(p, folds=(0.5,), seed=94, desk=OAK, turn=-0.5)),
+    "prairie_8": bol("prairie", "PC55094", "604-117984", "2026-12-09", HEART, "prepaid", "HFR 88097", [
+        row(3, "PLT", 132, "Paint, latex, not regulated", 6010, PAINT), row(1, "PLT", 30, "PAINT", 1310, PAINT, hm=("UN1263", "3", "III"))], status=HOLD, flags=("hazmat_phone",), wear=lambda p: paper(p, [ring(0.7, 0.45)], 1.0, (0.33, 0.66), seed=95)),
+    "lakeshore_7": bol("lakeshore", "LS-26-4402", "604-117966", "2026-12-08", BLUE, "prepaid", "BRG-400077", [
+        row(6, "CRATE", 6, "Display counters, set up", 1920, DISPLAY, (72, 40, 50)), row(4, "PLT", 60, "Metal shelving, knocked down flat", 4200, SHELVING, (48, 40, 30)), row(1, "PLT", 8, "Sign holders, display", 210, DISPLAY, (48, 40, 38))]),
+    "lakeshore_8": bol("lakeshore", "LS-26-4431", "604-118088", "2026-12-11", ("Motor City Sporting", "31555 Plymouth Rd", "Livonia", "MI", "48150"), "prepaid", "MCS-7688", [
+        row(3, "CRATE", 3, "Display fixtures, set up", 540, DISPLAY, (60, 48, 60), cls=175)], status=HOLD, flags=("density_class",), wear=lambda p: phone(p, seed=96, desk=DARK, turn=0.8)),
+    "corvid_7": bol("corvid", "80043961", "604-117939", "2026-12-08", BLUE, "prepaid", "BRG-400069", [
+        row(1, "PLT", 24, "Table lamps", 260, LAMPS, (48, 40, 62)), row(1, "PLT", 28, "Desk lamps", 240, LAMPS, (48, 40, 58)), row(2, "PLT", 36, "Floor lamps", 410, LAMPS, (48, 40, 72)),
+        row(2, "PLT", 60, "Storage baskets, household", 540, HOUSE, (48, 40, 70)), row(1, "PLT", 40, "Picture frames, household", 505, HOUSE, (48, 40, 44)), row(1, "PLT", 32, "Kitchen canisters, household", 620, HOUSE, (48, 40, 50)),
+        row(1, "PLT", 18, "Mirrors, household", 470, HOUSE, (48, 40, 56)), row(1, "PLT", 50, "Bath accessories, household", 380, HOUSE, (48, 40, 60)), row(1, "PLT", 20, "Rugs, household", 890, HOUSE, (60, 48, 40)),
+        row(1, "PLT", 22, "Wall clocks, household", 340, HOUSE, (48, 40, 48)), row(2, "PLT", 48, "Mailboxes and planters, household", 760, HOUSE, (48, 40, 56)), row(1, "PLT", 36, "Lanterns", 310, LAMPS, (48, 40, 52))], driver="K. Lindqvist"),
+    "corvid_8": bol("corvid", "80044012", "604-118075", "2026-12-11", ("Ellen Marsh", "902 Ridgewood Dr", "Topeka", "KS", "66614"), "prepaid", "WEB-118804", [
+        row(1, "PLT", 6, "Lanterns", 310, LAMPS, (48, 40, 52))], services=("residential", "liftgate"), note="PRIVATE HOME - LIFTGATE NEEDED", wear=lambda p: fax(p, sender="12/11/2026 07:48 CORVID DC4", seed=22)),
+    "northlane_7": bol("northlane", "NL-7702104", "604-117923", "2026-12-07", TRI_COUNTY, "third_party", "TCI-4471", [
+        row(6, "PLT", 240, "Feed supplements in 50 lb bags", 12300, FEED), row(1, "CRATE", 1, "Pump, irrigation, power", 420, PUMPS)], bill=NORTHLANE, services=("liftgate",), note="Farm store. Liftgate at delivery.", ship_from=("Cedar Valley Nutrition", "1200 Miller Ave SW", "Cedar Rapids", "IA", "52404")),
+    "northlane_8": bol("northlane", "NL-7702139", "604-118012", "2026-12-10", ("Key City Machine", "3155 Dodge St", "Dubuque", "IA", "52001"), "third_party", "KCM-8809", [
+        row(2, "SKD", 2, "Machinery parts, castings", 2870, PARTS)], bill=TAMARACK, ship_from=("Rock River Castings", "1901 Kishwaukee St", "Rockford", "IL", "61109"), status=HOLD, flags=("customer_on_hold",), wear=lambda p: phone(p, folds=(0.5,), seed=97, desk=STEEL, turn=-0.4)),
+}
+
+STACK: dict[str, dict[str, Any]] = {
+    "stack_4": bol("harlan", "HTF-0088193", "604-118041", "2026-12-10", SUMMIT, "prepaid", "SBP-7718", [row(1, "PLT", 44, "Hex nuts, steel, in boxes", 1520, BOLTS)], driver="K. Lindqvist"),
+    "stack_5": bol("midvale", "M 40792", "604-118044", "2026-12-10", HEART, "prepaid", "HFR 88103", [row(2, "SKD", 2, "Machinery parts, sprockets", 1730, PARTS)], driver="K. Lindqvist"),
+    "stack_6": bol("prairie", "PC55103", "604-118047", "2026-12-10", BLUE, "prepaid", "BRG-400091", [row(2, "PLT", 80, "PAINT", 3420, PAINT, hm=("UN1263", "3", "II"))], phone=CHEM, driver="K. Lindqvist"),
+    "stack_7": bol("corvid", "80043998", "604-118050", "2026-12-10", ("Twin Ports Home", "4120 Haines Rd", "Duluth", "MN", "55811"), "prepaid", "TPH-0897", [
+        row(1, "PLT", 24, "Table lamps", 260, LAMPS, (48, 40, 62)), row(1, "PLT", 20, "Rugs, household", 890, HOUSE, (60, 48, 40))], signed=3, driver="K. Lindqvist", status=HOLD, flags=("driver_count",)),
+    "stack_8": bol("northlane", "NL-7702150", "604-118053", "2026-12-10", ("Ozark Water Systems", "2750 W Division St", "Springfield", "MO", "65807"), "third_party", "OWS-5498", [
+        row(1, "CRATE", 1, "Pump, turbine, power", 690, PUMPS)], bill=NORTHLANE, ship_from=("Hoosier Flow Products", "6400 W Minnesota St", "Indianapolis", "IN", "46241"), driver="K. Lindqvist"),
+}
+
 SCANNED = {"lakeshore": 0.9, "corvid": -1.2}  # layouts that only arrive as scans, with their tilt
 KINDS = {"PLT": "pallet", "SKD": "skid", "CRATE": "crate", "DRM": "drum", "CTN": "carton", "BDL": "bundle"}
 SERVICES = {"liftgate": "Liftgate", "residential": "Residential", "inside": "Inside delivery", "appointment": "Appointment"}
@@ -200,6 +277,7 @@ class Sheet:
         self.buf = io.BytesIO()
         self.c = canvas.Canvas(self.buf, pagesize=size)
         self.w, self.h = size
+        self.pen = "Hand"
 
     def text(self, x: float, y: float, s: Any, font: str = "Helvetica", size: float = 8.5, right: bool = False, color: Any = 0) -> None:
         """y is measured from the top of the page."""
@@ -227,7 +305,7 @@ class Sheet:
     def hand(self, x: float, y: float, s: Any, size: float = 17, tilt: float = 2) -> None:
         self.c.saveState()
         self.c.setFillColorRGB(0.08, 0.12, 0.45)
-        self.c.setFont("Hand", size)
+        self.c.setFont(self.pen, size * (1 if self.pen == "Hand" else 0.8))
         self.c.translate(x, self.h - y)
         self.c.rotate(tilt)
         self.c.drawString(0, 0, str(s))
@@ -494,9 +572,44 @@ def northlane(b: dict) -> bytes:
     return s.pdf()
 
 
+def midvale(b: dict) -> bytes:
+    """The third sheet of a carbon set: printed form in gray, typed text in violet, a few points off the boxes."""
+    s, ink, f = Sheet(), "#4b3f86", "Courier"
+    s.text(40, 48, "MIDVALE MACHINE WORKS", "Times-Bold", 16, color=0.35)
+    s.text(40, 62, "77 Foundry St   Peoria, Illinois 61604", "Times-Roman", 10, color=0.35)
+    s.text(572, 48, "STRAIGHT BILL OF LADING", "Times-Bold", 12, right=True, color=0.35)
+    s.text(572, 62, "COPY 3  -  CARRIER", "Times-Roman", 9, right=True, color=0.35)
+    dx, dy = 5, 4  # the paper slipped in the typewriter
+    for x, y, w, t, v in ((40, 76, 170, "BILL NO.", b["no"]), (210, 76, 150, "DATE", us_date(b["date"], "dash")), (40, 106, 320, "CONSIGNEE", b["to"][0].upper()), (40, 136, 320, "STREET", b["to"][1].upper()),
+                          (40, 166, 320, "DESTINATION", f"{b['to'][2].upper()} {b['to'][3]} {b['to'][4]}"), (40, 196, 160, "CUSTOMER ORDER", b["po"]), (200, 196, 160, "CHARGES", b["terms"].upper()), (360, 166, 212, "ROUTE", "EXAMPLE MOTOR FREIGHT")):
+        s.box(x, y, w, 30, line=0.4)
+        s.text(x + 3, y + 8, t, "Times-Roman", 6.5, color=0.35)
+        s.text(x + 6 + dx, y + 20 + dy, v, f, 10.5, color=ink)
+    s.sticker(392, 84, b["pro"])
+    cols = [("UNITS", 50), ("KIND", 56), ("PCS", 40), ("ARTICLES", 210), ("NMFC", 74), ("CLASS", 44), ("WEIGHT", 58)]
+    y = s.table(40, 242, cols, [], "Times-Roman", 9, min_rows=8, pad=12)
+    for i, r in enumerate(b["rows"]):
+        x = 40
+        for (_, w), v in zip(cols, (r["units"], KINDS[r["kind"]].upper(), r["pieces"], r["what"].upper()[:33], f"{r['item']}-{r['sub']}", cls(r), r["weight"])):
+            s.text(x + 5 + dx, 242 + 23.25 * (i + 1) + 13 + dy, v, f, 10, color=ink)
+            x += w
+    s.text(40, y + 22, "TOTAL UNITS", "Times-Roman", 9, color=0.35)
+    s.text(118, y + 25, b["units"], f, 11, color=ink)
+    s.text(420, y + 22, "TOTAL LBS", "Times-Roman", 9, color=0.35)
+    s.text(490, y + 25, b["weight"], f, 11, color=ink)
+    s.text(40, 640, "Shipper", "Times-Roman", 9, color=0.35)
+    s.hand(90, 640, "Gus Halvorsen", 19)
+    s.text(300, 640, "Driver", "Times-Roman", 9, color=0.35)
+    s.hand(336, 640, b["driver"], 19)
+    s.text(462, 640, "Units taken", "Times-Roman", 9, color=0.35)
+    s.hand(520, 641, b["signed"], 22)
+    return s.pdf()
+
+
 def hand(b: dict) -> bytes:
     """The pad of blank forms every small shipper has, filled in with a pen."""
     s = Sheet()
+    s.pen = b["font"]
     s.text(180, 50, "STRAIGHT BILL OF LADING - SHORT FORM", "Helvetica-Bold", 12)
     for t, x, y, x2 in (("Shipper", 40, 90, 330), ("Address", 40, 114, 330), ("City/State/Zip", 40, 138, 330), ("Consignee", 40, 170, 330), ("Address", 40, 194, 330), ("City/State/Zip", 40, 218, 330),
                         ("B/L No.", 350, 90, 572), ("Date", 350, 114, 572), ("P.O. No.", 350, 138, 572), ("Carrier", 350, 218, 572)):
@@ -509,7 +622,7 @@ def hand(b: dict) -> bytes:
     s.text(40, 250, "Freight charges:", "Helvetica-Bold", 8.5)
     s.check(130, 250, False, "Prepaid", 9)
     s.check(200, 250, False, "Collect", 9)
-    s.hand(200, 252, "X", 20, 0)
+    s.hand(130 if b["terms"] == "prepaid" else 200, 252, "X", 20, 0)
     y = s.table(40, 266, [("NO. UNITS", 60), ("TYPE", 60), ("DESCRIPTION OF ARTICLES", 200), ("NMFC", 82), ("CLASS", 50), ("WEIGHT", 80)], [], min_rows=7, size=9, pad=13)
     for i, r in enumerate(b["rows"]):
         top = 266 + 9 * 1.25 + 13
@@ -528,7 +641,7 @@ def hand(b: dict) -> bytes:
     return s.pdf()
 
 
-LAYOUTS = {"harlan": harlan, "prairie": prairie, "lakeshore": lakeshore, "corvid": corvid, "northlane": northlane, "hand": hand}
+LAYOUTS = {"harlan": harlan, "prairie": prairie, "lakeshore": lakeshore, "corvid": corvid, "northlane": northlane, "midvale": midvale, "hand": hand}
 
 
 def delivery_receipt() -> bytes:
@@ -605,16 +718,29 @@ def label(b: dict) -> dict[str, Any]:
     return out
 
 
+def morning_stack(draw: dict[str, bytes]) -> tuple[bytes, list[str]]:
+    """Five bills from five shippers, scanned in one go before the first coffee."""
+    names = ["stack_4", "stack_5", "stack_6", "stack_7", "stack_8"]
+    return paper(join(*(draw[n] for n in names)), {1: [stamp(0.62, 0.7, "TERMINAL RFD\nDEC 10 2026", "blue", 5)], 3: [ring(0.7, 0.5)], 4: [pen(0.1, 0.62, "2 doors", 44, "red", 5)]}, 0.9, seed=98), names
+
+
 def build() -> tuple[dict[str, bytes], list[dict]]:
     files: dict[str, bytes] = {}
     cases: list[dict] = []
-    draw = {k: LAYOUTS[b["layout"]](b) for k, b in SHIPMENTS.items()}
-    for k, b in SHIPMENTS.items():
-        if k.startswith("stack_"):
+    all_of = SHIPMENTS | WEEK | STACK
+    draw = {k: LAYOUTS[b["layout"]](b) for k, b in all_of.items()}
+    for k, b in all_of.items():
+        if k.startswith("stack_"):  # they come inside a stack
             continue
         if k == "photo":
             files["driver_photo.jpg"] = photo(draw[k])
             cases.append({"id": "driver-photo", "file": "docs/driver_photo.jpg", "expect": label(b)})
+            continue
+        if b["wear"]:
+            data = b["wear"](draw[k])
+            name = k + (".pdf" if data[:2] == b"%P" else ".jpg")
+            files[name] = data
+            cases.append({"id": k.replace("_", "-"), "file": f"docs/{name}", "expect": label(b)})
             continue
         tilt = -1.7 if k == "handwritten" else SCANNED.get(b["layout"])
         name = f"{k}.pdf"
@@ -622,6 +748,8 @@ def build() -> tuple[dict[str, bytes], list[dict]]:
         cases.append({"id": k.replace("_", "-"), "file": f"docs/{name}", "expect": label(b)})
     files["terminal_stack.pdf"] = scan(join(draw["stack_1"], delivery_receipt(), draw["stack_2"], draw["stack_3"]), 0.7)
     cases.append({"id": "terminal-stack", "file": "docs/terminal_stack.pdf", "expect": {"documents": [label(SHIPMENTS[f"stack_{i}"]) for i in (1, 2, 3)]}})
+    files["morning_stack.pdf"], names = morning_stack(draw)
+    cases.append({"id": "morning-stack", "file": "docs/morning_stack.pdf", "expect": {"documents": [label(STACK[n]) for n in names]}})
     files["harlan_1_again.pdf"] = scan(draw["harlan_1"], 1.5)
     again = label(SHIPMENTS["harlan_1"])
     again |= {"status": HOLD, "flags_include": ["duplicate_bol"], "flags_exclude": [c for c in again["flags_exclude"] if c != "duplicate_bol"]}

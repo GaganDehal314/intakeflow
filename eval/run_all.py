@@ -2,6 +2,7 @@
 
     python eval/run_all.py --provider claude_code --record   # real model, and keep its answers
     python eval/run_all.py --replay                          # no model: replay the kept answers
+    python eval/run_all.py --provider claude_code --record --replay   # real model, only for documents without a kept answer
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ def main() -> None:
     ap.add_argument("--record", action="store_true", help="keep the model's answers next to each set's cases")
     ap.add_argument("--replay", action="store_true", help="use the kept answers instead of a model")
     ap.add_argument("--out", type=Path, default=ROOT / "eval" / "runs")
-    a = ap.parse_args()
+    a = ap.parse_args()  # --record and --replay together: only documents that have no answer yet go to the model
     logging.basicConfig(level=logging.WARNING)
 
     reports = {}

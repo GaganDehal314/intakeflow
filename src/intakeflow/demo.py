@@ -30,6 +30,7 @@ def sample_sets() -> dict[str, tuple[str, Path]]:
 
 def run_demo(directory: Path, pack: str = "purchase_order") -> Pipeline:
     from .config import load_config
+    from .evaluate import case_files
     from .models import Attachment, InboundMessage
     from .orchestrator import Pipeline
     from .recordings import Replayer
@@ -47,7 +48,7 @@ def run_demo(directory: Path, pack: str = "purchase_order") -> Pipeline:
     for base, spec in specs:
         for case in spec["cases"]:
             llm.case = str(case["id"])
-            files = case.get("files") or [case["file"]]
+            files = case_files(case)
             p.process_message(InboundMessage(  # does nothing for files handled on an earlier start
                 source="upload", message_id=f"demo-{case['id']}", sender=case.get("sender", ""),
                 subject=case.get("subject", "") or Path(files[0]).stem.replace("_", " "), body=case.get("body", ""),

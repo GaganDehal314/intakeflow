@@ -2,7 +2,7 @@
 
 Used for regression testing the harness and, during a client pilot, to
 measure accuracy on the client's own samples: each case lists a file (or the
-files of one email) and the values the ERP records should have ended up with.
+files of one email, or only its `body`) and the values the ERP records should have ended up with.
 
     intakeflow eval -c config.yaml --cases cases.yaml [--provider claude_code]
 
@@ -148,16 +148,21 @@ def evaluate_document(job: Job, exp: dict[str, Any]) -> DocumentResult:
     return res
 
 
+def case_files(case: dict) -> list[str]:
+    """The files of a case. An order typed into the mail itself has none."""
+    return case.get("files") or ([case["file"]] if case.get("file") else [])
+
+
 def evaluate_case(pipeline: Any, case: dict, base: Path) -> CaseResult:
-    files = [base / f for f in case.get("files") or [case["file"]]]
-    label = ", ".join(f.name for f in files)
+    files = [base / f for f in case_files(case)]
+    label = ", ".join(f.name for f in files) or "email"
     res = CaseResult(id=case.get("id", label), file=label)
     exp = case.get("expect", {})
     expected = exp.get("documents") or [exp]
     t0 = time.time()
     try:
         jobs = pipeline.process_message(InboundMessage(
-            source="upload", message_id=res.id, sender=case.get("sender", ""), subject=case.get("subject", "") or files[0].name,
+            source="upload", message_id=res.id, sender=case.get("sender", ""), subject=case.get("subject", "") or label,
             received_at=datetime.combine(pipeline.ctx.as_of or date.today(), datetime.min.time(), UTC),  # the same prompt on every run
             body=case.get("body", ""), attachments=[Attachment.from_path(f) for f in files]))
     except Exception as e:  # pragma: no cover - surfaced in the report
@@ -210,7 +215,7 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
              record: Path | None = None, replay: Path | None = None) -> dict:
     from .llm import build_llm
     from .orchestrator import Pipeline
-    from .recordings import Recorder, Replayer
+    from .recordings import Recorder, Replayer, TopUp
 
     cfg = load_config(config)
     run_dir = out_dir / time.strftime("%Y%m%d-%H%M%S")
@@ -221,7 +226,11 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
             d.type, d.path = "folder", str((run_dir / "exports").resolve())
     if provider:
         cfg.agents.provider = provider  # type: ignore[assignment]
-    llm = Replayer.load(replay) if replay else Recorder(build_llm(cfg.agents))
+    llm: Any
+    if record and replay:
+        llm = TopUp(build_llm(cfg.agents), replay)
+    else:
+        llm = Replayer.load(replay) if replay else Recorder(build_llm(cfg.agents))
     pipeline = Pipeline(cfg, llm=llm, connectors=[])
 
     spec = yaml.safe_load(cases_file.read_text())
@@ -250,7 +259,7 @@ def run_eval(config: Path, cases_file: Path, out_dir: Path, provider: str | None
     passed = sum(r.passed for r in results)
     report = {
         "config": str(config),
-        "provider": "replay" if replay else cfg.agents.provider,
+        "provider": "replay" if replay and not record else cfg.agents.provider,
         "model": cfg.agents.extractor.model,
         "cases": len(results),
         "cases_fully_correct": sum(r.ok for r in results),

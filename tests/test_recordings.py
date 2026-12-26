@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 
 import pytest
 from conftest import BOLT, SUMMIT_PO, Script
@@ -69,3 +70,28 @@ def test_demo(tmp_path):
     n = p.jobs.total()
     assert n >= 5 and {j.status for j in p.jobs.list()} >= {"exported", "needs_review", "ignored"}
     assert run_demo(tmp_path / "d", "invoice").jobs.total() == n  # starting it again adds nothing
+
+
+def test_topping_up_asks_only_for_new_documents(tmp_path, monkeypatch):
+    """A set grows: kept answers are replayed, a mail without an attachment goes to the model, and both are kept."""
+    from conftest import text_pdf
+
+    (tmp_path / "a.pdf").write_bytes(text_pdf("a page with enough words on it to count as a text layer"))
+    old = "as_of: 2026-12-22\ncases:\n- {id: one, file: a.pdf, sender: jake@summithw.com, expect: {status: exported, fields: {header.po_number: S-1}}}\n"
+    (tmp_path / "cases.yaml").write_text(old)
+    config = tmp_path / "t" / "config.yaml"
+    shutil.copytree(TEMPLATES / "purchase_order", config.parent)
+    config.write_text(config.read_text() + "\nemail_body_documents: true\n")
+    kept, asked = tmp_path / "r.json", []
+    first = Script().add("purchase_order", SUMMIT_PO, [BOLT])
+    monkeypatch.setattr(llm_module, "build_llm", lambda cfg: FakeLLM(first))
+    run_eval(config, tmp_path / "cases.yaml", tmp_path / "live", record=kept)
+    before = json.loads(kept.read_text())
+
+    second = Script().add("purchase_order", {**SUMMIT_PO, "po_number": "S-2"}, [BOLT])
+    monkeypatch.setattr(llm_module, "build_llm", lambda cfg: FakeLLM(lambda *a: asked.append(1) or second(*a)))
+    (tmp_path / "cases.yaml").write_text(old + "- {id: two, sender: jake@summithw.com, subject: Order S-2, body: 'Please send us 100 of the usual bolts, order S-2', expect: {fields: {header.po_number: S-2}}}\n")
+    rep = run_eval(config, tmp_path / "cases.yaml", tmp_path / "more", record=kept, replay=kept)
+    after = json.loads(kept.read_text())
+    assert rep["accuracy"] == 1 and set(after) == {"one", "two"} and after["one"] == before["one"]
+    assert len(asked) == len(after["two"])

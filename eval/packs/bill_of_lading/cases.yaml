@@ -548,6 +548,390 @@ cases:
       hazard_class: null, packing_group: null}
     flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
       units_total, weight_total]
+- id: midvale-1
+  file: docs/midvale_1.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: M 40771, header.pro_number: 604-117910, header.ship_date: '2026-12-07', header.payment_terms: prepaid, header.po_numbers: GL-21150, header.shipper.name: Midvale Machine Works,
+      header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Great Lakes Fabrication LLC, header.consignee.line1: 1550
+        Commerce Pkwy, header.consignee.city: Toledo, header.consignee.state: OH, header.consignee.postal_code: '43612', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 3420, header.driver_units: 3}
+    lines:
+    - {units: 2, unit_type: skid, weight_lb: 2640, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 2, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 780, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 12, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: midvale-2
+  file: docs/midvale_2.jpg
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: M 40778, header.pro_number: 604-117926, header.ship_date: '2026-12-08', header.payment_terms: collect, header.po_numbers: SBP-7702, header.shipper.name: Midvale Machine Works,
+      header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Summit Building Products, header.consignee.line1: 480
+        Quarry Rd, header.consignee.city: Cedar Rapids, header.consignee.state: IA, header.consignee.postal_code: '52404', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 465, header.driver_units: 1}
+    lines:
+    - {units: 1, unit_type: skid, weight_lb: 465, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 1, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: midvale-3
+  file: docs/midvale_3.pdf
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: M 40783, header.pro_number: 604-117958, header.ship_date: '2026-12-09', header.payment_terms: prepaid, header.po_numbers: SCT-1190, header.shipper.name: Midvale Machine Works,
+      header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Summit City Tool Crib, header.consignee.line1: 2020
+        Goshen Rd, header.consignee.city: Fort Wayne, header.consignee.state: IN, header.consignee.postal_code: '46804', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 5, header.total_weight_lb: 7190, header.driver_units: 5}
+    lines:
+    - {units: 3, unit_type: pallet, weight_lb: 4110, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 30, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 2, unit_type: pallet, weight_lb: 2980, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 60, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_include: [weight_total]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total]
+- id: midvale-4
+  file: docs/midvale_4.jpg
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: M 40790, header.pro_number: 604-118004, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: BPS-552, header.shipper.name: Midvale Machine Works,
+      header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Buckeye Pump Service, header.consignee.line1: 1290
+        Parsons Ave, header.consignee.city: Columbus, header.consignee.state: OH, header.consignee.postal_code: '43207', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 2, header.total_weight_lb: 1890, header.driver_units: 1}
+    lines:
+    - {units: 2, unit_type: crate, weight_lb: 1890, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 2, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_include: [driver_count]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total,
+      weight_total]
+- id: midvale-5
+  file: docs/midvale_5.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: M 40796, header.pro_number: 604-118061, header.ship_date: '2026-12-11', header.payment_terms: prepaid, header.po_numbers: BRG-400098, header.shipper.name: Midvale Machine
+        Works, header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Bluestem Retail Group, header.consignee.line1: 1010
+        Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 4, header.total_weight_lb: 4780, header.driver_units: 4}
+    lines:
+    - {units: 1, unit_type: skid, weight_lb: 1320, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 1, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 410, nmfc_item: '901340', nmfc_sub: '01', freight_class: 70, hazmat: false, pieces: 20, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 2, unit_type: pallet, weight_lb: 3050, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 80, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: ferris-1
+  file: docs/ferris_1.jpg
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: 0288, header.pro_number: 604-117933, header.ship_date: '2026-12-08', header.payment_terms: collect, header.po_numbers: CPW-097, header.shipper.name: Ferris & Daughter Pump
+        Repair, header.shipper.line1: RR 2 Box 118, header.shipper.city: Dubuque, header.shipper.state: IA, header.shipper.postal_code: '52001', header.consignee.name: Capitol Pump & Well, header.consignee.line1: 2211
+        Seminole Hwy, header.consignee.city: Madison, header.consignee.state: WI, header.consignee.postal_code: '53713', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 340, header.driver_units: 1}
+    lines:
+    - {units: 1, unit_type: crate, weight_lb: 340, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_include: [payer_not_found]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, units_total, weight_total]
+- id: ferris-2
+  file: docs/ferris_2.jpg
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: 0291, header.pro_number: 604-117990, header.ship_date: '2026-12-10', header.payment_terms: collect, header.po_numbers: GL-21177, header.shipper.name: Ferris & Daughter Pump
+        Repair, header.shipper.line1: RR 2 Box 118, header.shipper.city: Dubuque, header.shipper.state: IA, header.shipper.postal_code: '52001', header.consignee.name: Great Lakes Fabrication LLC, header.consignee.line1: 1550
+        Commerce Pkwy, header.consignee.city: Toledo, header.consignee.state: OH, header.consignee.postal_code: '43612', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 1565, header.driver_units: 3}
+    lines:
+    - {units: 2, unit_type: skid, weight_lb: 910, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 655, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: ferris-3
+  file: docs/ferris_3.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: 0296, header.pro_number: 604-118733, header.ship_date: '2026-12-14', header.payment_terms: collect, header.po_numbers: SBP-7739, header.shipper.name: Ferris & Daughter Pump
+        Repair, header.shipper.line1: RR 2 Box 118, header.shipper.city: Dubuque, header.shipper.state: IA, header.shipper.postal_code: '52001', header.consignee.name: Summit Building Products, header.consignee.line1: 480
+        Quarry Rd, header.consignee.city: Cedar Rapids, header.consignee.state: IA, header.consignee.postal_code: '52404', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 520, header.driver_units: 1}
+    lines:
+    - {units: 1, unit_type: pallet, weight_lb: 520, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: ferris-4
+  file: docs/ferris_4.jpg
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: '0301', header.pro_number: 604-119790, header.ship_date: '2026-12-17', header.payment_terms: collect, header.po_numbers: HFR 88161, header.shipper.name: Ferris & Daughter
+        Pump Repair, header.shipper.line1: RR 2 Box 118, header.shipper.city: Dubuque, header.shipper.state: IA, header.shipper.postal_code: '52001', header.consignee.name: Heartland Farm & Ranch Supply,
+      header.consignee.line1: 6200 Grain Belt Hwy, header.consignee.city: Omaha, header.consignee.state: NE, header.consignee.postal_code: '68117', header.bill_to.name: null, header.bill_to.line1: null,
+      header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 1275, header.driver_units: 2}
+    lines:
+    - {units: 3, unit_type: skid, weight_lb: 1275, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_include: [driver_count]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total,
+      weight_total]
+- id: handwritten-2
+  file: docs/handwritten_2.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: '1129', header.pro_number: 604-117971, header.ship_date: '2026-12-09', header.payment_terms: collect, header.po_numbers: BRG-400083, header.shipper.name: Rock River Castings,
+      header.shipper.line1: 1901 Kishwaukee St, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Bluestem Retail Group, header.consignee.line1: 1010
+        Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 4, header.total_weight_lb: 3480, header.driver_units: 4}
+    lines:
+    - {units: 4, unit_type: pallet, weight_lb: 3480, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: handwritten-3
+  file: docs/handwritten_3.jpg
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: '1138', header.pro_number: 604-118118, header.ship_date: '2026-12-11', header.payment_terms: collect, header.po_numbers: GL-21191, header.shipper.name: Rock River Castings,
+      header.shipper.line1: 1901 Kishwaukee St, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Great Lakes Fabrication LLC, header.consignee.line1: 1550
+        Commerce Pkwy, header.consignee.city: Toledo, header.consignee.state: OH, header.consignee.postal_code: '43612', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 1965, header.driver_units: 3}
+    lines:
+    - {units: 1, unit_type: skid, weight_lb: 1105, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 2, unit_type: drum, weight_lb: 860, nmfc_item: '902260', nmfc_sub: '00', freight_class: 65, hazmat: false, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: harlan-7
+  file: docs/harlan_7.jpg
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: HTF-0088140, header.pro_number: 604-117902, header.ship_date: '2026-12-07', header.payment_terms: prepaid, header.po_numbers: BMS-4410, header.shipper.name: Harlan Tool &
+        Fastener Co, header.shipper.line1: 2200 Industrial Dr, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Bayside Marine Supply,
+      header.consignee.line1: 1201 Velp Ave, header.consignee.city: Green Bay, header.consignee.state: WI, header.consignee.postal_code: '54304', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 3660, header.driver_units: 3}
+    lines:
+    - {units: 2, unit_type: pallet, weight_lb: 3120, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 88, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 540, nmfc_item: '901340', nmfc_sub: '01', freight_class: 70, hazmat: false, pieces: 26, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: harlan-8
+  file: docs/harlan_8.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: HTF-0088162, header.pro_number: 604-117947, header.ship_date: '2026-12-08', header.payment_terms: collect, header.po_numbers: BRG-400061, header.shipper.name: Harlan Tool
+        & Fastener Co, header.shipper.line1: 2200 Industrial Dr, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Bluestem Retail Group,
+      header.consignee.line1: 1010 Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null,
+      header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: true,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 5, header.total_weight_lb: 9840, header.driver_units: 5}
+    lines:
+    - {units: 5, unit_type: pallet, weight_lb: 9840, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 240, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: harlan-9
+  file: docs/harlan_9.pdf
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: HTF-0088187, header.pro_number: 604-118029, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: TRI-5490, header.shipper.name: Harlan Tool &
+        Fastener Co, header.shipper.line1: 2200 Industrial Dr, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Three Rivers Industrial,
+      header.consignee.line1: 5120 Illinois Rd, header.consignee.city: Fort Wayne, header.consignee.state: IN, header.consignee.postal_code: '46804', header.bill_to.name: null, header.bill_to.line1: null,
+      header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 3670, header.driver_units: 3}
+    lines:
+    - {units: 2, unit_type: pallet, weight_lb: 1960, nmfc_item: '901340', nmfc_sub: '01', freight_class: 60, hazmat: false, pieces: 70, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 1710, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 50, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    flags_include: [class_differs]
+    flags_exclude: [customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total,
+      weight_total]
+- id: prairie-7
+  file: docs/prairie_7.jpg
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: PC55071, header.pro_number: 604-117918, header.ship_date: '2026-12-07', header.payment_terms: prepaid, header.po_numbers: PPG-2204, header.shipper.name: Prairie Coatings
+        Inc, header.shipper.line1: 415 Solvent Way, header.shipper.city: Des Moines, header.shipper.state: IA, header.shipper.postal_code: '50313', header.consignee.name: Prairie Paint & Glass, header.consignee.line1: 508
+        Main St, header.consignee.city: Peoria, header.consignee.state: IL, header.consignee.postal_code: '61604', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null, header.bill_to.state: null,
+      header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false, header.cod_amount: null, header.emergency_phone: 1-800-555-0119,
+      header.total_units: 3, header.total_weight_lb: 2620, header.driver_units: 3}
+    lines:
+    - {units: 1, unit_type: pallet, weight_lb: 1760, nmfc_item: '902210', nmfc_sub: '00', freight_class: 55, hazmat: true, pieces: 40, length_in: null, width_in: null, height_in: null, un_number: UN1263,
+      hazard_class: '3', packing_group: II}
+    - {units: 2, unit_type: drum, weight_lb: 860, nmfc_item: '902260', nmfc_sub: '00', freight_class: 65, hazmat: true, pieces: 2, length_in: null, width_in: null, height_in: null, un_number: UN1263, hazard_class: '3',
+      packing_group: II}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: prairie-8
+  file: docs/prairie_8.pdf
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: PC55094, header.pro_number: 604-117984, header.ship_date: '2026-12-09', header.payment_terms: prepaid, header.po_numbers: HFR 88097, header.shipper.name: Prairie Coatings
+        Inc, header.shipper.line1: 415 Solvent Way, header.shipper.city: Des Moines, header.shipper.state: IA, header.shipper.postal_code: '50313', header.consignee.name: Heartland Farm & Ranch Supply,
+      header.consignee.line1: 6200 Grain Belt Hwy, header.consignee.city: Omaha, header.consignee.state: NE, header.consignee.postal_code: '68117', header.bill_to.name: null, header.bill_to.line1: null,
+      header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 4, header.total_weight_lb: 7320, header.driver_units: 4}
+    lines:
+    - {units: 3, unit_type: pallet, weight_lb: 6010, nmfc_item: '902210', nmfc_sub: '00', freight_class: 55, hazmat: false, pieces: 132, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 1310, nmfc_item: '902210', nmfc_sub: '00', freight_class: 55, hazmat: true, pieces: 30, length_in: null, width_in: null, height_in: null, un_number: UN1263,
+      hazard_class: '3', packing_group: III}
+    flags_include: [hazmat_phone]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, item_not_found, payer_not_found, units_total,
+      weight_total]
+- id: lakeshore-7
+  file: docs/lakeshore_7.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: LS-26-4402, header.pro_number: 604-117966, header.ship_date: '2026-12-08', header.payment_terms: prepaid, header.po_numbers: BRG-400077, header.shipper.name: Lakeshore Store
+        Fixtures LLC, header.shipper.line1: 900 Harbor Rd, header.shipper.city: Milwaukee, header.shipper.state: WI, header.shipper.postal_code: '53207', header.consignee.name: Bluestem Retail Group, header.consignee.line1: 1010
+        Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 11, header.total_weight_lb: 6330, header.driver_units: 11}
+    lines:
+    - {units: 6, unit_type: crate, weight_lb: 1920, nmfc_item: '903510', nmfc_sub: '02', freight_class: 250, hazmat: false, pieces: 6, length_in: 72, width_in: 40, height_in: 50, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 4, unit_type: pallet, weight_lb: 4200, nmfc_item: '903540', nmfc_sub: '00', freight_class: 60, hazmat: false, pieces: 60, length_in: 48, width_in: 40, height_in: 30, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 210, nmfc_item: '903510', nmfc_sub: '02', freight_class: 175, hazmat: false, pieces: 8, length_in: 48, width_in: 40, height_in: 38, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: lakeshore-8
+  file: docs/lakeshore_8.jpg
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: LS-26-4431, header.pro_number: 604-118088, header.ship_date: '2026-12-11', header.payment_terms: prepaid, header.po_numbers: MCS-7688, header.shipper.name: Lakeshore Store
+        Fixtures LLC, header.shipper.line1: 900 Harbor Rd, header.shipper.city: Milwaukee, header.shipper.state: WI, header.shipper.postal_code: '53207', header.consignee.name: Motor City Sporting, header.consignee.line1: 31555
+        Plymouth Rd, header.consignee.city: Livonia, header.consignee.state: MI, header.consignee.postal_code: '48150', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 3, header.total_weight_lb: 540, header.driver_units: 3}
+    lines:
+    - {units: 3, unit_type: crate, weight_lb: 540, nmfc_item: '903510', nmfc_sub: '02', freight_class: 175, hazmat: false, pieces: 3, length_in: 60, width_in: 48, height_in: 60, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_include: [density_class]
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total,
+      weight_total]
+- id: corvid-7
+  file: docs/corvid_7.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: '80043961', header.pro_number: 604-117939, header.ship_date: '2026-12-08', header.payment_terms: prepaid, header.po_numbers: BRG-400069, header.shipper.name: Corvid Home
+        Supply, header.shipper.line1: 7100 Distribution Pkwy, header.shipper.city: Indianapolis, header.shipper.state: IN, header.shipper.postal_code: '46241', header.consignee.name: Bluestem Retail Group,
+      header.consignee.line1: 1010 Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null,
+      header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 15, header.total_weight_lb: 5725, header.driver_units: 15}
+    lines:
+    - {units: 1, unit_type: pallet, weight_lb: 260, nmfc_item: '904475', nmfc_sub: '03', freight_class: 250, hazmat: false, pieces: 24, length_in: 48, width_in: 40, height_in: 62, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 240, nmfc_item: '904475', nmfc_sub: '03', freight_class: 250, hazmat: false, pieces: 28, length_in: 48, width_in: 40, height_in: 58, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 2, unit_type: pallet, weight_lb: 410, nmfc_item: '904475', nmfc_sub: '03', freight_class: 250, hazmat: false, pieces: 36, length_in: 48, width_in: 40, height_in: 72, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 2, unit_type: pallet, weight_lb: 540, nmfc_item: '904410', nmfc_sub: '00', freight_class: 250, hazmat: false, pieces: 60, length_in: 48, width_in: 40, height_in: 70, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 505, nmfc_item: '904410', nmfc_sub: '00', freight_class: 92.5, hazmat: false, pieces: 40, length_in: 48, width_in: 40, height_in: 44, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 620, nmfc_item: '904410', nmfc_sub: '00', freight_class: 92.5, hazmat: false, pieces: 32, length_in: 48, width_in: 40, height_in: 50, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 470, nmfc_item: '904410', nmfc_sub: '00', freight_class: 125, hazmat: false, pieces: 18, length_in: 48, width_in: 40, height_in: 56, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 380, nmfc_item: '904410', nmfc_sub: '00', freight_class: 175, hazmat: false, pieces: 50, length_in: 48, width_in: 40, height_in: 60, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 890, nmfc_item: '904410', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 20, length_in: 60, width_in: 48, height_in: 40, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 340, nmfc_item: '904410', nmfc_sub: '00', freight_class: 125, hazmat: false, pieces: 22, length_in: 48, width_in: 40, height_in: 48, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 2, unit_type: pallet, weight_lb: 760, nmfc_item: '904410', nmfc_sub: '00', freight_class: 125, hazmat: false, pieces: 48, length_in: 48, width_in: 40, height_in: 56, un_number: null, hazard_class: null,
+      packing_group: null}
+    - {units: 1, unit_type: pallet, weight_lb: 310, nmfc_item: '904475', nmfc_sub: '03', freight_class: 175, hazmat: false, pieces: 36, length_in: 48, width_in: 40, height_in: 52, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: corvid-8
+  file: docs/corvid_8.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: '80044012', header.pro_number: 604-118075, header.ship_date: '2026-12-11', header.payment_terms: prepaid, header.po_numbers: WEB-118804, header.shipper.name: Corvid Home
+        Supply, header.shipper.line1: 7100 Distribution Pkwy, header.shipper.city: Indianapolis, header.shipper.state: IN, header.shipper.postal_code: '46241', header.consignee.name: Ellen Marsh, header.consignee.line1: 902
+        Ridgewood Dr, header.consignee.city: Topeka, header.consignee.state: KS, header.consignee.postal_code: '66614', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+      header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: true, header.residential_delivery: true, header.inside_delivery: false, header.appointment_delivery: false,
+      header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 310, header.driver_units: 1}
+    lines:
+    - {units: 1, unit_type: pallet, weight_lb: 310, nmfc_item: '904475', nmfc_sub: '03', freight_class: 175, hazmat: false, pieces: 6, length_in: 48, width_in: 40, height_in: 52, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: northlane-7
+  file: docs/northlane_7.pdf
+  expect:
+    document_type: bill_of_lading
+    status: exported
+    fields: {header.bol_number: NL-7702104, header.pro_number: 604-117923, header.ship_date: '2026-12-07', header.payment_terms: third_party, header.po_numbers: TCI-4471, header.shipper.name: Cedar Valley
+        Nutrition, header.shipper.line1: 1200 Miller Ave SW, header.shipper.city: Cedar Rapids, header.shipper.state: IA, header.shipper.postal_code: '52404', header.consignee.name: Tri-County Implement,
+      header.consignee.line1: 4400 S Limit Ave, header.consignee.city: Springfield, header.consignee.state: MO, header.consignee.postal_code: '65807', header.bill_to.name: Northlane Logistics LLC, header.bill_to.line1: 350
+        Exchange St Ste 1200, header.bill_to.city: Chicago, header.bill_to.state: IL, header.bill_to.postal_code: '60604', header.liftgate_delivery: true, header.residential_delivery: false, header.inside_delivery: false,
+      header.appointment_delivery: false, header.cod_amount: null, header.emergency_phone: null, header.total_units: 7, header.total_weight_lb: 12720, header.driver_units: 7}
+    lines:
+    - {units: 6, unit_type: pallet, weight_lb: 12300, nmfc_item: '906015', nmfc_sub: '00', freight_class: 60, hazmat: false, pieces: 240, length_in: null, width_in: null, height_in: null, un_number: null,
+      hazard_class: null, packing_group: null}
+    - {units: 1, unit_type: crate, weight_lb: 420, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 1, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+      units_total, weight_total]
+- id: northlane-8
+  file: docs/northlane_8.jpg
+  expect:
+    document_type: bill_of_lading
+    status: needs_review
+    fields: {header.bol_number: NL-7702139, header.pro_number: 604-118012, header.ship_date: '2026-12-10', header.payment_terms: third_party, header.po_numbers: KCM-8809, header.shipper.name: Rock River
+        Castings, header.shipper.line1: 1901 Kishwaukee St, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Key City Machine, header.consignee.line1: 3155
+        Dodge St, header.consignee.city: Dubuque, header.consignee.state: IA, header.consignee.postal_code: '52001', header.bill_to.name: Tamarack Freight Audit & Pay, header.bill_to.line1: PO Box 7710,
+      header.bill_to.city: Minneapolis, header.bill_to.state: MN, header.bill_to.postal_code: '55440', header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false,
+      header.appointment_delivery: false, header.cod_amount: null, header.emergency_phone: null, header.total_units: 2, header.total_weight_lb: 2870, header.driver_units: 2}
+    lines:
+    - {units: 2, unit_type: skid, weight_lb: 2870, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 2, length_in: null, width_in: null, height_in: null, un_number: null, hazard_class: null,
+      packing_group: null}
+    flags_include: [customer_on_hold]
+    flags_exclude: [class_differs, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total, weight_total]
 - id: terminal-stack
   file: docs/terminal_stack.pdf
   expect:
@@ -585,6 +969,73 @@ cases:
         header.appointment_delivery: false, header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 1475, header.driver_units: 1}
       lines:
       - {units: 1, unit_type: skid, weight_lb: 1475, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 1, length_in: null, width_in: null, height_in: null, un_number: null,
+        hazard_class: null, packing_group: null}
+      flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+        units_total, weight_total]
+- id: morning-stack
+  file: docs/morning_stack.pdf
+  expect:
+    documents:
+    - document_type: bill_of_lading
+      status: exported
+      fields: {header.bol_number: HTF-0088193, header.pro_number: 604-118041, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: SBP-7718, header.shipper.name: Harlan Tool
+          & Fastener Co, header.shipper.line1: 2200 Industrial Dr, header.shipper.city: Rockford, header.shipper.state: IL, header.shipper.postal_code: '61109', header.consignee.name: Summit Building Products,
+        header.consignee.line1: 480 Quarry Rd, header.consignee.city: Cedar Rapids, header.consignee.state: IA, header.consignee.postal_code: '52404', header.bill_to.name: null, header.bill_to.line1: null,
+        header.bill_to.city: null, header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+        header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 1520, header.driver_units: 1}
+      lines:
+      - {units: 1, unit_type: pallet, weight_lb: 1520, nmfc_item: '901120', nmfc_sub: '00', freight_class: 50, hazmat: false, pieces: 44, length_in: null, width_in: null, height_in: null, un_number: null,
+        hazard_class: null, packing_group: null}
+      flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+        units_total, weight_total]
+    - document_type: bill_of_lading
+      status: exported
+      fields: {header.bol_number: M 40792, header.pro_number: 604-118044, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: HFR 88103, header.shipper.name: Midvale Machine
+          Works, header.shipper.line1: 77 Foundry St, header.shipper.city: Peoria, header.shipper.state: IL, header.shipper.postal_code: '61604', header.consignee.name: Heartland Farm & Ranch Supply, header.consignee.line1: 6200
+          Grain Belt Hwy, header.consignee.city: Omaha, header.consignee.state: NE, header.consignee.postal_code: '68117', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+        header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+        header.cod_amount: null, header.emergency_phone: null, header.total_units: 2, header.total_weight_lb: 1730, header.driver_units: 2}
+      lines:
+      - {units: 2, unit_type: skid, weight_lb: 1730, nmfc_item: '905120', nmfc_sub: '00', freight_class: 65, hazmat: false, pieces: 2, length_in: null, width_in: null, height_in: null, un_number: null,
+        hazard_class: null, packing_group: null}
+      flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+        units_total, weight_total]
+    - document_type: bill_of_lading
+      status: exported
+      fields: {header.bol_number: PC55103, header.pro_number: 604-118047, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: BRG-400091, header.shipper.name: Prairie Coatings
+          Inc, header.shipper.line1: 415 Solvent Way, header.shipper.city: Des Moines, header.shipper.state: IA, header.shipper.postal_code: '50313', header.consignee.name: Bluestem Retail Group, header.consignee.line1: 1010
+          Market Ave, header.consignee.city: Kansas City, header.consignee.state: MO, header.consignee.postal_code: '64106', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+        header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+        header.cod_amount: null, header.emergency_phone: 1-800-555-0119, header.total_units: 2, header.total_weight_lb: 3420, header.driver_units: 2}
+      lines:
+      - {units: 2, unit_type: pallet, weight_lb: 3420, nmfc_item: '902210', nmfc_sub: '00', freight_class: 55, hazmat: true, pieces: 80, length_in: null, width_in: null, height_in: null, un_number: UN1263,
+        hazard_class: '3', packing_group: II}
+      flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
+        units_total, weight_total]
+    - document_type: bill_of_lading
+      status: needs_review
+      fields: {header.bol_number: '80043998', header.pro_number: 604-118050, header.ship_date: '2026-12-10', header.payment_terms: prepaid, header.po_numbers: TPH-0897, header.shipper.name: Corvid Home
+          Supply, header.shipper.line1: 7100 Distribution Pkwy, header.shipper.city: Indianapolis, header.shipper.state: IN, header.shipper.postal_code: '46241', header.consignee.name: Twin Ports Home,
+        header.consignee.line1: 4120 Haines Rd, header.consignee.city: Duluth, header.consignee.state: MN, header.consignee.postal_code: '55811', header.bill_to.name: null, header.bill_to.line1: null, header.bill_to.city: null,
+        header.bill_to.state: null, header.bill_to.postal_code: null, header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false, header.appointment_delivery: false,
+        header.cod_amount: null, header.emergency_phone: null, header.total_units: 2, header.total_weight_lb: 1150, header.driver_units: 3}
+      lines:
+      - {units: 1, unit_type: pallet, weight_lb: 260, nmfc_item: '904475', nmfc_sub: '03', freight_class: 250, hazmat: false, pieces: 24, length_in: 48, width_in: 40, height_in: 62, un_number: null, hazard_class: null,
+        packing_group: null}
+      - {units: 1, unit_type: pallet, weight_lb: 890, nmfc_item: '904410', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 20, length_in: 60, width_in: 48, height_in: 40, un_number: null, hazard_class: null,
+        packing_group: null}
+      flags_include: [driver_count]
+      flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found, units_total,
+        weight_total]
+    - document_type: bill_of_lading
+      status: exported
+      fields: {header.bol_number: NL-7702150, header.pro_number: 604-118053, header.ship_date: '2026-12-10', header.payment_terms: third_party, header.po_numbers: OWS-5498, header.shipper.name: Hoosier
+          Flow Products, header.shipper.line1: 6400 W Minnesota St, header.shipper.city: Indianapolis, header.shipper.state: IN, header.shipper.postal_code: '46241', header.consignee.name: Ozark Water Systems,
+        header.consignee.line1: 2750 W Division St, header.consignee.city: Springfield, header.consignee.state: MO, header.consignee.postal_code: '65807', header.bill_to.name: Northlane Logistics LLC, header.bill_to.line1: 350
+          Exchange St Ste 1200, header.bill_to.city: Chicago, header.bill_to.state: IL, header.bill_to.postal_code: '60604', header.liftgate_delivery: false, header.residential_delivery: false, header.inside_delivery: false,
+        header.appointment_delivery: false, header.cod_amount: null, header.emergency_phone: null, header.total_units: 1, header.total_weight_lb: 690, header.driver_units: 1}
+      lines:
+      - {units: 1, unit_type: crate, weight_lb: 690, nmfc_item: '906230', nmfc_sub: '00', freight_class: 85, hazmat: false, pieces: 1, length_in: null, width_in: null, height_in: null, un_number: null,
         hazard_class: null, packing_group: null}
       flags_exclude: [class_differs, customer_on_hold, delivery_terminal_not_found, density_class, driver_count, duplicate_bol, extreme_length, hazmat_details, hazmat_phone, item_not_found, payer_not_found,
         units_total, weight_total]
