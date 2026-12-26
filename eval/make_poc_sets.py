@@ -468,6 +468,8 @@ def travel_order(op: str, no: str, date: str, want: str, lines: list[dict], flag
         pdf = scan(pdf, scanned)
     if finish:
         pdf = finish(pdf)
+    if isinstance(pdf, busy_week.Mail):  # a mail gives the item codes and prices, but no barcodes and no line amounts
+        rows = [{**r, "ean": None, "amount": None} for r in rows]
     f = {"header.po_number": no, "header.po_date": date, "header.requested_delivery_date": want, "header.currency": currency, "header.order_total": total, "resolved.customer_id": cid, "resolved.ship_to_id": ship_id}
     exp = {"document_type": "purchase_order", "status": status or (HOLD if flags else SENT), "fields": f,
            "lines": [{"barcode": r["ean"], "resolved.item_number": r["code"], "quantity": r["qty"], "resolved.uom_code": r["unit"], "unit_price": r["price"], "amount": r["amount"]} for r in rows]}

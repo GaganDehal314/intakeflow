@@ -7,6 +7,7 @@ import io
 import logging
 import re
 import threading
+from collections.abc import Callable
 from typing import Any
 
 from PIL import Image
@@ -133,12 +134,13 @@ def render_page_png(pdf: bytes, index: int, dpi: int = 100, rotation: int = 0, m
     return out.getvalue()
 
 
-def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: dict[int, int]) -> dict[str, dict]:
+def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: dict[int, int],
+               scans: Callable[[int, list[str]], tuple[float, list[list[list[float]]]]] | None = None) -> dict[str, dict]:
     """Where on the page each value was read, for highlighting in the review screen.
 
     `wanted` is (field path, page index, texts to look for in order of preference). Boxes are
-    fractions of the page as shown (upright), so they fit any image size. Pages without
-    a text layer (scans) give no boxes.
+    fractions of the page as shown (upright), so they fit any image size. For pages without a
+    text layer the places come from `scans` (see scan_words.py), or there are none.
 
     The same number often appears many times on an order. The values of one line item sit on
     one row, so a line's most distinctive value fixes the row and the others are taken from it.
@@ -146,6 +148,8 @@ def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: 
     import pypdfium2 as pdfium
 
     found: dict[str, tuple[int, list[list[list[float]]]]] = {}  # path -> page, every place it appears
+    scanned: list[tuple[str, int, list[str]]] = []
+    slope: dict[int, float] = {}  # how much a line of print climbs over the width of a crooked scan
     with _PDFIUM:
         doc = pdfium.PdfDocument(pdf)
         try:
@@ -157,6 +161,9 @@ def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: 
                     page = doc[index]
                     pages[index] = (page, page.get_textpage())
                 page, tp = pages[index]
+                if scans and tp.count_chars() < TEXT_LAYER_MIN_CHARS:
+                    scanned.append((key, index, texts))
+                    continue
                 for text in texts:
                     text = " ".join(text.split())
                     if not text or (len(text) < 2 and not text.isdigit()):
@@ -176,26 +183,42 @@ def find_boxes(pdf: bytes, wanted: list[tuple[str, int, list[str]]], rotations: 
         finally:
             doc.close()
 
+    for key, index, texts in scanned:  # after the lock is free: the recogniser has to render the page
+        assert scans is not None
+        slope[index], places = scans(index, texts)
+        if places:
+            found[key] = (index, places)
+    found = {key: found[key] for key, _, _ in wanted if key in found}
+
     def row_of(key: str) -> str:
         return key.split(".")[0] if key.startswith("lines[") else ""
 
-    mid = lambda hit: hit[0][1] + hit[0][3] / 2  # noqa: E731
+    def mid(hit: list[list[float]], index: int) -> float:
+        x, y, w, h = hit[0]
+        return y + h / 2 - slope.get(index, 0.0) * (x + w / 2)
+
     anchors: dict[str, tuple[int, float]] = {}
     taken: set[tuple[int, float]] = set()
     for row in dict.fromkeys(row_of(k) for k in found if row_of(k)):  # in line order
         k = min((k for k in found if row_of(k) == row), key=lambda k: len(found[k][1]))
         index, hits = found[k]
         # Identical rows (the same item ordered twice): each line takes the next one down.
-        free = [h for h in hits if (index, round(mid(h), 3)) not in taken] or hits
-        anchors[row] = (index, mid(free[0]))
-        taken.add((index, round(mid(free[0]), 3)))
+        near = 0.006 if index in slope else 0.0005
+        free = [h for h in hits if not any(i == index and abs(mid(h, index) - y) <= near for i, y in taken)] or hits
+        anchors[row] = (index, mid(free[0], index))
+        taken.add(anchors[row])
     out: dict[str, dict] = {}
+    used: set[tuple] = set()
     for key, (index, hits) in found.items():
         anchor = anchors.get(row_of(key))
         if anchor and anchor[0] == index:
-            hits = sorted(hits, key=lambda h: abs(mid(h) - anchor[1]))
-            if len(hits) > 1 and abs(mid(hits[0]) - anchor[1]) > 0.05:
+            off = lambda h, a=anchor: abs(mid(h, a[0]) - a[1])  # noqa: E731
+            hits = sorted(hits, key=off)
+            if len(hits) > 1 and off(hits[0]) > (0.02 if index in slope else 0.05):
                 continue  # only found far from this line: better no box than a wrong one
+            # 2 pallets, 2 pieces: two values of one line do not share a place when there are two.
+            hits = [h for h in hits if off(h) < off(hits[0]) + 0.006 and (index, *h[0]) not in used] or hits
+            used.add((index, *hits[0][0]))
         out[key] = {"page": index + 1, "boxes": hits[0]}
     return out
 

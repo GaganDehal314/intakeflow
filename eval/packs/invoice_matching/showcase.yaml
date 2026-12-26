@@ -12,21 +12,90 @@ clear: Every line was ordered and received, the price is the order's, and tax an
 colors: {field: "#123f8c", field_dark: "#0a2450", accent: "#8fe3cf", accent_ink: "#04261f"}
 currency: "€"
 featured:
-  rheintal-2: Billed for more than arrived
-  rheintal-3: The price is above the order
-  keller-4: The agreed cash discount is missing
-  rheintal-5: Nothing to correct
-  borough-2: The wrong tax rate
+  severn-9: A stamped photo, with one price above the order
+  voss-9: Billed for more than arrived
+  hansa-10: A long invoice with a line nobody ordered
+  rheintal-8: The agreed cash discount is missing
+  keller-8: A photo, nothing to correct
   rheintal-1-second-copy: The same invoice a second time
+# For each stop: what it is, who decides, the two figures to compare, and the choices. In braces: expressions as in the rules,
+# with `own` for what was found in the records for the line, `n` for its number, and |2 for two decimals. Every choice is
+# carried out in the product, so what the page shows afterwards is what the product would send.
 stops:
-  billed_more_than_received: {title: Billed for more than arrived, why: "Paid as billed, the money is gone until someone notices the missing goods."}
-  price_above_order: {title: Price above the order, why: "The supplier changed the price without asking. The buyer decides, with both figures in view."}
-  cash_discount_lost: {title: Agreed cash discount missing, why: "Two or three percent of the invoice, lost if nobody compares it with the contract."}
-  vat_number_wrong: {title: Tax number that cannot exist, why: "Input tax can be refused for an invoice with a wrong number."}
-  vat_rate: {title: Wrong tax rate, why: "The invoice has to be corrected by the supplier before it is booked."}
-  net_total_wrong: {title: Lines and total differ, why: "One of the two is wrong, and only the supplier can say which."}
-  order_line_not_found: {title: Not on the order, why: "Someone has to say who ordered it, or send it back."}
-  duplicate_invoice: {title: Same invoice twice, why: "A second copy by mail is the most common way to pay twice."}
+  price_above_order:
+    title: Price above the order
+    why: The supplier changed the price without asking. The buyer decides, with both figures in view.
+    who: The buyer who placed the order
+    ask: Did you agree to the higher price?
+    paper: ["Price on the invoice", "{line['unit_price']|2} €{per}"]
+    ours: ["Price on your order", "{ordered|2} €{per}"]
+    values:
+      ordered: "float(own['order_price']) / float(own['order_price_unit'] or 1) * (line['price_unit'] or 1)"
+      per: "'' if (line['price_unit'] or 1) == 1 else ' per ' + str(int(line['price_unit']))"
+    accept: "Yes, book {line['unit_price']|2} €"
+  billed_more_than_received:
+    title: Billed for more than arrived
+    why: Paid as billed, the money is gone until someone notices the missing goods.
+    who: The goods receiving desk
+    ask: Did the rest arrive?
+    paper: ["Billed on line {n}", "{line['quantity']} {line['uom'] or ''}"]
+    ours: ["Received and not yet billed", "{open}"]
+    values: {open: "float(own['received'] or 0) - float(own['billed_before'] or 0)"}
+    accept: Yes, the receipt was booked late
+  cash_discount_lost:
+    title: Agreed cash discount missing
+    why: Two or three percent of the invoice, lost if nobody compares it with the contract.
+    who: Accounts payable
+    ask: Which cash discount do you take?
+    paper: ["Cash discount on the invoice", "{str(int(header['cash_discount_pct'])) + '%' if header['cash_discount_pct'] else 'none'}"]
+    ours: ["Agreed with this supplier", "{float(resolved['skonto_pct'])}%"]
+    fix:
+      label: "Take the agreed {float(resolved['skonto_pct'])}%"
+      note: "The invoice is booked with the agreed {float(resolved['skonto_pct'])}% for payment within {float(resolved['skonto_days'])} days."
+      set: {header.cash_discount_pct: "float(resolved['skonto_pct'])", header.cash_discount_days: "int(float(resolved['skonto_days']))"}
+    accept: Pay without it
+  vat_number_wrong:
+    title: Tax number that cannot exist
+    why: Input tax can be refused for an invoice with a wrong number.
+    who: Accounts payable
+    ask: Can the supplier send a corrected invoice?
+    paper: ["VAT number on the invoice", "{header['supplier_vat_id']}"]
+    ours: ["Check digit", "does not fit"]
+    accept: Book it, the correction follows
+  vat_rate:
+    title: Wrong tax rate
+    why: The invoice has to be corrected by the supplier before it is booked.
+    who: The tax accountant
+    ask: Is this the right tax rate for this supplier?
+    paper: ["VAT on the invoice", "{header['vat_pct']}%"]
+    ours: ["Expected for this supplier", "{resolved['vat_expected']}%"]
+    accept: Book it with the billed rate
+  net_total_wrong:
+    title: Lines and total differ
+    why: One of the two is wrong, and only the supplier can say which.
+    who: Accounts payable
+    ask: Which amount does the supplier mean?
+    paper: ["Net total on the invoice", "{header['net_total']|2} €"]
+    ours: ["The lines added up", "{sum([l['amount'] for l in lines])|2} €"]
+    accept: Book the printed total
+  order_line_not_found:
+    title: Not on the order
+    why: Someone has to say who ordered it, or send it back.
+    who: The buyer who placed the order
+    ask: Was this ordered?
+    paper: ["Billed on line {n}", "{line['description']}, {line['amount']|2} €"]
+    ours: ["Your order", "has no such line"]
+    accept: Yes, book it without an order line
+  duplicate_invoice:
+    title: Same invoice twice
+    why: A second copy by mail is the most common way to pay twice.
+    who: Accounts payable
+    ask: Is this a second copy?
+    paper: ["Invoice number", "{header['invoice_number']}"]
+    ours: ["Already booked", "{header['invoice_number']}, same supplier"]
+    accept: No, book it
+    back: Yes, enter nothing
+back: Return it to the supplier
 labels: {uom: Unit, item_number: Material, vat_pct: VAT %, supplier_vat_id: Supplier's VAT number, price_unit: Price per, order_line: Order line, cash_discount_pct: Cash discount %, net_days: Days to pay}
 summary: [invoice_number, invoice_date, supplier_name, supplier_vat_id, po_number, delivery_note, net_total, vat_pct, vat_amount, total_due, currency, cash_discount_pct, cash_discount_days, net_days]
 resolved: {vendor_id: Supplier account}
@@ -34,10 +103,12 @@ line_columns: [order_line, item_number, description, quantity, uom, unit_price, 
 public: invoices  # eval/public/results.yaml
 calculator: {volume: 6000, minutes_typing: 6, hourly_cost: 38, share_reviewed: 35, minutes_review: 2}
 notes:
-  - The companies, tax numbers, materials and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of mail.
+  - The companies, tax numbers, materials and prices are invented, and the pages were made for this demonstration. Your own mail will hold surprises that these do not.
   - Orders, goods receipts and supplier terms come from your ERP. Here they are sample tables.
   - The import file shown is an example. A direct posting to SAP has not been built or tested for invoices yet.
-pilot: Send 100 of last month's supplier invoices with their orders and goods receipts, the difficult ones included. You get back the same comparison on your own invoices, line by line.
+pilot:
+  count: 100
+  send: 100 supplier invoices from last month with their orders and goods receipts, the difficult ones included.
 # What intakeflow dashboard shows. Expressions as in the rules of a configuration.
 dashboard:
   title: Supplier invoice desk

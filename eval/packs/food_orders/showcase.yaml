@@ -13,18 +13,69 @@ clear: The customer, the delivery address and every article are known, and the p
 colors: {field: "#4d5a16", field_dark: "#2b330b", accent: "#f4d23c", accent_ink: "#262300"}
 currency: "€"
 featured:
-  sol-2: The customer took a larger discount than agreed
-  sol-3: A promotion that has already ended
-  lago-3: An Italian order at the wrong price
-  norte-3: One digit wrong in a barcode
-  lago-1: An Italian order, nothing to correct
-  borgo-2: A tax number that cannot be right
+  borgo-6: A stamped and creased scan, with one old price
+  olmedo-7: A page from an order pad, filled in by hand
+  norte-7: A fax with more discount than agreed
+  sol-7: A promotion that has already ended
+  vento-8: An order written in a mail, nothing to correct
+  levante-9: One digit wrong in a barcode
+# For each stop: what it is, who decides, the two figures to compare, and the choices. In braces: expressions as in the rules,
+# with `own` for what was found in the records for the line, `n` for its number, and |2 for two decimals. Every choice is
+# carried out in the product, so what the page shows afterwards is what the product would send.
 stops:
-  discount_too_high: {title: More discount than agreed, why: "Caught here, it is one mail. Caught later, it is a credit note and a discussion at the next negotiation."}
-  promotion_over: {title: Promotion already over, why: "The order is still welcome, at the normal price. Someone has to tell the customer."}
-  price_differs: {title: Price is not the agreed one, why: "Either the customer has an old list, or your price condition is out of date. Both are worth knowing before the invoice."}
-  barcode_wrong: {title: Barcode with a wrong digit, why: "The check digit gives it away, so the wrong bottle is not picked."}
-  tax_number_wrong: {title: Tax number that cannot exist, why: "An invoice with a wrong tax number comes back."}
+  price_differs:
+    title: Price is not the agreed one
+    why: Either the customer has an old list, or your price condition is out of date. Both are worth knowing before the invoice.
+    who: The account manager for this customer
+    ask: Which price applies to line {n}?
+    paper: ["Price on the order", "{line['unit_price']|2} €"]
+    ours: ["Agreed price in SAP", "{float(own['agreed_price'])|2} €"]
+    fix:
+      label: "Use the agreed price: {float(own['agreed_price'])|2} €"
+      note: "The price is changed to {float(own['agreed_price'])|2} €, and the totals follow."
+      set:
+        line.unit_price: "float(own['agreed_price'])"
+        line.amount: &amount "round(line['unit_price'] * line['quantity'] * (1 - (line['discount_pct'] or 0) / 100) + 0.0000001, 2)"
+        header.order_total: &total "round(sum([l['amount'] for l in lines]), 2)"
+    accept: "Accept {line['unit_price']|2} € for this order"
+  discount_too_high:
+    title: More discount than agreed
+    why: Caught here, it is one mail. Caught later, it is a credit note and a discussion at the next negotiation.
+    who: The account manager for this customer
+    ask: Which discount applies to line {n}?
+    paper: ["Discount on the order", "{line['discount_pct']}%"]
+    ours: ["Agreed discount in SAP", "{own['agreed_discount'] or 0}%"]
+    fix:
+      label: "Use the agreed discount: {own['agreed_discount'] or 0}%"
+      note: "The discount is changed to {own['agreed_discount'] or 0}%, and the totals follow."
+      set: {line.discount_pct: "float(own['agreed_discount'] or 0)", line.amount: *amount, header.order_total: *total}
+    accept: "Allow {line['discount_pct']}% on this order"
+  promotion_over:
+    title: Promotion already over
+    why: The order is still welcome, at the normal price. Someone has to tell the customer.
+    who: The account manager for this customer
+    ask: Does the promotion still count for this order?
+    paper: ["Promotion on the order", "{header['promotion']}"]
+    ours: ["That promotion ended", "{resolved['promotion_ends']}"]
+    fix: {label: Enter it without the promotion, note: The promotion is taken off the order., set: {header.promotion: "None"}}
+    accept: Let the promotion count once more
+  barcode_wrong:
+    title: Barcode with a wrong digit
+    why: The check digit gives it away, so the wrong bottle is not picked.
+    who: The order desk
+    ask: Is {own['item_number']} the article the customer wants?
+    paper: ["Barcode on the order", "{line['ean']}"]
+    ours: ["Check digit", "does not fit"]
+    accept: "Yes, enter {own['item_number']}"
+  tax_number_wrong:
+    title: Tax number that cannot exist
+    why: An invoice with a wrong tax number comes back.
+    who: The person who keeps the customer file
+    ask: Which tax number is right?
+    paper: ["Tax number on the order", "{header['tax_id']}"]
+    ours: ["Check digit", "does not fit"]
+    accept: Enter it, the invoice uses your customer file
+back: Ask the customer for a corrected order
 labels: {ean: Barcode, uom: Unit, discount_pct: Discount %, item_number: Our reference, customer_part_number: Customer's reference, tax_id: Tax number}
 summary: [po_number, po_date, customer_name, tax_id, ship_to, requested_delivery_date, promotion, currency, order_total, delivery_notes]
 resolved: {customer_id: Customer in SAP, ship_to_id: Delivery address in SAP}
@@ -32,10 +83,12 @@ line_columns: [ean, item_number, customer_part_number, description, quantity, uo
 public: shop_orders  # eval/public/results.yaml
 calculator: {volume: 4000, minutes_typing: 8, hourly_cost: 24, share_reviewed: 35, minutes_review: 2}
 notes:
-  - The companies, articles, barcodes, tax numbers and prices are invented, and the pages were made for this demonstration. They are cleaner than a real week of orders.
+  - The companies, articles, barcodes, tax numbers and prices are invented, and the pages were made for this demonstration. Your own orders will hold surprises that these do not.
   - The link to SAP is written from SAP's published sales order interface and has been tested against simulated answers only, not yet on a live SAP system. An import file is available too.
   - Customers, price conditions and promotions come from your SAP. Here they are sample tables.
-pilot: Send 50 of last month's orders, in every language you receive, with the sales orders your team entered from them. You get back the same comparison on your own orders, value by value.
+pilot:
+  count: 50
+  send: 50 orders from last month, in every language and form you receive, with the sales orders your team entered from them.
 # What intakeflow dashboard shows. Expressions as in the rules of a configuration.
 dashboard:
   title: Customer order desk

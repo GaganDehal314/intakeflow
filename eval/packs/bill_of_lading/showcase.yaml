@@ -12,25 +12,108 @@ clear: Every value was found, the figures add up, and the payer and the destinat
 colors: {field: "#9c2a1c", field_dark: "#5e1a12", accent: "#ffd23f", accent_ink: "#2b1a00"}
 # Shown first, in this order. The rest follow.
 featured:
-  prairie-6: The driver signed for fewer pallets than the shipper printed
-  lakeshore-2: The class on the bill is too low for the density
-  driver-photo: A phone picture taken at the dock
-  handwritten: Filled in with a pen
-  northlane-4: The party that pays is on credit hold
-  prairie-2: Hazardous material without an emergency phone
-  corvid-2: Six lines, scanned, nothing to correct
-# What each stop is worth to the reader
+  midvale-4: A folded carbon copy, photographed on the dock
+  lakeshore-8: The class on the bill is too low for the density
+  handwritten-3: Filled in with a pen, nothing to correct
+  northlane-8: The party that pays is on credit hold
+  prairie-8: Hazardous material without an emergency phone
+  corvid-7: Twelve lines, nothing to correct
+# For each stop: what it is, who decides, the two figures to compare, and the choices. In braces: expressions as in the rules,
+# with `own` for what was found in the records for the line, `n` for its number, and |2 for two decimals. Every choice is
+# carried out in the product, so what the page shows afterwards is what the product would send.
 stops:
-  density_class: {title: Class too low for the density, why: "Billed as printed, the carrier moves the freight for less than its tariff. Finding it later means a corrected bill and a dispute."}
-  class_differs: {title: Class does not fit the item, why: "The item has one fixed class. The bill printed another."}
-  driver_count: {title: Driver and shipper disagree on the count, why: "Settled today it is a phone call. Settled at delivery it is a shortage claim."}
-  hazmat_phone: {title: No emergency phone for hazardous material, why: "The freight should not move until the paper is right."}
-  hazmat_details: {title: UN number or hazard class missing, why: "The driver needs both on the paper, and so does the inspector."}
-  weight_total: {title: Weights do not add up, why: "Two digits swapped in a total change the charge."}
-  customer_on_hold: {title: Payer on credit hold, why: "Better known at pickup than after delivery."}
-  payer_not_found: {title: Payer not in the customer file, why: "A bill with nobody to send it to waits for weeks."}
-  delivery_terminal_not_found: {title: Outside the delivery area, why: "The shipment needs a partner carrier before it leaves the dock."}
-  duplicate_bol: {title: Same bill entered twice, why: "A second scan becomes a second invoice."}
+  driver_count:
+    title: Driver and shipper disagree on the count
+    why: Settled today it is a phone call. Settled at delivery it is a shortage claim.
+    who: The dock supervisor
+    ask: Did {header['total_units']} units come onto the dock, or {header['driver_units']}?
+    paper: ["Printed by the shipper", "{header['total_units']}"]
+    ours: ["Signed for by the driver", "{header['driver_units']}"]
+    fix: {label: "Counted again: {header['total_units']} on the dock", note: "The driver's count is corrected to {header['total_units']}.", set: {header.driver_units: "header['total_units']"}}
+    accept: "Enter it with both counts, {header['driver_units']} signed for"
+  density_class:
+    title: Class too low for the density
+    why: Billed as printed, the freight moves for less than the tariff. Finding it later means a corrected bill and a dispute.
+    who: The rating clerk
+    ask: Which class should this freight be billed at?
+    paper: ["Class on the bill", "{line['freight_class']}"]
+    ours: ["Class by weight and size", "{real_class}"]
+    values:
+      density: "line['weight_lb'] / (line['length_in'] * line['width_in'] * line['height_in'] * line['units'] / 1728)"
+      real_class: "[c for (low, c) in [(50, 50), (35, 55), (30, 60), (22.5, 65), (15, 70), (12, 85), (10, 92.5), (8, 100), (6, 125), (4, 175), (2, 250), (1, 300), (0, 400)] if round(density, 2) >= low][0]"
+    fix: {label: "Bill at class {real_class}", note: "The class is changed to {real_class}.", set: {line.freight_class: real_class}}
+    accept: "Keep class {line['freight_class']} this time"
+  class_differs:
+    title: Class does not fit the item
+    why: The item has one fixed class. The bill printed another.
+    who: The rating clerk
+    ask: Which class should this freight be billed at?
+    paper: ["Class on the bill", "{line['freight_class']}"]
+    ours: ["Class of this item", "{own['item_class']}"]
+    fix: {label: "Bill at class {own['item_class']}", note: "The class is changed to {own['item_class']}.", set: {line.freight_class: "float(own['item_class'])"}}
+    accept: "Keep class {line['freight_class']} this time"
+  hazmat_phone:
+    title: No emergency phone for hazardous material
+    why: The freight should not move until the paper is right.
+    who: The hazardous materials desk
+    ask: Can the shipper give the emergency number before the truck leaves?
+    paper: ["Emergency phone on the bill", "none"]
+    ours: ["Hazardous freight", "needs one, answered day and night"]
+    accept: Enter it, the number follows by phone
+  hazmat_details:
+    title: UN number or hazard class missing
+    why: The driver needs both on the paper, and so does the inspector.
+    who: The hazardous materials desk
+    ask: Which UN number and hazard class does this freight have?
+    paper: ["UN number and class on the bill", "{line['un_number'] or 'no number'}, {line['hazard_class'] or 'no class'}"]
+    ours: ["Hazardous freight", "needs both"]
+    accept: Enter it, the details follow by phone
+  weight_total:
+    title: Weights do not add up
+    why: Two digits swapped in a total change the charge.
+    who: The billing clerk
+    ask: Which weight should be billed?
+    paper: ["Total on the bill", "{header['total_weight_lb']} lb"]
+    ours: ["The rows added up", "{added} lb"]
+    values: {added: "sum([l['weight_lb'] for l in lines])"}
+    fix: {label: "Bill the rows: {added} lb", note: "The total is changed to {added} lb.", set: {header.total_weight_lb: added}}
+    accept: "Bill the printed total: {header['total_weight_lb']} lb"
+  customer_on_hold:
+    title: Payer on credit hold
+    why: Better known at pickup than after delivery.
+    who: The credit manager
+    ask: Does this shipment move while the account is on hold?
+    paper: ["Pays the freight", "{resolved['payer_name']}"]
+    ours: ["That account today", "on credit hold"]
+    accept: Release this one shipment
+    back: Hold the freight and call the customer
+  payer_not_found:
+    title: Payer not in the customer file
+    why: A bill with nobody to send it to waits for weeks.
+    who: The billing clerk
+    ask: Who receives the freight bill?
+    paper: ["Named on the bill", "{(header['bill_to'] or (header['consignee'] if header['payment_terms'] == 'collect' else header['shipper']))['name']}"]
+    ours: ["Your customer file", "no such account"]
+    accept: Enter it, and open the account today
+  delivery_terminal_not_found:
+    title: Outside the delivery area
+    why: The shipment needs a partner carrier before it leaves the dock.
+    who: The dispatcher
+    ask: Who takes this shipment the last miles?
+    paper: ["Delivery address", "{header['consignee']['city']}, {header['consignee']['state']} {header['consignee']['postal_code']}"]
+    ours: ["Your delivery area", "does not reach it"]
+    accept: Enter it, a partner carrier delivers
+  duplicate_bol:
+    title: Same bill entered twice
+    why: A second scan becomes a second invoice.
+    who: The billing clerk
+    ask: Is this a second shipment, or the same bill again?
+    paper: ["Bill number on this scan", "{header['bol_number']}"]
+    ours: ["Already entered", "{header['bol_number']}, same shipper"]
+    accept: Enter it, it is another shipment
+    back: It is the same bill, enter nothing
+back: Send it back to the shipper
+labels: {bol_number: Bill number, total_units: Units on the bill, driver_units: Units signed for, total_weight_lb: 'Weight, lb', weight_lb: 'Weight, lb', length_in: 'Length, in', width_in: 'Width, in', height_in: 'Height, in', po_numbers: Order numbers, nmfc_sub: Sub, cod_amount: Collect on delivery}
 summary: [bol_number, pro_number, ship_date, shipper, consignee, payment_terms, bill_to, po_numbers, total_units, driver_units, total_weight_lb, emergency_phone, cod_amount, special_instructions]
 resolved: {payer_name: Pays the freight, payer_account: Customer account, terminal: Delivery terminal}
 line_columns: [units, unit_type, description, weight_lb, length_in, width_in, height_in, nmfc_item, nmfc_sub, freight_class, un_number]
@@ -42,10 +125,12 @@ calculator:
   share_reviewed: 25
   minutes_review: 1
 notes:
-  - The companies, people and item numbers are invented, and the pages were made for this demonstration. They are cleaner than a real week of paper.
+  - The companies, people and item numbers are invented, and the pages were made for this demonstration. Your own paper will hold surprises that these do not.
   - The class check uses the 13-step density scale in force since 19 July 2025. Item numbers come from your own licensed classification table.
   - Credit status, customers and delivery area come from your system. Here they are sample tables.
-pilot: Send 100 of last month's bills with the shipments your team entered from them. You get back the same comparison on your own paper, value by value.
+pilot:
+  count: 100
+  send: 100 bills from last month, the folded and photographed ones included, with the shipments your team entered from them.
 # What intakeflow dashboard shows. Expressions as in the rules of a configuration.
 dashboard:
   title: Bill of lading desk

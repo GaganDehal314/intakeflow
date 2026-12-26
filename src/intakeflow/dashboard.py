@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import html
 import json
-import re
 import tempfile
 from collections import defaultdict
 from datetime import date, timedelta
@@ -21,43 +20,15 @@ import yaml
 from .agents.validation import label
 from .demo import TEMPLATES, run_demo, sample_sets
 from .evaluate import run_eval
-from .models import Job
 from .pdf import render_page_png
 from .safe_eval import safe_eval
-from .showcase import _jpeg, _text
+from .showcase import _jpeg, _text, amounts, arrived, expression_env
 
-ARRIVED = {"pen": "Filled in by hand", "photo": "Photo", "scan": "Scan", "sheet": "Spreadsheet", "pdf": "PDF with text"}
 COPIES = "duplicate"  # rules whose name starts like this: the document is a copy, so its amount is not counted again
-
-
-def _arrived(job: Job) -> str:
-    name = job.attachment_name.lower()
-    if name.endswith((".xlsx", ".xls", ".csv")):
-        return "sheet"
-    if any(p.handwritten for p in job.pages):
-        return "pen"
-    if name.endswith((".jpg", ".jpeg", ".png", ".heic")):
-        return "photo"
-    return "scan" if any(not p.has_text_layer for p in job.pages) else "pdf"
-
-
-def _env(job: Job) -> dict[str, Any]:
-    assert job.document is not None
-    return {**job.document.to_plain(), "line": {}, "meta": {"document_type": job.document_type}}
 
 
 def _number(v: Any) -> float | None:
     return None if v is None else round(float(v), 2)
-
-
-def _amounts(spec: dict[str, str], job: Job, env: dict[str, Any]) -> dict[str, float]:
-    """Per reason, the money or weight in question. A reason without an expression has no amount."""
-    out: dict[str, float] = defaultdict(float)
-    for f in job.flags:
-        if f.severity == "error" and f.code in spec:
-            m = re.match(r"lines\[(\d+)\]", f.field or "")
-            out[f.code] += float(safe_eval(spec[f.code], {**env, "line": env["lines"][int(m[1])] if m else {}}))
-    return {k: round(v, 2) for k, v in out.items()}
 
 
 def _parts(spec: dict[str, Any], env: dict[str, Any]) -> list[list[Any]]:
@@ -99,7 +70,7 @@ def collect(pack: str) -> dict[str, Any]:
         for j in jobs:
             if j.document is None:
                 continue
-            env = _env(j)
+            env = expression_env(j)
             reasons = [f for f in j.flags if f.severity == "error"]
             head = {f.name: f for f in p.cfg.doc_type(j.document_type).header_fields}
             show = [n for n in spec["summary"] if n in head and j.document.header[n].value not in (None, "")]
@@ -107,11 +78,11 @@ def collect(pack: str) -> dict[str, Any]:
             page = j.pages[0]
             docs.append({
                 "id": j.id, "number": str(env["header"].get(board["number"]) or j.attachment_name), "sender": str(safe_eval(board["sender"], env)),
-                "date": str(env["header"].get(board["date"]) or ""), "kind": _arrived(j), "held": j.status == "needs_review", "lines": len(env["lines"]),
+                "date": str(env["header"].get(board["date"]) or ""), "kind": arrived(j), "held": j.status == "needs_review", "lines": len(env["lines"]),
                 "copy": any(f.code.startswith(COPIES) for f in reasons),
                 "size": _number(safe_eval(board["size"], env)), "unit": str(safe_eval(board["unit"], env)),
                 "reasons": list(dict.fromkeys(f.code for f in reasons)), "messages": [f.message for f in reasons],
-                "stake": _amounts(board.get("stake") or {}, j, env), "parts": _parts(board["chart"], env),
+                "stake": amounts(board.get("stake") or {}, j, env), "parts": _parts(board["chart"], env),
                 "fields": [[words.get(n, label(n)), _text(j.document.header[n].value)] for n in show],
                 "checked": len(values), "right": sum(c["ok"] for c in values),
                 "page": _jpeg(render_page_png(p.jobs.load_file(j.sha256), page.index, dpi=90, rotation=page.rotation, max_side=1000)),
@@ -120,7 +91,6 @@ def collect(pack: str) -> dict[str, Any]:
     names = _same_name([d["sender"] for d in docs])
     for d in docs:
         d["sender"] = names[d["sender"]]
-        d["kind"] = ARRIVED[d["kind"]]
     codes = list(dict.fromkeys(c for d in docs if d["held"] for c in d["reasons"]))
     outside = cases.parents[2] / "public" / "results.yaml"
     found = yaml.safe_load(outside.read_text(encoding="utf-8")) if outside.exists() else {}

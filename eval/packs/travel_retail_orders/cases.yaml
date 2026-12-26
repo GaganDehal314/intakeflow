@@ -231,9 +231,9 @@ cases:
     status: exported
     fields: {header.po_number: NFS-26127, header.po_date: '2026-12-10', header.requested_delivery_date: '2027-01-08', header.currency: EUR, header.order_total: 5160.0, resolved.customer_id: TR-0158, resolved.ship_to_id: NF-01}
     lines:
-    - {barcode: '5412345002116', resolved.item_number: PF-1185, quantity: 36, resolved.uom_code: PCS, unit_price: 57.0, amount: 2052.0}
-    - {barcode: '5412345002208', resolved.item_number: AC-4120, quantity: 40, resolved.uom_code: PCS, unit_price: 48.0, amount: 1920.0}
-    - {barcode: '5412345002338', resolved.item_number: AC-4330, quantity: 60, resolved.uom_code: PCS, unit_price: 19.8, amount: 1188.0}
+    - {barcode: null, resolved.item_number: PF-1185, quantity: 36, resolved.uom_code: PCS, unit_price: 57.0, amount: null}
+    - {barcode: null, resolved.item_number: AC-4120, quantity: 40, resolved.uom_code: PCS, unit_price: 48.0, amount: null}
+    - {barcode: null, resolved.item_number: AC-4330, quantity: 60, resolved.uom_code: PCS, unit_price: 19.8, amount: null}
     flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
       item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
       uom_uncertain, wrong_currency]
@@ -286,10 +286,10 @@ cases:
     status: needs_review
     fields: {header.po_number: NFS-26139, header.po_date: '2026-12-15', header.requested_delivery_date: '2027-01-12', header.currency: EUR, header.order_total: 3172.08, resolved.customer_id: TR-0158, resolved.ship_to_id: NF-01}
     lines:
-    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 12, resolved.uom_code: PCS, unit_price: 44.2, amount: 530.4}
-    - {barcode: '5412345002192', resolved.item_number: AC-4100, quantity: 40, resolved.uom_code: PCS, unit_price: 48.0, amount: 1920.0}
-    - {barcode: '5412345002246', resolved.item_number: PF-1410, quantity: 12, resolved.uom_code: PCS, unit_price: 39.9, amount: 478.8}
-    - {barcode: '5412345002260', resolved.item_number: GS-2210, quantity: 4, resolved.uom_code: PCS, unit_price: 60.72, amount: 242.88}
+    - {barcode: null, resolved.item_number: PF-1240, quantity: 12, resolved.uom_code: PCS, unit_price: 44.2, amount: null}
+    - {barcode: null, resolved.item_number: AC-4100, quantity: 40, resolved.uom_code: PCS, unit_price: 48.0, amount: null}
+    - {barcode: null, resolved.item_number: PF-1410, quantity: 12, resolved.uom_code: PCS, unit_price: 39.9, amount: null}
+    - {barcode: null, resolved.item_number: GS-2210, quantity: 4, resolved.uom_code: PCS, unit_price: 60.72, amount: null}
     flags_include: [price_differs]
     flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
       item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found, uom_uncertain,
@@ -344,8 +344,8 @@ cases:
     status: exported
     fields: {header.po_number: NFS-26145, header.po_date: '2026-12-17', header.requested_delivery_date: '2027-01-15', header.currency: EUR, header.order_total: 2763.6, resolved.customer_id: TR-0158, resolved.ship_to_id: NF-01}
     lines:
-    - {barcode: '5412345002123', resolved.item_number: PF-1240, quantity: 18, resolved.uom_code: PCS, unit_price: 44.2, amount: 795.6}
-    - {barcode: '5412345002222', resolved.item_number: PF-1300, quantity: 48, resolved.uom_code: PCS, unit_price: 41.0, amount: 1968.0}
+    - {barcode: null, resolved.item_number: PF-1240, quantity: 18, resolved.uom_code: PCS, unit_price: 44.2, amount: null}
+    - {barcode: null, resolved.item_number: PF-1300, quantity: 48, resolved.uom_code: PCS, unit_price: 41.0, amount: null}
     flags_exclude: [barcode_wrong, broken_case, customer_lookup_failed, customer_missing, customer_not_found, customer_uncertain, duplicate_order, item_lookup_failed, item_missing, item_not_found, item_replaced,
       item_uncertain, line_amount, ordered_twice, outlet_lookup_failed, outlet_missing, outlet_not_found, outlet_uncertain, price_differs, total_mismatch, uom_lookup_failed, uom_missing, uom_not_found,
       uom_uncertain, wrong_currency]

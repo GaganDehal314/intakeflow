@@ -31,7 +31,9 @@ sftp = ["paramiko>=3.4"]
 postgres = ["psycopg[binary]>=3.1"]
 # Economy reading (docs/COST.md): the machine learning word reader.
 ml = ["scikit-learn>=1.5"]
-all = ["msal>=1.28", "paramiko>=3.4", "psycopg[binary]>=3.1", "scikit-learn>=1.5"]
+# Places of the values on scans and photos, for the review screen. Runs on this machine.
+ocr = ["rapidocr-onnxruntime>=1.4"]
+all = ["msal>=1.28", "paramiko>=3.4", "psycopg[binary]>=3.1", "scikit-learn>=1.5", "rapidocr-onnxruntime>=1.4"]
 dev = ["pytest>=8.0", "pytest-xdist>=3.5", "ruff>=0.6"]
 
 [project.scripts]
@@ -43,6 +45,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/intakeflow"]
+exclude = ["src/intakeflow/artifacts"]
 
 # The labeled sample documents and recorded readings, for `intakeflow demo`.
 [tool.hatch.build.targets.wheel.force-include]
