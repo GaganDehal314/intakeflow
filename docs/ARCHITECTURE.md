@@ -58,6 +58,8 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `agents/classifier.py` | Email + attachment triage |
 | `agents/triage.py` | Page roles and rotation for scans, faxes and multi-page files |
 | `agents/extraction.py` | Builds the JSON schema and prompt from field definitions; returns values with confidence, page and evidence |
+| `agents/reader.py` | Economy reading: the cheapest reader that code can vouch for, and the checks that decide it |
+| `words.py`, `layouts.py`, `tagger.py`, `einvoice.py` | Words with their places; rules learned per form; a small trained word reader; embedded invoice data |
 | `reference.py` | Loads reference tables (CSV, XLSX, SQL, HTTP); scoring functions; matcher and enrichment engine |
 | `agents/matching.py` | Runs matchers, batches ambiguous cases into one model call, applies results, raises match flags |
 | `agents/validation.py` | Built-in checks and declarative rules |
@@ -93,6 +95,9 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | Triage | low | Low-resolution page thumbnails |
 | Extraction | high | Full cleaned PDF (text + page images) and covering email; streaming with large `max_tokens` for long POs |
 | Matching tie-break | medium | Only ambiguous cases, batched |
+
+With `agents.reading: economy`, Claude Haiku reads first, Claude Sonnet settles doubts, and the extractor reads what is left: see
+[COST.md](COST.md).
 
 All agents default to `claude-opus-5-5`; each agent's model and effort are configurable
 per tenant (`agents:`), e.g. to trade cost for accuracy on high-volume clean documents.

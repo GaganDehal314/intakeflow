@@ -17,4 +17,8 @@ eval/runs/
 *.db-wal
 *.db-shm
 eval/external/docs/
+eval/cost/requests/
+eval/cost/vrdu/
+eval/cost/docs/
+eval/cost/truth.json
 eval/public/docs/

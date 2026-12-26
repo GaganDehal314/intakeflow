@@ -1,0 +1,208 @@
+{
+ "benchmark": {
+  "order": [
+   "0189d309-8f8e-3064-d9fd-52009ba3d5cb.pdf",
+   "03106d4c-1c90-b234-d191-5affc2ecad05.pdf",
+   "07bfa311-9fc7-c3d2-4e7a-94d7fd412599.pdf",
+   "0a1704bd-a299-7817-29ac-bf5a1e270168.pdf",
+   "0d77fcc6-44b3-29e2-1214-1c34f1dac5d8.pdf",
+   "143af697-c6f9-a36e-d43f-1a92e800ffeb.pdf",
+   "145ad2fb-8a59-b4e6-9f6d-96c2278171aa.pdf",
+   "167d7d9c-6945-e2a4-7aca-63e00f8124a4.pdf"
+  ],
+  "invoice_boxed_1": [
+   "00a83bbc-0101-f092-4bd7-e75f315e8f14.pdf",
+   "103ccc17-356a-5f99-9c3b-920fc2dd023e.pdf",
+   "174fedd7-d99d-ccb2-97f4-ecaf788e2659.pdf",
+   "57342711-af76-eec9-60b9-f064be838373.pdf",
+   "692a4f5d-b5eb-f29e-a042-4fde3d0b66e4.pdf",
+   "74f41ce7-1c4a-c1bf-7cfc-5906ef168644.pdf",
+   "7fd7abc2-8c14-084d-9b88-90cd36080bbf.pdf",
+   "8b687291-2dfb-fcd3-d827-7f36e3e89ef3.pdf"
+  ],
+  "invoice_ruled_1": [
+   "11ee8f59-d461-849c-a96c-f205df313740.pdf",
+   "130d63b8-d072-a734-189a-807e0500a7d0.pdf",
+   "1e4a18d4-65c8-f8fb-1baa-b01ac4fe5d30.pdf",
+   "44ce4266-07d0-0602-4c2c-9077117bea05.pdf",
+   "4c83f66c-1ea1-daf7-3992-c4aa24ff3fab.pdf",
+   "5038f757-c52c-49b0-43ba-23f6d1969ebb.pdf",
+   "59431bb5-d4ab-7772-041a-5d9429d71415.pdf",
+   "6ce45501-36b0-14ab-a878-2c24aaf18a33.pdf"
+  ],
+  "contract_grid": [
+   "23332425-0a85-720b-fb9d-70187e49ac4d.pdf",
+   "23be2cf1-1313-58c9-6660-56cd0bd9d642.pdf",
+   "4748ebc2-5694-3845-c655-9a7527cc2bcd.pdf",
+   "64780ed0-180c-a77b-bfe0-478c2a48a3a0.pdf",
+   "65ebbb18-8a01-357a-94ce-bfa16723822e.pdf",
+   "80ff3aa4-3617-496e-fc29-cf9fdbecc54d.pdf",
+   "88fa6e33-408f-6ac2-a253-d30e32bce302.pdf",
+   "a5a37afc-bbf5-db26-bd19-a71fee1ae67a.pdf"
+  ],
+  "invoice_boxed_2": [
+   "01250d60-2a0a-0c93-5a18-9f1f195fdc1a.pdf",
+   "08fe4888-65a4-3254-b5d2-dad9186a9694.pdf",
+   "1dc93e08-19ea-4add-1609-0252f87d43ac.pdf",
+   "2494cd9e-1a19-9839-7db4-9391fe1e4d45.pdf",
+   "50fa7ae3-acd8-e3bb-83f6-5133d83f4fc8.pdf",
+   "703ebcab-f247-46bf-2e5d-b2c454296007.pdf",
+   "93b4136e-cffd-0324-1b0a-6a0a8a838cc9.pdf",
+   "9effa58a-d426-f821-ba2e-81f389388661.pdf"
+  ],
+  "invoice_boxed_3": [
+   "03b1539b-681c-7223-6f4f-307e6e08d4e3.pdf",
+   "14196534-738b-fdb9-acce-4d1dd821f1ab.pdf",
+   "1b2e5a3c-abbd-0966-f102-c1b7b1907ec4.pdf",
+   "376840ec-858e-aaba-4f81-b370f439a341.pdf",
+   "6f562dba-4860-5a3c-73b1-26b1a5a7b752.pdf",
+   "8222d0e9-ba97-47a7-ff04-86fea977425f.pdf",
+   "87f56bd1-1525-94a4-9260-20eca3b9eaed.pdf",
+   "8bdf348a-6c43-746f-6d38-1eb5881e233a.pdf"
+  ],
+  "contract_1": [
+   "08b27cc0-dcaf-2f19-0c24-975a6a9c6e45.pdf",
+   "32a80581-bb3d-e6f8-12d4-6fca9f85cff2.pdf",
+   "3f15777d-e41e-3d99-3de9-cc55df747532.pdf",
+   "4b85edfc-e551-10d4-9c39-aaa3a7ef0be8.pdf",
+   "54418813-b830-ac14-428d-368c7a656503.pdf",
+   "5e0773ca-7f3a-838c-90de-f0cbc5dd6370.pdf",
+   "71810401-8e3b-ff82-5d7d-ba86dae4b684.pdf",
+   "b7d79d10-b1a2-af42-f480-6d9b26f8df40.pdf"
+  ],
+  "invoice_ruled_2": [
+   "14954dd6-5907-fa55-fd7e-c72880410a2a.pdf",
+   "1709fe97-1768-7c02-fdbe-c4c0102d0bc9.pdf",
+   "1af023e1-3d51-7fe6-f8f1-70656181f5f1.pdf",
+   "23a5de85-3f4d-e735-92c2-a029e4121878.pdf",
+   "4e1c4012-34b3-a73b-c40c-85f1bd0c4b32.pdf",
+   "4e5d0ed1-ead2-15ad-c44b-e0105bee7439.pdf",
+   "684636c0-4f27-76c9-e941-6611031323aa.pdf",
+   "aa7e85a5-922d-a0fe-1ae7-167e6f839d5c.pdf"
+  ],
+  "contract_2": [
+   "0372fe64-8552-92cc-f727-b6e5327e402d.pdf",
+   "0db5afce-e124-0f84-1d56-b463acc46d15.pdf",
+   "31f5fdd8-11e5-a69b-dbb7-b01707f69327.pdf",
+   "42abdbf1-aed5-9faa-57d9-2557b4133b16.pdf",
+   "53dfefc1-a29e-6899-819a-3f8903cc275c.pdf",
+   "543ec418-6a40-0243-8dc5-3fb051c36a8c.pdf",
+   "96758ed0-03a8-c4d3-97ad-7d4a8f14d465.pdf",
+   "a9c42ea9-2812-b396-2617-978d04c6e164.pdf"
+  ],
+  "contract_3": [
+   "03731aac-3f33-f2fc-df63-905a18f71a65.pdf",
+   "11a90e7c-9513-e122-d156-76862b5a2c6e.pdf",
+   "331ff2f3-ce04-6816-ccb3-98e711ab6904.pdf",
+   "393b44ed-6129-f353-d2bc-60d9e713b874.pdf",
+   "8173f38f-acc7-a721-d963-bb0a5b76388a.pdf",
+   "905b2d33-c88d-5e21-a7d9-da302370078c.pdf",
+   "a20826da-7bb1-dcb2-b56f-877f5a546224.pdf",
+   "ce72c499-98e0-921c-2078-316aec271c80.pdf"
+  ],
+  "long": [
+   "2aa2a79e-6fee-1e62-df84-f56a12aa8bbe.pdf",
+   "2ab23f4b-7df5-5756-938b-86909ce6ca6f.pdf",
+   "48310d93-0e1d-5377-b3e1-8bcdfaaa6422.pdf",
+   "4956f339-5a45-9929-25b4-31552572480c.pdf",
+   "782276fb-5d1c-af75-b44f-d75997a7b168.pdf",
+   "ab46f26a-94f4-31fc-5abf-4227a6460ac4.pdf",
+   "d9a04263-730c-db2b-2ae4-76b2b5e2e1bf.pdf"
+  ]
+ },
+ "tuning": {
+  "order": [
+   "2093ee21-d0ee-3641-03b4-3025ae441836.pdf",
+   "20fc0abd-d386-84f8-e98a-892f6331fd9a.pdf",
+   "21228dd6-6cac-f576-7c61-e05794d56e97.pdf",
+   "232b05e7-4314-8b06-a9d6-647c66decc32.pdf"
+  ],
+  "invoice_boxed_1": [
+   "dcf2dfbb-e13d-57fb-b264-f6d518e01b36.pdf",
+   "dd723ebb-a6df-3fe8-29e1-6cf76e6cd5fc.pdf",
+   "f8e64ce9-21d4-d3cb-8dfd-d8d0d0ecc4b2.pdf"
+  ],
+  "invoice_ruled_1": [
+   "76628c20-279b-6022-818c-11bd703df9da.pdf",
+   "807d738e-4777-307a-7ec5-89eceb18a16e.pdf",
+   "8cdc0d13-803b-fe21-34fc-004299c8034b.pdf",
+   "a451f1d4-c1c1-4c9c-7f0a-51f3070ce29f.pdf"
+  ],
+  "contract_grid": [
+   "b81af886-ac0d-ed0b-8798-25a86885aaf5.pdf",
+   "cda5811d-3cf3-9c50-0941-28094bf9880f.pdf",
+   "dd623c62-a5b5-69c0-66ae-688d568ec71b.pdf"
+  ],
+  "invoice_boxed_2": [
+   "c0aae421-020d-0251-6d9f-772823594e3d.pdf",
+   "d748c964-6e5b-dc74-0e9c-8c4287c04552.pdf",
+   "e038716a-f9a1-2ab5-e72b-eb2f00f26981.pdf",
+   "e35e4852-2bb2-3d9f-5201-52b5cf13ff96.pdf"
+  ],
+  "invoice_boxed_3": [
+   "937edb5d-c8d2-a3ab-010b-b1482951274b.pdf",
+   "991a6b5e-47e7-adbe-94d1-fbf91a2242ad.pdf",
+   "b2bf96ce-6a76-fe56-00ab-a39fae5aad4d.pdf",
+   "ca2b81c1-ae0a-09ca-fded-9acc979c0e48.pdf"
+  ],
+  "contract_1": [
+   "f21fcdd1-214c-c145-29cc-362e0b0ef1e3.pdf",
+   "ff854165-7115-172b-e098-fc55f2d74f7b.pdf"
+  ],
+  "invoice_ruled_2": [
+   "c3e9a6e9-cdc2-6a86-b0c8-d97d6f59ca61.pdf",
+   "eff55361-0e39-53a1-da0b-a337a361b66b.pdf"
+  ],
+  "contract_2": [
+   "b850d98d-43e4-45b9-20cf-af9b281bf38d.pdf",
+   "da9f1e70-4351-c8da-fcdd-ab0c31cf49b6.pdf"
+  ],
+  "contract_3": [
+   "d55bb10d-bd95-3468-2ed8-a9f8152c5c25.pdf"
+  ]
+ },
+ "fresh": {
+  "any": [
+   "030f7df7-6d1d-b6c7-3a36-39edb0725603.pdf",
+   "035f7290-f161-1e4e-daae-0e1d37df6b33.pdf",
+   "05f4795c-be1c-1028-6c79-3e679b954976.pdf",
+   "22766562-f8b2-4a43-24b6-8c4bf65122fd.pdf",
+   "27b6613e-7a8a-2938-9805-3aff8e2e107e.pdf",
+   "28efc804-b5ce-2875-d0da-5b667b18903e.pdf",
+   "459720-dccc-1009-1015-35847-ord-13498313351402-_-pdf.pdf",
+   "45f3875f-2b24-42fe-ddb4-fa203f4eec30.pdf",
+   "463900-kovr-afscme-d-issue-ord33778-fed-natl-invoice.pdf",
+   "466182-libraries-yes-contract-859648-13492251103392-_-pdf.pdf",
+   "47dfefc7-8264-d100-c24d-db27e0063f93.pdf",
+   "482663-bera-963706-1-oct-16-21-inv-13510363868925-_-pdf.pdf",
+   "493496-315597-up-obama-10-30-12-13516185156783-_-pdf.pdf",
+   "5a4c757f-e169-f16f-362f-d2a50e9f0632.pdf",
+   "5d8e8c4f-86fb-51d0-c6f1-adee002055d8.pdf",
+   "5dad4456-7dae-0e81-8cd6-b782d72639a4.pdf",
+   "61b76c06-07b8-78be-714b-ede0a8976d9b.pdf",
+   "66806741-1e96-8a57-e8fb-9a33b0b22a11.pdf",
+   "6baa75f9-589d-1e56-d65e-ddbf53fb3989.pdf",
+   "6fa21456-9a31-77e1-666c-1b5d2854b9f5.pdf",
+   "7a8b6973-be56-db5c-6adb-918a45f5813a.pdf",
+   "7b9146bb-864c-c7e0-d889-55e408a50b8f.pdf",
+   "8df48c98-480e-9615-0424-37f396556148.pdf",
+   "8dfa0ca9-2457-2309-3c1c-8301ca6a6d14.pdf",
+   "9294d8b3-ad2a-b2ae-245d-417533ab01ce.pdf",
+   "99231788-a487-404b-aeba-3ea9dd2fe3b6.pdf",
+   "a21fa434-7344-7d98-8203-cd21e31ad4b5.pdf",
+   "a7d60614-8503-c149-eb0d-cf9869d0dd40.pdf",
+   "a8aaf9d5-22d3-eb99-08db-5145501e79f6.pdf",
+   "a8e33c91-50ea-0bfa-0ff4-9f0dcc12f82b.pdf",
+   "b6c73ddb-95c5-efd6-0f53-f34db2d5cffa.pdf",
+   "c706768b-8d21-846c-2e58-307afbd74b24.pdf",
+   "d297f399-d37d-4970-7701-9807995d4129.pdf",
+   "e0260276-4168-a69c-5c65-f78dd89207ed.pdf",
+   "e46e25b4-e2c7-83dd-cc00-c8df361039c8.pdf",
+   "e5a6c68d-c013-d50e-d782-b79c84f26e73.pdf",
+   "e5e2f343-d307-1207-8671-f023d09b21ae.pdf",
+   "ee234d1a-3dcb-094c-ae17-582e68fa9b1d.pdf",
+   "fb4d8868-0de2-3017-686d-69051e7a14b1.pdf",
+   "fff6e43d-7dfc-1f3b-c980-34200cf9aa11.pdf"
+  ]
+ }
+}

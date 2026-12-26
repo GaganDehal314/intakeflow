@@ -89,6 +89,7 @@ For a server, use the container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | [API](docs/API.md) | Send documents and fetch results from other systems |
 | [Architecture](docs/ARCHITECTURE.md) | How the parts fit and why |
 | [Accuracy](docs/ACCURACY.md) | What was measured |
+| [Cost](docs/COST.md) | What a document costs with each model, and how the economy setting cuts it |
 | [Security](SECURITY.md) | Protections, data handling, reporting a problem |
 | [Changelog](CHANGELOG.md) | What changed, and how to upgrade from 0.1 |
 
