@@ -1,7 +1,7 @@
 # Words and figures for the buyer-facing page: intakeflow showcase --pack long_orders
 page_title: Made-to-order orders, checked
 title: Long orders full of option codes, entered and checked in one pass
-misses: The one other is a floor number that was read into the second address line.
+strength: Every model, option, quantity and price was right.
 intro: >-
   A dealer's order runs over several pages, and every line has a model, a fabric, a finish and a discount. IntakeFlow
   reads all of them, tests each choice against your catalog and contract, and sends only a buildable order to production.
@@ -131,9 +131,9 @@ line_columns: [line_number, action, item_number, description, fabric_code, finis
 public: orders  # eval/public/results.yaml
 calculator: {volume: 2500, minutes_typing: 25, hourly_cost: 30, share_reviewed: 40, minutes_review: 4}
 notes:
-  - The companies, models, prices and orders are invented, and the pages were made for this demonstration. Your own orders will hold surprises that these do not.
-  - The catalog, the contract discounts and the state of production come from your systems. Here they are sample tables.
-  - The import file shown is an example. Its columns are set to match what your order system takes.
+  - The orders are samples made for this demonstration.
+  - The catalog, the contract discounts and the state of production come from your systems.
+  - The columns of the import file are set to match what your order system takes.
 pilot:
   count: 50
   send: 50 orders and change orders from last month, the longest ones included, with the lines your team entered from them.

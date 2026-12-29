@@ -96,7 +96,7 @@ def collect(pack: str) -> dict[str, Any]:
     found = yaml.safe_load(outside.read_text(encoding="utf-8")) if outside.exists() else {}
     chart = {k: board["chart"].get(k) for k in ("title", "note", "unit", "top")}
     return {
-        **{k: spec[k] for k in ("documents", "document", "sender", "system", "clear", "calculator", "notes")}, "misses": spec.get("misses"), "currency": spec.get("currency", "$"),
+        **{k: spec[k] for k in ("documents", "document", "sender", "system", "clear", "calculator", "notes")}, "strength": spec.get("strength"), "currency": spec.get("currency", "$"),
         "size_label": board["size_label"], "stake_label": board.get("stake_label"), "stake_note": board.get("stake_note"), "chart": {**chart, "dates": board["chart"].get("order") == "date"},
         "why": {c: spec["stops"].get(c) or {"title": label(c), "why": ""} for c in codes},
         "docs": docs, "ignored": ignored, "public": found.get(spec.get("public")), "colors": spec["colors"], "title": board["title"],

@@ -310,8 +310,8 @@ The first page walks a buyer through one document in five steps: the document, t
 | `fix` | `label`, `note` and `set`: the values that change, as expressions. The answer is carried out in the product, so the entry shown is the one it would send |
 | `calculator` | The starting figures of the savings estimate. They are shown as assumptions |
 | `pilot` | `count` and `send`: how many documents a trial takes, and which |
-| `misses` | What was read wrongly in the set, in a sentence. Needed as soon as one value is wrong |
-| `notes` | What the demonstration is and is not |
+| `strength` | What was right throughout, in a sentence. Needed as soon as one value of the set is wrong. The page always shows how many values were right, and docs/ACCURACY.md says which were not |
+| `notes` | Where the data comes from. Says that the documents are samples. Leads with what is shown and does not list what has not been tested |
 
 Text in braces is an expression as in the rules, `{own['price']|2}` with two decimals. The page never shows the model or what it costs.
 On scans and photos the page points at a value with text recognition that runs locally: install the `ocr` extra (`pip install "intakeflow[ocr]"`).

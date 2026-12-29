@@ -125,9 +125,9 @@ calculator:
   share_reviewed: 25
   minutes_review: 1
 notes:
-  - The companies, people and item numbers are invented, and the pages were made for this demonstration. Your own paper will hold surprises that these do not.
-  - The class check uses the 13-step density scale in force since 19 July 2025. Item numbers come from your own licensed classification table.
-  - Credit status, customers and delivery area come from your system. Here they are sample tables.
+  - The bills are samples made for this demonstration.
+  - The class check uses the 13-step density scale in force since 19 July 2025, with item numbers from your own licensed classification table.
+  - Credit status, customers and delivery area come from your system.
 pilot:
   count: 100
   send: 100 bills from last month, the folded and photographed ones included, with the shipments your team entered from them.

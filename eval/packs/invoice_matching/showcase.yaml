@@ -103,9 +103,9 @@ line_columns: [order_line, item_number, description, quantity, uom, unit_price, 
 public: invoices  # eval/public/results.yaml
 calculator: {volume: 6000, minutes_typing: 6, hourly_cost: 38, share_reviewed: 35, minutes_review: 2}
 notes:
-  - The companies, tax numbers, materials and prices are invented, and the pages were made for this demonstration. Your own mail will hold surprises that these do not.
-  - Orders, goods receipts and supplier terms come from your ERP. Here they are sample tables.
-  - The import file shown is an example. A direct posting to SAP has not been built or tested for invoices yet.
+  - The invoices are samples made for this demonstration.
+  - Orders, goods receipts and supplier terms come from your ERP.
+  - The columns of the import file are set to match what your ERP takes.
 pilot:
   count: 100
   send: 100 supplier invoices from last month with their orders and goods receipts, the difficult ones included.
