@@ -8,6 +8,7 @@ The repository is public, and some of these files name companies, prices and mar
 |---|---|---|
 | `client-demos/` | One guided demo per kind of document. Open the file in a browser and go through its five steps. | Yes. All documents in it are invented. |
 | `dashboards/` | What the person who runs the desk would see every morning. | Yes, if they ask what daily use looks like. |
+| `decision-pages/` | One page per company for the person who decides: the work today, the work after, and what both cost. PDF to send, Word in `word/` to edit. | Yes, each to its own company, before the deck, after you have added the date and your contact line. |
 | `pitch-decks/` | A ten-slide deck for each of the top ten companies, as PDF. | Yes, each to its own company, after your name and contact line are on the last slide. |
 | `internal/` | Market reports, company lists, outreach plan, costs, case studies with your margin. | No. |
 
