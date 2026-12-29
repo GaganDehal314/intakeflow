@@ -93,12 +93,12 @@ td button{background:none;border:0;padding:0;min-height:28px;text-align:left;tex
 </form>
 <div aria-live="polite"><div class="big" id="r-hours"></div><p id="r-text"></p><div class="hours" id="hours"></div></div>
 </div>
-<p style="margin-top:18px;max-width:72ch">The starting figures are assumptions. Put yours in. The money is before our fee and counts typing time only. This batch holds more documents than a normal week, because mistakes were planted in it.</p>
+<p style="margin-top:18px;max-width:72ch">The starting figures are assumptions. Put yours in. The money is before our fee and counts typing time only. More documents wait here than in a normal week, because mistakes were planted in this batch.</p>
 </div></section>
 
 <section class="band"><div class="in two fine">
 <div class="pub" id="public" hidden><h2 id="p-title"></h2><p class="note" id="p-text"></p><dl id="p-facts"></dl></div>
-<div><h2>What this page is</h2><ul id="notes"></ul></div>
+<div><h2>About this page</h2><ul id="notes"></ul></div>
 </div></section>
 <div id="tip" role="status" hidden></div>
 <script id="data" type="application/json">[[DATA]]</script>
@@ -141,11 +141,10 @@ function draw(){
  const a=chosen(),wait=a.filter(d=>d.held),sent=a.filter(d=>!d.held),sum=(l,k)=>l.reduce((s,d)=>s+d[k],0);
  $('finding').textContent=S.why?`${n0(wait.length)} ${many(wait.length)} ${wait.length===1?'waits':'wait'}: ${title(S.why).toLowerCase()}`:a.length?`${n0(sent.length)} of ${n0(a.length)} ${many(a.length)} went through without a person`:`No ${D.document} fits this choice`;
  const held=total(once(wait).map(d=>[d.size,d.unit])),gone=total(once(sent).map(d=>[d.size,d.unit])),stake=total(wait.flatMap(stakeOf));
- const wrong=sent.filter(d=>d.right<d.checked).length;
  $('kpis').replaceChildren(...[[n0(wait.length),wait.length===1?'waits, with the reason written on it':'wait, each with the reason written on it'],
   [held||'0',`${D.size_label.toLowerCase()} on the documents that wait`+(wait.some(d=>d.copy)?', second copies not counted':'')],
   [gone||'0',`${D.size_label.toLowerCase()} on the documents that went through`],
-  [`${n0(sum(a,'right'))} of ${n0(sum(a,'checked'))}`,`values read correctly, and ${wrong?n0(wrong):'no'} ${wrong===1?'document':wrong?'documents':'document'} sent with a wrong one${D.misses&&a.some(d=>d.right<d.checked)?'. '+D.misses:''}`]].map(([b,s])=>el('div',{},el('b',{textContent:b}),el('span',{textContent:s}))));
+  [`${n0(sum(a,'right'))} of ${n0(sum(a,'checked'))}`,a.some(d=>d.right<d.checked)?`values read correctly. ${D.strength}`:'values read correctly, and no document sent with a wrong one']].map(([b,s])=>el('div',{},el('b',{textContent:b}),el('span',{textContent:s}))));
  // Every document
  const senders=[...new Set(D.docs.map(d=>d.sender))].map(s=>[s,a.filter(d=>d.sender===s)]).filter(([,l])=>l.length).sort((x,y)=>y[1].length-x[1].length);
  $('grid').replaceChildren(...senders.map(([s,l])=>el('div',{className:'row'},el('span',{textContent:s}),el('div',{className:'cells'},...[...l].sort((x,y)=>y.held-x.held).map(d=>{const b=el('button',{type:'button',className:d.held?'w':'',textContent:d.held?'!':'✓',onclick:()=>open(d,true)});

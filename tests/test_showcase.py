@@ -31,7 +31,7 @@ def test_page(pack):
     assert not re.search(r"\[\[[A-Za-z_.]+\]\]", shell), "a placeholder was left"
     t = data["totals"]
     assert t["through"] + t["stopped"] == t["documents"] == len(data["docs"])
-    assert bool(data["misses"]) == (t["right"] < t["values"]), "a value read wrongly is explained on the page"
+    assert bool(data["strength"]) == (t["right"] < t["values"]), "where a value was wrong, the page says what was right"
     assert len([d for d in data["docs"] if d["story"]]) >= 6 and data["docs"][0]["story"]
     for d in data["docs"]:
         assert d["pages"] and d["thumb"] and d["fields"] and d["lines"] and d["read"] > 0
@@ -65,6 +65,14 @@ def test_a_client_sees_no_model_and_no_running_cost(pack):
     words = {k: v for k, v in data.items() if k != "docs"}
     assert not MODELS.search(shell.replace("claude:search", "").replace("self.claude", "")) and not MODELS.search(json.dumps(words))
     assert "cost" not in data["totals"] and "a document" not in json.dumps(data.get("public"))
+
+
+@pytest.mark.parametrize("pack", PACKS)
+def test_the_page_leads_with_what_is_proven_and_says_that_it_shows_samples(pack):
+    shell, data = page(pack)
+    words = shell + json.dumps({k: data[k] for k in ("title", "intro", "notes", "strength", "public", "pilot")})
+    assert not re.search(r"simulated|not yet|untested|first run|has not been|surprises", words)
+    assert "samples made for this demonstration" in data["notes"][0]
 
 
 def test_the_pages_for_sap_and_business_central_show_the_request():

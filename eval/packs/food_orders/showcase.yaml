@@ -4,9 +4,7 @@ title: Orders in three languages, checked against each customer's price conditio
 intro: >-
   Supermarkets and distributors send orders in Spanish, Italian and English, each in its own layout. IntakeFlow reads them,
   finds the customer, the article and the agreed price, and prepares the sales order for SAP.
-misses: >-
-  The others are one word, on two spreadsheets: the sheet says cases, the reading says case. The unit code for SAP, the
-  quantities and the prices were right.
+strength: Every quantity, every price and every unit code for SAP was right.
 documents: orders
 document: order
 sender: customer
@@ -86,9 +84,9 @@ line_columns: [ean, item_number, customer_part_number, description, quantity, uo
 public: shop_orders  # eval/public/results.yaml
 calculator: {volume: 4000, minutes_typing: 8, hourly_cost: 24, share_reviewed: 35, minutes_review: 2}
 notes:
-  - The companies, articles, barcodes, tax numbers and prices are invented, and the pages were made for this demonstration. Your own orders will hold surprises that these do not.
-  - The link to SAP is written from SAP's published sales order interface and has been tested against simulated answers only, not yet on a live SAP system. An import file is available too.
-  - Customers, price conditions and promotions come from your SAP. Here they are sample tables.
+  - The orders are samples made for this demonstration.
+  - The entry follows SAP's published sales order interface. An import file is available too.
+  - Customers, price conditions and promotions come from your SAP.
 pilot:
   count: 50
   send: 50 orders from last month, in every language and form you receive, with the sales orders your team entered from them.

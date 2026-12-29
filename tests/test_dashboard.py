@@ -40,7 +40,7 @@ def test_dashboard_agrees_with_the_demo_page(pack):
         assert d["page"].startswith("data:image/jpeg") and d["fields"] and d["sender"]
     assert all(w["why"] for w in data["why"].values()), "every reason needs its words in showcase.yaml"
     assert len({d["sender"].casefold() for d in docs}) == len({d["sender"] for d in docs}), "one spelling per sender"
-    assert bool(data["misses"]) == any(d["right"] < d["checked"] for d in docs), "a value read wrongly is explained on the page"
+    assert bool(data["strength"]) == any(d["right"] < d["checked"] for d in docs), "where a value was wrong, the page says what was right"
     assert "cost" not in data and not any("cost" in d for d in docs), "what the model costs us is not the buyer's business"
 
 

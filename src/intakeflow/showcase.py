@@ -277,7 +277,7 @@ def collect(pack: str) -> dict[str, Any]:
     outside = cases.parents[2] / "public" / "results.yaml"
     found = yaml.safe_load(outside.read_text(encoding="utf-8")) if outside.exists() else {}
     return {
-        **{k: spec[k] for k in ("page_title", "title", "intro", "documents", "document", "sender", "system", "colors", "calculator", "notes", "pilot", "clear")}, "misses": spec.get("misses"),
+        **{k: spec[k] for k in ("page_title", "title", "intro", "documents", "document", "sender", "system", "colors", "calculator", "notes", "pilot", "clear")}, "strength": spec.get("strength"),
         "currency": spec.get("currency", "$"),
         "stake_label": spec["dashboard"].get("stake_label") or "In question",
         "public": found.get(spec.get("public"), None),
