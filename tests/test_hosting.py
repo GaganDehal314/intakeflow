@@ -145,6 +145,20 @@ def test_nothing_from_the_internet_reaches_the_machine(kit):
     assert len(rules) == 1 and "--source-ranges 35.235.240.0/20" in rules[0] and "tcp:22" in rules[0]
 
 
+def test_googles_open_network_is_removed_once(kit):
+    kit.run("up")
+    lines = kit.lines()
+    assert "compute firewall-rules delete default-allow-ssh default-allow-rdp" in lines and "compute networks delete default" in lines
+    kit.run("up")
+    assert not any(" delete " in ln for ln in kit.lines())
+
+
+def test_a_failed_look_at_the_budgets_makes_no_second_one(kit):
+    r = kit.run("up", FAKE_DENIED="budgets list")
+    assert r.returncode == 1 and "could not look at the budgets" in r.stderr
+    assert not any("budgets create" in ln for ln in kit.lines())
+
+
 def test_only_committed_files_are_sent(kit):
     (kit.repo / "my-key.env").write_text(KEY)
     kit.install()

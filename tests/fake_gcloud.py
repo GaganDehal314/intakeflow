@@ -43,6 +43,7 @@ if words[:2] == ["projects", "describe"]:
     done("4711" if "projectNumber" in line else state["label"])
 if words[:2] == ["projects", "create"]:
     state["label"] = flag("--labels").removeprefix("app=")
+    state["things"].append("compute networks default")  # as Google does
     done()
 if words[:2] == ["projects", "delete"]:
     state["label"] = None
@@ -57,7 +58,7 @@ if words[:3] == ["secrets", "versions", "add"]:
 if words[:3] == ["secrets", "versions", "access"]:
     done(state["secrets"][flag("--secret")])
 if words[:3] == ["billing", "budgets", "list"]:
-    done("budget" if "budget" in state["things"] else "")
+    done("billingAccounts/1/budgets/2" if "budget" in state["things"] else "")
 if words[:3] == ["billing", "budgets", "create"]:
     state["things"].append("budget")
     done()
@@ -81,6 +82,11 @@ for verb in ("describe", "create"):
         if thing not in state["things"]:
             missing()
         done("on" if "resourcePolicies" in line and "policies" in state["things"] else "" if "resourcePolicies" in line else name)
+if words[:3] == ["compute", "firewall-rules", "list"]:
+    done("default-allow-ssh\ndefault-allow-rdp")
+if words[:3] == ["compute", "networks", "delete"]:
+    state["things"].remove("compute networks " + words[3])
+    done()
 if "add-resource-policies" in words:
     state["things"].append("policies")
 for f in args:

@@ -129,9 +129,14 @@ budget() {
   local number
   if [ -z "$DRY" ]; then
     number=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')
-    if [ -n "$(g billing budgets list --billing-account "$BILLING_ACCOUNT" --billing-project "$PROJECT_ID" --filter "displayName=intakeflow-$PROJECT_ID" --format='value(name)')" ]; then
-      echo "   there already"; return
-    fi
+    # A lookup that fails must not pass for "none": that would make a second budget. A new project is refused for a minute or so.
+    local have n
+    for n in 1 2 3 4 5 6; do
+      if have=$(g billing budgets list --billing-account "$BILLING_ACCOUNT" --billing-project "$PROJECT_ID" --filter "displayName=intakeflow-$PROJECT_ID" --format='value(name)' 2>&1); then break; fi
+      [ "$n" != 6 ] || { echo "$have" >&2; die "could not look at the budgets"; }
+      echo "   not ready yet, trying again"; sleep "${PAUSE:-10}"
+    done
+    case $have in *budgets/*) echo "   there already"; return ;; esac
   fi
   patiently billing budgets create --billing-account "$BILLING_ACCOUNT" --billing-project "$PROJECT_ID" --display-name "intakeflow-$PROJECT_ID" \
     --budget-amount "$BUDGET" --filter-projects "projects/${number:-$PROJECT_ID}" \
@@ -195,6 +200,18 @@ secrets() {
 missing_secrets() {
   local s
   for s in $(secret_names); do has_value "$s" || printf '%s ' "$s"; done
+}
+
+# Google puts a network called "default" into every new project, open to the internet for SSH and RDP. Nothing here uses it.
+no_default_network() {
+  step "Google's open default network"
+  if [ -n "$DRY" ]; then echo "   removed, with its firewall rules"; return; fi
+  if ! there compute networks describe default; then echo "   gone already"; return; fi
+  local rules
+  rules=$(g compute firewall-rules list --filter 'network~/default$' --format='value(name)')
+  # shellcheck disable=SC2086  # one word for each rule
+  [ -z "$rules" ] || do_ compute firewall-rules delete $rules
+  do_ compute networks delete default
 }
 
 network() {
@@ -288,7 +305,7 @@ up() {
     yes_please "This creates the project $PROJECT_ID and a machine that costs money (see README.md, \"What it costs\")."
   fi
   CREATED=
-  project; budget; identities; secret_shells; network; registry
+  project; budget; identities; secret_shells; no_default_network; network; registry
   if [ -z "$DRY" ]; then
     local m
     m=$(missing_secrets)
