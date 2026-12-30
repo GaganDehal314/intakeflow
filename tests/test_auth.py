@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from intakeflow.api import create_app
 from intakeflow.auth import check_password, hash_password
+from intakeflow.config import AuthConfig
 
 H = {"X-Requested-With": "intakeflow"}
 PW = "correct horse battery"
@@ -211,7 +212,7 @@ def sso(tmp_path, script):
         r = c.get("/auth/callback", params={"code": "c0de", "state": state or q["state"]})
         return c, r
 
-    sign_in.idp = idp
+    sign_in.idp, sign_in.oidc = idp, app.state.auth.oidc
     return sign_in
 
 
@@ -231,6 +232,24 @@ def test_sso_creates_the_account_with_the_right_role(sso):
 def test_sso_refuses_bad_answers(sso, claims, problem):
     c, r = sso(**claims)
     assert problem in r.headers["location"] and c.get("/api/jobs").status_code == 401
+
+
+def test_sso_for_named_people_only(sso):
+    sso.oidc.cfg.allowed_domains, sso.oidc.cfg.allowed_emails = [], ["Boss@acme.com", "guest@gmail.com"]
+    for email, inside in (("boss@acme.com", True), ("guest@gmail.com", True), ("ana@acme.com", False), ("xguest@gmail.com", False)):
+        c, r = sso(email=email)
+        assert c.get("/api/jobs").status_code == (200 if inside else 401), email
+    assert "not%20allowed" in r.headers["location"] or "not+allowed" in r.headers["location"]
+
+
+def test_a_sign_in_open_to_everybody_or_nobody_is_refused():
+    google = {"issuer": "https://accounts.google.com", "client_id": "x", "client_secret": "y"}
+    with pytest.raises(ValueError, match="anyone with a Google account"):
+        AuthConfig(oidc={**google, "allowed_emails": ""})
+    assert AuthConfig(oidc={**google, "allowed_emails": "a@x.com, b@x.com"}).oidc.allowed_emails == ["a@x.com", "b@x.com"]
+    assert AuthConfig(oidc={**google, "client_id": ""}).oidc is None
+    with pytest.raises(ValueError, match="nobody could sign in"):
+        AuthConfig(password_login=False, oidc={**google, "client_id": ""})
 
 
 def test_sso_refuses_a_wrong_state_or_signature(sso):

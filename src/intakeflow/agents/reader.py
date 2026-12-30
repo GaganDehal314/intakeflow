@@ -24,6 +24,7 @@ from .. import layouts as ly
 from .. import pdf as pdfu
 from .. import tagger as tagging
 from ..config import DocumentType, FieldDef
+from ..instructions import Instructions
 from ..llm import nullable, pdf_block, strict_object, text_block
 from ..models import ExtractedDocument, FieldValue, InboundMessage, Job, PageInfo, is_empty
 from ..words import WIDTH, DocumentWords, as_text, document_words
@@ -87,11 +88,11 @@ def short_schema(dt: DocumentType) -> dict[str, Any]:
     return strict_object(props)
 
 
-def short_system(tenant: str, dt: DocumentType) -> str:
+def short_system(tenant: str, dt: DocumentType, instructions: Instructions = Instructions()) -> str:
     return SYSTEM.format(tenant=tenant, doc_name=dt.name, doc_description=dt.description, header_fields=_describe(dt.header_fields),
                          line_fields=_describe(dt.line_item_fields),
                          yes_no=YES_NO if any(f.type == "boolean" for f in (*dt.header_fields, *dt.line_item_fields)) else "",
-                         extra=("\nTENANT-SPECIFIC INSTRUCTIONS\n" + dt.extraction_instructions) if dt.extraction_instructions else "")
+                         extra=("\nTENANT-SPECIFIC INSTRUCTIONS\n" + dt.extraction_instructions) if dt.extraction_instructions else "") + instructions.prompt(tenant)
 
 
 def short_content(dt: DocumentType, pdf: bytes, words: DocumentWords, msg: InboundMessage, template: str, handwritten: bool = False) -> list[dict]:
@@ -486,9 +487,9 @@ class EconomyReader:
             return built
 
     def run(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo], important: set[str],
-            source: bytes | None = None) -> tuple[ExtractedDocument | None, dict[str, Any]]:
+            source: bytes | None = None, instructions: Instructions = Instructions()) -> tuple[ExtractedDocument | None, dict[str, Any]]:
         """The document, or None with the reasons why it needs the full reading."""
-        doc, info = self._read(dt, clean_pdf, msg, pages, important, source)
+        doc, info = self._read(dt, clean_pdf, msg, pages, important, source, instructions)
         if doc:  # page numbers of the original file, for the reviewer
             at = [p.index + 1 for p in pdfu.kept_pages(pages)]
             for v in [*doc.header.values(), *(v for row in doc.lines for v in row.values())]:
@@ -497,11 +498,12 @@ class EconomyReader:
         return doc, info
 
     def _read(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo], important: set[str],
-              source: bytes | None) -> tuple[ExtractedDocument | None, dict[str, Any]]:
+              source: bytes | None, instructions: Instructions) -> tuple[ExtractedDocument | None, dict[str, Any]]:
         if any(p.handwritten for p in pages):
             return None, {"doubts": ["handwriting"]}
         words = document_words(clean_pdf)
-        xml = einvoice.embedded_xml(source) if source else None
+        # Embedded data and learned forms are read by code, which cannot follow the company's written instructions.
+        xml = einvoice.embedded_xml(source) if source and not instructions else None
         if xml:
             doc = einvoice.read(dt, xml)
             wanted = [n for level, table in (("header", "header"), ("line", "lines")) for n in einvoice.unread(dt, table) if f"{level}.{n}" in important]
@@ -517,13 +519,13 @@ class EconomyReader:
         new = notices(words, form.samples if form else [])
         if new:
             return None, {**info, "doubts": [f"the page says {w}" for w in new]}
-        if form and len(form.samples) >= RULES_AFTER and ly.can_read(body):
+        if form and not instructions and len(form.samples) >= RULES_AFTER and ly.can_read(body):
             try:
                 return ly.read(dt, body, words).document, {**info, "by": "rules"}
             except ly.Declined as e:
                 info["rules"] = str(e)
         agents = self.ctx.cfg.agents
-        ask: dict[str, Any] = dict(task="read", system=short_system(self.ctx.cfg.tenant, dt), schema=short_schema(dt), content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
+        ask: dict[str, Any] = dict(task="read", system=short_system(self.ctx.cfg.tenant, dt, instructions), schema=short_schema(dt), content=short_content(dt, clean_pdf, words, msg, ly.hints(body)))
         answer = self.ctx.llm.structured(agent=agents.reader, **ask)
         doc = to_document(dt, answer, words)
         second = known.tagger.read(dt, words) if known.tagger and form and words.source != "none" else None

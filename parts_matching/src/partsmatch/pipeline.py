@@ -16,6 +16,7 @@ from typing import Any
 
 from intakeflow import pdf as pdfu
 from intakeflow.config import DocumentType, TenantConfig
+from intakeflow.instructions import Instructions
 from intakeflow.llm import LLMError
 from intakeflow.models import Attachment, ExtractedDocument, Flag, InboundMessage, Job, get_path, is_empty, new_id, utcnow
 from intakeflow.orchestrator import Conflict, Pipeline
@@ -103,13 +104,14 @@ class PartsPipeline(Pipeline):
                 self._guard(job, lambda step=step: step(job))
         return job
 
-    def _cheaply(self, job: Job, dt: DocumentType, data: bytes, clean: bytes, msg: InboundMessage) -> tuple[ExtractedDocument | None, list[Flag]]:
+    def _cheaply(self, job: Job, dt: DocumentType, data: bytes, clean: bytes, msg: InboundMessage,
+                 written: Instructions) -> tuple[ExtractedDocument | None, list[Flag]]:
         original = self.jobs.load_file(job.sha256, SHEET)
         if original is not None and (doc := read_sheets(open_sheets(original, job.attachment_name))):
             job.meta["reading"] = {"by": "spreadsheet"}
             flags = [Flag(code="sheet_check", severity="warning", message=text[:1].upper() + text[1:], field=where, agent="sheets") for text, where in doc.problems]
             return to_document(doc, dt), flags
-        return super()._cheaply(job, dt, data, clean, msg)
+        return super()._cheaply(job, dt, data, clean, msg, written)
 
     # ------------------------------------------------------------------ the numbers against the page
 

@@ -28,6 +28,7 @@ Secrets: write `${ENV_VAR}` (or `${ENV_VAR:-default}`) anywhere in the file.
 
 | Template | Reads | Checks it against |
 |---|---|---|
+| `starter` | Orders and invoices, for a company without ERP lists yet | Itself: arithmetic, totals, duplicates. Every document waits for approval |
 | `purchase_order` | Orders from customers | Customers, ship-tos, items, units, contract prices |
 | `invoice` | Supplier invoices | Vendors, open PO lines, price and quantity, duplicates |
 | `order_acknowledgement` | Supplier order confirmations | Our PO: price, quantity, dates, lines left out |
@@ -196,9 +197,10 @@ review:
   min_field_confidence: 0.80     # below -> low_confidence warning
   on_error: hold                 # hold | export_with_flags
   on_warning: export_with_flags  # hold | export_with_flags
+  approve_every_document: false  # true: nothing is sent without a person
 ```
 
-During a trial, set both to `hold` so reps approve everything, then relax `on_warning`
+During a trial, set `approve_every_document: true` so reps approve everything, then relax it
 once accuracy is proven on the client's own documents.
 
 ### `outputs`: the ERP import file (one per document type)
@@ -238,9 +240,15 @@ sidecar is written alongside when there are flags.
 agents:
   provider: anthropic           # anthropic | bedrock | vertex | claude_code (development)
   triage_mode: auto             # auto | always | never
+  daily_limit_usd: 5            # reading pauses until midnight (`timezone`) at this estimated cost; leave out for no limit
   verify: never                 # never | scans | always: a second, independent reading
   extractor: {model: claude-opus-5-5, effort: high, max_tokens: 128000}
 ```
+
+`daily_limit_usd` compares the estimated cost of the day, at list prices, before each document. A document that is being read is finished, so the last one can go a little over.
+Models without a known price need one under `pricing`.
+
+What a company writes itself, on the **Instructions** page, is kept in the database with every version, not in this file. It is added to what the reader is told, after `extraction_instructions`.
 
 `verify` reads the values that reach the ERP a second time and flags every disagreement. It roughly doubles the model
 cost of a document; `scans` limits it to pages without a text layer.
@@ -379,7 +387,8 @@ auth:
     issuer: https://login.microsoftonline.com/<tenant id>/v2.0
     client_id: "${OIDC_CLIENT_ID}"
     client_secret: "${OIDC_CLIENT_SECRET}"
-    allowed_domains: [example.com]
+    allowed_domains: [example.com]             # everybody there, and
+    allowed_emails: [adviser@gmail.com]        # these people. Google needs one of the two
     admin_emails: [it@example.com]
     default_role: reviewer
 ```

@@ -3,6 +3,16 @@
 ## Unreleased
 
 - `intakeflow discover` and `intakeflow extract` start again. Both stopped with an error before reading anything. The request sent with an API key is now covered by a test.
+- **Instructions in the browser.** Up to five Markdown files, starting with `company-context.md` and `field-rules.md`, written on the new page **Instructions**. Every document is read with the newest version. Headings that name a field are recognised and shown. Every version is kept.
+- **Feedback on a document.** Say in your own words what is wrong; the document is read again and each point is answered, with a list of the values that changed. Values typed by hand stay. An administrator can keep a point as a rule for all documents.
+- The menu is now **Add documents**, **Instructions**, **Approve**, **Dashboard**, **Settings**. *Learned matches* shows where there are ERP lists to match with.
+- `review.approve_every_document`: nothing is sent without a person. `agents.daily_limit_usd`: reading pauses for the day at an estimated amount.
+- `auth.oidc.allowed_emails` limits single sign-on to named people. With Google as the provider, a configuration that would let in anybody is refused.
+- Template `starter`: orders and invoices without any ERP lists, approved documents as Excel files.
+- `deploy/gcp`: hosting on one small Google Cloud machine behind a Cloudflare Tunnel, with one script. The image can be built without the large optional parts (`--build-arg EXTRAS=`).
+- *Sent without a person* on the dashboard no longer counts documents a person approved unchanged.
+- `intakeflow check` names a mistake in the configuration in one line instead of a traceback.
+- With written instructions, the economy setting no longer lets code alone read a document (embedded invoice data, rules learned per form), because code cannot follow them.
 - Demo pages and dashboards lead with what is proven. They state the results and that the documents are samples, and leave the history of the tests to `docs/ACCURACY.md`. In `showcase.yaml`, `strength` replaces `misses`.
 - `parts_matching/`: a separate workflow for distributors of industrial parts. Requests, orders and supplier quotes are matched to the item records by the characteristics of each part, with stock, prices, a review page and reviewers' instructions. See its README.
 - Goods are no longer accepted on similar wording alone when a number differs: grade 2 used to pass for grade 5. Such lines now go to the model or a person.

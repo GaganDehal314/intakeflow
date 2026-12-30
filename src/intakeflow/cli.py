@@ -58,7 +58,11 @@ def init(directory: Path, template: str = typer.Option("purchase_order", help="p
 def check(config: Path = typer.Option(..., "-c", "--config")) -> None:
     """Validate the config and load all reference tables."""
     _setup_logging(False)
-    cfg = load_config(config)
+    try:
+        cfg = load_config(config)
+    except (ValueError, OSError, yaml.YAMLError) as e:
+        typer.secho(f"{config}: {e}", fg="red", err=True)
+        raise typer.Exit(1) from e
     from .reference import ReferenceStore
 
     refs = ReferenceStore(cfg)

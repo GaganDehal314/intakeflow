@@ -195,8 +195,10 @@ class OIDC:
         if "@" not in email or c.get("email_verified") is False:
             raise AuthError("Your sign-in provider did not send a verified email address")
         domains = [d.lower().lstrip("@") for d in self.cfg.allowed_domains]
-        if domains and email.rsplit("@", 1)[1] not in domains:
-            raise AuthError("Your email domain is not allowed to use this app")
+        people = [e.lower() for e in self.cfg.allowed_emails]
+        if (domains or people) and email not in people and email.rsplit("@", 1)[1] not in domains:
+            log.warning("single sign-on: %s is not on the list", email)
+            raise AuthError("Your email domain is not allowed to use this app" if not people else f"{email} is not allowed to use this app")
         return email, str(c.get("name") or email)
 
 

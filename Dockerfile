@@ -1,15 +1,18 @@
 # IntakeFlow: one container per company. Mount the company's directory at /tenant.
+# EXTRAS: which optional parts go in (pyproject.toml). Empty gives the small image for a machine with 1 GB,
+# without marks on scans, the learning word reader, Postgres, SFTP and Microsoft 365.
 FROM python:3.12-slim AS build
+ARG EXTRAS=all
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 COPY eval ./eval
-RUN pip wheel --no-cache-dir --wheel-dir /wheels ".[all]"
+RUN pip wheel --no-cache-dir --wheel-dir /wheels ".${EXTRAS:+[$EXTRAS]}"
 
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY --from=build /wheels /wheels
-RUN pip install --no-cache-dir --no-index --find-links=/wheels "intakeflow[all]" && rm -rf /wheels \
+RUN pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*.whl && rm -rf /wheels \
  && useradd --create-home --uid 10001 intakeflow && mkdir /tenant && chown intakeflow /tenant
 USER intakeflow
 WORKDIR /home/intakeflow

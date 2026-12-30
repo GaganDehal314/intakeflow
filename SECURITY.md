@@ -22,7 +22,9 @@ Pages and text go to the configured model provider: the Claude API, or the compa
 
 ## What to know
 
-- Put a TLS reverse proxy in front, and set `auth.public_url` to the https address so that cookies are marked secure.
+- `deploy/gcp` hosts without an open port: the only way in is a Cloudflare Tunnel, and only the named Google accounts can sign in. Keys lie in Secret Manager.
+- What people write under Instructions and as feedback goes to the model provider with the document. Do not put passwords there.
+- Otherwise, put a TLS reverse proxy in front, and set `auth.public_url` to the https address so that cookies are marked secure.
 - Use an install without accounts only on your own computer, never behind a proxy.
 - One install serves one company. Do not put two companies in one.
 - Deleting data after `keep_data_days` removes values and history. A list of exported document numbers stays, so that a duplicate is still recognised.
