@@ -8,7 +8,7 @@
 - `review.approve_every_document`: nothing is sent without a person. `agents.daily_limit_usd`: reading pauses for the day at an estimated amount.
 - `auth.oidc.allowed_emails` limits single sign-on to named people. With Google as the provider, a configuration that would let in anybody is refused.
 - Template `starter`: orders and invoices without any ERP lists, approved documents as Excel files.
-- `deploy/gcp`: hosting on one small Google Cloud machine behind a Cloudflare Tunnel, with one script. The image can be built without the large optional parts (`--build-arg EXTRAS=`).
+- `deploy/gcp`: hosting on one small Google Cloud machine behind a Cloudflare Tunnel, with one script. The image can be built without the large optional parts (`--build-arg EXTRAS=`). Without a domain, a small Worker gives it a free address (`deploy/gcp/address`).
 - *Sent without a person* on the dashboard no longer counts documents a person approved unchanged.
 - `intakeflow check` names a mistake in the configuration in one line instead of a traceback.
 - With written instructions, the economy setting no longer lets code alone read a document (embedded invoice data, rules learned per form), because code cannot follow them.

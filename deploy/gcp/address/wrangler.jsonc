@@ -1,0 +1,10 @@
+{
+  // The address becomes https://intakeflow.YOUR-ACCOUNT.workers.dev. See ../README.md, "Without a domain".
+  "name": "intakeflow",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  // One address only, the one Google knows.
+  "preview_urls": false,
+  "vpc_services": [{ "binding": "APP", "service_id": "THE-SERVICE-ID" }]
+}
