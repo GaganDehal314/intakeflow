@@ -39,6 +39,8 @@ Eleven packs are ready, each with sample documents:
 `intakeflow showcase --pack bill_of_lading` turns one of the last five into a single web page to show a buyer: a messy document is read, the doubtful
 value is asked about, the finished entry follows, then the buyer's own numbers and a trial.
 `intakeflow dashboard --pack bill_of_lading` makes the page for the person who runs the desk: what went through, what waits and why, amounts in question, hours saved.
+`intakeflow layouts --pack bill_of_lading` makes the page for the reading itself: 63 bills fall into 7 groups by their printed form, rules drawn from one
+bill per group read the others, and a correction becomes a rule once it has been tried on every document. The same board is the page **Layouts** in the app.
 
 Distributors of industrial parts have a workflow of their own in [parts_matching](parts_matching/README.md): requests in the customer's words, matched to the company's item records.
 

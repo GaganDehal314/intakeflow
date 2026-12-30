@@ -25,9 +25,9 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Respon
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
+from . import board, stats
 from . import instructions as ins
 from . import pdf as pdfu
-from . import stats
 from .auth import SSO_COOKIE, Auth, AuthError, Principal
 from .config import TableSource
 from .erp import DeliveryError
@@ -703,6 +703,38 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
             raise HTTPException(404, "There is no such key")
         return {"ok": True}
 
+    # ------------------------------------------------------------------ layouts: groups, rules, corrections
+
+    def doc_type(name: str | None) -> Any:
+        dt = next((t for t in p.cfg.document_types if t.name == name), None) if name else None
+        if name and dt is None:
+            raise HTTPException(404, "There is no such document type")
+        return dt or max(p.cfg.document_types, key=lambda t: p.jobs.total(document_type=t.name))
+
+    @app.get("/api/layouts")
+    def layouts(type: str | None = None, who: Principal = Viewer) -> dict:
+        return {**board.collect(p, doc_type(type)), "can_edit": who.can("reviewer")}
+
+    @app.put("/api/layouts/{type}")
+    def save_layouts(type: str, body: board.State, who: Principal = Reviewer) -> dict:
+        dt = doc_type(type)
+        known = len(board.load(p, dt).history)
+        for e in body.history[known:]:
+            e.by, e.at = who.name, utcnow().isoformat()
+        try:
+            return {"state": board.save(p, dt, body).model_dump()}
+        except Conflict:
+            raise  # answered as 409, like everywhere else
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+
+    @app.get("/api/layouts/pages/{job_id}.png")
+    def layout_page(job_id: str, who: Principal = Viewer) -> Response:
+        png = board.page_image(p, job_or_404(job_id))
+        if png is None:
+            raise HTTPException(410, "The original was deleted by the retention policy")
+        return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
+
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
     def no_such_api(rest: str) -> Response:
         raise HTTPException(404, "There is no such address")
@@ -711,9 +743,13 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
 
     @app.get("/ui/{name}")
     def asset(name: str) -> FileResponse:
-        if name not in {"app.js", "style.css", "icon.svg"}:
+        if name not in {"app.js", "style.css", "icon.svg", "layouts.js", "layouts.css", "zones.js"}:
             raise HTTPException(404, "not found")
         return FileResponse(UI / name, headers={"Cache-Control": "no-cache"})
+
+    @app.get("/layouts")
+    def layouts_page() -> FileResponse:
+        return FileResponse(UI / "layouts.html", media_type="text/html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/{path:path}")
     def index(path: str) -> FileResponse:

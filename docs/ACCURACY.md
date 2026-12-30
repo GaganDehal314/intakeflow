@@ -56,6 +56,16 @@ What was wrong:
 - In the first run, three travel retail addresses were read correctly but not found, because the street was on the second
   address line. Matching looks at both lines since then.
 
+### The bills of lading by rules alone
+
+On the page Layouts the 63 bills are read a second time, by rules drawn from one bill per form and without a model. The recorded entries above are the measure.
+All 63 land in the right one of 7 groups, and 1,977 of 2,133 values are right (92.7%) before anybody teaches anything. 118 of the others are reported as not read
+and 38 are read wrong, mostly on photos and handwriting. By form: 334/351, 310/322, 275/320, 460/500, 279/288, 154/178 (filled in by hand), 165/174.
+Eight corrections, each approved as a rule, bring it to 2,009.
+
+Each form's own example is part of these figures. Text recognition is part of them too. With a form left out of the list, its bills are called new and are not
+put in a wrong group. Whether real forms that come back month after month group as well has not been measured: the public documents contain none that repeat.
+
 These documents are invented. Even the messy ones are tidier than real mail. That is what the public documents below are for.
 
 ## Long and difficult public documents

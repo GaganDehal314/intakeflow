@@ -194,6 +194,20 @@ def dashboard(
     typer.echo(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
 
 
+@app.command()
+def layouts(
+    pack: str = typer.Option("bill_of_lading", help="A pack with sample documents"),
+    out: Path = typer.Option(None, help="File to write; default <pack>_layouts.html"),
+) -> None:
+    """One web page that groups the sample documents by their form, reads them by rules and takes corrections."""
+    from .board import build_board
+
+    _setup_logging(False)
+    out = out or Path(f"{pack}_layouts.html")
+    out.write_text(build_board(pack), encoding="utf-8")
+    typer.echo(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+
+
 user_app = typer.Typer(help="People who can sign in.")
 app.add_typer(user_app, name="user")
 

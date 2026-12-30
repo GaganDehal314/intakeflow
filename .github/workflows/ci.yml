@@ -34,7 +34,7 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev,all]"
       - run: ruff check .
-      - run: node --check src/intakeflow/ui/app.js
+      - run: for f in src/intakeflow/ui/*.js; do node --check "$f"; done
       - run: pytest -q -n auto
         env:
           INTAKEFLOW_TEST_POSTGRES: postgresql+psycopg://postgres:test@localhost:5432/postgres
