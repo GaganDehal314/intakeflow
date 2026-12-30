@@ -7,3 +7,4 @@ demo-tenant
 samples
 tests
 .env
+**/node_modules

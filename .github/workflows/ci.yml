@@ -52,6 +52,19 @@ jobs:
       - run: pytest -q tests/browser
       - run: pip install -e . -e ./parts_matching && cd parts_matching && pytest -q tests/browser
 
+  address:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/gcp/address
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
   parts_matching:
     runs-on: ubuntu-latest
     strategy:

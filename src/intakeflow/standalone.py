@@ -55,10 +55,9 @@ def extract_file(
     sender: str = "",
     subject: str = "",
     body: str = "",
-    data_dir: Path | None = None,
 ) -> dict[str, Any]:
     """The first (usually only) document in a file. See `extract_documents`."""
-    return extract_documents(path, types, agents, llm, doc_type, sender, subject, body, data_dir)[0]
+    return extract_documents(path, types, agents, llm, doc_type, sender, subject, body)[0]
 
 
 def extract_documents(
@@ -70,7 +69,6 @@ def extract_documents(
     sender: str = "",
     subject: str = "",
     body: str = "",
-    data_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Every document found in a file: triage (scans, several pages) or classification, then extraction."""
     from .agents import AgentContext, ClassifierAgent, ExtractionAgent, TriageAgent
@@ -83,7 +81,7 @@ def extract_documents(
         outputs={t.name: {"columns": [{"name": "x"}], "destinations": []} for t in types},
         agents=agents,
     )
-    llm = llm or build_llm(agents, data_dir or Path("."))
+    llm = llm or build_llm(agents)
     ctx = AgentContext(cfg=cfg, llm=llm, refs=ReferenceStore(cfg))
     att = Attachment(filename=path.name, content_type=pdfu.guess_type(path.name), data=path.read_bytes())
     msg = InboundMessage(source="file", message_id=path.name, sender=sender, subject=subject, body=body,

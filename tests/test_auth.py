@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
@@ -13,6 +14,7 @@ from conftest import make_pipeline
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 
+from intakeflow import api
 from intakeflow.api import create_app
 from intakeflow.auth import check_password, hash_password
 from intakeflow.config import AuthConfig
@@ -98,9 +100,19 @@ def test_roles(team):
     assert "password_hash" not in a.get("/api/users").text
 
 
+def test_only_a_reviewer_teaches_layout_rules(team):
+    codes = {}
+    for x in ("viewer", "reviewer"):
+        c = signed_in(team, f"{x}@acme.com")
+        got = c.get("/api/layouts").json()
+        codes[x] = (got["can_edit"], c.put(f"/api/layouts/{got['type']}", json=got["state"]).status_code)
+    assert codes == {"viewer": (False, 403), "reviewer": (True, 200)}
+
+
 def test_every_route_needs_a_sign_in(team):
-    public = {"/health", "/api/session", "/api/login", "/api/logout", "/api/setup", "/auth/sso", "/auth/callback", "/ui/{name}", "/{path:path}", "/api/{rest:path}"}
+    public = {"/health", "/api/session", "/api/login", "/api/logout", "/api/setup", "/auth/sso", "/auth/callback", "/ui/{name}", "/layouts", "/{path:path}", "/api/{rest:path}"}
     c = web(team)
+    assert c.get("/layouts").text == (Path(api.__file__).parent / "ui" / "layouts.html").read_text(encoding="utf-8")  # an empty page, like "/": what it shows comes from /api/layouts
     checked = 0
     for route in team.routes:
         if route.path in public or not hasattr(route, "methods"):
