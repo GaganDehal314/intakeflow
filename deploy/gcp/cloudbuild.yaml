@@ -1,0 +1,11 @@
+# Builds the image from the committed source and stores it. Started by hosting.sh.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, --build-arg, "EXTRAS=$_EXTRAS", -t, "$_IMAGE", .]
+images: ["$_IMAGE"]
+substitutions:
+  _EXTRAS: ""
+  _IMAGE: ""
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

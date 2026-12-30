@@ -13,6 +13,8 @@ process for the first customers. Written to be shared (in part) with prospects.
 | **B. Managed single-tenant** | You run one container per client in your cloud account (isolated VM or container + volume per client) | Small clients without IT staff; fastest pilots |
 | **C. Client cloud + client model account** | Client-hosted, with inference through *their* AWS Bedrock or Google Vertex AI account | Clients that require documents never leave their cloud tenancy |
 
+For option B there is a ready setup for Google Cloud and Cloudflare, from about $4 a month: [deploy/gcp](../deploy/gcp/README.md).
+
 Same image for all three. One install serves one company; run one container per company to host several.
 
 ## 2. Infrastructure requirements (per client)
@@ -26,6 +28,8 @@ Same image for all three. One install serves one company; run one container per 
 | Review UI access | Internal network / VPN, behind a TLS reverse proxy (Caddy, nginx, Azure App Proxy) | Compose binds to localhost. Accounts or single sign-on are built in; set `auth.public_url` |
 | ERP import location | The folder the ERP import job watches, mounted into the container (SMB/NFS share), or SFTP credentials, or an HTTPS endpoint | Write access only to that location |
 | Time sync | NTP | Date rules (ship date in the past) depend on it |
+
+`docker build --build-arg EXTRAS= .` leaves out the large optional parts (0.6 GB instead of 1.8 GB). It then runs with 1 GB of memory, without marks on scans, Postgres, SFTP and Microsoft 365.
 
 ## 3. What the client provides
 
@@ -90,7 +94,7 @@ needing zero edits, % of errors caught before ERP import, time from email to ERP
 
 - Health: `GET /health` (Docker healthcheck included). Logs to stdout.
 - Upgrades: pull new image, `docker compose up -d`; config and data persist in the volume.
-- Config changes: edit `config.yaml`, run `intakeflow check`, restart. Test it first with
+- Config changes: edit `config.yaml`, run `intakeflow check`, restart. The company's own Instructions need neither. Test it first with
   `intakeflow eval --replay` on recorded answers.
 - Backups: the `tenant/` directory (config, reference, data). With SQLite use `sqlite3 data/jobs.db ".backup copy.db"`
   or stop the container first: copying a database in use can give a broken file. With Postgres, `pg_dump`.

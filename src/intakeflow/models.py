@@ -126,6 +126,22 @@ class Delivery(BaseModel):
     at: datetime | None = None
 
 
+class Feedback(BaseModel):
+    """What a person said about a reading, and what came of it."""
+
+    id: str = Field(default_factory=new_id)
+    text: str
+    field: str | None = None  # document path the point is about; None: the whole document
+    by: str = ""
+    at: datetime = Field(default_factory=utcnow)
+    status: Literal["waiting", "done", "failed"] = "waiting"
+    followed: bool | None = None  # as the model reports it; `changes` is what code found
+    answer: str | None = None
+    changes: list[dict[str, Any]] = Field(default_factory=list)  # {"field", "before", "after"} of the whole new reading
+    error: str | None = None
+    rule: dict[str, Any] | None = None  # the instruction file and version it was kept in
+
+
 class Job(BaseModel):
     id: str = Field(default_factory=new_id)
     tenant: str
@@ -150,10 +166,18 @@ class Job(BaseModel):
     # Values as first extracted, kept so corrections can be measured.
     original: ExtractedDocument | None = None
     corrections: list[str] = Field(default_factory=list)  # field paths a reviewer changed
+    feedback: list[Feedback] = Field(default_factory=list)
     error: str | None = None
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
     meta: dict[str, Any] = Field(default_factory=dict)
+
+    def end_reread(self, error: str) -> None:
+        """A new reading did not happen: the document goes back to where it was, with its values."""
+        self.status = self.meta.pop("before_reread", None) or "needs_review"
+        for f in self.feedback:
+            if f.status == "waiting":
+                f.status, f.error = "failed", error
 
     @property
     def has_errors(self) -> bool:

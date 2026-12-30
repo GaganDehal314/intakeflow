@@ -9,6 +9,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from ..config import TenantConfig
+from ..instructions import Instructions
 from ..llm import LLM
 from ..reference import ReferenceStore
 
@@ -26,6 +27,8 @@ class AgentContext:
     find_learned: Callable[[str, str, str, str], dict[str, Any] | None] = lambda *a: None
     connections: Any = None
     load_file: Callable[[str], bytes | None] = lambda sha: None
+    # The instructions the company wrote in the browser, as they are now.
+    instructions: Callable[[], Instructions] = Instructions
     plugins: list[Any] = field(default_factory=list)
     as_of: date | None = None  # evaluations run "as of" the day their documents were current
 

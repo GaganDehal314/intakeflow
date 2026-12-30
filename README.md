@@ -55,6 +55,11 @@ A new document type needs configuration, not code: `intakeflow discover` propose
 
 When a person corrects a match, IntakeFlow remembers it if asked, shows it in a list, and forgets it on one click.
 
+People steer the reading in their own words. Under **Instructions** they write who the company is and how single fields are to be read; under **Approve** they say
+what is wrong with a document, and it is read again with an answer to every point.
+
+![Feedback on an invoice: what the person wrote, what IntakeFlow answered, and the two values that changed](docs/images/feedback.png)
+
 ## What was measured
 
 | Documents | Values read correctly | Sent with a wrong value | Model cost each |
@@ -80,7 +85,9 @@ intakeflow process -c ./acme/config.yaml order.pdf             # one document, s
 intakeflow serve -c ./acme/config.yaml --poll                  # review screen, API and mailbox
 ```
 
-For a server, use the container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+No ERP lists yet? `--template starter` reads orders and invoices, and every document waits for a person's approval.
+
+For a server, use the container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). For a site of your own on Google Cloud and Cloudflare, [deploy/gcp](deploy/gcp/README.md).
 
 ## Documentation
 
@@ -90,6 +97,7 @@ For a server, use the container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | [Configuration](docs/CONFIGURATION.md) | Fields, matching, rules, outputs, sign-in |
 | [Connections](docs/CONNECTIONS.md) | Mailboxes and ERPs, and what is still open |
 | [Deployment](docs/DEPLOYMENT.md) | Hosting, what a client provides, pilot plan, operations |
+| [Hosting on Google Cloud](deploy/gcp/README.md) | One small machine behind a Cloudflare Tunnel: cost, setup, daily commands |
 | [API](docs/API.md) | Send documents and fetch results from other systems |
 | [Architecture](docs/ARCHITECTURE.md) | How the parts fit and why |
 | [Accuracy](docs/ACCURACY.md) | What was measured |

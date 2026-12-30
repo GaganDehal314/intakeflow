@@ -1,0 +1,160 @@
+# IntakeFlow for a company that starts without ERP lists: orders and invoices are read, checked against
+# themselves, and wait for a person. Used by the hosted setup in deploy/gcp.
+#
+# What the company adds itself (who it is, how fields are to be read) is written in the browser, under Instructions.
+# This file holds what stays with whoever runs the install: fields, checks, outputs, limits.
+
+tenant: ${INTAKEFLOW_COMPANY:-My company}
+timezone: ${INTAKEFLOW_TIMEZONE:-Asia/Kolkata}
+workers: 2
+
+document_types:
+  - name: purchase_order
+    description: >
+      An order to buy goods or services (also called PO, order form, release, delivery schedule).
+      Not a quote, invoice, order confirmation, packing slip or statement.
+    classification_hints: ["Purchase Order", "PO No", "Order No", "Ship To", "Deliver To"]
+    header_fields:
+      - {name: po_number, type: string, required: true, description: "Number of the order", aliases: ["PO #", "P.O. No.", "Order Number", "Order No"]}
+      - {name: po_date, type: date, description: "Date of the order", aliases: ["Order Date"]}
+      - {name: buyer_company, type: string, required: true, description: "Company that places the order"}
+      - {name: buyer_tax_id, type: string, description: "Tax number of the buyer (GSTIN, VAT, EIN), if printed"}
+      - {name: supplier_company, type: string, description: "Company the order is addressed to"}
+      - {name: contact_person, type: string, description: "Contact person at the buyer"}
+      - {name: ship_to, type: address, description: "Address the goods go to", aliases: ["Deliver To", "Consignee"]}
+      - {name: bill_to, type: address, description: "Address the invoice goes to"}
+      - {name: delivery_date, type: date, description: "Requested delivery or shipping date of the whole order", aliases: ["Required By", "Need By"]}
+      - {name: payment_terms, type: string, description: "Payment terms as printed"}
+      - {name: currency, type: string, description: "ISO currency code, from a code or an unambiguous sign on the page"}
+      - {name: subtotal, type: number, description: "Sum of the lines before tax and freight"}
+      - {name: tax_amount, type: number, description: "All taxes together"}
+      - {name: order_total, type: number, description: "Total of the order"}
+      - {name: notes, type: string, description: "Delivery instructions and other remarks that matter for the order"}
+    line_item_fields:
+      - {name: line_number, type: string, description: "Line number as printed"}
+      - {name: item_code, type: string, description: "Item, part or article number", aliases: ["Item", "Part No", "SKU"]}
+      - {name: description, type: string, description: "What is ordered"}
+      - {name: quantity, type: number, required: true, description: "Ordered quantity"}
+      - {name: unit, type: string, description: "Unit of measure as printed"}
+      - {name: unit_price, type: number, description: "Price per unit"}
+      - {name: discount_pct, type: number, description: "Discount on this line in percent, if printed"}
+      - {name: amount, type: number, description: "Line amount after any line discount, before tax"}
+      - {name: line_delivery_date, type: date, description: "Delivery date of this line, if it has its own"}
+
+  - name: invoice
+    description: "An invoice that asks for payment for goods or services. Not a statement, quote, order, delivery note or receipt."
+    classification_hints: ["Invoice", "Tax Invoice", "Invoice No", "Amount Due"]
+    header_fields:
+      - {name: invoice_number, type: string, required: true, description: "Number of the invoice", aliases: ["Invoice #", "Inv No", "Bill No"]}
+      - {name: invoice_date, type: date, required: true, description: "Date of the invoice"}
+      - {name: due_date, type: date, description: "Date the payment is due"}
+      - {name: supplier_company, type: string, required: true, description: "Company that sends the invoice"}
+      - {name: supplier_tax_id, type: string, description: "Tax number of the supplier (GSTIN, VAT, EIN), if printed"}
+      - {name: buyer_company, type: string, description: "Company the invoice is addressed to"}
+      - {name: buyer_tax_id, type: string, description: "Tax number of the buyer, if printed"}
+      - {name: po_reference, type: string, description: "Order number the invoice refers to", aliases: ["PO No", "Your Order"]}
+      - {name: payment_terms, type: string, description: "Payment terms as printed"}
+      - {name: currency, type: string, description: "ISO currency code, from a code or an unambiguous sign on the page"}
+      - {name: subtotal, type: number, description: "Sum of the lines before tax and freight"}
+      - {name: tax_amount, type: number, description: "All taxes together"}
+      - {name: freight_amount, type: number, description: "Freight or shipping charge, if it is not a line"}
+      - {name: total_due, type: number, required: true, description: "Total to pay"}
+    line_item_fields:
+      - {name: item_code, type: string, description: "Item or article number"}
+      - {name: description, type: string, description: "What is billed"}
+      - {name: quantity, type: number, description: "Billed quantity"}
+      - {name: unit, type: string, description: "Unit of measure as printed"}
+      - {name: unit_price, type: number, description: "Price per unit"}
+      - {name: discount_pct, type: number, description: "Discount on this line in percent, if printed"}
+      - {name: amount, type: number, description: "Line amount after any line discount, before tax"}
+
+review:
+  approve_every_document: true     # nothing leaves without a person
+
+rules:
+  - id: line_amount
+    type: expression
+    level: line
+    severity: warning
+    field: line.amount
+    expression: "line.get('quantity') is None or line.get('unit_price') is None or line.get('amount') is None or abs(line.get('quantity') * line.get('unit_price') * (1 - (line.get('discount_pct') or 0) / 100) - line.get('amount')) <= max(0.02, abs(line.get('amount')) * 0.005)"
+    message: "Line {line}: quantity times price does not give the line amount"
+  - {id: subtotal, type: sum, field: line.amount, result: header.subtotal, tolerance_pct: 0.5, severity: warning}
+  - id: invoice_total
+    type: expression
+    severity: error
+    document_types: [invoice]
+    field: header.total_due
+    expression: "not header.get('subtotal') or not header.get('total_due') or abs(header.get('subtotal') + (header.get('tax_amount') or 0) + (header.get('freight_amount') or 0) - header.get('total_due')) <= max(1, abs(header.get('total_due')) * 0.001)"
+    message: "Subtotal, tax and freight do not add up to the total"
+  - {id: duplicate_invoice, type: duplicate, document_types: [invoice], field: header.invoice_number, scope_field: header.supplier_company, severity: error}
+  - {id: duplicate_order, type: duplicate, document_types: [purchase_order], field: header.po_number, scope_field: header.buyer_company, severity: error}
+
+# An approved document is written as an Excel file, which the Approve page also offers for download.
+outputs:
+  purchase_order:
+    format: xlsx
+    filename: "Order_{header.po_number}_{job_id}.xlsx"
+    columns:
+      - {name: Order number, source: header.po_number}
+      - {name: Order date, source: header.po_date}
+      - {name: Buyer, source: header.buyer_company}
+      - {name: Delivery date, source: header.delivery_date}
+      - {name: Currency, source: header.currency}
+      - {name: Line, source: line.line_no}
+      - {name: Item code, source: line.item_code}
+      - {name: Description, source: line.description}
+      - {name: Quantity, source: line.quantity}
+      - {name: Unit, source: line.unit}
+      - {name: Unit price, source: line.unit_price}
+      - {name: Amount, source: line.amount}
+      - {name: Order total, source: header.order_total}
+      - {name: Notes, source: header.notes, transform: [oneline]}
+    destinations: [{type: folder, name: Approved orders, path: ./out/orders}]
+  invoice:
+    format: xlsx
+    filename: "Invoice_{header.invoice_number}_{job_id}.xlsx"
+    columns:
+      - {name: Invoice number, source: header.invoice_number}
+      - {name: Invoice date, source: header.invoice_date}
+      - {name: Due date, source: header.due_date}
+      - {name: Supplier, source: header.supplier_company}
+      - {name: Supplier tax number, source: header.supplier_tax_id}
+      - {name: Our order, source: header.po_reference}
+      - {name: Currency, source: header.currency}
+      - {name: Line, source: line.line_no}
+      - {name: Item code, source: line.item_code}
+      - {name: Description, source: line.description}
+      - {name: Quantity, source: line.quantity}
+      - {name: Unit, source: line.unit}
+      - {name: Unit price, source: line.unit_price}
+      - {name: Amount, source: line.amount}
+      - {name: Tax, source: header.tax_amount}
+      - {name: Total, source: header.total_due}
+    destinations: [{type: folder, name: Approved invoices, path: ./out/invoices}]
+
+agents:
+  provider: ${INTAKEFLOW_PROVIDER:-anthropic}     # anthropic | bedrock | vertex | claude_code (development)
+  gcp_project_id: ${GOOGLE_CLOUD_PROJECT:-}        # for vertex
+  reading: ${INTAKEFLOW_READING:-full}             # economy: small models first, 30 to 40 % cheaper (docs/COST.md)
+  daily_limit_usd: ${INTAKEFLOW_DAILY_LIMIT_USD:-5}
+  classifier: {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  triage:     {model: claude-opus-5-6, effort: low, max_tokens: 4000}
+  extractor:  {model: claude-opus-5-6, effort: high}
+  matcher:    {model: claude-opus-5-6, effort: medium, max_tokens: 8000}
+  verifier:   {model: claude-opus-5-6, effort: medium, max_tokens: 16000}
+
+storage:
+  data_dir: ./data
+  keep_documents_days: 90
+
+auth:
+  public_url: ${INTAKEFLOW_PUBLIC_URL:-}
+  password_login: ${INTAKEFLOW_PASSWORD_LOGIN:-true}
+  oidc:                                            # counts once there is a client id
+    issuer: https://accounts.google.com
+    button_label: Sign in with Google
+    client_id: ${INTAKEFLOW_GOOGLE_CLIENT_ID:-}
+    client_secret: ${INTAKEFLOW_GOOGLE_CLIENT_SECRET:-}
+    allowed_emails: ${INTAKEFLOW_ALLOWED_EMAILS:-}      # comma separated; nobody else gets in
+    admin_emails: ${INTAKEFLOW_ADMIN_EMAIL:-}

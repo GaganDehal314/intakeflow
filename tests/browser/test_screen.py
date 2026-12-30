@@ -126,8 +126,62 @@ def test_small_screens_do_not_scroll_sideways(browser, p):
     with Server(create_app(p, start_workers=False)) as s:
         pg = browser.new_context(viewport={"width": 390, "height": 844}).new_page()
         jid = next(j.id for j in p.jobs.list() if j.status == "needs_review")
-        for path in ("/", f"/jobs/{jid}", "/dashboard", "/learned", "/settings"):
+        for path in ("/", "/add", "/instructions", f"/jobs/{jid}", "/dashboard", "/learned", "/settings"):
             pg.goto(s.url + path)
             pg.locator("h1").wait_for()
             assert pg.evaluate("document.documentElement.scrollWidth") <= 390, path
         pg.context.close()
+
+
+def test_from_upload_over_feedback_to_a_rule(page, tmp_path, script):
+    p = make_pipeline(tmp_path, "purchase_order", script, lambda c: c.setdefault("review", {}).update(approve_every_document=True))
+    order = {"name": "order.pdf", "mimeType": "application/pdf", "buffer": text_pdf(PAGE.format(n="S-1", item="HX-1420-ZP", text="Hex bolt", price=38.0))}
+    summit_order(script, "S-1")
+    with Server(create_app(p)) as s:
+        page.goto(s.url + "/instructions")
+        editor = page.locator("textarea.md")
+        assert "Company context" in editor.input_value()
+        editor.fill("# Company context\n\n## Who we are\nWe are the supplier.")
+        page.get_by_role("button", name="Create file").click()
+        page.get_by_text("Version 1, saved").wait_for()
+
+        page.get_by_role("link", name="Add documents").click()
+        page.set_input_files("input[type=file]", [order])
+        page.locator("tr", has_text="order.pdf").get_by_text("Needs review").wait_for()
+        assert "We are the supplier." in script.seen[-1][1]
+        page.locator("td a", has_text="order.pdf").click()
+
+        page.get_by_text("Read with company-context.md (version 1).").wait_for()
+        page.locator('[data-path="header.po_number"]:not(.box)').first.focus()
+        page.get_by_label("What is wrong").fill("Take the number from the stamp " + EVIL)
+        assert page.get_by_label("What it is about").input_value() == "header.po_number"
+        summit_order(script, "S-9")
+        script.answers = [{"point": 1, "followed": True, "answer": "I now report S-9."}]
+        page.get_by_role("button", name="Read again with this").click()
+        page.get_by_text("I now report S-9.").wait_for()
+        page.get_by_text("The new reading changed 1 value").wait_for()
+        assert page.locator(".changes li").inner_text().split() == ["PO", "number", "S-1", "→", "S-9"]
+
+        page.get_by_role("button", name="Keep as a rule").click()
+        page.locator("dialog textarea").fill("Take the number from the stamp.")
+        page.get_by_role("button", name="Add rule").click()
+        page.get_by_text("The instructions have changed since.").wait_for()
+        page.get_by_role("button", name="Approve and send").click()
+        page.get_by_text("Nothing to do").wait_for()
+
+        page.get_by_role("link", name="Instructions").click()
+        page.get_by_role("link", name="field-rules.md").click()
+        page.locator(".chip.ok", has_text="po_number").wait_for()
+        assert "## po_number\n- Take the number from the stamp." in editor.input_value()
+        page.get_by_role("button", name="unit_price").click()
+        page.keyboard.type("Without tax.")
+        page.keyboard.press("Control+s")
+        page.get_by_text("Version 2, saved").wait_for()
+        page.get_by_role("button", name="Earlier versions").click()
+        page.locator("dialog .opt", has_text="Version 1").click()
+        page.get_by_role("button", name="Put in the editor").click()
+        assert "Without tax." not in editor.input_value()
+        page.get_by_role("button", name="Save").click()
+        page.get_by_text("Version 3, saved").wait_for()
+        page.get_by_role("link", name="Dashboard").click()
+        page.get_by_text("Right the first time").wait_for()
