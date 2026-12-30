@@ -60,6 +60,35 @@ Instructions say how to read, not what to check or where to send. New fields, ch
 
 ![The Instructions page](images/instructions.png)
 
+## Layouts: groups, rules and corrections
+
+**Layouts** shows the documents that were read, grouped by the form they are printed on. Who sent a document plays no part.
+In each group the framed page is the example: the first rules were drawn from it. They read every other page of the group, and each value is compared
+with the entry of that document.
+
+Open a group and choose a document. Green text was read by a rule, orange text differs from the entry. Click a value to see its rule, then say what happened:
+
+- **We read it wrong.** Give the right value, or mark it on the page, and choose what should hold from now on:
+  - the value stands in another place on this form,
+  - an abbreviation means something (*SKD means skid*),
+  - words on the page settle it (*liftgate required* means yes),
+  - an empty place means something (*prepaid*, or the shipper that is printed on the form),
+  - or only this document is corrected and no rule is made.
+
+  Choose whether it holds for this layout or for all layouts. A rule for one layout wins over a rule for all. Before you approve, the rule is tried on every
+  document and you see which values turn right and which would turn wrong. A rule that would make one wrong cannot be approved.
+- **The paper is wrong.** The value stays as printed. Ask the sender, or accept it. This never becomes a rule. If a second copy with the same number came in, the
+  page says where the two differ.
+
+Text that is printed on the page but read by no rule is listed below the values. Click it to say what it is.
+
+A form that is not clear enough is put in no group and nothing is guessed: choose its layout yourself. Every approved change is listed with who made it and
+what it changed. Undo takes back the last change, and any taught rule can be removed.
+
+The page helps you see and teach the rules. It does not change entries, approve documents or send anything. Reviewers can teach, viewers can look.
+
+![A layout with one value being corrected](images/layouts.png)
+
 ## Choosing the right record
 
 If IntakeFlow does not know which customer, vendor or item is meant, press **Choose** and search your records.

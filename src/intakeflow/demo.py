@@ -5,6 +5,7 @@ splitting, matching, checks, review, exports and the dashboard.
 
 from __future__ import annotations
 
+import json
 import shutil
 from datetime import date
 from pathlib import Path
@@ -42,6 +43,11 @@ def run_demo(directory: Path, pack: str = "purchase_order") -> Pipeline:
         shutil.copytree(TEMPLATES / pack, directory, dirs_exist_ok=True)
     llm = Replayer.load(*(c.with_name("recordings.json") for c in sets))
     p = Pipeline(load_config(directory / "config.yaml"), llm=llm)
+    for c in sets:  # words of the scans, read once, so nothing here needs an OCR engine
+        words = c.with_name("words.json")
+        for sha, files in (json.loads(words.read_text(encoding="utf-8")) if words.exists() else {}).items():
+            for name, body in files.items():
+                p.jobs.save_file(sha, json.dumps(body, ensure_ascii=False).encode(), name)
     specs = [(c.parent, yaml.safe_load(c.read_text(encoding="utf-8"))) for c in sets]
     # The samples carry fixed dates: judge them as of the day they were written.
     p.ctx.as_of = min(date.fromisoformat(str(s["as_of"])) for _, s in specs)

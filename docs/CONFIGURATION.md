@@ -340,6 +340,25 @@ run. They are not connected to a live inbox: the review screen of `intakeflow se
 `--record answers.json` keeps the model's answers. `--replay answers.json` runs the same set on them without a model:
 use it to see what a change to matchers, rules or outputs does to real readings, at no cost.
 
+#### The board of layouts
+
+`intakeflow layouts --pack NAME` writes the page **Layouts** with a set's documents into one file to show around. Changes made there last until it is loaded
+again. In the app the page needs no configuration: every document type has its own groups and rules.
+
+Scans need words with their places. `words.json` beside a set's cases holds them, so that the demo and the tests run without text recognition. After changing
+sample scans, install the `ocr` extra, delete the file and write it again:
+
+```python
+import json
+from pathlib import Path
+from intakeflow import board
+from intakeflow.demo import run_demo
+
+p = run_demo(Path("/tmp/bills"), "bill_of_lading")
+board.collect(p, p.cfg.document_types[0])  # reads the scans; takes about two minutes
+Path("eval/packs/bill_of_lading/words.json").write_text(json.dumps(board.record_words(p), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+```
+
 ### `connections` and record destinations
 
 A destination can create a record instead of writing a file:

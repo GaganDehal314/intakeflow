@@ -69,12 +69,14 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `store.py` | SQLite or Postgres: documents, upload queue, originals, audit events, learned matches, accounts |
 | `api.py`, `auth.py` | REST API; accounts, single sign-on, roles, API keys |
 | `ui/` | The review screen: a static page that uses only the API |
+| `clusters.py`, `zones.py`, `board.py` | The page Layouts: documents in groups by their form; the rule reader and learner; state, rights and the data of the page |
+| `ui/zones.js`, `ui/layouts.js` | The same reader in the browser, so that a rule is tried on every document before it is approved |
 | `scan_words.py` | Finds read values on scans and photos with local text recognition |
 | `showcase.py`, `dashboard.py` | The two pages for a buyer, from a pack's recorded readings |
 | `instructions.py` | The company's Markdown files: versions, recognised headings, how they are put before the model |
 | `highlights.py`, `stats.py` | Where values sit on the page; dashboard figures |
 | `presets/` | Ready-made ERP connections and record templates |
-| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |
+| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `showcase`, `dashboard`, `layouts`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |
 
 ## Why this split (multi-agent, code-orchestrated)
 
@@ -141,6 +143,28 @@ readings, not reported by the model. The earlier reading stays until the new one
 again. Such a document always goes back to a person. A point holds for other documents only when an administrator keeps it as a rule.
 
 Instructions come from signed-in administrators. Text inside a document is never treated as an instruction.
+
+## Layouts: reading by rules
+
+The page Layouts works on documents that the pipeline has read. It uses no model, changes no entry and sends nothing.
+
+*Grouping* (`clusters.py`) compares the printed words of a page and where they stand. Party names and addresses are masked, numbers are left out, and the page
+is laid over the form with the best shift, scale and turn, so photos and crooked scans fit as well. A page belongs to a form when at least half of the form's
+words are in place and no other form comes close; otherwise it is unclear or new. An unclear page is never read by rules until a person places it.
+
+*Rules* (`zones.py`) say where a value stands on one form: after or below a printed label, at a fixed place, in a table column, or beside a marked box. They are
+drawn from one document per form, whose entry is known. Taught rules lie on top: a phrase that settles a field, the meaning of an empty place, an abbreviation.
+The rules of a form win over the rules for all forms. Something printed that a rule cannot read is reported as not read. It is never filled in.
+
+*Two readers.* `zones.js` does the same in the browser as `zones.py` on the server. A test reads every sample with both and allows no difference. Change them together.
+
+*A correction* is tried on every document whose values are known. The page refuses it when a right value would turn wrong or a gap would be filled
+with a wrong value. The server checks that a rule is well formed, that the person may teach, and that nobody saved in between (409). It does not repeat the trial.
+
+*The paper's own mistakes* (a total that does not add up, a second copy that differs) come from the checks of the pipeline. They are kept as questions and
+never become reading rules.
+
+The state is one record per document type in the store. Scans need the `ocr` extra. Without it they are shown in no group.
 
 ## Learning
 

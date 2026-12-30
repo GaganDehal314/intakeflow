@@ -119,7 +119,7 @@ function render() {
     h('header', { class: 'top' },
       h('a', { class: 'brand', href: '/' }, h('img', { src: '/ui/icon.svg', alt: '' }), h('span', {}, 'IntakeFlow')),
       h('nav', { 'aria-label': 'Main' }, can('reviewer') && link('/add', 'Add documents', page === add), link('/instructions', 'Instructions', page === instructions),
-        link('/', 'Approve', page === documents || page === review), link('/dashboard', 'Dashboard', page === dashboard),
+        link('/', 'Approve', page === documents || page === review), h('a', { href: '/layouts', target: '_self' }, 'Layouts'), link('/dashboard', 'Dashboard', page === dashboard),
         me.matching && link('/learned', 'Learned matches', page === learned), link('/settings', 'Settings', page === settings)),
       h('div', { class: 'who' }, h('span', {}, me.tenant), me.kind === 'user' && h('span', {}, me.user),
         me.kind === 'user' && h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { await api('/api/logout', { method: 'POST' }); me = null; history.replaceState(null, '', '/'); start(); }) }, 'Sign out'))),
