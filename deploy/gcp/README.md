@@ -128,4 +128,5 @@ The old disk stays until you delete it. Everything added since the copy is only 
 
 `tests/test_hosting.py` runs every command against a stand-in for Google Cloud, and the start of the machine against a stand-in for its metadata and Secret Manager.
 Beyond that, the plan was checked by the real `gcloud` for its options, the scripts ran with the bash 3.2 of macOS, and disk, image, sign-in and tunnel program were started in real containers.
-**Not yet tried: a real Google Cloud project, a real tunnel and a real Google sign-in.** The first installation is that test.
+The project, budget, secrets, network and image store were made in a real Google Cloud project on 30 December 2026.
+**Not yet tried: the machine there, a real tunnel and a real Google sign-in.** The first installation is that test.
