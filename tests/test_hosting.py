@@ -4,6 +4,7 @@ import base64
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -41,7 +42,7 @@ class Kit:
         self.repo, self.fake, bin_ = tmp / "repo", tmp / "fake", tmp / "bin"
         for d in (self.fake, bin_):
             d.mkdir()
-        shutil.copytree(KIT, self.repo / "deploy" / "gcp", ignore=shutil.ignore_patterns("settings.env", "config.yaml"))
+        shutil.copytree(KIT, self.repo / "deploy" / "gcp", ignore=shutil.ignore_patterns("settings.env", "config.yaml", "node_modules"))
         self.dir = self.repo / "deploy" / "gcp"
         for cmd in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "x"]):
             subprocess.run(["git", *cmd], cwd=self.repo, check=True)
@@ -350,6 +351,13 @@ def test_the_containers_have_no_rights_and_no_open_port(machine):
         assert " -p " not in run and "--publish" not in run and "--network host" not in run
         assert KEY not in log and TUNNEL not in log
     assert (machine.tmp / "run" / "tunnel.env").read_text() == f"TUNNEL_TOKEN={TUNNEL}\n"
+
+
+def test_the_free_address_finds_the_app_by_its_name(machine):
+    machine.run("prepare")
+    _, app = machine.run("app")
+    name = re.search(r"--hostname (\S+)", (KIT / "README.md").read_text())[1]
+    assert f"--network-alias {name} " in app and "--network-alias app " in app
 
 
 def test_a_wrong_configuration_is_not_taken_over(machine):

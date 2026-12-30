@@ -362,7 +362,7 @@ remove() {
   local a; read -r a
   [ "$a" = "$PROJECT_ID" ] || die "nothing was changed"
   gcloud projects delete "$PROJECT_ID" --quiet
-  echo "Deleted. Also remove the tunnel, the Access application and the address at Cloudflare, and the API key at Anthropic."
+  echo "Deleted. Also remove the tunnel and the address (or the Worker) at Cloudflare, and the API key at Anthropic."
 }
 
 command=${1:-}

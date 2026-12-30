@@ -26,3 +26,4 @@ parts_matching/eval/public/
 
 # hosting: settings of one install
 settings.env
+node_modules/

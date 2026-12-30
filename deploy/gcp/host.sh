@@ -118,7 +118,7 @@ prepare() {
 app() {
   local m
   m=$(app_memory)
-  exec docker run --rm --name intakeflow --network intakeflow --network-alias app --env-file "$RUN/app.env" "${SAFE[@]}" \
+  exec docker run --rm --name intakeflow --network intakeflow --network-alias app --network-alias app.intakeflow.internal --env-file "$RUN/app.env" "${SAFE[@]}" \
     --memory "$m" --memory-swap "$m" --pids-limit 512 --health-interval 2m --log-driver none \
     -v "$TENANT:/tenant" "$(image)"
 }
