@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from . import pdf as pdfu
 from .agents import (
@@ -37,13 +38,15 @@ from .agents import (
     ValidationAgent,
     VerifierAgent,
 )
+from .agents.extraction import Review
 from .agents.matching import alias_scope, alias_value, row_identity
 from .agents.triage import split_pages
 from .config import DocumentType, Matcher, TenantConfig
 from .connectors import Connector, Outcome, build_connectors
 from .erp import Connections
+from .instructions import Instructions
 from .llm import LLM, LLMError, build_llm, reading_part, track_usage
-from .models import Attachment, ExtractedDocument, Flag, InboundMessage, Job, PageInfo, get_path, is_empty, new_id, utcnow
+from .models import Attachment, ExtractedDocument, Feedback, FieldValue, Flag, InboundMessage, Job, PageInfo, get_path, is_empty, new_id, utcnow
 from .reference import ReferenceStore
 from .store import JobStore
 
@@ -86,6 +89,24 @@ def _differs(a: Any, b: Any) -> bool:
         return str(x) != str(y)
 
 
+def changed_values(before: ExtractedDocument | None, after: ExtractedDocument | None) -> list[dict[str, Any]]:
+    """What a new reading changed, for the person who asked for it."""
+    if before is None or after is None:
+        return []
+    a, b = before.to_plain(), after.to_plain()
+    out = []
+    for path in changed_fields(before, after):
+        m = re.fullmatch(r"lines\[(\d+)\]\.(\w+)", path)
+        if path == "lines":
+            out.append({"field": path, "before": len(before.lines), "after": len(after.lines)})
+        elif m:
+            out.append({"field": path, "before": a["lines"][int(m[1])].get(m[2]), "after": b["lines"][int(m[1])].get(m[2])})
+        else:
+            k = path.removeprefix("header.")
+            out.append({"field": path, "before": a["header"].get(k), "after": b["header"].get(k)})
+    return out
+
+
 class Pipeline:
     def __init__(
         self,
@@ -104,7 +125,7 @@ class Pipeline:
         self.refs = ReferenceStore(cfg, self.connections)
         self.ctx = AgentContext(cfg=cfg, llm=self.llm, refs=self.refs, already_exported=self.jobs.already_exported,
                                 find_learned=self.jobs.find_learned, connections=self.connections,
-                                load_file=self.jobs.load_file)
+                                load_file=self.jobs.load_file, instructions=self.jobs.instructions)
         self.ctx.load_plugins()
         self.connectors = connectors if connectors is not None else build_connectors(cfg)
         self.classifier = ClassifierAgent(self.ctx)
@@ -130,6 +151,8 @@ class Pipeline:
 
     def poll_once(self, limit: int = 50) -> list[Job]:
         out: list[Job] = []
+        if self.budget()["reached"]:  # the mail stays where it is
+            return out
         for conn in self.connectors:
             try:
                 messages = conn.fetch(limit=limit)
@@ -177,12 +200,32 @@ class Pipeline:
         return self.jobs.enqueue({"source": source, "sender": sender, "subject": subject or atts[0]["filename"],
                                   "body": body, "attachments": atts})
 
+    def _day(self) -> str:
+        return utcnow().astimezone(ZoneInfo(self.cfg.timezone)).date().isoformat()
+
+    def budget(self) -> dict[str, Any]:
+        """The day's model cost against agents.daily_limit_usd."""
+        limit = self.cfg.agents.daily_limit_usd
+        spent = self.jobs.spent(self._day())
+        return {"limit_usd": limit, "spent_usd": round(spent, 2), "reached": limit is not None and spent >= limit}
+
     def process_next(self) -> bool:
-        """Process one queued upload. False when there is nothing to do."""
+        """Process one queued upload or new reading. False when there is nothing to do."""
+        if self.budget()["reached"]:
+            return False
         p = self.jobs.claim_packet()
         if p is None:
             return False
         error = None
+        if p.get("job_id"):
+            try:
+                error = self._reread(p["job_id"], p.get("actor") or "reviewer", p.get("document_type"))
+            except Exception as e:
+                log.exception("new reading of %s failed", p["job_id"])
+                error = f"{type(e).__name__}: {e}"
+                self._give_back(p["job_id"], error)
+            self.jobs.finish_packet(p["id"], error)
+            return True
         try:
             self.jobs.delete_unfinished(p["id"])
             atts = []
@@ -362,16 +405,23 @@ class Pipeline:
             self._fail(job, str(e) if isinstance(e, LLMError) else f"{type(e).__name__}: {e}", e)
 
     def _add_usage(self, job: Job, usage: Any) -> None:
+        self._spend(usage)
         new = usage.as_dict(self.cfg.agents.pricing)
         old = job.meta.get("llm_usage")
         if old:
             new = {k: (None if new[k] is None or old.get(k) is None else round(new[k] + old[k], 6)) for k in new}
         job.meta["llm_usage"] = new
 
+    def _spend(self, usage: Any) -> None:
+        cost = usage.cost(self.cfg.agents.pricing)
+        if cost:
+            self.jobs.add_spend(self._day(), cost)
+
     # ------------------------------------------------------------------ documents
 
-    def _read(self, job: Job, data: bytes, msg: InboundMessage) -> None:
+    def _read(self, job: Job, data: bytes, msg: InboundMessage, review: Review | None = None) -> None:
         """Extraction (and verification) of one document. Runs in a worker thread."""
+        written = self.ctx.instructions()
         job.status = "processing"
         self.jobs.save(job)
 
@@ -386,15 +436,16 @@ class Pipeline:
                 job.flags.append(Flag(code="illegible_pages", severity="warning", agent="triage",
                                       message="Some pages are hard to read; check the original"))
             clean = pdfu.clean_pdf(data, job.pages)
-            doc, flags = self._cheaply(job, dt, data, clean, msg)
+            doc, flags = self._cheaply(job, dt, data, clean, msg, written) if review is None else (None, [])
             if doc is None:
-                doc, flags = self.extractor.run(dt, clean, msg, job.pages)
+                doc, flags = self.extractor.run(dt, clean, msg, job.pages, written, review)
                 job.meta.setdefault("reading", {})["by"] = "full"
             job.document = doc
             job.flags += flags
             self.ctx.hook("after_extraction", job, self.cfg)
             if self.verifier.needed(any(not p.has_text_layer for p in job.pages)):
-                job.flags += self.verifier.run(dt, clean, msg, doc, self.validator.important_fields(dt))
+                job.flags += self.verifier.run(dt, clean, msg, doc, self.validator.important_fields(dt), written)
+            job.meta["instructions"] = written.versions
             job.original = doc.model_copy(deep=True)
 
         t0 = utcnow()
@@ -409,14 +460,15 @@ class Pipeline:
             self.jobs.event(job.id, "pipeline", "extracted", {"usage": job.meta["llm_usage"]})
         self.jobs.save(job)
 
-    def _cheaply(self, job: Job, dt: DocumentType, data: bytes, clean: bytes, msg: InboundMessage) -> tuple[ExtractedDocument | None, list[Flag]]:
+    def _cheaply(self, job: Job, dt: DocumentType, data: bytes, clean: bytes, msg: InboundMessage,
+                 written: Instructions) -> tuple[ExtractedDocument | None, list[Flag]]:
         """The document at a fraction of the cost, if that reading can be confirmed. Any trouble here means the full reading."""
         job.meta.pop("reading", None)
         if self.cfg.agents.reading != "economy":
             return None, []
         whole = not job.meta.get("part")  # data embedded in a file belongs to the file, not to one document split from it
         try:
-            doc, info = self.reader.run(dt, clean, msg, job.pages, self.validator.important_fields(dt), source=data if whole else None)
+            doc, info = self.reader.run(dt, clean, msg, job.pages, self.validator.important_fields(dt), source=data if whole else None, instructions=written)
         except Exception as e:  # noqa: BLE001
             log.warning("economy reading of %s failed: %s", job.id, e)
             doc, info = None, {"doubts": [f"error: {str(e)[:200]}"]}
@@ -445,14 +497,15 @@ class Pipeline:
         job.flags += self.validator.run(self.cfg.doc_type(job.document_type or ""), job.document, job_meta(job), others)
         self.ctx.hook("after_validation", job, self.cfg)
 
-    def _decide_and_export(self, job: Job, force: bool = False, actor: str = "pipeline") -> Job:
+    def _decide_and_export(self, job: Job, force: bool = False, actor: str = "pipeline", ask: bool = False) -> Job:
+        """`ask`: a person decides whatever the policy says."""
         policy = self.cfg.review
         with self._release_lock:
             if not force:
                 # Another copy may have been released since validation ran.
                 dup = self._duplicate_flags(job)
                 job.flags += [f for f in dup if f.code not in {x.code for x in job.flags}]
-            hold = (job.has_errors and policy.on_error == "hold") or (job.has_warnings and policy.on_warning == "hold")
+            hold = ask or policy.approve_every_document or (job.has_errors and policy.on_error == "hold") or (job.has_warnings and policy.on_warning == "hold")
             if hold and not force:
                 job.status = "needs_review"
                 # What a person had to look at, kept for the dashboard after it is fixed.
@@ -652,7 +705,7 @@ class Pipeline:
                 return jobs[0]
             job.flags = [f for f in job.flags if f.agent in ("triage", "classifier")]
             job.error, job.document, job.original, job.overrides, job.corrections = None, None, None, {}, []
-            self._read(job, data, msg)
+            self._read(job, data, msg, *([Review(points=job.feedback)] if job.feedback else []))
             if job.status != "failed":
                 self._guard(job, lambda: self._match(job))
             if job.status != "failed":
@@ -660,6 +713,126 @@ class Pipeline:
             if job.status != "failed":
                 self._guard(job, lambda: self._decide_and_export(job))
             return job
+
+    # ------------------------------------------------------------------ feedback and new readings
+
+    def ask_again(self, job_id: str, points: list[dict[str, Any]] | None = None, document_type: str | None = None,
+                  actor: str = "reviewer", version: str | None = None) -> Job:
+        """Queue a new reading, with what a person said about the last one. Returns at once."""
+        with self._job_locks[job_id]:
+            job = self._open(job_id, version)
+            if job.status == "processing":
+                raise Conflict("This document is being read right now")
+            if job.document is not None:
+                self._editable(job)
+            if self.jobs.load_file(job.sha256) is None:
+                raise Conflict("The original file is no longer stored, so it cannot be read again")
+            if document_type and document_type not in {d.name for d in self.cfg.document_types}:
+                raise Conflict(f"There is no document type {document_type!r}")
+            said = [Feedback(text=p["text"].strip(), field=p.get("field") or None, by=actor) for p in points or [] if p["text"].strip()]
+            for f in job.feedback:  # a point whose reading failed is asked again
+                if f.status == "failed":
+                    f.status, f.error = "waiting", None
+            job.feedback += said
+            job.meta["before_reread"] = job.status
+            job.status = "processing"
+            self.jobs.save(job)
+            self.jobs.event(job.id, actor, "feedback" if said else "read_again", {"points": [f.text for f in said]} if said else None)
+            self.jobs.enqueue({"job_id": job.id, "actor": actor, "document_type": document_type,
+                               "attachments": [{"filename": job.attachment_name, "sha256": job.sha256}]})
+            return job
+
+    def _give_back(self, job_id: str, error: str) -> None:
+        with self._job_locks[job_id]:
+            job = self.jobs.get(job_id)
+            if job and job.status == "processing":
+                job.end_reread(error)
+                self.jobs.save(job)
+                self.jobs.event(job.id, "system", "reread_failed", error)
+
+    def _reread(self, job_id: str, actor: str, document_type: str | None) -> str | None:
+        """Read a document again. If that fails, the earlier reading stays. Returns the error, if any."""
+        with self._job_locks[job_id]:
+            before = self.jobs.get(job_id)
+            if before is None or before.status != "processing":
+                return None  # settled by an earlier attempt, or deleted meanwhile
+            if not (document_type or before.document_type):  # we never knew what it was: from the beginning
+                before.status = before.meta.pop("before_reread", None) or "failed"
+                self.jobs.save(before)
+                return self.retry(job_id, actor=actor).error
+            data = self.jobs.load_file(before.sha256)
+            if data is None:
+                self._give_back(job_id, "The original file is no longer stored")
+                return "The original file is no longer stored"
+            job = before.model_copy(deep=True)
+            if document_type and document_type != job.document_type:
+                job.document_type = document_type
+                job.classification = {"is_target": True, "document_type": document_type, "confidence": 1.0, "reason": f"chosen by {actor}"}
+            same_type = job.document_type == before.document_type
+            earlier = before.document if same_type else None
+            typed = self._typed_in(before) if same_type else {}
+            # Every point made on this document counts, so a second round does not undo the first. A value a person typed
+            # stays, unless a new point is about that very field.
+            new = [f for f in job.feedback if f.status == "waiting"]
+            about = {f.field for f in new}
+            typed = {k: v for k, v in typed.items() if k not in about}
+            review = Review(points=job.feedback, previous=earlier, confirmed=typed) if job.feedback or typed else None
+            job.flags = [f for f in job.flags if f.agent in ("triage", "classifier") and f.code != "uncertain_document_type"]
+            job.error, job.document, job.original, job.corrections = None, None, None, []
+            msg = InboundMessage(source=job.source, message_id=job.message_id, sender=job.sender, subject=job.subject,
+                                 body=job.meta.get("email_body", ""))
+            self._read(job, data, msg, review)
+            for step in (lambda: self._keep_typed(job, earlier, typed), lambda: self._match(job),
+                         lambda: self._validate(job, self.jobs.packet_jobs(job.packet_id))):
+                if job.status != "failed":
+                    self._guard(job, step)
+            if job.status == "failed":
+                error = job.error or "The reading failed"
+                usage = job.meta.get("llm_usage")
+                before.meta["llm_usage"] = usage
+                before.end_reread(error)
+                self.jobs.save(before)
+                self.jobs.event(job.id, "system", "reread_failed", error)
+                return error
+            changes = changed_values(earlier, job.document)
+            for f in new:
+                f.status, f.error, f.changes = "done", None, changes
+            job.meta["last_reading"] = {"at": utcnow().isoformat(), "by": actor, "changes": changes}
+            job.meta.pop("before_reread", None)
+            job.deliveries, job.outputs = [], []
+            self._decide_and_export(job, ask=True)
+            return None
+
+    @staticmethod
+    def _typed_in(job: Job) -> dict[str, Any]:
+        """Values a person entered by hand: path -> value. Not when lines were added or removed: the paths moved."""
+        if job.document is None or "lines" in job.corrections:
+            return {}
+        plain = job.document.to_plain()
+        out = {}
+        for path in job.corrections:
+            m = re.fullmatch(r"lines\[(\d+)\]\.(\w+)", path)
+            out[path] = plain["lines"][int(m[1])].get(m[2]) if m else plain["header"].get(path.removeprefix("header."))
+        return out
+
+    @staticmethod
+    def _keep_typed(job: Job, earlier: ExtractedDocument | None, typed: dict[str, Any]) -> None:
+        doc = job.document
+        assert doc is not None
+        same_lines = earlier is not None and len(earlier.lines) == len(doc.lines)
+        for path, value in typed.items():
+            m = re.fullmatch(r"lines\[(\d+)\]\.(\w+)", path)
+            row, name = (doc.lines[int(m[1])] if same_lines else None, m[2]) if m else (doc.header, path.removeprefix("header."))
+            if row is not None and name in row:
+                row[name] = FieldValue(value=value, confidence=1.0)
+        if not same_lines:
+            job.overrides = {k: v for k, v in job.overrides.items() if not k.startswith("lines[")}
+        job.corrections = changed_fields(job.original, doc)
+
+    def outdated(self) -> list[Job]:
+        """Documents waiting for a person that were read before the instructions were last changed."""
+        now = self.jobs.instructions().versions
+        return [j for j in self.jobs.list("needs_review", 500) if j.document and (j.meta.get("instructions") or {}) != now]
 
     def _reprocess(self, msg: InboundMessage, att: Attachment, job: Job) -> list[Job]:
         # The stored file is the converted PDF; keep the original's hash so duplicates are still recognised.
@@ -696,7 +869,7 @@ class Pipeline:
                         if fresh and fresh.status == "delivery_failed":
                             self._deliver(fresh, "automatic retry")
                             n += 1
-        for job in self.jobs.list("failed", 500):
+        for job in self.jobs.list("failed", 500) if not self.budget()["reached"] else []:
             r = job.meta.get("retry")
             if r and r["count"] <= len(RETRY_MINUTES) and now >= datetime.fromisoformat(r["at"]) + timedelta(
                     minutes=RETRY_MINUTES[r["count"] - 1]):

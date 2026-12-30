@@ -1,0 +1,67 @@
+#cloud-config
+# Container-Optimized OS runs this at every start: /etc does not survive one.
+# The work is done by host.sh, which is handed over beside this file, so an update needs no new machine.
+write_files:
+  - path: /etc/intakeflow/fetch
+    permissions: "0600"
+    content: |
+      mkdir -p -m 700 /run/intakeflow
+      curl -fsS --retry 10 --retry-connrefused --max-time 20 -H "Metadata-Flavor: Google" \
+        -o /run/intakeflow/"$1".sh http://169.254.169.254/computeMetadata/v1/instance/attributes/host-script
+  - path: /etc/systemd/system/intakeflow.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=IntakeFlow
+      Wants=network-online.target docker.service
+      After=network-online.target docker.service
+      StartLimitIntervalSec=0
+
+      [Service]
+      ExecStartPre=/bin/bash /etc/intakeflow/fetch app
+      ExecStartPre=/bin/bash /run/intakeflow/app.sh prepare
+      ExecStart=/bin/bash /run/intakeflow/app.sh app
+      ExecStop=/usr/bin/docker stop --time 30 intakeflow
+      TimeoutStartSec=900
+      TimeoutStopSec=45
+      Restart=always
+      RestartSec=15
+  - path: /etc/systemd/system/intakeflow-tunnel.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Cloudflare Tunnel for IntakeFlow
+      Wants=network-online.target docker.service
+      After=network-online.target docker.service
+      StartLimitIntervalSec=0
+
+      [Service]
+      ExecStartPre=/bin/bash /etc/intakeflow/fetch tunnel
+      ExecStart=/bin/bash /run/intakeflow/tunnel.sh tunnel
+      ExecStop=/usr/bin/docker stop --time 10 intakeflow-tunnel
+      TimeoutStartSec=300
+      Restart=always
+      RestartSec=15
+  # Updates of the system are fetched on their own and take effect with a restart: Sunday 22:00 UTC, when nobody waits.
+  - path: /etc/systemd/system/intakeflow-reboot.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Weekly restart for system updates
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/bin/systemctl --no-block reboot
+  - path: /etc/systemd/system/intakeflow-reboot.timer
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Weekly restart for system updates
+
+      [Timer]
+      OnCalendar=Sun *-*-* 22:00:00 UTC
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl start --no-block intakeflow.service intakeflow-tunnel.service
+  - systemctl start intakeflow-reboot.timer

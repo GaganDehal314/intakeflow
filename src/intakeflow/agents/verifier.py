@@ -12,6 +12,7 @@ import re
 from typing import Any
 
 from ..config import DocumentType, FieldDef
+from ..instructions import Instructions
 from ..llm import nullable, pdf_block, strict_object, text_block
 from ..models import ExtractedDocument, Flag, InboundMessage, is_empty
 from .base import AgentContext
@@ -55,7 +56,7 @@ class VerifierAgent:
         return mode == "always" or (mode == "scans" and scanned)
 
     def run(self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, doc: ExtractedDocument,
-            important: set[str]) -> list[Flag]:
+            important: set[str], instructions: Instructions = Instructions()) -> list[Flag]:
         def pick(fields: list[FieldDef], level: str) -> list[FieldDef]:
             # Long free text differs in wording without being wrong, so only codes and amounts are compared.
             return [f for f in fields if f.type in CHECKED and (f.required or f"{level}.{f.name}" in important)
@@ -72,7 +73,7 @@ class VerifierAgent:
         out = self.ctx.llm.structured(
             task="verify", agent=self.ctx.cfg.agents.verifier,
             system=SYSTEM.format(tenant=self.ctx.cfg.tenant, doc_name=dt.name.replace("_", " "), header=_describe(header),
-                                 lines=_describe(lines), extra=dt.extraction_instructions),
+                                 lines=_describe(lines), extra=dt.extraction_instructions) + instructions.prompt(self.ctx.cfg.tenant),
             content=[text_block(f"Covering email:\nFrom: {msg.sender}\nSubject: {msg.subject}\n{msg.body[:4000]}"),
                      pdf_block(clean_pdf), text_block("Report the fields.")],
             schema=schema)

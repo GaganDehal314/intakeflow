@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 DEFAULT_MODEL = "claude-opus-5-5"
 
@@ -355,6 +355,8 @@ class ReviewPolicy(_Base):
     # What happens when a document has error flags / warning flags.
     on_error: Literal["hold", "export_with_flags"] = "hold"
     on_warning: Literal["hold", "export_with_flags"] = "export_with_flags"
+    # True: a person approves every document, also those without a flag.
+    approve_every_document: bool = False
 
 
 # --------------------------------------------------------------------------
@@ -479,6 +481,18 @@ class AgentsConfig(_Base):
         "claude-haiku-5-5": [0.10, 0.50, 0.01, 0.125],
     })
     render_dpi: int = 150
+    # No new document is started once the day's estimated model cost reaches this. It waits until midnight in the company's
+    # time zone. Documents being read at that moment are finished, so the day can end slightly above it.
+    daily_limit_usd: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def _limit_needs_prices(self) -> AgentsConfig:
+        used = [self.classifier, self.triage, self.extractor, self.matcher, self.verifier]
+        used += [a for a in (self.reader, self.confirmer) if a] if self.reading == "economy" else []
+        unknown = sorted({a.model for a in used} - set(self.pricing))
+        if self.daily_limit_usd and unknown:
+            raise ValueError(f"daily_limit_usd needs a price under agents.pricing for {', '.join(unknown)}")
+        return self
 
 
 class StorageConfig(_Base):
@@ -499,10 +513,22 @@ class OIDCConfig(_Base):
     client_id: str
     client_secret: str
     button_label: str = "Sign in with SSO"
-    # People outside these email domains are refused. Empty: anyone the provider lets in.
+    # Only these people, or everybody with an address in these domains. Both empty: anyone the provider lets in.
+    allowed_emails: list[str] = Field(default_factory=list)
     allowed_domains: list[str] = Field(default_factory=list)
     admin_emails: list[str] = Field(default_factory=list)
     default_role: Literal["viewer", "reviewer", "admin"] = "reviewer"
+
+    @field_validator("allowed_emails", "allowed_domains", "admin_emails", mode="before")
+    @classmethod
+    def _from_text(cls, v: Any) -> Any:
+        return [x.strip() for x in v.split(",") if x.strip()] if isinstance(v, str) else v  # from an environment variable
+
+    @model_validator(mode="after")
+    def _not_everybody(self) -> OIDCConfig:
+        if "accounts.google.com" in self.issuer and not (self.allowed_emails or self.allowed_domains):
+            raise ValueError("auth.oidc: name allowed_emails or allowed_domains, or anyone with a Google account could sign in")
+        return self
 
 
 class AuthConfig(_Base):
@@ -511,6 +537,20 @@ class AuthConfig(_Base):
     session_hours: int = 12
     # Address people use to reach the app, e.g. https://intake.example.com. Needed for SSO.
     public_url: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _oidc_is_optional(cls, v: Any) -> Any:
+        """A template can carry the block for everyone: without a client id there is no single sign-on."""
+        if isinstance(v, dict) and isinstance(v.get("oidc"), dict) and v["oidc"].get("client_id") == "":
+            return {k: x for k, x in v.items() if k != "oidc"}
+        return v
+
+    @model_validator(mode="after")
+    def _some_way_in(self) -> AuthConfig:
+        if not self.password_login and self.oidc is None:
+            raise ValueError("auth: with password_login off, auth.oidc is needed, or nobody could sign in")
+        return self
 
 
 class DashboardConfig(_Base):

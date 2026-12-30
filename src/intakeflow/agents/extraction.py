@@ -7,12 +7,15 @@ or renaming a field is a config change only. Layout-agnostic: no templates.
 
 from __future__ import annotations
 
+import json
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from ..config import DocumentType, FieldDef
+from ..instructions import Instructions
 from ..llm import nullable, pdf_block, strict_object, text_block
-from ..models import ExtractedDocument, FieldValue, Flag, InboundMessage, PageInfo
+from ..models import ExtractedDocument, Feedback, FieldValue, Flag, InboundMessage, PageInfo
 from .base import AgentContext
 
 ADDRESS_PARTS = ["name", "attention", "line1", "line2", "city", "state", "postal_code", "country", "phone"]
@@ -129,6 +132,43 @@ def _field_path(name: str | None, doc: ExtractedDocument) -> str | None:
     return path if known else None
 
 
+ANSWERS = {"type": "array", "items": strict_object({
+    "point": {"type": "integer"}, "followed": {"type": "boolean"}, "answer": {"type": "string"}})}
+
+
+@dataclass
+class Review:
+    """What a person said about the previous reading of a document."""
+
+    points: list[Feedback]
+    previous: ExtractedDocument | None = None
+    confirmed: dict[str, Any] = field(default_factory=dict)  # values the person typed in: path -> value
+
+    def text(self) -> str:
+        said = "\n".join(f"{i}. {f'[{p.field}] ' if p.field else ''}{p.text}" for i, p in enumerate(self.points, 1))
+        out = ("A reviewer of the company checked an earlier reading of this document and wrote the points below. Read the "
+               "document again with them in mind, all of it, not only the fields they name.\n"
+               "- Follow a point that says where a value stands, what it means or how the company wants it written.\n"
+               "- If the page clearly contradicts a point, keep what the page shows and say so.\n"
+               "- feedback_answers: one entry per point, by its number. followed: whether the reading now does what the point "
+               "asks. answer: one short plain sentence to the reviewer, saying what you now report or why not.\n\n"
+               f"POINTS\n{said}")
+        if self.confirmed:
+            out += "\n\nVALUES THE REVIEWER ENTERED BY HAND, TAKE THEM AS RIGHT\n" + json.dumps(self.confirmed, ensure_ascii=False, default=str)
+        if self.previous:
+            plain = self.previous.to_plain()
+            for ln in plain["lines"]:
+                ln.pop("resolved", None)
+            out += "\n\nTHE EARLIER READING\n" + json.dumps({k: plain[k] for k in ("header", "lines")}, ensure_ascii=False, default=str)
+        return out
+
+    def answered(self, answers: list[dict[str, Any]]) -> None:
+        by = {a["point"]: a for a in answers}
+        for i, p in enumerate(self.points, 1):
+            a = by.get(i)
+            p.followed, p.answer = (bool(a["followed"]), str(a["answer"]).strip()[:600]) if a else (None, None)
+
+
 class ExtractionAgent:
     name = "extractor"
 
@@ -150,9 +190,12 @@ class ExtractionAgent:
         return self._cache[dt.name]
 
     def run(
-        self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo]
+        self, dt: DocumentType, clean_pdf: bytes, msg: InboundMessage, pages: list[PageInfo],
+        instructions: Instructions = Instructions(), review: Review | None = None,
     ) -> tuple[ExtractedDocument, list[Flag]]:
+        """`review` carries what a person said about the reading before this one. Its points are answered in place."""
         system, schema = self._prompt(dt)
+        system += instructions.prompt(self.ctx.cfg.tenant)
         from .. import pdf as pdfu
 
         page_notes = ""
@@ -173,8 +216,11 @@ class ExtractionAgent:
                 f"From: {msg.sender}\nSubject: {msg.subject}\n{msg.body[:4000]}{page_notes}"
             ),
             pdf_block(clean_pdf),
-            text_block(f"Extract the {dt.name} from this document."),
         ]
+        if review and review.points:
+            content.append(text_block(review.text()))
+            schema = strict_object({**schema["properties"], "feedback_answers": ANSWERS})
+        content.append(text_block(f"Extract the {dt.name} from this document."))
         out = self.ctx.llm.structured(
             task="extract", agent=self.ctx.cfg.agents.extractor, system=system, content=content, schema=schema
         )
@@ -194,4 +240,6 @@ class ExtractionAgent:
                  message=a["issue"], field=_field_path(a["field"], doc), agent=self.name)
             for a in out.get("ambiguities", []) or []
         ]
+        if review:
+            review.answered(out.get("feedback_answers") or [])
         return doc, flags

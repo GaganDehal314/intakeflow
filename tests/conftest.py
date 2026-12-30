@@ -65,6 +65,8 @@ class Script:
         self.type = "purchase_order"
         self.verify: dict | None = None
         self.calls: list[str] = []
+        self.seen: list[tuple[str, str, str]] = []  # task, instructions, text of the request
+        self.answers: list[dict] = []  # to a reviewer's points
         self.fail: Exception | None = None
 
     def add(self, document_type: str, header: dict, lines: list[dict] | None = None, **meta) -> Script:
@@ -79,6 +81,7 @@ class Script:
 
     def __call__(self, task, system, content, schema):
         self.calls.append(task)
+        self.seen.append((task, system, "\n".join(b.get("text", "") for b in content)))
         if self.fail:
             raise self.fail
         if task == "classify":
@@ -98,6 +101,8 @@ class Script:
             if "line_items" in schema["properties"]:
                 item = schema["properties"]["line_items"]["items"]
                 out["line_items"] = [self._fields(item, ln, {}) for ln in d["lines"]]
+            if "feedback_answers" in schema["properties"]:
+                out["feedback_answers"] = self.answers
             return out
         if task == "verify":
             return self.verify

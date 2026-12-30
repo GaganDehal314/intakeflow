@@ -6,6 +6,7 @@ sees only the upright pages of a single document."""
 from __future__ import annotations
 
 from .. import pdf as pdfu
+from ..instructions import COMPANY
 from ..llm import image_block, strict_object, text_block
 from ..models import InboundMessage, PageInfo
 from .base import AgentContext
@@ -67,6 +68,7 @@ class TriageAgent:
     def run(self, data: bytes, pages: list[PageInfo], msg: InboundMessage | None = None) -> list[PageInfo]:
         texts = pdfu.page_texts(data, max_pages=len(pages))
         result: list[PageInfo] = []
+        system = self.system + self.ctx.instructions().prompt(self.ctx.cfg.tenant, only=COMPANY)
         for start in range(0, len(pages), BATCH):
             batch = pages[start:start + BATCH]
             content = []
@@ -81,7 +83,7 @@ class TriageAgent:
                 content.append(image_block(pdfu.render_page_png(data, p.index, dpi=60, max_side=800)))
             content.append(text_block(f"Label all {len(batch)} pages ({batch[0].index + 1} to {batch[-1].index + 1})."))
             out = self.ctx.llm.structured(
-                task="triage", agent=self.ctx.cfg.agents.triage, system=self.system, content=content, schema=self.schema
+                task="triage", agent=self.ctx.cfg.agents.triage, system=system, content=content, schema=self.schema
             )
             by_page = {r["page"]: r for r in out.get("pages", [])}
             for p in batch:

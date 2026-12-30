@@ -16,6 +16,7 @@ from typing import Any
 
 import sqlalchemy as sa
 
+from .instructions import Instructions
 from .models import Job, get_path, new_id, utcnow
 
 SCHEMA_VERSION = 2
@@ -65,6 +66,11 @@ api_keys_t = sa.Table(
     sa.Column("id", sa.Text, primary_key=True), sa.Column("name", sa.Text), sa.Column("key_hash", sa.Text, unique=True),
     sa.Column("role", sa.Text), sa.Column("created_by", sa.Text), sa.Column("created_at", sa.Text),
     sa.Column("last_used", sa.Text), sa.Column("active", sa.Integer),
+)
+instructions_t = sa.Table(
+    "instructions", md,  # every version is a row; the newest one counts
+    sa.Column("name", sa.Text, primary_key=True), sa.Column("version", sa.Integer, primary_key=True), sa.Column("text", sa.Text),
+    sa.Column("author", sa.Text), sa.Column("at", sa.Text), sa.Column("note", sa.Text), sa.Column("deleted", sa.Integer),
 )
 meta_t = sa.Table("meta", md, sa.Column("key", sa.Text, primary_key=True), sa.Column("value", sa.Text))
 
@@ -175,6 +181,46 @@ class JobStore:
         with self._write() as c:
             self._upsert(c, meta_t, "key", {"key": key, "value": value})
 
+    # ------------------------------------------------------------------ the company's written instructions
+
+    def instruction_versions(self, name: str) -> list[dict[str, Any]]:
+        """Newest first."""
+        return [_row(r) for r in self._all(sa.select(instructions_t).where(instructions_t.c.name == name).order_by(instructions_t.c.version.desc()))]
+
+    def instruction_files(self) -> list[dict[str, Any]]:
+        newest = sa.select(instructions_t.c.name, sa.func.max(instructions_t.c.version).label("v")).group_by(instructions_t.c.name).subquery()
+        q = sa.select(instructions_t).join(newest, sa.and_(instructions_t.c.name == newest.c.name, instructions_t.c.version == newest.c.v))
+        return [_row(r) for r in self._all(q.where(instructions_t.c.deleted == 0).order_by(instructions_t.c.name))]
+
+    def instructions(self) -> Instructions:
+        return Instructions(tuple((r["name"], r["version"], r["text"]) for r in self.instruction_files()))
+
+    def save_instruction(self, name: str, text: str, author: str, based_on: int, note: str = "", deleted: bool = False) -> int | None:
+        """The new version's number, or None when someone else saved since `based_on` was opened (0: a new file)."""
+        with self._write() as c:
+            r = c.execute(sa.select(instructions_t.c.version, instructions_t.c.deleted).where(instructions_t.c.name == name)
+                          .order_by(instructions_t.c.version.desc()).limit(1)).first()
+            last, live = (r.version, not r.deleted) if r else (0, False)
+            if based_on != (last if live else 0):
+                return None
+            try:
+                with c.begin_nested():
+                    c.execute(instructions_t.insert().values(name=name, version=last + 1, text=text, author=author, at=utcnow().isoformat(),
+                                                             note=note, deleted=int(deleted)))
+            except sa.exc.IntegrityError:  # another server saved at the same moment
+                return None
+        return last + 1
+
+    # ------------------------------------------------------------------ what the model has cost today
+
+    def add_spend(self, day: str, usd: float) -> None:
+        with self._write() as c:
+            r = c.execute(sa.select(meta_t.c.value).where(meta_t.c.key == f"spend:{day}")).first()
+            self._upsert(c, meta_t, "key", {"key": f"spend:{day}", "value": str(round((float(r[0]) if r else 0.0) + usd, 6))})
+
+    def spent(self, day: str) -> float:
+        return float(self.get_meta(f"spend:{day}") or 0)
+
     def ping(self) -> bool:
         return self._one(sa.text("SELECT 1")) is not None
 
@@ -264,11 +310,14 @@ class JobStore:
     def fail_stale(self) -> int:
         """Jobs left 'processing' by a crash that no queued packet will pick up again."""
         q = sa.select(jobs_t.c.body).where(jobs_t.c.status.in_(["received", "processing"]))
-        live = {r[0] for r in self._all(sa.select(packets_t.c.id).where(packets_t.c.status.in_(["queued", "processing"])))}
+        live, again = set(), set()
+        for r in self._all(sa.select(packets_t.c.id, packets_t.c.body).where(packets_t.c.status.in_(["queued", "processing"]))):
+            live.add(r.id)
+            again.add(json.loads(r.body).get("job_id"))
         n = 0
         for (body,) in self._all(q):
             j = Job.model_validate_json(body)
-            if j.packet_id in live:
+            if j.packet_id in live or j.id in again:
                 continue
             j.status, j.error = "failed", "Processing was interrupted by a restart. Use Retry."
             self.save(j)
@@ -344,6 +393,10 @@ class JobStore:
         for r in self._all(sa.select(packets_t).where(waiting).order_by(packets_t.c.created_at).limit(10)):
             if r.attempts >= max_attempts:
                 self.finish_packet(r.id, "Processing stopped unexpectedly several times. Upload the file again.")
+                again = self.get(json.loads(r.body).get("job_id") or "")
+                if again and again.status == "processing":  # give the document back to the person who asked
+                    again.end_reread("Reading stopped unexpectedly several times")
+                    self.save(again)
                 continue
             with self._write() as c:
                 got = c.execute(packets_t.update().where(
@@ -371,7 +424,7 @@ class JobStore:
     def open_packets(self) -> list[dict[str, Any]]:
         q = sa.select(packets_t).where(packets_t.c.status.in_(["queued", "processing"])).order_by(packets_t.c.created_at)
         return [{"id": r.id, "status": r.status, "created_at": r.created_at,
-                 "files": [a["filename"] for a in json.loads(r.body)["attachments"]]} for r in self._all(q)]
+                 "again": "job_id" in json.loads(r.body), "files": [a["filename"] for a in json.loads(r.body)["attachments"]]} for r in self._all(q)]
 
     # ------------------------------------------------------------------ learned matches
 

@@ -8,6 +8,7 @@ attachment, whether it is one of the tenant's configured document types.
 from __future__ import annotations
 
 from .. import pdf as pdfu
+from ..instructions import COMPANY
 from ..llm import image_block, strict_object, text_block
 from ..models import Attachment, InboundMessage
 from .base import AgentContext
@@ -72,7 +73,8 @@ class ClassifierAgent:
                 content.append(image_block(pdfu.render_page_png(data, 0, dpi=60, max_side=900)))
         content.append(text_block(f"\nClassify all {len(attachments)} attachments (indexes 0..{len(attachments) - 1})."))
         out = self.ctx.llm.structured(
-            task="classify", agent=self.ctx.cfg.agents.classifier, system=self.system, content=content, schema=self.schema
+            task="classify", agent=self.ctx.cfg.agents.classifier, system=self.system + self.ctx.instructions().prompt(self.ctx.cfg.tenant, only=COMPANY),
+            content=content, schema=self.schema
         )
         by_index = {a["index"]: a for a in out.get("attachments", [])}
         return [

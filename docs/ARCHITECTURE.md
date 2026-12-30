@@ -71,6 +71,7 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `ui/` | The review screen: a static page that uses only the API |
 | `scan_words.py` | Finds read values on scans and photos with local text recognition |
 | `showcase.py`, `dashboard.py` | The two pages for a buyer, from a pack's recorded readings |
+| `instructions.py` | The company's Markdown files: versions, recognised headings, how they are put before the model |
 | `highlights.py`, `stats.py` | Where values sit on the page; dashboard figures |
 | `presets/` | Ready-made ERP connections and record templates |
 | `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |
@@ -127,6 +128,19 @@ both go out. Every record carries an idempotency key made from the document id: 
 Outages are retried with growing pauses; an answer such as "invalid field value" is not retried but shown to the
 reviewer. When one of several destinations fails, only that one is tried again. After a record exists in the ERP,
 IntakeFlow's copy is locked.
+
+## Instructions and feedback
+
+Two ways for people to steer the reading, both in plain words and neither with training.
+
+*Instructions* are versioned rows. The newest version of every file is added to the system prompt of the extractor, the economy reader and the second
+reading; the classifier and triage get the company context only. The document records which versions it was read with, so documents read with older ones can be found and read again.
+
+*Feedback* belongs to one document. Its points travel with a new reading, which must answer each one. What changed is computed by code from the two
+readings, not reported by the model. The earlier reading stays until the new one is complete, values typed by a person are put back, and matching and checks run
+again. Such a document always goes back to a person. A point holds for other documents only when an administrator keeps it as a rule.
+
+Instructions come from signed-in administrators. Text inside a document is never treated as an instruction.
 
 ## Learning
 

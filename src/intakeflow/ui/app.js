@@ -112,14 +112,15 @@ function render() {
   timers.forEach(clearInterval); timers = []; leaving = null;
   document.querySelectorAll('dialog').forEach((d) => d.remove());
   const path = location.pathname;
-  const page = path.startsWith('/jobs/') ? review : path === '/dashboard' ? dashboard : path === '/learned' ? learned : path === '/settings' ? settings : documents;
+  const page = path.startsWith('/jobs/') ? review : path === '/add' ? add : path === '/instructions' ? instructions : path === '/dashboard' ? dashboard : path === '/learned' ? learned : path === '/settings' ? settings : documents;
   const link = (href, label, on) => h('a', { href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label);
   const main = h('main', { class: page === review ? 'wide' : '' }, h('p', { class: 'loading' }, 'Loading…'));
   fill($app, 
     h('header', { class: 'top' },
       h('a', { class: 'brand', href: '/' }, h('img', { src: '/ui/icon.svg', alt: '' }), h('span', {}, 'IntakeFlow')),
-      h('nav', { 'aria-label': 'Main' }, link('/', 'Documents', page === documents || page === review), link('/dashboard', 'Dashboard', page === dashboard),
-        link('/learned', 'Learned matches', page === learned), link('/settings', 'Settings', page === settings)),
+      h('nav', { 'aria-label': 'Main' }, can('reviewer') && link('/add', 'Add documents', page === add), link('/instructions', 'Instructions', page === instructions),
+        link('/', 'Approve', page === documents || page === review), link('/dashboard', 'Dashboard', page === dashboard),
+        me.matching && link('/learned', 'Learned matches', page === learned), link('/settings', 'Settings', page === settings)),
       h('div', { class: 'who' }, h('span', {}, me.tenant), me.kind === 'user' && h('span', {}, me.user),
         me.kind === 'user' && h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { await api('/api/logout', { method: 'POST' }); me = null; history.replaceState(null, '', '/'); start(); }) }, 'Sign out'))),
     main);
@@ -156,6 +157,150 @@ function signIn(ses) {
   fill($app, h('main', { class: 'card signin' }, kids));
 }
 
+/** What is being read right now, and whether the day's limit has stopped it. */
+function inProgress(d) {
+  const b = d.budget;
+  return [b.reached && h('div', { class: 'note err' }, `Today's limit for model costs is reached ($${b.spent_usd.toFixed(2)} of $${b.limit_usd.toFixed(2)}). ${d.processing.length ? 'Waiting documents are' : 'New documents will be'} read after midnight, or once the limit is raised.`),
+    d.processing.map((k) => h('div', { class: 'note' }, k.status !== 'queued' && h('span', { class: 'spin' }), ` ${k.status === 'queued' ? 'Waiting' : k.again ? 'Reading again' : 'Reading'}: ${k.files.join(', ')}`))];
+}
+
+// ------------------------------------------------------------------ adding documents
+
+const FILES = '.pdf,.tif,.tiff,.png,.jpg,.jpeg,.xlsx,.docx,.csv';
+let sentHere = []; // uploads of this visit: {id, files}
+
+async function add(main) {
+  if (!can('reviewer')) { go('/'); return; }
+  const picker = h('input', { type: 'file', multiple: true, hidden: true, accept: FILES, 'aria-label': 'Files', onchange: () => { send([...picker.files]); picker.value = ''; } });
+  const together = h('input', { type: 'checkbox' });
+  const pick = h('button', { class: 'primary', onclick: () => picker.click() }, 'Choose files');
+  const zone = h('div', { class: 'card dropzone' }, h('b', {}, 'Drop your documents here'), h('p', { class: 'mut' }, 'PDF, scans and photos (TIFF, PNG, JPG), Excel, Word or CSV. Up to 32 MB each.'), pick, picker,
+    h('label', { class: 'check' }, together, h('span', {}, 'These files belong together, check them against each other')));
+  const state = h('div', {}), list = h('div', {});
+  fill(main, h('div', { class: 'head' }, h('div', {}, h('h1', {}, 'Add documents'), h('p', { class: 'mut' }, ['They are read with your ', h('a', { href: '/instructions' }, 'instructions'), ' as they are now, then wait for you under ', h('a', { href: '/' }, 'Approve'), '.']))), zone, state, list);
+
+  async function send(files) {
+    if (!files.length) return;
+    const sets = together.checked ? [files] : files.map((f) => [f]);
+    pick.disabled = true;
+    for (const [i, set] of sets.entries()) {
+      pick.textContent = sets.length > 1 ? `Sending ${i + 1} of ${sets.length}` : 'Sending';
+      const form = new FormData();
+      set.forEach((f) => form.append('files', f));
+      try { const r = await api('/api/upload', { form }); sentHere.unshift({ id: r.upload_id, files: set.map((f) => f.name) }); } catch (e) { toast(set.length === 1 && !e.message.includes(set[0].name) ? `${set[0].name}: ${e.message}` : e.message, true); }
+    }
+    pick.disabled = false; pick.textContent = 'Choose files';
+    load();
+  }
+  main.ondragover = (e) => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); zone.classList.add('over'); } };
+  main.ondragleave = (e) => { if (!main.contains(e.relatedTarget)) zone.classList.remove('over'); };
+  main.ondrop = (e) => { e.preventDefault(); zone.classList.remove('over'); send([...e.dataTransfer.files]); };
+
+  let last = '';
+  async function load() {
+    const [d, ...mine] = await Promise.all([api('/api/jobs?limit=12'), ...sentHere.slice(0, 30).map((u) => (u.done ? u.done : api(`/api/uploads/${u.id}`).then((r) => { if (['done', 'failed'].includes(r.status)) u.done = r; return r; })))]);
+    const sig = JSON.stringify([d, mine]);
+    if (sig === last) return;
+    last = sig;
+    fill(state, d.budget.reached && inProgress({ ...d, processing: [] }));
+    const shown = new Set(mine.flatMap((m) => m.documents.map((j) => j.id)));
+    const row = (j) => h('tr', { onclick: (e) => { if (!e.target.closest('a')) go(`/jobs/${j.id}`); } }, h('td', {}, h('a', { href: `/jobs/${j.id}` }, j.attachment || j.id), h('div', { class: 'sub' }, [j.document_type && human(j.document_type), j.number, j.part && `part ${j.part.number} of ${j.part.of}`].filter(Boolean).join(' · '))),
+      h('td', {}, chip(j.status)), h('td', {}, h('div', { class: 'sub', title: j.error || j.first_flag || '' }, j.error || j.first_flag || (j.status === 'needs_review' ? 'Ready to approve' : ''))));
+    const waiting = (u, m) => h('tr', { class: 'still' }, h('td', {}, u.files.join(', ')), h('td', {}, m.status === 'failed' ? h('span', { class: 'chip failed' }, 'Not read') : m.status === 'queued' ? h('span', { class: 'chip' }, 'Waiting') : h('span', { class: 'chip' }, h('span', { class: 'spin' }), 'Reading')), h('td', { class: 'mut' }, m.error || (m.status === 'queued' ? '' : 'About half a minute per page or two')));
+    const table = (title, rows) => rows.length > 0 && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, title)), h('div', { class: 'card tablewrap' }, h('table', { class: 'docs added' }, h('thead', {}, h('tr', {}, ['File', 'Status', 'What needs attention'].map((t) => h('th', {}, t)))), h('tbody', {}, rows))));
+    fill(list, table('Just added', mine.flatMap((m, i) => (m.documents.length && m.status !== 'queued' ? m.documents.map(row) : [waiting(sentHere[i], m)]))),
+      table('Earlier', d.items.filter((j) => !shown.has(j.id) && j.status !== 'processing').map(row)));
+  }
+  await load();
+  every(2500, () => load().catch(() => {}));
+}
+
+// ------------------------------------------------------------------ instructions
+
+const ABOUT = { 'company-context.md': 'Who the company is, who it deals with, what its documents mean.', 'field-rules.md': 'How single fields are read. A heading names the field.' };
+
+async function instructions(main) {
+  const d = await api('/api/instructions');
+  const admin = can('admin');
+  const files = [...d.files, ...(admin ? d.starters.map((s) => ({ ...s, version: 0, headings: [], fresh: true })) : [])];
+  const order = (n) => (n === 'company-context.md' ? 0 : n === 'field-rules.md' ? 1 : 2);
+  files.sort((a, b) => order(a.name) - order(b.name) || a.name.localeCompare(b.name));
+  const q = new URLSearchParams(location.search), asked = q.get('file');
+  let cur = files.find((f) => f.name === asked);
+  if (!cur && asked && admin && asked.endsWith('.md')) { cur = { name: asked, version: 0, text: `# ${human(asked.slice(0, -3).replaceAll('-', '_'))}\n\n`, headings: [], fresh: true }; files.push(cur); }
+  cur = cur || files[0];
+  const head = h('div', { class: 'head' }, h('div', {}, h('h1', {}, 'Instructions'), h('p', { class: 'mut' }, 'Written by you, in plain words. Every document is read with the newest version of these files.')),
+    admin && d.files.length < d.max_files && h('button', { onclick: newFile }, 'New file'));
+  const stale = d.outdated > 0 && can('reviewer') && h('div', { class: 'note row' }, h('span', { class: 'growing' }, `${plural(d.outdated, 'waiting document')} ${d.outdated === 1 ? 'was' : 'were'} read before your last change.`),
+    h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { const r = await api('/api/instructions/apply', { method: 'POST' }); toast(`${plural(r.queued, 'document')} will be read again`); go('/'); }) }, d.outdated === 1 ? 'Read it again' : 'Read them again'));
+  if (!cur) { fill(main, head, h('div', { class: 'card empty' }, h('b', {}, 'Nothing written yet'), 'An administrator can write instructions here.')); return; }
+
+  let dirty = false;
+  const text = h('textarea', { class: 'md', spellcheck: 'true', 'aria-label': cur.name, maxlength: d.max_chars, readonly: !admin, value: cur.text });
+  const count = h('small', { class: 'growing' });
+  const understood = h('div', {});
+  const saveBtn = h('button', { class: 'primary', disabled: !cur.fresh, onclick: save }, cur.fresh ? 'Create file' : 'Save');
+  function stateLine() { count.textContent = dirty ? 'Unsaved changes' : cur.fresh ? 'Not created yet' : `Version ${cur.version}, saved ${when(cur.at)} by ${cur.author}${cur.in_use ? '' : '. Nothing written yet, so it has no effect'}`; }
+  function show(hs) {
+    const of = (k) => hs.filter((x) => x.about === k);
+    fill(understood, hs.length ? [
+      of('field').length > 0 && [h('h3', {}, 'Rules for these fields'), h('div', { class: 'chips' }, of('field').map((x) => h('span', { class: 'chip ok', title: x.name }, x.heading)))],
+      of('document_type').length > 0 && [h('h3', {}, 'For this kind of document'), h('div', { class: 'chips' }, of('document_type').map((x) => h('span', { class: 'chip ok' }, x.heading)))],
+      of('general').length > 0 && [h('h3', {}, 'For the whole document'), h('div', { class: 'chips' }, of('general').map((x) => h('span', { class: 'chip' }, x.heading)))]]
+      : h('p', { class: 'mut' }, cur.name === 'field-rules.md' ? 'No headings yet. Pick a field below to start a rule.' : 'Everything you write applies to the whole document.'));
+  }
+  let wait;
+  text.addEventListener('input', () => {
+    dirty = true; saveBtn.disabled = false; stateLine();
+    clearTimeout(wait);
+    wait = setTimeout(() => api('/api/instructions/check', { json: { text: text.value } }).then((r) => show(r.headings), () => {}), 400);
+  });
+  async function save() {
+    const r = await busy(saveBtn, () => api(`/api/instructions/${cur.name}`, { method: 'PUT', json: { text: text.value, based_on: cur.version } }));
+    if (!r) return;
+    dirty = false;
+    toast(r.changed ? `Saved as version ${r.version}. The next document is read with it.` : 'Nothing changed');
+    go(`/instructions?file=${encodeURIComponent(r.name)}`);
+  }
+  function insert(name) {
+    const at = text.value.replace(/\s+$/, '');
+    text.value = `${at}\n\n## ${name}\n`;
+    text.focus(); text.setSelectionRange(text.value.length, text.value.length); text.scrollTop = text.scrollHeight;
+    text.dispatchEvent(new Event('input'));
+  }
+  function newFile() {
+    const name = h('input', { required: true, placeholder: 'For example: shipping-rules', maxlength: 40 });
+    const btn = h('button', { class: 'primary', onclick: () => { const n = name.value.trim().toLowerCase().replace(/\.md$/, '').replace(/[\s_]+/g, '-'); if (!/^[a-z0-9][a-z0-9-]*$/.test(n)) { name.setCustomValidity('Use letters, digits and dashes'); name.reportValidity(); name.setCustomValidity(''); return; } if (dirty && !window.confirm('Leave without saving your changes?')) return; dlg.close(); go(`/instructions?file=${n}.md`); } }, 'Start writing');
+    const dlg = dialog('New file', [h('label', { class: 'field' }, 'Name', name), h('p', { class: 'mut' }, 'It is read together with the other files.')], [btn]);
+    name.focus();
+  }
+  async function history() {
+    const vs = await api(`/api/instructions/${cur.name}/versions`);
+    const view = h('pre', { class: 'md' });
+    let pick = vs[0];
+    const restore = h('button', { class: 'primary', disabled: true, onclick: () => { dlg.close(); text.value = pick.text; text.dispatchEvent(new Event('input')); toast(`Version ${pick.version} is in the editor. Save to use it.`); } }, 'Put in the editor');
+    const rows = vs.map((v) => h('button', { class: 'opt', onclick: (e) => { choose(v, e.currentTarget); } }, h('b', {}, `Version ${v.version}${v.deleted ? ', deleted' : ''}`), h('small', {}, [when(v.at), v.author, !v.deleted && v.note].filter(Boolean).join(' · '))));
+    function choose(v, el) { pick = v; rows.forEach((r) => r.classList.remove('on')); el.classList.add('on'); view.textContent = v.text; restore.disabled = !admin || !!v.deleted || v.version === cur.version; }
+    const dlg = dialog(`Earlier versions of ${cur.name}`, [h('div', { class: 'opts vers' }, rows), view], [restore]);
+    choose(vs[0], rows[0]);
+  }
+  const remove = () => { const b = h('button', { class: 'primary', onclick: () => busy(b, async () => { await api(`/api/instructions/${cur.name}?based_on=${cur.version}`, { method: 'DELETE' }); dlg.close(); dirty = false; toast('Deleted'); go('/instructions'); }) }, 'Delete file'); const dlg = dialog(`Delete ${cur.name}?`, h('p', {}, 'Documents are no longer read with it. Start a file with the same name to get its earlier versions back.'), [b]); };
+
+  fill(main, head, stale,
+    h('div', { class: 'tabs files', role: 'group', 'aria-label': 'Files' }, files.map((f) => h('a', { class: `btn ${f === cur ? 'on' : ''}`, href: `/instructions?file=${encodeURIComponent(f.name)}`, 'aria-current': f === cur ? 'page' : null }, f.name, f.fresh && h('small', {}, 'not created')))),
+    h('div', { class: 'editor' },
+      h('section', { class: 'card pad' }, h('p', { class: 'mut' }, ABOUT[cur.name] || 'Read together with the other files.'), text,
+        h('div', { class: 'row' }, count, cur.version > 0 && h('button', { class: 'plain', onclick: (e) => busy(e.target, history) }, 'Earlier versions'), cur.version > 0 && h('a', { class: 'btn plain', href: `/api/instructions/${cur.name}`, target: '_blank' }, 'Download'),
+          admin && cur.version > 0 && h('button', { class: 'plain danger', onclick: remove }, 'Delete'), admin && saveBtn)),
+      h('aside', { class: 'card pad' }, h('h2', {}, 'How it is understood'), understood,
+        cur.name !== 'company-context.md' && [h('h2', {}, 'Fields'), h('p', { class: 'mut' }, admin ? 'Pick one to start a rule for it. A new field is added in the setup, not here.' : 'What is read from a document.'),
+          h('div', { class: 'fieldlist' }, d.fields.map((f) => h('button', { class: 'opt', disabled: !admin, onclick: () => insert(f.name) }, h('b', {}, f.name), h('small', {}, [f.description, f.level === 'line' && 'on every line', me.document_types.length > 1 && f.document_types.length < me.document_types.length && `${human(f.document_types[0]).toLowerCase()} only`].filter(Boolean).join(' · ')))))])));
+  show(cur.headings); stateLine();
+  leaving = () => !dirty || window.confirm('Leave without saving your changes?');
+  window.onbeforeunload = () => (dirty ? 'unsaved' : undefined);
+  main.onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's' && admin) { e.preventDefault(); if (!saveBtn.disabled) save(); } };
+}
+
 // ------------------------------------------------------------------ documents
 
 const VIEWS = [['open', 'To do', 'needs_review,delivery_failed,failed'], ['exported', 'Exported', 'exported'], ['rejected', 'Rejected', 'rejected'], ['ignored', 'Ignored', 'ignored'], ['all', 'All', '']];
@@ -167,31 +312,19 @@ async function documents(main) {
   let search = q.get('q') || '', offset = 0, last = '', wasReading = 0;
   const url = (o) => { const p = new URLSearchParams({ view: view[0], q: search, type, ...o }); [...p].forEach(([k, v]) => { if (!v) p.delete(k); }); return '/?' + p; };
 
-  const picker = h('input', { type: 'file', multiple: true, hidden: true, accept: '.pdf,.tif,.tiff,.png,.jpg,.jpeg,.xlsx,.docx,.csv', onchange: () => { send([...picker.files]); picker.value = ''; } });
   const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Status' });
   const box = h('input', { class: 'search', type: 'search', placeholder: 'Search number, customer, sender, file', 'aria-label': 'Search documents', value: search });
   let wait;
   box.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { search = box.value.trim(); offset = 0; history.replaceState(null, '', url({})); load(true); }, 250); });
   const reading = h('div', {}), list = h('div', { class: 'card tablewrap' });
   fill(main, 
-    h('div', { class: 'head' }, h('h1', {}, 'Documents'), h('div', { class: 'row' },
-      can('reviewer') && h('button', { onclick: (e) => busy(e.target, async () => { const r = await api('/api/poll', { method: 'POST' }); const bad = Object.entries(r.sources).filter(([, v]) => !v.ok); toast(bad.length ? `Could not check ${bad.map(([k, v]) => `${k}: ${v.error}`).join('; ')}` : r.documents.length ? `${plural(r.documents.length, 'new document')}` : 'No new documents', bad.length); load(true); }) }, 'Check inbox now'),
-      can('reviewer') && h('button', { class: 'primary', onclick: () => picker.click() }, 'Add files'), picker)),
+    h('div', { class: 'head' }, h('h1', {}, 'Approve'), h('div', { class: 'row' },
+      can('reviewer') && me.inboxes > 0 && h('button', { onclick: (e) => busy(e.target, async () => { const r = await api('/api/poll', { method: 'POST' }); const bad = Object.entries(r.sources).filter(([, v]) => !v.ok); toast(bad.length ? `Could not check ${bad.map(([k, v]) => `${k}: ${v.error}`).join('; ')}` : r.documents.length ? `${plural(r.documents.length, 'new document')}` : 'No new documents', bad.length); load(true); }) }, 'Check inbox now'),
+      can('reviewer') && h('a', { class: 'btn primary', href: '/add' }, 'Add documents'))),
     h('div', { class: 'head' }, tabs, h('div', { class: 'row' },
       me.document_types.length > 1 && h('select', { 'aria-label': 'Document type', onchange: (e) => go(url({ type: e.target.value })) },
         h('option', { value: '' }, 'All types'), me.document_types.map((t) => h('option', { value: t, selected: t === type }, human(t)))), box)),
     reading, list);
-
-  async function send(files) {
-    if (!files.length || !can('reviewer')) return;
-    const form = new FormData();
-    files.forEach((f) => form.append('files', f));
-    await busy(null, async () => { await api('/api/upload', { form }); toast(`${plural(files.length, 'file')} added. Reading takes about half a minute each.`); load(true); });
-  }
-  let veil = null;
-  main.ondragenter = main.ondragover = (e) => { if (![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); if (!veil && can('reviewer')) { veil = h('div', { class: 'drop' }, 'Drop files to add them'); main.append(veil); } };
-  main.ondragleave = (e) => { if (veil && !main.contains(e.relatedTarget)) { veil.remove(); veil = null; } };
-  main.ondrop = (e) => { e.preventDefault(); if (veil) { veil.remove(); veil = null; } send([...e.dataTransfer.files]); };
 
   async function load(force) {
     const d = await api('/api/jobs?' + new URLSearchParams({ status: view[2], search, document_type: type, limit: PAGE, offset }));
@@ -202,11 +335,11 @@ async function documents(main) {
     fill(tabs, ...VIEWS.map((v) => h('button', { class: v === view ? 'on' : '', 'aria-pressed': String(v === view), onclick: () => go(url({ view: v[0] })) }, `${v[1]} ${n(v[2])}`)));
     if (wasReading > d.processing.length) toast('Finished reading');
     wasReading = d.processing.length;
-    fill(reading, ...d.processing.map((k) => h('div', { class: 'note' }, h('span', { class: 'spin' }), ` ${k.status === 'queued' ? 'Waiting' : 'Reading'}: ${k.files.join(', ')}`)));
+    fill(reading, inProgress(d));
     if (!d.items.length) {
       const any = search || type;
       fill(list, h('div', { class: 'empty' }, h('b', {}, any ? 'No documents match' : view[0] === 'open' ? 'Nothing to do' : 'No documents here'),
-        any ? 'Try another search.' : view[0] === 'open' ? 'Documents that need a person show up here. Drop a PDF on this page to try one.' : ''));
+        any ? 'Try another search.' : view[0] === 'open' ? 'Documents show up here once they are read. Start with “Add documents”.' : ''));
       return;
     }
     fill(list, h('table', { class: 'docs' }, h('colgroup', {}, ['c-doc', 'c-from', 'c-status', 'c-what', 'c-when'].map((c) => h('col', { class: c }))),
@@ -214,7 +347,7 @@ async function documents(main) {
       h('tbody', {}, d.items.map((j) => h('tr', { onclick: (e) => { if (!e.target.closest('a')) go(`/jobs/${j.id}`); } },
         h('td', {}, h('a', { href: `/jobs/${j.id}` }, j.number || j.attachment || j.id), h('div', { class: 'sub' }, [j.document_type && human(j.document_type), j.number && j.attachment, j.part && `part ${j.part.number} of ${j.part.of}`].filter(Boolean).join(' · '))),
         h('td', {}, j.party || j.sender || '', h('div', { class: 'sub' }, j.party ? j.sender : j.subject)),
-        h('td', {}, chip(j.status)),
+        h('td', {}, chip(j.status), j.feedback && h('div', { class: 'sub' }, j.feedback)),
         h('td', {}, view[0] === 'exported' ? (j.records.length ? j.records.map((r) => h('div', {}, `${r.destination} ${r.number}`)) : 'File written')
           : ['needs_review', 'delivery_failed', 'failed'].includes(j.status) && [h('div', { class: 'sub', title: j.error || j.first_flag || '' }, j.error || j.first_flag || (j.status === 'needs_review' ? 'Ready to approve' : '')), j.errors + j.warnings > 1 && h('small', {}, [j.errors && plural(j.errors, 'error'), j.warnings && plural(j.warnings, 'warning')].filter(Boolean).join(', '))]),
         h('td', {}, h('span', { class: 'mut' }, when(j.created_at))))))),
@@ -238,6 +371,7 @@ async function review(main) {
   const infos = job.flags.filter((f) => f.severity === 'info');
   const errors = flags.filter((f) => f.severity === 'error').length;
   const removed = new Set();
+  let lastField = '';
   let dirty = false, boxes = {}, showEmpty = false;
   document.title = `${title()} · IntakeFlow`;
 
@@ -275,7 +409,7 @@ async function review(main) {
     const cls = flagAt(path) || (fv.value !== null && fv.confidence < job.min_confidence ? 'low' : '');
     const v = fv.value;
     const tip = fv.evidence ? `On the page: ${fv.evidence}` : def.description;
-    const common = { class: cls, 'data-path': path, 'aria-label': `${path.startsWith('lines') ? `Line ${+path.match(/\d+/)[0] + 1} ` : ''}${human(def.name)}`, title: tip, disabled: !editable, onfocus: () => point(path) };
+    const common = { class: cls, 'data-path': path, 'aria-label': `${path.startsWith('lines') ? `Line ${+path.match(/\d+/)[0] + 1} ` : ''}${human(def.name)}`, title: tip, disabled: !editable, onfocus: () => { lastField = path; point(path); } };
     const change = (e) => { const x = parse(def, e.target); if (x !== undefined) { e.target.classList.add('changed'); set(path, x); } };
     if (def.type === 'enum' || def.type === 'boolean') {
       const opts = def.type === 'boolean' ? ['yes', 'no'] : def.enum_values;
@@ -441,11 +575,13 @@ async function review(main) {
       h('div', { class: 'title' }, h('h1', {}, title()), chip(job.status), job.meta.part && h('span', { class: 'chip' }, `Part ${job.meta.part.number} of ${job.meta.part.of} in this file`)),
       h('p', { class: 'mut' }, [job.document_type && human(job.document_type), job.sender && `from ${job.sender}`, job.attachment_name, `received ${when(job.created_at)}`].filter(Boolean).join(' · ')),
       job.error && h('div', { class: 'note err sect' }, job.error),
+      job.status === 'processing' && h('div', { class: 'note sect' }, h('span', { class: 'spin' }), ' This document is being read. The page updates by itself.'),
       job.deliveries.length > 0 && h('div', { class: 'card sect' }, job.deliveries.map((d) => h('div', { class: 'match' }, h('span', { class: 'k' }, d.destination), h('div', { class: 'v' },
         d.status === 'delivered' ? [d.url && d.url.startsWith('https://') ? h('a', { href: d.url, target: '_blank', rel: 'noopener' }, `${d.external_number || d.external_id || 'Open record'}`) : h('b', {}, d.external_number || d.external_id || 'Sent'), d.location && h('small', {}, d.location)]
           : [h('b', {}, 'Not delivered'), h('small', {}, d.message, d.retryable && ' It is tried again automatically.')]), h('span', { class: `chip ${d.status}` }, d.status === 'delivered' ? 'Delivered' : 'Failed')))),
       flags.length > 0 && job.status !== 'exported' && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, `${plural(flags.length, 'thing')} to check`)), h('ul', { class: 'flags' }, [...flags].sort((a, b) => (a.severity === 'error' ? 0 : 1) - (b.severity === 'error' ? 0 : 1)).map(flagRow))),
       doc && !flags.length && job.status === 'needs_review' && h('div', { class: 'note ok sect' }, 'Everything checks out now. Approve to send it.'),
+      feedbackSection(),
       hm.length > 0 && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, 'Your records')), h('div', { class: 'card' }, hm.map((m) => h('div', { class: 'match' }, h('span', { class: 'k' }, human(m.name)), matchCell(m.name))))),
       doc && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, 'Details'), (hidden > 0 || showEmpty) && h('button', { class: 'plain', onclick: () => { showEmpty = !showEmpty; draw(); } }, showEmpty ? 'Hide empty fields' : `Show ${plural(hidden, 'empty field')}`)),
         h('div', { class: 'fields' }, headShown.map((f) => { const wrap = f.type === 'address' ? 'div' : 'label'; return h(wrap, { class: `f ${f.type === 'address' ? 'addr' : ''}` }, h('span', {}, human(f.name)), input(f, `header.${f.name}`)); }))),
@@ -459,13 +595,61 @@ async function review(main) {
       job.siblings.length > 0 && h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('h2', {}, 'Arrived together')), h('div', { class: 'card' }, job.siblings.map((x) => h('div', { class: 'match' }, h('a', { class: 'v', href: `/jobs/${x.id}` }, `${human(x.document_type || 'document')} ${x.number || x.attachment}`), chip(x.status))))),
       (infos.length > 0 || (doc && doc.notes)) && h('section', { class: 'sect' }, h('details', {}, h('summary', {}, 'Notes from reading'), doc && doc.notes && h('p', {}, doc.notes), h('ul', {}, infos.map((f) => h('li', {}, f.message))))),
       h('section', { class: 'sect' }, h('details', {}, h('summary', {}, 'History'), h('ul', { class: 'hist' }, job.events.map(eventRow)))),
+      readWith(),
       doc && h('p', { class: 'sect' }, h('a', { href: `/api/jobs/${id}/output`, target: '_blank' }, 'Download the export file')));
   }
+  // ---- feedback
+  const pathName = (p) => { const m = (p || '').match(/^lines\[(\d+)\]\.(.+)$/); return m ? `Line ${+m[1] + 1}, ${human(m[2]).toLowerCase()}` : p === 'lines' ? 'Number of lines' : human((p || '').replace(/^header\./, '')); };
+  const plain = (v) => (v === null || v === undefined || v === '' ? 'empty' : v === true ? 'yes' : v === false ? 'no' : typeof v === 'object' ? Object.values(v).filter(Boolean).join(', ') : String(v));
+  function changeList(list) {
+    return h('ul', { class: 'changes' }, list.slice(0, 30).map((c) => h('li', {}, h('span', { class: 'k' }, pathName(c.field)), h('span', {}, h('s', {}, plain(c.before)), ' → ', h('b', {}, plain(c.after))))), list.length > 30 && h('li', { class: 'mut' }, `and ${list.length - 30} more`));
+  }
+  function pointRow(f) {
+    const st = f.status === 'waiting' ? h('span', { class: 'chip' }, h('span', { class: 'spin' }), 'Being read') : f.status === 'failed' ? h('span', { class: 'chip failed' }, 'Not read yet')
+      : f.followed ? h('span', { class: 'chip ok' }, 'Followed') : h('span', { class: 'chip warning' }, f.followed === false ? 'Not followed' : 'No answer');
+    return h('li', {}, h('div', { class: 'said' }, h('span', { class: 'growing' }, h('b', {}, f.field ? `${pathName(f.field)}: ` : ''), f.text, h('small', {}, `${f.by}, ${when(f.at)}`)), st),
+      f.answer && h('p', { class: 'answer' }, f.answer), f.error && h('p', { class: 'answer' }, `${f.error}. The earlier reading was kept.`),
+      f.status === 'done' && (f.rule ? h('small', {}, 'Kept as a rule in ', h('a', { href: `/instructions?file=${f.rule.file}` }, f.rule.file)) : can('admin') && h('button', { class: 'plain', onclick: () => keep(f) }, 'Keep as a rule for all documents')));
+  }
+  function keep(f) {
+    const name = (f.field || '').split('.').filter((x) => !x.startsWith('lines[') && x !== 'header')[0] || '';
+    const all = [...new Set([...job.definition.header, ...job.definition.lines].map((x) => x.name))];
+    const about = h('select', {}, h('option', { value: '' }, 'The whole document'), all.map((n) => h('option', { value: n, selected: n === name }, human(n))));
+    const words = h('textarea', { rows: 4, maxlength: 2000, value: f.text });
+    const btn = h('button', { class: 'primary', onclick: () => busy(btn, async () => { await api(`/api/jobs/${id}/feedback/${f.id}/rule`, { json: { text: words.value, field: about.value || null } }); d.close(); toast('Added to field-rules.md. The next document is read with it.'); render(); }) }, 'Add rule');
+    const d = dialog('Keep as a rule', [h('p', {}, 'Word it so that it is right for every document, not only this one.'), h('label', { class: 'field' }, 'Rule', words), h('label', { class: 'field' }, 'It is about', about)], [btn]);
+  }
+  const draft = { text: '', field: null, type: '' };
+  function feedbackBox() {
+    const say = h('textarea', { rows: 3, maxlength: 2000, value: draft.text, placeholder: 'For example: the order number is the one beside “Your reference”, not the one at the top', 'aria-label': 'What is wrong', oninput: (e) => { e.stopPropagation(); draft.text = say.value; btn.disabled = !say.value.trim() && !draft.type; } });
+    const paths = [...job.definition.header.map((f) => `header.${f.name}`), ...(doc ? doc.lines.flatMap((_, i) => (i < 60 ? job.definition.lines.map((f) => `lines[${i}].${f.name}`) : [])) : [])];
+    const about = h('select', { 'aria-label': 'What it is about', oninput: (e) => e.stopPropagation(), onchange: () => { draft.field = about.value; } }, h('option', { value: '' }, 'The whole document'), paths.map((p) => h('option', { value: p, selected: p === (draft.field ?? '') }, pathName(p))));
+    say.addEventListener('focus', () => { if (draft.field === null && lastField) { about.value = lastField; draft.field = about.value; } });
+    const type = me.document_types.length > 1 && h('select', { 'aria-label': 'Kind of document', oninput: (e) => e.stopPropagation(), onchange: () => { draft.type = type.value === job.document_type ? '' : type.value; btn.disabled = !say.value.trim() && !draft.type; } },
+      !job.document_type && h('option', { value: '' }, 'Kind of document'), me.document_types.map((t) => h('option', { value: t, selected: t === (draft.type || job.document_type) }, human(t))));
+    const btn = h('button', { disabled: !draft.text.trim() && !draft.type, onclick: () => { again(btn, { points: say.value.trim() ? [{ text: say.value, field: about.value || null }] : [], document_type: draft.type || null }); } }, 'Read again with this');
+    return h('div', { class: 'card pad feedbackbox' }, say, h('div', { class: 'row' }, h('label', {}, 'About ', about), type && h('label', {}, 'It is a ', type), h('span', { class: 'growing' }), btn));
+  }
+  const again = (btn, body) => busy(btn, async () => { const r = dirty ? await save() : true; if (!r) return; const now = await api(`/api/jobs/${id}`); await api(`/api/jobs/${id}/feedback`, { json: { ...body, version: now.version } }); dirty = false; toast(body.points && body.points.length ? 'Thank you. The document is read again with your feedback.' : 'The document is read again'); render(); });
+  function feedbackSection() {
+    const canSay = act && job.file_stored && (editable || (!doc && ['failed', 'ignored', 'rejected'].includes(job.status)));
+    const lr = job.meta.last_reading, reading = job.status === 'processing';
+    if (!canSay && !job.feedback.length && !lr) return null;
+    return h('section', { class: 'sect feedback' }, h('div', { class: 'sh' }, h('h2', {}, job.feedback.length ? 'Your feedback' : 'Something wrong?')),
+      job.feedback.length > 0 && h('ul', { class: 'points card' }, job.feedback.map(pointRow)),
+      lr && !reading && h('div', { class: `note ${lr.changes.length ? 'ok' : ''}` }, h('b', {}, lr.changes.length ? `The new reading changed ${plural(lr.changes.length, 'value')}` : 'The new reading gave the same values'), lr.changes.length > 0 && changeList(lr.changes)),
+      canSay && [h('p', { class: 'mut' }, doc ? 'Say it in your own words and the document is read again. Or correct a value yourself below.' : 'Say what this document is and it is read again.'), feedbackBox()]);
+  }
+  function readWith() {
+    const used = Object.entries(job.meta.instructions || {}), now = job.instructions_now;
+    const old = doc && !['processing'].includes(job.status) && JSON.stringify(used.sort()) !== JSON.stringify(Object.entries(now).sort());
+    return doc && (used.length > 0 || old) && h('p', { class: 'mut sect' }, used.length ? `Read with ${used.map(([n, v]) => `${n} (version ${v})`).join(' and ')}.` : 'Read without written instructions.', old && ' The instructions have changed since.');
+  }
   function eventRow(e) {
-    const WHAT = { extracted: 'Read', exported: 'Sent', held_for_review: 'Held for review', edited: 'Edited', matched_by_hand: 'Record chosen by hand', rejected: 'Rejected', failed: 'Failed', delivery_failed: 'Could not be delivered', read_again: 'Read again', ignored: 'Ignored', original_deleted: 'Original deleted by the retention policy' };
+    const WHAT = { extracted: 'Read', exported: 'Sent', held_for_review: 'Held for review', edited: 'Edited', matched_by_hand: 'Record chosen by hand', rejected: 'Rejected', failed: 'Failed', delivery_failed: 'Could not be delivered', read_again: 'Asked to read again', feedback: 'Feedback', reread_failed: 'Could not be read again, earlier reading kept', kept_as_rule: 'Kept as a rule', ignored: 'Ignored', original_deleted: 'Original deleted by the retention policy' };
     let d = e.detail;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { /* plain text */ } }
-    const more = !d ? '' : typeof d === 'string' ? d : d.changed ? `Changed ${d.changed.map((x) => human(x.replace(/^header\./, '').replace(/lines\[(\d+)\]\./, (_, n) => `line ${+n + 1} `))).join(', ') || 'nothing'}` : d.where ? human(d.where) + (d.remembered ? ', remembered' : '') : d.reason || '';
+    const more = !d ? '' : typeof d === 'string' ? d : d.changed ? `Changed ${d.changed.map((x) => human(x.replace(/^header\./, '').replace(/lines\[(\d+)\]\./, (_, n) => `line ${+n + 1} `))).join(', ') || 'nothing'}` : d.where ? human(d.where) + (d.remembered ? ', remembered' : '') : d.points ? d.points.join(' / ') : d.file ? `${d.file}, version ${d.version}` : d.reason || '';
     return h('li', {}, h('time', {}, when(e.at)), h('div', {}, h('b', {}, WHAT[e.action] || human(e.action)), ` by ${e.actor}`, more && h('div', { class: 'mut' }, more)));
   }
 
@@ -473,7 +657,7 @@ async function review(main) {
   draw();
   const canApprove = act && doc && ['needs_review', 'delivery_failed'].includes(job.status);
   const bar = h('div', { class: 'actions' }, hint, saveBtn,
-    act && ['failed', 'needs_review', 'ignored', 'rejected'].includes(job.status) && job.file_stored && h('button', { onclick: (e) => busy(e.target, async () => { e.target.textContent = 'Reading…'; try { await api(`/api/jobs/${id}/retry`, { method: 'POST' }); dirty = false; } finally { render(); } }) }, 'Read again'),
+    act && ['failed', 'needs_review', 'ignored', 'rejected'].includes(job.status) && job.file_stored && h('button', { onclick: (e) => again(e.target, {}) }, 'Read again'),
     act && ['needs_review', 'failed', 'delivery_failed'].includes(job.status) && h('button', { class: 'danger', onclick: reject }, 'Reject'),
     (canApprove || editable) && approveBtn);
   if (!canApprove && editable) { approveBtn.hidden = true; const seen = new MutationObserver(() => { approveBtn.hidden = !dirty; }); seen.observe(hint, { childList: true, characterData: true, subtree: true }); }
@@ -481,6 +665,9 @@ async function review(main) {
   leaving = () => !dirty || window.confirm('Leave without saving your changes?');
   window.onbeforeunload = () => (dirty ? 'unsaved' : undefined);
   main.onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && canApprove) { e.preventDefault(); approve(); } };
+  if (['processing', 'received'].includes(job.status)) {
+    every(2500, async () => { const j = await api(`/api/jobs/${id}`).catch(() => null); if (j && j.status !== job.status) { toast(j.feedback.some((x) => x.status === 'failed') ? 'It could not be read again' : 'Finished reading', j.feedback.some((x) => x.status === 'failed')); render(); } });
+  }
   await loadPages().catch((e) => pagesEl.append(h('p', { class: 'empty' }, e.message)));
 }
 
@@ -496,8 +683,11 @@ async function dashboard(main) {
     h('div', { class: 'head' }, h('h1', {}, 'Dashboard'), h('div', { class: 'tabs', role: 'group', 'aria-label': 'Period' }, [7, 30, 90].map((n) => h('button', { class: n === days ? 'on' : '', 'aria-pressed': String(n === days), onclick: () => go(`/dashboard?days=${n}`) }, `${n} days`)))),
     h('div', { class: 'tiles' },
       tile('Documents read', String(d.documents), d.ignored ? `${plural(d.ignored, 'other')} ignored` : `last ${days} days`),
-      tile('Sent without a person', pct(d.straight_through, d.documents), `${d.straight_through} of ${plural(d.documents, 'document')}`),
-      tile('Time saved', hrs, `counts untouched documents, ${d.minutes_per_document} min each`),
+      ...(d.approve_every_document ? [
+        tile('Right the first time', pct(d.right_first_time, d.exported), `${d.right_first_time} of ${plural(d.exported, 'approved document')}, no correction or feedback`),
+        tile('Feedback', String(d.feedback.points), `${d.feedback.followed} followed, ${d.feedback.kept_as_rules} kept as rules`)] : [
+        tile('Sent without a person', pct(d.straight_through, d.documents), `${d.straight_through} of ${plural(d.documents, 'document')}`),
+        tile('Time saved', hrs, `counts untouched documents, ${d.minutes_per_document} min each`)]),
       tile('Waiting for a person', String(d.waiting), h('a', { href: '/' }, 'Open the list')),
       d.cost_per_document !== null && tile('Model cost per document', `$${d.cost_per_document.toFixed(3)}`, `estimate, $${d.cost_usd.toFixed(2)} in total${d.median_seconds ? `, ${d.median_seconds} s to read` : ''}`)),
     h('section', { class: 'card pad' }, h('h2', {}, 'Documents per day'), volume(d.by_day)),

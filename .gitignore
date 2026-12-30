@@ -23,3 +23,6 @@ eval/cost/docs/
 eval/cost/truth.json
 eval/public/docs/
 parts_matching/eval/public/
+
+# hosting: settings of one install
+settings.env

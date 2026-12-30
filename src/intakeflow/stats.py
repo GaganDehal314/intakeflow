@@ -26,7 +26,9 @@ def summarize(jobs: list[Job], cfg: TenantConfig, days: int, now: datetime | Non
     today = (now or utcnow()).astimezone(tz).date()
     docs = [j for j in jobs if j.status not in ("ignored", "received", "processing")]
     done = [j for j in docs if j.status in DONE]
-    untouched = [j for j in done if not j.meta.get("held") and not j.corrections]
+    untouched = [j for j in done if not (j.meta.get("held") or j.corrections or j.meta.get("approved_by"))]
+    as_read = [j for j in done if not j.corrections and not j.feedback]
+    points = [f for j in docs for f in j.feedback if f.status == "done"]
     edited = [j for j in done if j.corrections]
 
     by_day = {today - timedelta(days=i): {"straight_through": 0, "reviewed": 0, "open": 0, "rejected": 0} for i in range(days)}
@@ -56,6 +58,9 @@ def summarize(jobs: list[Job], cfg: TenantConfig, days: int, now: datetime | Non
         "exported": len(done),
         "straight_through": len(untouched),
         "exported_after_edits": len(edited),
+        "right_first_time": len(as_read),
+        "feedback": {"points": len(points), "followed": sum(bool(f.followed) for f in points), "kept_as_rules": sum(bool(f.rule) for f in points)},
+        "approve_every_document": cfg.review.approve_every_document,
         "waiting": sum(j.status in WAITING for j in docs),
         # Counts only documents nobody had to open, so it understates rather than overstates.
         "minutes_saved": round(len(untouched) * cfg.dashboard.minutes_per_document),

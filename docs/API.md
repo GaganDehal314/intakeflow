@@ -6,7 +6,7 @@ Everything the review screen does goes through this API. Make a key under **Sett
 Authorization: Bearer ifk_...
 ```
 
-A *viewer* key reads. A *reviewer* key also uploads, corrects, approves and rejects. Managing people, keys and reference data needs an administrator who is signed in.
+A *viewer* key reads. A *reviewer* key also uploads, corrects, approves and rejects. Managing people, keys, reference data and instructions needs an administrator who is signed in.
 
 ## Send a document, wait, fetch the result
 
@@ -38,7 +38,12 @@ Uploads are stored before the answer is sent, so a restart does not lose them. U
 | `POST /api/jobs/{id}/document` | reviewer | `header`, `lines`, `notes`, `version`. Checks run again |
 | `GET`, `POST /api/jobs/{id}/match` | reviewer to change | Search and choose the ERP record for `where`, optionally `remember` it |
 | `POST /api/jobs/{id}/approve` | reviewer | `accept_errors: true` to send with open errors |
+| `POST /api/jobs/{id}/feedback` | reviewer | `points` (each `text`, optionally `field`), `document_type`, `version`. Reads the document again and answers 202; the answers and changed values come with the document |
+| `POST /api/jobs/{id}/feedback/{point}/rule` | administrator | `text`, `field`. Adds the point to `field-rules.md` |
 | `POST /api/jobs/{id}/reject`, `/retry` | reviewer | Reject with a `reason`; read again |
+| `GET /api/instructions`, `/{name}`, `/{name}/versions` | viewer | The instruction files, one as Markdown, its versions |
+| `PUT`, `DELETE /api/instructions/{name}` | administrator | `text`, `based_on` (the version you started from), `note`. 409 if someone saved in between |
+| `POST /api/instructions/apply` | reviewer | Read the waiting documents again that were read with older instructions |
 | `GET /api/stats?days=30` | viewer | Dashboard figures |
 | `GET`, `DELETE /api/learned` | reviewer to delete | Learned matches |
 | `POST /api/reference/reload` | reviewer | Read the reference tables again, for example after a nightly export |

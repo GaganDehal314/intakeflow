@@ -25,6 +25,7 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Respon
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
+from . import instructions as ins
 from . import pdf as pdfu
 from . import stats
 from .auth import SSO_COOKIE, Auth, AuthError, Principal
@@ -92,6 +93,30 @@ class RejectIn(BaseModel):
     version: str | None = None
 
 
+class PointIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    field: str | None = Field(default=None, max_length=200)
+
+
+class FeedbackIn(BaseModel):
+    """What is wrong with a reading. No points: read again with the instructions as they are now."""
+
+    points: list[PointIn] = Field(default_factory=list, max_length=20)
+    document_type: str | None = None
+    version: str | None = None
+
+
+class RuleIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    field: str | None = None  # a field name; empty: the rule is for the whole document
+
+
+class InstructionIn(BaseModel):
+    text: str
+    based_on: int = 0  # the version that was open in the editor; 0 for a new file
+    note: str = Field(default="", max_length=200)
+
+
 class UserIn(BaseModel):
     email: str
     name: str = ""
@@ -130,6 +155,7 @@ def _summary(j: Job) -> dict[str, Any]:
         "first_flag": next((f.message for s in ("error", "warning") for f in j.flags if f.severity == s), None),
         "records": [{"destination": d.destination, "number": d.external_number or d.external_id, "url": d.url}
                     for d in j.deliveries if d.external_id or d.external_number],
+        "feedback": f"{len(j.feedback)} point{'s' if len(j.feedback) > 1 else ''} of feedback" if j.feedback else None,
     }
 
 
@@ -166,6 +192,10 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
     async def conflict(_: Request, e: Conflict) -> JSONResponse:
         return JSONResponse({"detail": str(e)}, 409)
 
+    @app.exception_handler(ins.InstructionError)
+    async def bad_instruction(_: Request, e: ins.InstructionError) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, 400)
+
     @app.exception_handler(AuthError)
     async def bad_account(_: Request, e: AuthError) -> JSONResponse:
         return JSONResponse({"detail": str(e)}, 400)
@@ -200,7 +230,8 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
         }
         if who:
             out |= {"user": who.name, "role": who.role, "kind": who.kind, "tenant": p.cfg.tenant, "version": app.version,
-                    "timezone": p.cfg.timezone, "document_types": [d.name for d in p.cfg.document_types]}
+                    "timezone": p.cfg.timezone, "document_types": [d.name for d in p.cfg.document_types],
+                    "approve_every_document": p.cfg.review.approve_every_document, "inboxes": len(p.connectors), "matching": bool(p.cfg.reference.matchers)}
         return out
 
     @app.post("/api/login")
@@ -276,7 +307,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
         jobs = p.jobs.list(status or None, limit, offset, search.strip() or None, document_type or None)
         return {"items": [_summary(j) for j in jobs],
                 "total": p.jobs.total(status or None, search.strip() or None, document_type or None),
-                "counts": p.jobs.counts(), "processing": p.jobs.open_packets()}
+                "counts": p.jobs.counts(), "processing": p.jobs.open_packets(), "budget": p.budget()}
 
     @app.get("/api/jobs/{job_id}")
     def get_job(job_id: str, who: Principal = Viewer) -> dict:
@@ -293,6 +324,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
             d["definition"] = {"header": [], "lines": []}
         d["matchers"] = [{"name": m.name, "level": m.level} for m in p.cfg.reference.matchers]
         d["min_confidence"] = p.cfg.review.min_field_confidence
+        d["instructions_now"] = p.jobs.instructions().versions
         d["file_stored"] = p.jobs.load_file(j.sha256) is not None
         return d
 
@@ -386,6 +418,105 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
         job_or_404(job_id)
         return _summary(p.retry(job_id, actor=who.name))
 
+    @app.post("/api/jobs/{job_id}/feedback", status_code=202)
+    def feedback(job_id: str, body: FeedbackIn, who: Principal = Reviewer) -> dict:
+        """Say what is wrong and have the document read again. The answer comes with the document once it is read."""
+        job_or_404(job_id)
+        j = p.ask_again(job_id, [x.model_dump() for x in body.points], body.document_type, actor=who.name, version=body.version)
+        runner.notify()
+        return _summary(j)
+
+    @app.post("/api/jobs/{job_id}/feedback/{point_id}/rule")
+    def keep_as_rule(job_id: str, point_id: str, body: RuleIn, who: Principal = Admin) -> dict:
+        """Add a point to the field rules, so that it holds for every document read from now on."""
+        with p._job_locks[job_id]:
+            j = job_or_404(job_id)
+            point = next((f for f in j.feedback if f.id == point_id), None)
+            if point is None:
+                raise HTTPException(404, "There is no such point")
+            if point.rule:
+                raise Conflict(f"This point is already in {point.rule['file']}")
+            now = next((f for f in p.jobs.instruction_files() if f["name"] == ins.FIELDS), None)
+            text = ins.clean_text(ins.add_rule(now["text"] if now else ins.STARTERS[ins.FIELDS], body.field or None, body.text, p.cfg))
+            v = _save(ins.FIELDS, text, who, now["version"] if now else 0, f"From feedback on {_summary(j)['number'] or j.attachment_name or j.id}"[:200])
+            point.rule = {"file": ins.FIELDS, "version": v, "by": who.name}
+            p.jobs.save(j)
+            p.jobs.event(j.id, who.name, "kept_as_rule", {"file": ins.FIELDS, "version": v})
+        return {"file": ins.FIELDS, "version": v}
+
+    # ------------------------------------------------------------------ the company's written instructions
+
+    def _save(name: str, text: str, who: Principal, based_on: int, note: str = "", deleted: bool = False) -> int:
+        v = p.jobs.save_instruction(name, text, who.name, based_on, note, deleted)
+        if v is None:
+            raise Conflict("Someone else changed this file while you had it open. Reload to see their version.")
+        log.info("instructions %s version %d by %s", name, v, who.name)
+        return v
+
+    @app.get("/api/instructions")
+    def list_instructions(who: Principal = Viewer) -> dict:
+        files = p.jobs.instruction_files()
+        have = {f["name"] for f in files}
+        used = p.jobs.instructions().versions
+        fields: dict[str, dict[str, Any]] = {}
+        for d in p.cfg.document_types:
+            for level, table in (("document", d.header_fields), ("line", d.line_item_fields)):
+                for f in table:
+                    fields.setdefault(f.name, {"name": f.name, "description": f.description, "level": level, "document_types": []})["document_types"].append(d.name)
+        return {
+            "files": [{k: f[k] for k in ("name", "version", "text", "author", "at", "note")}
+                      | {"headings": ins.headings(f["text"], p.cfg), "in_use": f["name"] in used} for f in files],
+            "starters": [{"name": n, "text": t} for n, t in ins.STARTERS.items() if n not in have],
+            "max_files": ins.MAX_FILES, "max_chars": ins.MAX_CHARS, "fields": list(fields.values()), "outdated": len(p.outdated())}
+
+    @app.post("/api/instructions/check")
+    def check_instruction(body: InstructionIn, who: Principal = Viewer) -> dict:
+        """How the headings of a text are understood, before it is saved."""
+        return {"headings": ins.headings(ins.clean_text(body.text), p.cfg)}
+
+    @app.post("/api/instructions/apply", status_code=202)
+    def apply_instructions(who: Principal = Reviewer) -> dict:
+        """Read every waiting document again that was read with older instructions."""
+        n = 0
+        for j in p.outdated():
+            try:
+                p.ask_again(j.id, actor=who.name)
+                n += 1
+            except Conflict as e:  # it was opened or approved in the meantime
+                log.info("%s not read again: %s", j.id, e)
+        runner.notify()
+        return {"queued": n}
+
+    @app.get("/api/instructions/{name}")
+    def download_instruction(name: str, who: Principal = Viewer) -> Response:
+        f = next((f for f in p.jobs.instruction_files() if f["name"] == name), None)
+        if f is None:
+            raise HTTPException(404, "There is no such file")
+        return Response(f["text"], media_type="text/markdown; charset=utf-8", headers={"Content-Disposition": f"attachment; filename={f['name']}"})
+
+    @app.get("/api/instructions/{name}/versions")
+    def instruction_versions(name: str, who: Principal = Viewer) -> list[dict]:
+        return p.jobs.instruction_versions(name)
+
+    @app.put("/api/instructions/{name}")
+    def save_instruction(name: str, body: InstructionIn, who: Principal = Admin) -> dict:
+        name = ins.clean_name(name)
+        files = {f["name"]: f for f in p.jobs.instruction_files()}
+        if name not in files and len(files) >= ins.MAX_FILES:
+            raise HTTPException(400, f"There can be {ins.MAX_FILES} files. Put this into one of them, or delete one first.")
+        text = ins.clean_text(body.text)
+        if name in files and files[name]["text"] == text and body.based_on == files[name]["version"]:
+            return {"name": name, "version": body.based_on, "changed": False}
+        return {"name": name, "version": _save(name, text, who, body.based_on, body.note), "changed": True}
+
+    @app.delete("/api/instructions/{name}")
+    def delete_instruction(name: str, based_on: int, who: Principal = Admin) -> dict:
+        """The file no longer counts. Its versions stay and can be restored."""
+        if name not in {f["name"] for f in p.jobs.instruction_files()}:
+            raise HTTPException(404, "There is no such file")
+        _save(name, "", who, based_on, "Deleted", deleted=True)
+        return {"ok": True}
+
     # ------------------------------------------------------------------ sending documents in
 
     @app.post("/api/upload", status_code=202)
@@ -477,7 +608,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
             "tables": [_table_info(n, t) for n, t in c.reference.tables.items()],
             "connections": [{"name": n, "type": x.type} for n, x in c.connections.items()],
             "rules": [{"id": r.id, "type": r.type, "severity": r.severity} for r in c.rules],
-            "review": c.review.model_dump(),
+            "review": c.review.model_dump(), "budget": p.budget(),
             "model": {"provider": c.agents.provider, "name": c.agents.extractor.model, "second_reading": c.agents.verify},
             "retention": {"originals_days": c.storage.keep_documents_days, "data_days": c.storage.keep_data_days},
             "database": "SQLite" if p.jobs.is_sqlite else "Postgres",
