@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `intakeflow discover` and `intakeflow extract` start again. Both stopped with an error before reading anything. The request sent with an API key is now covered by a test.
 - **Instructions in the browser.** Up to five Markdown files, starting with `company-context.md` and `field-rules.md`, written on the new page **Instructions**. Every document is read with the newest version. Headings that name a field are recognised and shown. Every version is kept.
 - **Feedback on a document.** Say in your own words what is wrong; the document is read again and each point is answered, with a list of the values that changed. Values typed by hand stay. An administrator can keep a point as a rule for all documents.
 - The menu is now **Add documents**, **Instructions**, **Approve**, **Dashboard**, **Settings**. *Learned matches* shows where there are ERP lists to match with.

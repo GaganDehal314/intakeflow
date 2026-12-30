@@ -164,3 +164,86 @@ def test_exact_erp_match_downgrades_low_confidence(pipeline, handler, samples):
     sev = {f.field: f.severity for f in job.flags if f.code == "low_confidence"}
     assert sev["lines[0].vendor_item_number"] == "info"
     assert sev["lines[3].vendor_item_number"] == "warning"
+
+
+@pytest.fixture
+def api(monkeypatch):
+    """A stand-in for the Claude API on this machine: keeps each request and streams the next prepared answer."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Server(HTTPServer):
+        answers: list = []
+        seen: list = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+            self.server.seen.append(({k.lower(): v for k, v in self.headers.items()}, body))
+            self.send_response(200)
+            self.send_header("content-type", "text/event-stream")
+            self.end_headers()
+            usage = {"input_tokens": 10, "output_tokens": 1}
+            for kind, data in [
+                ("message_start", {"message": {"id": "m", "type": "message", "role": "assistant", "model": body["model"], "content": [],
+                                               "stop_reason": None, "stop_sequence": None, "usage": usage}}),
+                ("content_block_start", {"index": 0, "content_block": {"type": "text", "text": ""}}),
+                ("content_block_delta", {"index": 0, "delta": {"type": "text_delta", "text": json.dumps(self.server.answers.pop(0))}}),
+                ("content_block_stop", {"index": 0}),
+                ("message_delta", {"delta": {"stop_reason": "end_turn", "stop_sequence": None}, "usage": {"output_tokens": 5}}),
+                ("message_stop", {}),
+            ]:
+                self.wfile.write(f"event: {kind}\ndata: {json.dumps({'type': kind, **data})}\n\n".encode())
+
+    s = Server(("127.0.0.1", 0), Handler)
+    s.answers, s.seen = [], []
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", f"http://127.0.0.1:{s.server_port}")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    yield s
+    s.shutdown()
+    s.server_close()
+
+
+def test_extract_command_reads_a_file_with_an_api_key(api, samples, tmp_path):
+    from typer.testing import CliRunner
+
+    from intakeflow.cli import app
+
+    api.answers.append(MIDWEST_EXTRACT)
+    out = tmp_path / "out.json"
+    r = CliRunner().invoke(app, ["extract", str(samples / "po_midwest_clean.pdf"), "-o", str(out)])
+    assert r.exit_code == 0, r.output
+    assert json.loads(out.read_text())["header"]["po_number"]["value"] == "4500-7781"
+    headers, body = api.seen[0]
+    assert "test-key" in (headers.get("x-api-key") or headers.get("authorization", "")) and body["model"].startswith("claude-")
+    assert body["output_config"]["format"]["type"] == "json_schema" and body["output_config"]["effort"] == "high"
+    assert "document" in [b["type"] for b in body["messages"][0]["content"]]
+    assert "HEADER FIELDS" in body["system"][0]["text"]
+
+
+def test_discover_command_writes_a_first_configuration(api, samples, tmp_path):
+    from typer.testing import CliRunner
+
+    from intakeflow.cli import app
+
+    api.answers.append({
+        "document_type": {"name": "purchase_order", "description": "An order", "classification_hints": []},
+        "header_fields": [{"name": "po_number", "type": "string", "description": "", "required": True, "aliases": ["PO #"]}],
+        "line_item_fields": [], "layout": "header_only", "notes": "",
+        "output_columns": [{"name": "CUSTOMER_PO", "source": "header.po_number", "value": None, "format": None}],
+        "matchers_needed": [{"name": "customer", "description": "by name", "level": "header"}]})
+    folder = tmp_path / "s"
+    folder.mkdir()
+    (folder / "a.pdf").write_bytes((samples / "po_midwest_clean.pdf").read_bytes())
+    out = tmp_path / "config.yaml"
+    r = CliRunner().invoke(app, ["discover", "-s", str(folder), "-o", str(out)])
+    assert r.exit_code == 0, r.output
+    proposal = yaml.safe_load(out.read_text())
+    assert proposal["document_types"][0]["header_fields"][0]["aliases"] == ["PO #"]
+    assert proposal["outputs"]["purchase_order"]["columns"] == [{"name": "CUSTOMER_PO", "source": "header.po_number"}]
+    assert proposal["_todo"]["matchers_needed"][0]["name"] == "customer"  # what a person still has to write
