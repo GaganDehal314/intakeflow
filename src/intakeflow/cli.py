@@ -311,7 +311,7 @@ def discover(
     agents = AgentsConfig()
     if provider:
         agents.provider = provider  # type: ignore[assignment]
-    llm = build_llm(agents, Path("."))
+    llm = build_llm(agents)
     proposal = run_discover(llm, AgentModel(effort="high"), docs, tmpl, ref_cols, hint)
     out.write_text(yaml.safe_dump(to_config(proposal, tenant), sort_keys=False, width=110))
     typer.echo(f"Wrote {out}. Review it, add reference tables + matchers, then run `intakeflow check`.")
@@ -340,7 +340,7 @@ def extract(
         agents.provider = provider  # type: ignore[assignment]
     from .llm import build_llm
 
-    llm = build_llm(agents, Path("."))
+    llm = build_llm(agents)
     results = []
     for f in files:
         for r in extract_documents(f, types, agents, llm=llm, doc_type=doc_type, sender=sender, subject=subject, body=body):

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `intakeflow discover` and `intakeflow extract` start again. Both stopped with an error before reading anything. The request sent with an API key is now covered by a test.
 - Demo pages and dashboards lead with what is proven. They state the results and that the documents are samples, and leave the history of the tests to `docs/ACCURACY.md`. In `showcase.yaml`, `strength` replaces `misses`.
 - `parts_matching/`: a separate workflow for distributors of industrial parts. Requests, orders and supplier quotes are matched to the item records by the characteristics of each part, with stock, prices, a review page and reviewers' instructions. See its README.
 - Goods are no longer accepted on similar wording alone when a number differs: grade 2 used to pass for grade 5. Such lines now go to the model or a person.
