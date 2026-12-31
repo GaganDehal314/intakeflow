@@ -248,6 +248,16 @@ def test_a_configuration_travels_both_ways(kit):
     assert any(c["stdin"] == "from the machine\n" for c in kit.calls())
 
 
+def test_the_selftest_leaves_the_real_site_alone(kit):
+    kit.install()
+    kit.calls()
+    r = kit.run("selftest")
+    assert r.returncode == 0 and "from the machine" in r.stdout
+    assert sum(c["args"][:2] == ["compute", "ssh"] for c in kit.calls()) == 1
+    text = (KIT / "selftest.sh").read_text()
+    assert "/mnt/disks" not in text and " -p " not in text and "docker rm -f intakeflow " not in text
+
+
 # ---------------------------------------------------------------- the machine itself
 
 
