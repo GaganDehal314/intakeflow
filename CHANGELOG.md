@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New look:** beige pages, a gray rail and dull copper for what can be pressed. The rail holds the clients and the pages of the open one, in place of the menu on top, so documents get the whole height. One light appearance on every computer.
 - **Tabs in a sidebar, one per client.** Each has its own documents, instructions, checks, layouts and dashboard, made from a template in the browser, with `intakeflow tab`, or with `./hosting.sh tab`. Sign-in and the daily limit are shared.
 - **Layouts**, a new page: documents are grouped by their printed form, never by who sent them. Rules drawn from one checked document per form read the rest without a model. A correction becomes a rule for one form or for all of them, is tried on every document with known values first, and cannot be approved if it would make a value wrong. Mistakes on the paper stay as printed and go to the sender or a person. `intakeflow layouts` writes the same board as one web page. The page works beside the pipeline: it changes no reading and sends nothing.
 - `intakeflow discover` and `intakeflow extract` start again. Both stopped with an error before reading anything. The request sent with an API key is now covered by a test.

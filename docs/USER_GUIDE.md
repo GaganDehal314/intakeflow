@@ -112,8 +112,8 @@ Each file is a document of its own. Tick *These files belong together* and they 
 ## Tabs for clients
 
 The sidebar on the left holds one tab per client. Each has its own documents, instructions, layouts and dashboard, and nothing in one tab
-is seen in another. The number beside a name says how many documents wait there. **Hide** folds the sidebar away, for example before
-showing the screen to a client: the names of the others are then not visible. The choice is remembered in this browser.
+is seen in another. The number beside a name says how many documents wait there. The arrow at the top
+folds the sidebar to a narrow strip of icons, for example before showing the screen to a client: the names of the others are then not visible. The choice is remembered in this browser.
 
 Administrators add a tab with **+ Add a tab**: type a name and pick the kind of documents. **Settings** inside a tab renames it. New tabs
 start with invented reference lists from the template, so replace those before real use.

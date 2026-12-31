@@ -329,14 +329,6 @@ def record_words(p: Pipeline) -> dict[str, Any]:
     return dict(sorted(out.items()))
 
 
-def _themed(css: str) -> str:
-    """The dark colours also follow a theme that the page around this one sets."""
-    m = re.search(r"@media \(prefers-color-scheme:dark\)\{:root\{(.*?)\}\}", css, re.S)
-    assert m
-    dark = m[1]
-    return css.replace(m[0], f"@media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{{dark}}}}}\n:root[data-theme=dark]{{{dark};color-scheme:dark}}\n:root[data-theme=light]{{color-scheme:light}}")
-
-
 def build_board(pack: str) -> str:
     """The board on the sample documents of a pack, as one web page that works without a server."""
     import base64
@@ -363,7 +355,7 @@ def build_board(pack: str) -> str:
     text = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
     for old, new in {
         '<link rel="icon" href="/ui/icon.svg" type="image/svg+xml">\n': "",
-        '<link rel="stylesheet" href="/ui/style.css">\n<link rel="stylesheet" href="/ui/layouts.css">': "<style>\n" + _themed((UI / "style.css").read_text(encoding="utf-8")) + (UI / "layouts.css").read_text(encoding="utf-8") + "</style>",
+        '<link rel="stylesheet" href="/ui/style.css">\n<link rel="stylesheet" href="/ui/layouts.css">': "<style>\n" + (UI / "style.css").read_text(encoding="utf-8") + (UI / "layouts.css").read_text(encoding="utf-8") + "</style>",
         '<script src="/ui/side.js" defer></script>\n<script src="/ui/zones.js" defer></script>\n<script src="/ui/layouts.js" defer></script>\n': "",
         "</body>": f'<script type="application/json" id="data">{text}</script>\n<script>\n{(UI / "zones.js").read_text(encoding="utf-8")}\n</script>\n'
                    f'<script>\n{(UI / "layouts.js").read_text(encoding="utf-8")}\n</script>\n</body>',

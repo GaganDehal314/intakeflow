@@ -496,8 +496,7 @@
   function render() {
     const m = /^#layout-(\d+)$/.exec(location.hash), lay = m && L[`L${m[1]}`], keep = document.querySelector('.side'), top = keep ? keep.scrollTop : 0, page = document.querySelector('.page'), ptop = page ? page.scrollTop : 0, list = document.querySelector('.list'), ltop = list ? list.scrollTop : 0, focus = document.activeElement && document.activeElement.id;
     $app.replaceChildren(
-      h('header', { class: 'top' }, h(inside ? 'span' : 'a', { class: 'brand', href: inside ? null : Side.at('/') }, 'IntakeFlow'), inside ? h('span', { class: 'mut' }, D.title) : h('nav', { 'aria-label': 'Main' }, h('a', { href: Side.at('/') }, 'Approve'), h('a', { href: Side.at('/layouts'), class: 'on', 'aria-current': 'page' }, 'Layouts')),
-        h('span', { class: 'who' }, inside && h('span', {}, 'Made-up sample documents'))),
+      ...(inside ? [h('header', { class: 'top' }, h('span', { class: 'brand' }, 'IntakeFlow'), h('span', { class: 'mut' }, D.title), h('span', { class: 'who' }, h('span', {}, 'Made-up sample documents')))] : []), // in the app: side.js
       lay && members(lay.id).length ? layoutPage(lay) : overview());
     const side = document.querySelector('.side'), pg = document.querySelector('.page'), li = document.querySelector('.list');
     if (side) side.scrollTop = top;
