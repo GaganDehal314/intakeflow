@@ -55,6 +55,24 @@ The SAP and Business Central presets ask first whether the customer's order numb
 these systems do not know our key. An order that someone else entered is not sent again: a person decides. Our own
 order whose answer was lost is taken as delivered. SAP also needs `csrf: true` on the connection.
 
+## Tabs: several clients in one install
+
+The sidebar can hold up to 20 tabs beside the main workspace. Each tab is a folder `tabs/<id>/` next to the main `config.yaml`, made from
+a template, with its own configuration, reference lists, documents, instructions, layouts, learned matches and dashboard. Change
+`tabs/<id>/config.yaml` when a client needs other fields, checks or outputs, then restart.
+
+An administrator adds a tab in the browser. On the machine: `intakeflow tab "Name of the client" -c config.yaml --template bill_of_lading`.
+A running server shows it within half a minute.
+
+| Comes from the main configuration, for every tab | Belongs to the tab |
+|---|---|
+| Accounts and sign-in, API keys, model provider and prices, `daily_limit_usd` (one limit for all together), `timezone`, how long data is kept, `workers` at most | Fields, matching, rules, outputs, connections, models and reading mode, inbox (`sources`; none at first) |
+
+`review.approve_every_document: true` in the main configuration holds for every tab. The API of a tab is the usual one behind its address:
+`/tab/<id>/api/...`. Everybody who may sign in sees every tab.
+
+To remove a tab, stop the server and move its folder away. The folder holds all its documents, so back it up or delete it as you would the main data.
+
 ## Sections
 
 ### `sources`: where documents arrive

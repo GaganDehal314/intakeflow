@@ -18,6 +18,7 @@ usage: ./hosting.sh COMMAND
   config-put    check ./config.yaml on the machine, and use it if it is right
   status        the machine, the two services, disk and memory
   selftest      try the whole way of a document in a copy beside the real site; costs a few cents
+  tab NAME [TEMPLATE]  add a tab for a client to the sidebar; TEMPLATE says what its documents are (starter, bill_of_lading ...)
   logs          the last 100 lines of both services; `logs -f` follows
   snapshots     the daily copies of the data disk
   restart       restart both services
@@ -363,6 +364,14 @@ selftest() {
   tar cf - selftest.sh selftest.py | on 'd=$(mktemp -d) && tar xf - -C "$d" && sudo bash "$d/selftest.sh" "$d/selftest.py"; r=$?; rm -rf "$d"; exit $r'
 }
 
+tab() {
+  local name=${1:-} template=${2:-starter}
+  [ -n "$name" ] || die 'usage: ./hosting.sh tab "Name of the client" [template]'
+  [[ $template =~ ^[a-z_]+$ ]] || die "a template name has small letters and _ only"
+  ours
+  on "sudo docker exec intakeflow intakeflow tab $(printf %q "$name") -c /tenant/config.yaml --template $template"
+}
+
 remove() {
   ours
   echo "This deletes $PROJECT_ID with every document, value and copy in it. Google keeps a deleted project for 30 days, then it is gone for good."
@@ -376,7 +385,7 @@ remove() {
 command=${1:-}
 case $command in
   ''|-h|--help|help) usage; exit 0 ;;
-  plan|up|secrets|password|update|settings|config-get|config-put|status|selftest|logs|snapshots|restart|remove) shift ;;
+  plan|up|secrets|password|update|settings|config-get|config-put|status|selftest|tab|logs|snapshots|restart|remove) shift ;;
   *) usage >&2; exit 2 ;;
 esac
 load

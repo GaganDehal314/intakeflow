@@ -130,6 +130,9 @@ if job:
     check("page picture shows", call("GET", f"/api/jobs/{job}/pages/1.png", raw=True)[:4] == b"\x89PNG" )
 st = call("GET", "/api/stats")
 check("dashboard counts the documents", '"points": 1' in json.dumps(st), json.dumps(st.get("feedback")))
+made = call("POST", "/api/tabs", {"name": "Second client", "template": "bill_of_lading"})["id"]
+there = call("GET", f"/tab/{made}/api/session")
+check("a tab for a client has documents of its own", there["tenant"] == "Second client" and there["document_types"] == ["bill_of_lading"] and call("GET", f"/tab/{made}/api/jobs")["total"] == 0)
 for page in ("/", "/ui/app.js", "/layouts", "/ui/layouts.js"):
     check(f"page {page} loads", len(call("GET", page, raw=True)) > 200)
 kinds = {call("GET", f"/api/jobs/{i}")["document_type"] for i in got.values()}

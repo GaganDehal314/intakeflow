@@ -127,3 +127,17 @@ dialog .dh{padding:16px 20px 10px;display:flex;justify-content:space-between;gap
   .actions{position:sticky;bottom:0;padding:10px 12px}.match{flex-wrap:wrap}.match .k{width:100%}
 }
 @media print{.top,.actions,.viewer .bar{display:none}}
+
+/* sidebar: one tab per client (side.js) */
+body.with-side{display:grid;grid-template-columns:212px minmax(0,1fr);align-items:start}body.side-hidden{grid-template-columns:44px minmax(0,1fr)}
+#side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:10px 8px;background:var(--card);border-right:1px solid var(--line)}
+#side .toggle{align-self:flex-end;color:var(--mut)}#side nav{display:grid;gap:2px}
+#side nav a{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:var(--r);color:var(--ink);text-decoration:none}#side nav a:hover{background:var(--soft)}
+#side nav a.on{background:var(--acc-soft);color:var(--acc);font-weight:600}#side nav a span{overflow-wrap:anywhere;min-width:0}
+#side nav small{background:var(--soft);border-radius:9px;padding:1px 8px;font-variant-numeric:tabular-nums}#side .add{justify-content:flex-start;padding:8px 10px}
+.side-hidden #side nav,.side-hidden #side .add{display:none}.side-hidden #side{padding:10px 4px;align-items:center}.side-hidden #side .toggle{align-self:center}
+@media (max-width:900px){
+  body.with-side,body.side-hidden{display:block}#side,.side-hidden #side{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:6px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  #side nav{display:flex}#side nav a,#side .add{white-space:nowrap}#side nav a span{overflow-wrap:normal}#side .toggle{display:none}.side-hidden #side nav{display:flex}.side-hidden #side .add{display:inline-flex}
+}
+@media print{#side{display:none}body.with-side{display:block}}

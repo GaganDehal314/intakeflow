@@ -115,11 +115,13 @@ class Pipeline:
         jobs: JobStore | None = None,
         connectors: list[Connector] | None = None,
         connections: Connections | None = None,
+        purse: JobStore | None = None,
     ):
         self.cfg = cfg
         data_dir = cfg.resolve_path(cfg.storage.data_dir)
         data_dir.mkdir(parents=True, exist_ok=True)
         self.jobs = jobs or JobStore(data_dir, cfg.storage.database_url)
+        self.purse = purse or self.jobs  # where the day's model cost is counted; tabs share the main one
         self.llm = llm or build_llm(cfg.agents)
         self.connections = connections or Connections(cfg)
         self.refs = ReferenceStore(cfg, self.connections)
@@ -206,7 +208,7 @@ class Pipeline:
     def budget(self) -> dict[str, Any]:
         """The day's model cost against agents.daily_limit_usd."""
         limit = self.cfg.agents.daily_limit_usd
-        spent = self.jobs.spent(self._day())
+        spent = self.purse.spent(self._day())
         return {"limit_usd": limit, "spent_usd": round(spent, 2), "reached": limit is not None and spent >= limit}
 
     def process_next(self) -> bool:
@@ -415,7 +417,7 @@ class Pipeline:
     def _spend(self, usage: Any) -> None:
         cost = usage.cost(self.cfg.agents.pricing)
         if cost:
-            self.jobs.add_spend(self._day(), cost)
+            self.purse.add_spend(self._day(), cost)
 
     # ------------------------------------------------------------------ documents
 

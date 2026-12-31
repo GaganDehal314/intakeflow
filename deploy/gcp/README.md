@@ -108,6 +108,7 @@ What to know about it:
 |---|---|
 | `./hosting.sh status` | Is it running, how full is the disk |
 | `./hosting.sh selftest` | Try everything with three sample documents in a copy beside the real site: sign-in, instructions, reading, feedback, approval, dashboard. The copy is deleted afterwards. A few cents of your key |
+| `./hosting.sh tab "Name" bill_of_lading` | Add a tab for a client to the sidebar. An administrator can do the same in the browser. Client names stay on the machine, never in this repository |
 | `./hosting.sh logs`, `logs -f` | What it is doing |
 | `./hosting.sh update` | Build what is committed here and switch to it. Under a minute of pause; documents in the queue wait |
 | `./hosting.sh update TAG` | Back to an earlier image. The last three are kept |
