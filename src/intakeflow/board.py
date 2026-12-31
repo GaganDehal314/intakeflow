@@ -364,7 +364,7 @@ def build_board(pack: str) -> str:
     for old, new in {
         '<link rel="icon" href="/ui/icon.svg" type="image/svg+xml">\n': "",
         '<link rel="stylesheet" href="/ui/style.css">\n<link rel="stylesheet" href="/ui/layouts.css">': "<style>\n" + _themed((UI / "style.css").read_text(encoding="utf-8")) + (UI / "layouts.css").read_text(encoding="utf-8") + "</style>",
-        '<script src="/ui/zones.js" defer></script>\n<script src="/ui/layouts.js" defer></script>\n': "",
+        '<script src="/ui/side.js" defer></script>\n<script src="/ui/zones.js" defer></script>\n<script src="/ui/layouts.js" defer></script>\n': "",
         "</body>": f'<script type="application/json" id="data">{text}</script>\n<script>\n{(UI / "zones.js").read_text(encoding="utf-8")}\n</script>\n'
                    f'<script>\n{(UI / "layouts.js").read_text(encoding="utf-8")}\n</script>\n</body>',
     }.items():

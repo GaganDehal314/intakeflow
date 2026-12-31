@@ -12,7 +12,7 @@ function h(tag, props, ...kids) {
     else if (k === 'class') el.className = v;
     else if (k === 'value') el.value = v;
     else if (k === 'checked') el.checked = true;
-    else el.setAttribute(k, v === true ? '' : v);
+    else el.setAttribute(k, v === true ? '' : k === 'href' || k === 'src' ? Side.at(v) : v);
   }
   for (const c of kids.flat(3)) if (c !== null && c !== undefined && c !== false) el.append(c);
   return el;
@@ -37,7 +37,7 @@ async function api(path, opts = {}) {
   if (opts.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.json); }
   if (opts.form) o.body = opts.form;
   let r;
-  try { r = await fetch(path, o); } catch (e) { throw new ApiError(0, 'The server cannot be reached. Check your connection.'); }
+  try { r = await fetch(Side.at(path), o); } catch (e) { throw new ApiError(0, 'The server cannot be reached. Check your connection.'); }
   const body = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
   if (!r.ok) {
     const d = body && body.detail;
@@ -90,10 +90,10 @@ let leaving = null; // the open page's clean-up; returns false to stay
 let timers = [];
 const every = (ms, fn) => timers.push(setInterval(() => { if (!document.hidden) fn(); }, ms));
 
-function go(path) { history.pushState(null, '', path); render(); }
+function go(path) { history.pushState(null, '', Side.at(path)); render(); }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="/"]');
-  if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || a.pathname.startsWith('/api/') || a.pathname.startsWith('/auth/')) return;
+  if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || a.pathname.startsWith(Side.at('/api/')) || a.pathname.startsWith('/auth/')) return;
   e.preventDefault();
   if (leaving && leaving() === false) return;
   go(a.getAttribute('href'));
@@ -103,7 +103,7 @@ window.addEventListener('popstate', () => render());
 async function start() {
   const ses = await api('/api/session').catch((e) => ({ problem: e.message }));
   if (ses.problem) { fill($app, h('p', { class: 'loading' }, ses.problem)); return; }
-  if (!ses.signed_in) { signIn(ses); return; }
+  if (!ses.signed_in) { Side.draw(null); signIn(ses); return; }
   me = ses;
   render();
 }
@@ -111,7 +111,7 @@ async function start() {
 function render() {
   timers.forEach(clearInterval); timers = []; leaving = null;
   document.querySelectorAll('dialog').forEach((d) => d.remove());
-  const path = location.pathname;
+  const path = Side.path();
   const page = path.startsWith('/jobs/') ? review : path === '/add' ? add : path === '/instructions' ? instructions : path === '/dashboard' ? dashboard : path === '/learned' ? learned : path === '/settings' ? settings : documents;
   const link = (href, label, on) => h('a', { href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label);
   const main = h('main', { class: page === review ? 'wide' : '' }, h('p', { class: 'loading' }, 'Loading…'));
@@ -122,10 +122,31 @@ function render() {
         link('/', 'Approve', page === documents || page === review), h('a', { href: '/layouts', target: '_self' }, 'Layouts'), link('/dashboard', 'Dashboard', page === dashboard),
         me.matching && link('/learned', 'Learned matches', page === learned), link('/settings', 'Settings', page === settings)),
       h('div', { class: 'who' }, h('span', {}, me.tenant), me.kind === 'user' && h('span', {}, me.user),
-        me.kind === 'user' && h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { await api('/api/logout', { method: 'POST' }); me = null; history.replaceState(null, '', '/'); start(); }) }, 'Sign out'))),
+        me.kind === 'user' && h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { await api('/api/logout', { method: 'POST' }); me = null; history.replaceState(null, '', Side.at('/')); start(); }) }, 'Sign out'))),
     main);
-  document.title = 'IntakeFlow';
+  document.title = Side.base ? `${me.tenant} · IntakeFlow` : 'IntakeFlow';
+  sidebar();
   Promise.resolve(page(main)).catch((e) => fill(main, h('div', { class: 'empty' }, h('b', {}, 'This page could not be shown'), e.message)));
+}
+
+/** The tabs with what waits in each. A new tab is made here, from a template. */
+function sidebar() {
+  const show = () => Side.draw(me.tabs, can('admin') && newTab);
+  show();
+  every(20000, () => api('/api/tabs').then((r) => { if (JSON.stringify(r.tabs) !== JSON.stringify(me.tabs)) { me.tabs = r.tabs; show(); } }, () => {}));
+}
+async function newTab() {
+  const d = await busy(null, () => api('/api/tabs'));
+  if (!d) return;
+  const name = h('input', { required: true, maxlength: 60, placeholder: 'Name of the client' });
+  const kind = h('select', {}, d.templates.map((t) => h('option', { value: t.id }, t.name)));
+  const btn = h('button', { class: 'primary' }, 'Add tab');
+  const form = h('form', { id: 'newtab', onsubmit: (e) => { e.preventDefault(); busy(btn, async () => { const r = await api('/api/tabs', { json: { name: name.value, template: kind.value } }); location.assign(`/tab/${r.id}/`); }); } },
+    h('label', { class: 'field' }, 'Name', name), h('label', { class: 'field' }, 'Documents', kind),
+    h('p', { class: 'mut' }, 'A tab has its own documents, instructions, layouts and dashboard. Nothing in it is seen in another tab.'));
+  btn.setAttribute('form', 'newtab');
+  dialog('Add a tab', form, [btn]);
+  name.focus();
 }
 
 // ------------------------------------------------------------------ signing in
@@ -315,7 +336,7 @@ async function documents(main) {
   const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Status' });
   const box = h('input', { class: 'search', type: 'search', placeholder: 'Search number, customer, sender, file', 'aria-label': 'Search documents', value: search });
   let wait;
-  box.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { search = box.value.trim(); offset = 0; history.replaceState(null, '', url({})); load(true); }, 250); });
+  box.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { search = box.value.trim(); offset = 0; history.replaceState(null, '', Side.at(url({}))); load(true); }, 250); });
   const reading = h('div', {}), list = h('div', { class: 'card tablewrap' });
   fill(main, 
     h('div', { class: 'head' }, h('h1', {}, 'Approve'), h('div', { class: 'row' },
@@ -361,7 +382,7 @@ async function documents(main) {
 // ------------------------------------------------------------------ review
 
 async function review(main) {
-  const id = location.pathname.split('/')[2];
+  const id = Side.path().split('/')[2];
   const job = await api(`/api/jobs/${id}`);
   const doc = job.document;
   const editable = can('reviewer') && doc && ['needs_review', 'delivery_failed', 'exported', 'rejected'].includes(job.status)
@@ -743,6 +764,14 @@ async function learned(main) {
 
 // ------------------------------------------------------------------ settings
 
+function rename() {
+  const name = h('input', { required: true, maxlength: 60, value: me.tenant });
+  const btn = h('button', { class: 'primary', form: 'rename' }, 'Save');
+  const form = h('form', { id: 'rename', onsubmit: (e) => { e.preventDefault(); busy(btn, async () => { await api(`/api/tabs/${Side.base.split('/')[2]}`, { method: 'PATCH', json: { name: name.value } }); await start(); }); } }, h('label', { class: 'field' }, 'Name', name));
+  dialog('Rename this tab', form, [btn]);
+  name.select();
+}
+
 async function settings(main) {
   const [c, users, keys] = await Promise.all([api('/api/settings'), can('admin') ? api('/api/users') : [], can('admin') ? api('/api/keys') : []]);
   const admin = can('admin');
@@ -778,7 +807,7 @@ async function settings(main) {
   }
   const patch = (u, body) => async () => { await busy(null, () => api(`/api/users/${u.id}`, { method: 'PATCH', json: body() })); render(); };
 
-  fill(main, h('div', { class: 'head' }, h('div', {}, h('h1', {}, 'Settings'), h('p', { class: 'mut' }, `${c.tenant} · IntakeFlow ${c.version}`))),
+  fill(main, h('div', { class: 'head' }, h('div', {}, h('h1', {}, 'Settings'), h('p', { class: 'mut' }, `${c.tenant} · IntakeFlow ${c.version}`)), Side.base && admin && h('button', { onclick: rename }, 'Rename this tab')),
     c.reference_error && h('div', { class: 'note err' }, `Your reference data could not be refreshed, so the last good copy is used: ${c.reference_error}`),
     section('Documents', null, table(['Type', 'What it is', 'Goes to'], c.document_types.map((t) => h('tr', {}, h('td', {}, h('b', {}, human(t.name)), h('div', { class: 'mut' }, `${t.header_fields} fields, ${t.line_fields} per line`)), h('td', {}, t.description), h('td', {}, t.destinations.join(', ')))))),
     c.sources.length > 0 && section('Inboxes', null, table(['Inbox', 'Last check'], c.sources.map((x) => h('tr', {}, h('td', {}, x.name), h('td', {}, x.status ? [x.status.ok ? h('span', { class: 'chip ok' }, 'Working') : h('span', { class: 'chip error' }, 'Problem'), ' ', x.status.ok ? when(x.status.at) : x.status.error] : 'Not checked yet'))))),

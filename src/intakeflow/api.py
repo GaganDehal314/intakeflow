@@ -34,6 +34,7 @@ from .erp import DeliveryError
 from .highlights import highlight_boxes
 from .models import Attachment, Job, utcnow
 from .orchestrator import Conflict, Pipeline, Runner
+from .tabs import KINDS, TabError, Tabs
 
 log = logging.getLogger(__name__)
 
@@ -159,17 +160,30 @@ def _summary(j: Job) -> dict[str, Any]:
     }
 
 
+class TabIn(BaseModel):
+    name: str = Field(max_length=200)
+    template: str = "starter"
+
+
+class TabPatch(BaseModel):
+    name: str = Field(max_length=200)
+
+
 def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, start_workers: bool = True,
-               auth_transport: httpx.BaseTransport | None = None) -> FastAPI:
+               auth_transport: httpx.BaseTransport | None = None, within: tuple[Auth, Tabs] | None = None) -> FastAPI:
+    """`within`: this is the app of one tab, with the accounts and the list of tabs of the whole install."""
     p = pipeline
-    auth = Auth(p.jobs, p.cfg.auth, local_only=local_only, transport=auth_transport)
+    auth = within[0] if within else Auth(p.jobs, p.cfg.auth, local_only=local_only, transport=auth_transport)
     runner = Runner(p, poll=poll)
+    tabs = within[1] if within else Tabs(p, lambda q: create_app(q, poll=poll, within=(auth, tabs)), start_workers)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         if start_workers:
             runner.start()
+            tabs.start()
         yield
+        tabs.stop()
         runner.shutdown()
 
     app = FastAPI(title="IntakeFlow", version=app_version(), lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -178,7 +192,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
     @app.middleware("http")
     async def headers(request: Request, call_next: Callable) -> Response:
         size = request.headers.get("content-length", "")
-        limit = MAX_FILES * MAX_FILE_MB if request.url.path == "/api/upload" else MAX_FILE_MB
+        limit = MAX_FILES * MAX_FILE_MB if request.url.path.endswith("/api/upload") else MAX_FILE_MB
         if size.isdigit() and int(size) > limit * 2**20:
             return JSONResponse({"detail": "The upload is too large"}, 413)
         r = await call_next(request)
@@ -191,6 +205,10 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
     @app.exception_handler(Conflict)
     async def conflict(_: Request, e: Conflict) -> JSONResponse:
         return JSONResponse({"detail": str(e)}, 409)
+
+    @app.exception_handler(TabError)
+    async def bad_tab(_: Request, e: TabError) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, 400)
 
     @app.exception_handler(ins.InstructionError)
     async def bad_instruction(_: Request, e: ins.InstructionError) -> JSONResponse:
@@ -231,7 +249,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
         if who:
             out |= {"user": who.name, "role": who.role, "kind": who.kind, "tenant": p.cfg.tenant, "version": app.version,
                     "timezone": p.cfg.timezone, "document_types": [d.name for d in p.cfg.document_types],
-                    "approve_every_document": p.cfg.review.approve_every_document, "inboxes": len(p.connectors), "matching": bool(p.cfg.reference.matchers)}
+                    "approve_every_document": p.cfg.review.approve_every_document, "inboxes": len(p.connectors), "tabs": tabs.listing(), "matching": bool(p.cfg.reference.matchers)}
         return out
 
     @app.post("/api/login")
@@ -257,7 +275,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
 
         ip = request.client.host if request.client else ""
         auth.throttle.check(ip, who.name)
-        u = p.jobs.user(who.id) or {}
+        u = auth.store.user(who.id) or {}
         if not check_password(body.current, u.get("password_hash")):
             auth.throttle.failed(ip, who.name)
             raise HTTPException(400, "The current password is wrong")
@@ -668,7 +686,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
     @app.get("/api/users")
     def users(who: Principal = Admin) -> list[dict]:
         return [{**{k: v for k, v in u.items() if k != "password_hash"}, "has_password": bool(u["password_hash"]),
-                 "me": u["id"] == who.id} for u in p.jobs.users()]
+                 "me": u["id"] == who.id} for u in auth.store.users()]
 
     @app.post("/api/users", status_code=201)
     def add_user(body: UserIn, request: Request, response: Response, who: Principal = Admin) -> dict:
@@ -690,7 +708,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
 
     @app.get("/api/keys")
     def keys(who: Principal = Admin) -> list[dict]:
-        return p.jobs.api_keys()
+        return auth.store.api_keys()
 
     @app.post("/api/keys", status_code=201)
     def add_key(body: KeyIn, who: Principal = Admin) -> dict:
@@ -699,7 +717,7 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
 
     @app.delete("/api/keys/{kid}")
     def revoke_key(kid: str, who: Principal = Admin) -> dict:
-        if not p.jobs.revoke_api_key(kid):
+        if not auth.store.revoke_api_key(kid):
             raise HTTPException(404, "There is no such key")
         return {"ok": True}
 
@@ -735,6 +753,26 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
             raise HTTPException(410, "The original was deleted by the retention policy")
         return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
 
+    # ------------------------------------------------------------------ tabs: one per client
+
+    @app.get("/api/tabs")
+    def list_tabs(who: Principal = Viewer) -> dict:
+        return {"tabs": tabs.listing(), "templates": [{"id": k, "name": v} for k, v in KINDS.items()]}
+
+    @app.post("/api/tabs", status_code=201)
+    def add_tab(body: TabIn, who: Principal = Admin) -> dict:
+        tab = tabs.add(body.name, body.template)
+        log.info("tab %s added by %s", tab, who.name)
+        return {"id": tab}
+
+    @app.patch("/api/tabs/{tab}")
+    def rename_tab(tab: str, body: TabPatch, who: Principal = Admin) -> dict:
+        try:
+            tabs.rename(tab, body.name)
+        except KeyError:
+            raise HTTPException(404, "There is no such tab") from None
+        return {"ok": True}
+
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
     def no_such_api(rest: str) -> Response:
         raise HTTPException(404, "There is no such address")
@@ -743,13 +781,17 @@ def create_app(pipeline: Pipeline, poll: bool = False, local_only: bool = True, 
 
     @app.get("/ui/{name}")
     def asset(name: str) -> FileResponse:
-        if name not in {"app.js", "style.css", "icon.svg", "layouts.js", "layouts.css", "zones.js"}:
+        if name not in {"app.js", "style.css", "icon.svg", "layouts.js", "layouts.css", "zones.js", "side.js"}:
             raise HTTPException(404, "not found")
         return FileResponse(UI / name, headers={"Cache-Control": "no-cache"})
 
     @app.get("/layouts")
     def layouts_page() -> FileResponse:
         return FileResponse(UI / "layouts.html", media_type="text/html", headers={"Cache-Control": "no-cache"})
+
+    if not within:
+        tabs.main_app = app
+        app.mount("/tab", tabs)
 
     @app.get("/{path:path}")
     def index(path: str) -> FileResponse:

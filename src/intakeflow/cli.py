@@ -55,6 +55,25 @@ def init(directory: Path, template: str = typer.Option("purchase_order", help="p
 
 
 @app.command()
+def tab(
+    name: str = typer.Argument(help="Name of the client, as shown in the sidebar"),
+    config: Path = typer.Option(..., "-c", "--config", help="The main configuration; the tab is made beside it"),
+    template: str = typer.Option("starter", help="What its documents are: starter | bill_of_lading | freight_invoice | invoice ..."),
+) -> None:
+    """Add a tab: a client with documents, instructions and a dashboard of its own. A running server shows it at once."""
+    from .tabs import Folders, TabError
+
+    if not config.is_file():
+        raise typer.BadParameter(f"there is no {config}")
+    try:
+        made = Folders(config.resolve().parent).add(name, template)
+    except TabError as e:
+        typer.secho(str(e), fg="red", err=True)
+        raise typer.Exit(1) from e
+    typer.echo(f"Added {name}: tabs/{made}/config.yaml, at /tab/{made}/")
+
+
+@app.command()
 def check(config: Path = typer.Option(..., "-c", "--config")) -> None:
     """Validate the config and load all reference tables."""
     _setup_logging(False)

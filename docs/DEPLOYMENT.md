@@ -15,7 +15,8 @@ process for the first customers. Written to be shared (in part) with prospects.
 
 For option B there is a ready setup for Google Cloud and Cloudflare, from about $4 a month: [deploy/gcp](../deploy/gcp/README.md).
 
-Same image for all three. One install serves one company; run one container per company to host several.
+Same image for all three. One install serves one company. For demos, or several clients handled by the same people, [tabs](CONFIGURATION.md#tabs-several-clients-in-one-install) keep
+their documents apart in one install. Everybody who may sign in sees every tab: a client who signs in needs a container of their own.
 
 ## 2. Infrastructure requirements (per client)
 

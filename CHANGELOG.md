@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Tabs in a sidebar, one per client.** Each has its own documents, instructions, checks, layouts and dashboard, made from a template in the browser, with `intakeflow tab`, or with `./hosting.sh tab`. Sign-in and the daily limit are shared.
 - **Layouts**, a new page: documents are grouped by their printed form, never by who sent them. Rules drawn from one checked document per form read the rest without a model. A correction becomes a rule for one form or for all of them, is tried on every document with known values first, and cannot be approved if it would make a value wrong. Mistakes on the paper stay as printed and go to the sender or a person. `intakeflow layouts` writes the same board as one web page. The page works beside the pipeline: it changes no reading and sends nothing.
 - `intakeflow discover` and `intakeflow extract` start again. Both stopped with an error before reading anything. The request sent with an API key is now covered by a test.
 - **Instructions in the browser.** Up to five Markdown files, starting with `company-context.md` and `field-rules.md`, written on the new page **Instructions**. Every document is read with the newest version. Headings that name a field are recognised and shown. Every version is kept.

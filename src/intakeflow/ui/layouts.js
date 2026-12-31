@@ -36,7 +36,7 @@
   }
 
   async function api(path, json) {
-    const r = await fetch(path, { method: json ? 'PUT' : 'GET', headers: { 'X-Requested-With': 'intakeflow', ...(json ? { 'Content-Type': 'application/json' } : {}) }, body: json ? JSON.stringify(json) : undefined });
+    const r = await fetch(Side.at(path), { method: json ? 'PUT' : 'GET', headers: { 'X-Requested-With': 'intakeflow', ...(json ? { 'Content-Type': 'application/json' } : {}) }, body: json ? JSON.stringify(json) : undefined });
     const body = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
     if (r.status === 401) location.href = '/';
     if (!r.ok) throw new Error((body && typeof body.detail === 'string' && body.detail) || `The server answered ${r.status}`);
@@ -140,7 +140,7 @@
 
   // ---- the first screen: the groups
 
-  const image = (d) => d.image || `/api/layouts/pages/${d.id}.png`;
+  const image = (d) => d.image || Side.at(`/api/layouts/pages/${d.id}.png`);
   const thumb = (d, first) => h('span', { class: 'thumb' + (first ? ' first' : ''), 'data-id': d.id }, h('img', { src: image(d), alt: '', loading: 'lazy' }));
 
   function overview() {
@@ -496,7 +496,7 @@
   function render() {
     const m = /^#layout-(\d+)$/.exec(location.hash), lay = m && L[`L${m[1]}`], keep = document.querySelector('.side'), top = keep ? keep.scrollTop : 0, page = document.querySelector('.page'), ptop = page ? page.scrollTop : 0, list = document.querySelector('.list'), ltop = list ? list.scrollTop : 0, focus = document.activeElement && document.activeElement.id;
     $app.replaceChildren(
-      h('header', { class: 'top' }, h(inside ? 'span' : 'a', { class: 'brand', href: inside ? null : '/' }, 'IntakeFlow'), inside ? h('span', { class: 'mut' }, D.title) : h('nav', { 'aria-label': 'Main' }, h('a', { href: '/' }, 'Approve'), h('a', { href: '/layouts', class: 'on', 'aria-current': 'page' }, 'Layouts')),
+      h('header', { class: 'top' }, h(inside ? 'span' : 'a', { class: 'brand', href: inside ? null : Side.at('/') }, 'IntakeFlow'), inside ? h('span', { class: 'mut' }, D.title) : h('nav', { 'aria-label': 'Main' }, h('a', { href: Side.at('/') }, 'Approve'), h('a', { href: Side.at('/layouts'), class: 'on', 'aria-current': 'page' }, 'Layouts')),
         h('span', { class: 'who' }, inside && h('span', {}, 'Made-up sample documents'))),
       lay && members(lay.id).length ? layoutPage(lay) : overview());
     const side = document.querySelector('.side'), pg = document.querySelector('.page'), li = document.querySelector('.list');
@@ -513,5 +513,5 @@
     render();
   }
   window.addEventListener('hashchange', () => { if (!D) return; Object.assign(view, { doc: null, open: null, picked: null, tab: 'values', mixed: false }); render(); window.scrollTo(0, 0); });
-  if (inside) { D = JSON.parse(inside.textContent); adopt(D.state); render(); } else load(new URLSearchParams(location.search).get('type')).catch((e) => $app.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'This page could not be shown'), e.message)));
+  if (inside) { D = JSON.parse(inside.textContent); adopt(D.state); render(); } else { Side.load(); load(new URLSearchParams(location.search).get('type')).catch((e) => $app.replaceChildren(h('div', { class: 'empty' }, h('b', {}, 'This page could not be shown'), e.message))); }
 })();

@@ -258,6 +258,18 @@ def test_the_selftest_leaves_the_real_site_alone(kit):
     assert "/mnt/disks" not in text and " -p " not in text and "docker rm -f intakeflow " not in text
 
 
+def test_a_tab_is_added_with_its_name_kept_whole(kit):
+    kit.install()
+    kit.calls()
+    name = "O'Neil & Sons $(id)"
+    assert kit.run("tab", name, "bill_of_lading").returncode == 0
+    sent = next(str(a) for c in kit.calls() for a in [*c["args"], c["stdin"]] if "intakeflow tab" in str(a))
+    words = subprocess.run(["bash", "-c", f'sudo() {{ printf "%s\\n" "$@"; }}; {sent.removeprefix("--command=")}'], check=True, capture_output=True, text=True).stdout.splitlines()
+    assert words[-6:] == ["tab", name, "-c", "/tenant/config.yaml", "--template", "bill_of_lading"]
+    assert kit.run("tab").returncode != 0 and kit.run("tab", "X", "a; id").returncode != 0
+    assert not any("intakeflow tab" in ln for ln in kit.lines())
+
+
 # ---------------------------------------------------------------- the machine itself
 
 

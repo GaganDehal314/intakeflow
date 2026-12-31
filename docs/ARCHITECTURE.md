@@ -67,6 +67,7 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `agents/discovery.py` | Onboarding: proposes a tenant config from sample PDFs + the ERP import template |
 | `orchestrator.py` | Runs the pipeline, applies the review policy, review actions (edit, approve, reject, retry) |
 | `store.py` | SQLite or Postgres: documents, upload queue, originals, audit events, learned matches, accounts |
+| `tabs.py`, `ui/side.js` | Tabs, one per client: a folder, pipeline and app for each, reached at `/tab/<id>/`; the sidebar |
 | `api.py`, `auth.py` | REST API; accounts, single sign-on, roles, API keys |
 | `ui/` | The review screen: a static page that uses only the API |
 | `clusters.py`, `zones.py`, `board.py` | The page Layouts: documents in groups by their form; the rule reader and learner; state, rights and the data of the page |
@@ -76,7 +77,7 @@ That keeps behaviour explainable to clients, cheap per document, and testable.
 | `instructions.py` | The company's Markdown files: versions, recognised headings, how they are put before the model |
 | `highlights.py`, `stats.py` | Where values sit on the page; dashboard figures |
 | `presets/` | Ready-made ERP connections and record templates |
-| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `showcase`, `dashboard`, `layouts`, `preset`, `test-connections`, `user`, `cleanup`, `jobs` |
+| `cli.py` | `init`, `discover`, `check`, `process`, `run`, `serve`, `demo`, `eval`, `showcase`, `dashboard`, `layouts`, `preset`, `tab`, `test-connections`, `user`, `cleanup`, `jobs` |
 
 ## Why this split (multi-agent, code-orchestrated)
 
