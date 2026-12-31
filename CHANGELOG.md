@@ -11,6 +11,7 @@
 - `auth.oidc.allowed_emails` limits single sign-on to named people. With Google as the provider, a configuration that would let in anybody is refused.
 - Template `starter`: orders and invoices without any ERP lists, approved documents as Excel files.
 - `deploy/gcp`: hosting on one small Google Cloud machine behind a Cloudflare Tunnel, with one script. The image can be built without the large optional parts (`--build-arg EXTRAS=`). Without a domain, a small Worker gives it a free address (`deploy/gcp/address`). `./hosting.sh selftest` tries the whole way of a document on the server, in a copy beside the real site.
+- The economy setting works with an API key. Claude models up to 5.5, among them the small one, refuse a form with more than 16 values that may be null, so every document went to the large model at full price. They are now asked for the same form without null, and the answer is turned back. The measurements were made through Claude Code, which has no such limit.
 - *Sent without a person* on the dashboard no longer counts documents a person approved unchanged.
 - `intakeflow check` names a mistake in the configuration in one line instead of a traceback.
 - With written instructions, the economy setting no longer lets code alone read a document (embedded invoice data, rules learned per form), because code cannot follow them.

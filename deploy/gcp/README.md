@@ -155,4 +155,5 @@ The old disk stays until you delete it. Everything added since the copy is only 
 Beyond that, the plan was checked by the real `gcloud` for its options, the scripts ran with the bash 3.2 of macOS, and disk, image, sign-in and tunnel program were started in real containers.
 The project, budget, secrets, network and image store were made in a real Google Cloud project on 30 December 2026.
 The Worker of the free address is tested in Cloudflare's own runtime, also in front of a real IntakeFlow (`cd address && npm ci && npm test`; `INTAKEFLOW_URL` names a running one).
-**Not yet tried: the machine there, a real tunnel and a real Google sign-in.** The first installation is that test.
+The machine, the tunnel, the free address and reading with a real key ran on 31 December 2026 (`./hosting.sh selftest`).
+**Not yet confirmed: a person signing in with Google from start to end.** The way to Google's page and the address it returns to were checked.

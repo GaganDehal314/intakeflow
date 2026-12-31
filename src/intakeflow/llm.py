@@ -22,6 +22,7 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from typing import Any, Protocol
 
+from .answer_form import MAX_UNIONS, NOTE, Unreadable, restore, unions, unlimited, without_null
 from .config import AgentModel, AgentsConfig
 
 log = logging.getLogger(__name__)
@@ -179,16 +180,17 @@ class AnthropicLLM:
     def structured(self, *, task: str, agent: AgentModel, system: str, content: list[dict], schema: dict) -> dict:
         import anthropic
 
+        plain = not unlimited(agent.model) and unions(schema) > MAX_UNIONS
         params: dict[str, Any] = dict(
             model=self._model_id(agent.model),
             max_tokens=agent.max_tokens,
             # Stable per-tenant instructions first so they are cached across documents.
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            system=[{"type": "text", "text": system + (NOTE if plain else ""), "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": content}],
-            output_config={"effort": agent.effort, "format": {"type": "json_schema", "schema": schema}},
+            output_config={"effort": agent.effort, "format": {"type": "json_schema", "schema": without_null(schema) if plain else schema}},
         )
         try:
-            if self.use_fallbacks:
+            if self.use_fallbacks and "haiku" not in agent.model:  # there is no fallback for the small models
                 with self.client.beta.messages.stream(
                     **params, betas=["server-side-fallback-2026-07-01"], fallbacks="default"
                 ) as stream:
@@ -222,7 +224,13 @@ class AnthropicLLM:
         text = next((b.text for b in msg.content if b.type == "text"), None)
         if text is None:
             raise LLMError(f"{task}: no text block in response")
-        return json.loads(text)
+        answer = json.loads(text)
+        if not plain:
+            return answer
+        try:
+            return restore(schema, answer)
+        except Unreadable as e:
+            raise LLMError(f"{task}: the answer did not match the expected structure ({e})", retryable=True) from e
 
 
 # ----------------------------------------------------------------- Claude Code (development)

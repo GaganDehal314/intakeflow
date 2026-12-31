@@ -106,16 +106,21 @@ if "invoice.pdf" in got:
     check("invoice.pdf: total and lines right", float(h.get("total_due") or 0) == 128.4 and len(lines) == 2, h.get("total_due"))
     check("your field rule was followed: due date 30 days after", h.get("due_date") == "2027-01-09", h.get("due_date"))
 
+for n, i in got.items():
+    how = call("GET", f"/api/jobs/{i}").get("meta", {}).get("reading") or {}
+    refused = [d for d in how.get("doubts", []) if d.startswith("error:")]
+    check(f"{n}: the small models were asked", "form" in how and not refused, f"read by {how.get('by', 'the large model')}; {'; '.join(how.get('doubts', []) + how.get('differences', [])) or 'no doubts'}"[:400])
+
 job = got.get("order.pdf")
 if job:
     before = plain(call("GET", f"/api/jobs/{job}"))[1]
-    call("POST", f"/api/jobs/{job}/feedback", {"points": [{"text": "Write the unit CS as CASE on every line."}], "version": call("GET", f"/api/jobs/{job}")["version"]})
+    call("POST", f"/api/jobs/{job}/feedback", {"points": [{"text": "On every line, write the unit BX as BOX."}], "version": call("GET", f"/api/jobs/{job}")["version"]})
     j, took = wait(job=job)
     f = j["feedback"][0]
     units = [x.get("unit") for x in plain(j)[1]]
     check("feedback answered", f["status"] == "done" and bool(f["answer"]), f"{took:.0f} s: {f['answer'] or f['error']}")
-    check("the document was read again and changed", bool(f["changes"]) and "CASE" in units, f"units {[x.get('unit') for x in before]} -> {units}")
-    r = call("POST", f"/api/jobs/{job}/feedback/{f['id']}/rule", {"text": "Write the unit CS as CASE.", "field": "unit"})
+    check("the document was read again and changed", bool(f["changes"]) and "BOX" in units and "BX" not in units, f"units {[x.get('unit') for x in before]} -> {units}")
+    r = call("POST", f"/api/jobs/{job}/feedback/{f['id']}/rule", {"text": "Write the unit BX as BOX.", "field": "unit"})
     check("the point was kept as a rule", r["version"] == 2)
     call("POST", f"/api/jobs/{job}/approve", {"accept_errors": True, "version": call("GET", f"/api/jobs/{job}")["version"]})
     j, _ = wait(job=job)
@@ -125,10 +130,21 @@ if job:
     check("page picture shows", call("GET", f"/api/jobs/{job}/pages/1.png", raw=True)[:4] == b"\x89PNG" )
 st = call("GET", "/api/stats")
 check("dashboard counts the documents", '"points": 1' in json.dumps(st), json.dumps(st.get("feedback")))
-check("Layouts page answers", isinstance(call("GET", "/api/layouts"), dict))
+for page in ("/", "/ui/app.js", "/layouts", "/ui/layouts.js"):
+    check(f"page {page} loads", len(call("GET", page, raw=True)) > 200)
+kinds = {call("GET", f"/api/jobs/{i}")["document_type"] for i in got.values()}
+for kind in sorted(kinds):
+    b = call("GET", f"/api/layouts?type={kind}")
+    placed = [d for d in b["docs"] if d["layout"]]
+    check(f"Layouts groups {kind} by form", bool(placed), f"{len(b['docs'])} documents, {len(placed)} placed, {len(b['state']['layouts'])} layouts")
+    if placed:
+        check(f"Layouts shows the page of {kind}", call("GET", f"/api/layouts/pages/{placed[0]['id']}.png", raw=True)[:4] == b"\x89PNG")
+        call("PUT", f"/api/layouts/{kind}", b["state"])
+        check(f"Layouts keeps what was saved for {kind}", call("GET", f"/api/layouts?type={kind}")["state"]["version"] == b["state"]["version"] + 1)
 for db in Path("/tenant/data").rglob("*.db"):
     c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    for (t,) in c.execute("select name from sqlite_master where type='table' and name like '%spend%'").fetchall():
-        print("spent, estimated USD:", c.execute(f"select * from {t}").fetchall())
+    if c.execute("select 1 from sqlite_master where name = 'meta'").fetchone():
+        for day, usd in c.execute("select key, value from meta where key like 'spend:%'").fetchall():
+            print("spent, estimated USD:", day.removeprefix("spend:"), usd)
 print("RESULT", "all passed" if not bad else f"{len(bad)} failed: {bad}")
 raise SystemExit(1 if bad else 0)

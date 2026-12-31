@@ -113,3 +113,10 @@ travel retail orders all went to the extractor anyway in the earlier run.
 
 Prices in US dollars per million tokens, input and output, on 25 December 2026: Opus 5.6 $4 and $20, Sonnet 5.6 $2 and $10, Haiku 5.5 $0.10 and
 $0.50. Costs are computed from token counts as one uncached request each. The Batch API halves them for documents that can wait.
+
+## The form the small models are sent
+
+These measurements were made through Claude Code. With an API key, Claude models up to version 5.5 accept at most 16 values that may
+be null in one form, and an invoice has more. Haiku is then asked for the same fields with empty text for an absent value, and
+numbers as text; code turns the answer back (`src/intakeflow/answer_form.py`). Text that is not a number is not guessed: the
+full reading takes over. The accuracy of this form has not been measured on the sets above.
