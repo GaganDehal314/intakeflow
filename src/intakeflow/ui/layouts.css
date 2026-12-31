@@ -2,8 +2,8 @@
 .top .brand{color:var(--ink)}
 .over{display:grid;gap:18px}.over>.head{margin:0;align-items:flex-end}.over h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em}.head.tight{margin-bottom:8px}
 .over #type{width:auto}
-.figures{display:grid;grid-template-columns:1.4fr 1.2fr 1fr;margin:0;background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:18px 0}
-.figures div{padding:0 22px;min-width:0}.figures div+div{border-left:1px solid color-mix(in srgb,var(--acc-ink) 28%,transparent)}
+.figures{display:grid;grid-template-columns:1.4fr 1.2fr 1fr;margin:0;background:var(--beige);color:var(--ink);border-radius:10px;padding:18px 0}
+.figures div{padding:0 22px;min-width:0}.figures div+div{border-left:1px solid color-mix(in srgb,var(--gray) 30%,transparent)}
 .figures dt{font-size:13px}.figures dd{margin:2px 0 0;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.figures .sub{font-size:13px;font-weight:400;margin-top:6px}.figures small{color:inherit;font-size:14px;font-weight:500}
 
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.groups.mixed{display:block}
@@ -29,7 +29,7 @@ main.one{height:calc(100vh - 54px);height:calc(100dvh - 54px);display:flex;flex-
 .list{overflow:auto;border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--card)}
 .list button{flex:none;display:grid;gap:0;justify-items:start;text-align:left;border-color:transparent;background:none;width:100%;padding:7px 10px;white-space:normal}.list button.on{background:var(--acc-soft)}.list b{overflow-wrap:anywhere}.list small{font-weight:400}.list small.look{color:var(--warn)}.list small.fine{color:var(--ok)}
 .paper{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--soft)}.key{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;font-size:13px}
-.k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid}.k.ok::before,.w.ok{background:rgba(23,122,92,.16);border-color:rgba(23,122,92,.55)}.k.bad::before,.w.bad{background:rgba(214,72,20,.2);border-color:rgba(214,72,20,.8)}
+.k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid}.k.ok::before,.w.ok{background:rgba(85,82,78,.13);border-color:rgba(85,82,78,.6)}.k.bad::before,.w.bad{background:rgba(214,72,20,.2);border-color:rgba(214,72,20,.8)}
 .page{flex:1;overflow:auto;padding:0 14px 20px}.sheet{position:relative;max-width:900px;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff;user-select:none}.sheet img{display:block;width:100%}
 .layer{position:absolute;inset:0;cursor:crosshair}.w{position:absolute;padding:0;min-height:0;border:0 solid transparent;border-radius:2px;background:none;display:block}.w.ok,.w.bad{border-width:0 0 1.5px}.w:hover{background:rgba(255,196,0,.28)}.w.lit{background:rgba(255,196,0,.42);box-shadow:0 0 0 2px #c98a00}
 .area{position:absolute;border:2px solid #c98a00;background:rgba(255,196,0,.2);pointer-events:none}
@@ -45,12 +45,15 @@ main.one{height:calc(100vh - 54px);height:calc(100dvh - 54px);display:flex;flex-
 .loosewords button{white-space:normal;text-align:left}
 .rules{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 10px;margin:0}.rules dt{color:var(--mut);font-size:13px}.rules dd{margin:0;overflow-wrap:anywhere}
 
+body.with-side main.one{height:100vh;height:100dvh}
+
 @media (max-width:1050px){
+  body.with-side main.one{height:auto}body.with-side .side .tabs{top:0}
   main.one{height:auto;overflow:visible}.cols{display:block}
   .list{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.list button{width:auto;max-width:200px}
   .page{overflow:visible;padding:0 12px 14px}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}.side .tabs{top:54px}
 }
 @media (max-width:640px){
-  main.over{padding:16px}.figures{grid-template-columns:1fr;gap:12px}.figures div+div{border-left:0}.top{gap:12px;padding:0 16px}
+  main.over{padding:16px 14px}.figures{grid-template-columns:1fr;gap:12px}.figures div+div{border-left:0}.top{gap:12px;padding:0 16px}
   .vb,.rules{grid-template-columns:96px minmax(0,1fr) auto}.rules{grid-template-columns:96px minmax(0,1fr)}
 }

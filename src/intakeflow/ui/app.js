@@ -113,17 +113,8 @@ function render() {
   document.querySelectorAll('dialog').forEach((d) => d.remove());
   const path = Side.path();
   const page = path.startsWith('/jobs/') ? review : path === '/add' ? add : path === '/instructions' ? instructions : path === '/dashboard' ? dashboard : path === '/learned' ? learned : path === '/settings' ? settings : documents;
-  const link = (href, label, on) => h('a', { href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label);
-  const main = h('main', { class: page === review ? 'wide' : '' }, h('p', { class: 'loading' }, 'Loading…'));
-  fill($app, 
-    h('header', { class: 'top' },
-      h('a', { class: 'brand', href: '/' }, h('img', { src: '/ui/icon.svg', alt: '' }), h('span', {}, 'IntakeFlow')),
-      h('nav', { 'aria-label': 'Main' }, can('reviewer') && link('/add', 'Add documents', page === add), link('/instructions', 'Instructions', page === instructions),
-        link('/', 'Approve', page === documents || page === review), h('a', { href: '/layouts', target: '_self' }, 'Layouts'), link('/dashboard', 'Dashboard', page === dashboard),
-        me.matching && link('/learned', 'Learned matches', page === learned), link('/settings', 'Settings', page === settings)),
-      h('div', { class: 'who' }, h('span', {}, me.tenant), me.kind === 'user' && h('span', {}, me.user),
-        me.kind === 'user' && h('button', { class: 'small', onclick: (e) => busy(e.target, async () => { await api('/api/logout', { method: 'POST' }); me = null; history.replaceState(null, '', Side.at('/')); start(); }) }, 'Sign out'))),
-    main);
+  const main = h('main', { class: page === review ? 'wide' : page === settings ? 'settings' : '' }, h('p', { class: 'loading' }, 'Loading…'));
+  fill($app, main);
   document.title = Side.base ? `${me.tenant} · IntakeFlow` : 'IntakeFlow';
   sidebar();
   Promise.resolve(page(main)).catch((e) => fill(main, h('div', { class: 'empty' }, h('b', {}, 'This page could not be shown'), e.message)));
@@ -131,9 +122,10 @@ function render() {
 
 /** The tabs with what waits in each. A new tab is made here, from a template. */
 function sidebar() {
-  const show = () => Side.draw(me.tabs, can('admin') && newTab);
-  show();
-  every(20000, () => api('/api/tabs').then((r) => { if (JSON.stringify(r.tabs) !== JSON.stringify(me.tabs)) { me.tabs = r.tabs; show(); } }, () => {}));
+  const show = () => Side.draw(me, can('admin') && newTab);
+  const refresh = () => api('/api/tabs').then((r) => { if (me && JSON.stringify(r.tabs) !== JSON.stringify(me.tabs)) { me.tabs = r.tabs; show(); } }, () => {});
+  show(); refresh();
+  every(20000, refresh);
 }
 async function newTab() {
   const d = await busy(null, () => api('/api/tabs'));
@@ -171,7 +163,7 @@ function signIn(ses) {
         field('Your name', { name: 'name', autocomplete: 'name' }), field('Email', { name: 'email', type: 'email', required: true, autocomplete: 'username' }),
         field('Password (at least 12 characters)', { name: 'password', type: 'password', required: true, minlength: 12, autocomplete: 'new-password' }),
         h('button', { class: 'primary' }, 'Create account'))]
-    : [h('h1', {}, 'Sign in to IntakeFlow'), err,
+    : [h('img', { src: '/ui/icon.svg', alt: '', width: 44, height: 44 }), h('h1', {}, 'Sign in to IntakeFlow'), err,
       ses.sso && h('a', { class: 'btn', href: '/auth/sso' }, ses.sso), ses.sso && ses.password_login && h('p', { class: 'or' }, 'or'),
       ses.password_login && h('form', { onsubmit: (e) => send(e, '/api/login') }, field('Email', { name: 'email', type: 'email', required: true, autocomplete: 'username' }),
         field('Password', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }), h('button', { class: 'primary' }, 'Sign in'))];
@@ -775,7 +767,7 @@ function rename() {
 async function settings(main) {
   const [c, users, keys] = await Promise.all([api('/api/settings'), can('admin') ? api('/api/users') : [], can('admin') ? api('/api/keys') : []]);
   const admin = can('admin');
-  const section = (title, note, ...kids) => h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('div', {}, h('h2', {}, title), note && h('small', {}, note))), kids);
+  const section = (title, note, ...kids) => h('section', { class: 'sect' }, h('div', { class: 'sh' }, h('div', {}, h('h2', {}, title), note && h('small', {}, note))), h('div', { class: 'body' }, kids));
   const table = (head, rows) => h('div', { class: 'card tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', {}, t)))), h('tbody', {}, rows)));
   const roles = (cur, onchange, all = true) => h('select', { 'aria-label': 'Role', onchange }, ['viewer', 'reviewer', all && 'admin'].filter(Boolean).map((r) => h('option', { value: r, selected: r === cur }, { viewer: 'Can view', reviewer: 'Can review', admin: 'Administrator' }[r])));
   const days = (n, what) => (n === null ? `${what} are kept until you delete them` : `${what} are deleted after ${plural(n, 'day')}`);
